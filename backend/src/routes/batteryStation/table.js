@@ -1,0 +1,128 @@
+/**
+ * 设备表格
+ */
+import React, { Component } from 'react';
+import { Table, Modal, message } from 'antd';
+import { Link } from 'dva/router';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+import { getOnlineStatus } from '../../utils/util';
+import services, { defaultData } from '../../services/batteryStation';
+import { isSuccess } from '../../configs/error';
+
+const { confirm } = Modal;
+
+export const columns = [
+	{
+		title: '站点名称',
+		dataIndex: 'name',
+		key: 'name',
+	},
+	{
+		title: '所属行政区',
+		dataIndex: 'region',
+		key: 'region'
+	},
+	{
+		title: '通讯模租MAC',
+		dataIndex: 'mac',
+		key: 'mac'
+	},
+	{
+		title: '柜门数量',
+		dataIndex: 'doors',
+		key: 'doors'
+	},
+	{
+		title: '当前电池数量',
+		dataIndex: 'batterys',
+		key: 'batterys'
+	},
+	{
+		title: '在线状态',
+		dataIndex: 'onlineStatus',
+		render: getOnlineStatus,
+		key: 'onlineStatus'
+	},
+	{
+		title: '操作',
+		key: 'opt',
+	}
+];
+
+@tableDecorator
+@onSetItemDecorator
+class DeviceTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			defaultQuery: { ...defaultData.query },
+			current: 1, size: 10,
+		};
+		this.queryApi = 'batteryStation/query';
+	}
+
+	columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	unLock = (record) => {
+		confirm({
+			title: '解除锁定',
+			content: '确定要解除锁定吗?',
+			onOk: () => this.confirmUnlock(record),
+		});
+	}
+
+	confirmUnlock = async (record) => {
+		const res = await services.unLockDevice(record.sno);
+		if (isSuccess(res)) {
+			message.success('解除锁定成功');
+		} else message.error(res.message);
+	}
+
+	renderOpt = (text, record) => (
+		<div>
+			<a style={{ marginRight: 15 }} onClick={() => this.unLock(record)}>解除锁定</a>
+			<Link to={`/batteryStation/${record.sno}`}>详情</Link>
+		</div>
+	)
+
+	render() {
+		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { current } = this.state;
+		const rowSelection = select ? {
+			onChange: this.onChange,
+			selectedRowKeys
+		} : null;
+		const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+		return (
+			<div>
+				<Table
+					dataSource={list}
+					columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+					pagination={getPagination({
+						current,
+						onChange: this.pageChange,
+						total: pagination.total,
+						onShowSizeChange: this.pagesizgeChange
+					})}
+					rowSelection={rowSelection}
+					loading={loading.effects[this.queryApi]}
+					{...props}
+					rowKey="sno"
+				/>
+			</div>
+		);
+	}
+}
+
+DeviceTable.propTypes = {
+
+};
+
+export default DeviceTable;
+

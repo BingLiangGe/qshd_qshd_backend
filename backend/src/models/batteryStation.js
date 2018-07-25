@@ -1,0 +1,120 @@
+import modelExtend from 'dva-model-extend';
+import { message } from 'antd';
+import batteryStation, { defaultData } from '../services/batteryStation';
+import { pageModel } from './common';
+import { isSuccess } from '../configs/error';
+const { query, detail, update, doorList, deleteDevice } = batteryStation;
+
+export default modelExtend(pageModel, {
+	namespace: 'batteryStation',
+
+	state: {
+		creating: false,
+		tableDisplay: [],
+		detailData: {},
+		doorList: [],
+		doorListPagination: {}
+	},
+
+	subscriptions: {
+		setup({ dispatch, history }) {
+			history.listen(location => {});
+		},
+	},
+
+	effects: {
+
+		*query({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			const data = yield call(query, payload);
+			if (isSuccess(data)) {
+				const { data: resultData, display } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'querySuccess',
+					payload: {
+						list: records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 10,
+							total: resultData.total,
+						},
+						tableDisplay: display
+					},
+				});
+			}
+		},
+		*update({ payload }, { call }) {
+			const res = yield call(update, payload);
+			if (isSuccess(res)) {
+				message.success('更新成功');
+				return;
+			}
+		},
+		*detail({ payload }, { call, put }) {
+			const res = yield call(detail, payload);
+			if (isSuccess(res)) {
+				const resultData = res.data;
+				yield put({
+					type: 'set',
+					payload: {
+						detailData: resultData,
+					}
+				});
+			}
+		},
+		*delete({ payload }, { call, put }) {
+			const res = yield call(deleteDevice, payload);
+			const hasSuccess = res.data && res.data.includes('成功');
+			if (isSuccess(res)) {
+				message[hasSuccess ? 'success' : 'error'](res.data);
+				if (hasSuccess) {
+					yield put({
+						type: 'query',
+						payload: {},
+					});
+					yield put({
+						type: 'updateState',
+						payload: {
+							selectedRowKeys: [],
+						},
+					});
+				}
+			}
+		},
+		*queryDoors({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			const data = yield call(doorList, payload);
+			if (data) {
+				const { data: resultData } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'set',
+					payload: {
+						doorList: records,
+						doorListPagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 10,
+							total: resultData.total,
+						},
+					},
+				});
+			}
+		},
+
+	},
+
+	reducers: {
+		set(state, { payload }) {
+			return { ...state, ...payload };
+		},
+	},
+});

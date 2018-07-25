@@ -1,0 +1,185 @@
+import React, { Component } from 'react';
+import { Button, Input, Select, Modal, message } from 'antd';
+import Export from '../../components/export';
+import ImportPage from './importModal';
+import { columns } from './table';
+import AreaSelect from '../../components/areaSelect';
+
+const styles = {
+	main: {
+		margin: '1em 0',
+		marginBottom: '3.7em'
+	},
+	select: {
+		width: '10em'
+	},
+	input: {
+		width: '10em',
+		margin: '0 1em'
+	},
+	dr: {
+		display: 'inline-block',
+		paddingLeft: '1em',
+		paddingRight: '1em',
+		borderLeft: '1px solid #ccc'
+	},
+	but: {
+		marginRight: '1em'
+	},
+	s: {
+		float: 'right'
+	},
+	rd: {
+		float: 'right',
+		paddingTop: '10px',
+		paddingRight: '1em',
+	},
+	searchBox: {
+		padding: '10px',
+		borderRadius: '6px'
+	}
+};
+
+export const options = [
+	{ name: '柜点名称', value: 'name' },
+	{ name: '柜门数量', value: 'doors' },
+	{ name: 'MAC', value: 'mac' },
+];
+
+export const onlineStatus = [
+	{ name: '在线状态', value: '' },
+	{ name: '在线', value: 1 },
+	{ name: '离线', value: 2 }
+];
+
+class Filter extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			key: 'name',
+			onlineStatusKey: '',
+			keyWord: ''
+		};
+	}
+
+	getQueryData(reload) {
+		const { key, keyWord, onlineStatusKey } = this.state;
+		const labels = this.area ? this.area.getValue() : [];
+		const [province, city, area] = labels;
+		return {
+			search: key,
+			keyword: keyWord,
+			status: onlineStatusKey,
+			random: reload === 1 ? Math.random() : undefined,
+			province, city, area
+		};
+	}
+
+	change = e => {
+		this.setState({ keyWord: e.target.value });
+	}
+
+	keyChange = key => {
+		this.setState({ key, keyWord: '' });
+	}
+
+	onlineStatusKeyChange = key => {
+		this.setState({ onlineStatusKey: key });
+	}
+
+	search = (reload) => {
+		// 收集参数，调用上层
+		this.props.query(this.getQueryData(reload));
+	}
+
+	showDelete = () => {
+		const keys = this.props.keys;
+		if (!keys || !keys.length) {
+			message.warning('请选择要删除的设备');
+			return;
+		}
+		this.setState({ modalVisible: true });
+	}
+
+	delete = () => {
+		this.setState({ modalVisible: false });
+		this.props.dispatch({
+			type: 'batteryStation/delete',
+			payload: this.props.keys
+		});
+	}
+
+	reset = () => {
+		// 清理参数，调用上层
+		this.area.setValue([], '', () => {
+			this.setState({
+				key: 'name',
+				keyWord: '',
+				onlineStatusKey: '',
+			}, this.search);
+		});
+	}
+
+	onCancel = (e) => {
+		this.setState({ importVisible: false });
+		if (e) this.search();
+	}
+
+	render() {
+		const { key, onlineStatusKey, keyWord, importVisible, modalVisible } = this.state;
+		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
+		return (
+			<div style={styles.main}>
+				<div style={styles.searchBox}>
+					<Select style={styles.select} value={key} onChange={this.keyChange}>
+						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
+					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+
+					<div style={styles.dr} >
+						<Select style={styles.select} value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
+							{onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+						</Select>
+					</div>
+
+					<div style={styles.dr}>
+						<AreaSelect ref={d => this.area = d} placeholder="选择地区" />
+					</div>
+
+					<div style={styles.s}>
+						<Button
+							type="primary"
+							style={styles.but}
+							onClick={this.search}
+							icon="search"
+							className="search"
+						>搜索</Button>
+						<Button onClick={this.reset} icon="sync">重置</Button>
+					</div>
+				</div>
+				<div style={styles.rd}>
+					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
+					<Export
+						columns={columns}
+						title={exportTitle}
+						queryData={this.getQueryData()}
+						tableDisplay={tableDisplay}
+						ids={keys}
+					/>
+					<Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button>
+				</div>
+				<Modal
+					title="删除选中设备"
+					visible={modalVisible}
+					onOk={this.delete}
+					onCancel={() => this.setState({ modalVisible: false })}
+				>
+					确定要删除选择中的设备吗？
+				</Modal>
+				<ImportPage visible={importVisible} onCancel={this.onCancel} />
+			</div>
+		);
+	}
+}
+
+export default Filter;

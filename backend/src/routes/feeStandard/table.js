@@ -1,0 +1,99 @@
+/**
+ * Created by lcchen on 2018/07/10.
+ */
+
+import React, { Component } from 'react';
+import { Table } from 'antd';
+import { defaultData } from '../../services/feeStandard';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+
+export const columns = [
+	{
+		title: '收费名称',
+		key: 'name',
+		dataIndex: 'name',
+	},
+	{
+		title: '省会',
+		key: 'province',
+		dataIndex: 'province',
+	},
+	{
+		title: '城市',
+		key: 'city',
+		dataIndex: 'city',
+	},
+	{
+		title: '创建时间',
+		key: 'ctime',
+		dataIndex: 'ctime',
+	},
+	{
+		title: '修改时间',
+		key: 'utime',
+		dataIndex: 'utime',
+	},
+	{
+		title: '操作',
+		key: 'opt',
+	}
+];
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			defaultQuery: { ...defaultData.query },
+			current: 1, size: 10,
+		};
+		this.queryApi = 'feeStandard/query';
+		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+	}
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	toDetail = (text) => {
+		const { dispatch } = this.props;
+		dispatch({ type: 'feeStandard/detail', id: text.id });
+	}
+
+	renderOpt = (text) => (
+		<a onClick={() => this.toDetail(text)}>详情</a>
+	)
+
+	render() {
+		const { select, selectedRowKeys, feeStandard: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { current } = this.state;
+		const rowSelection = select ? {
+			onChange: this.onChange,
+			selectedRowKeys
+		} : null;
+		return (
+			<div>
+				<Table
+					dataSource={list}
+					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+					pagination={getPagination({
+						current,
+						onChange: this.pageChange,
+						total: pagination.total,
+						onShowSizeChange: this.pagesizgeChange
+					})}
+					rowSelection={rowSelection}
+					loading={loading.effects[this.queryApi]}
+					{...props}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+export default IndexTable;
+

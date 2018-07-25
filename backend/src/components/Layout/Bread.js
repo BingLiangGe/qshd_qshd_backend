@@ -1,0 +1,88 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { Breadcrumb, Icon } from 'antd';
+import { Link } from 'dva/router';
+import styles from './Bread.less';
+import pathToRegexp from 'path-to-regexp';
+import { queryArray } from '../../configs';
+
+function exec(pathname, menu) {
+	if (!pathname || pathname === '/') return null;
+	let current;
+	for (const index in menu) {
+		if (menu[index].router && pathToRegexp(menu[index].router).exec(pathname)) {
+			current = menu[index];
+			break;
+		}
+	}
+
+	if (!current) current = exec(pathname.replace(/\/[^/]+$/, ''), menu);
+
+	return current;
+}
+
+const Bread = ({ menu, secondBread }) => {
+	let exception = null;
+	if (location.pathname === '/setting') {
+		exception = (<span>账号设置</span>);
+	} else if (location.pathname === '/shareBenefitInfo') {
+		exception = (<span>分润信息</span>);
+	}
+	if (!menu || !menu.length) return null;
+	// 匹配当前路由
+	const pathArray = [];
+	const current = exec(location.pathname, menu);
+
+	const getPathArray = (item) => {
+		pathArray.unshift(item);
+		if (item.bpid) {
+			getPathArray(queryArray(menu, item.bpid, 'id'));
+		}
+	};
+	if (!current) {
+		pathArray.push(menu[0]);
+		pathArray.push({
+			id: 404,
+			name: 'Not Found',
+		});
+	} else {
+		getPathArray(current);
+	}
+
+	// 递归查找父级
+	const breads = pathArray.map((item, key) => {
+		const content = (
+			<span>{item.icon
+				? <Icon type={item.icon} style={{ marginRight: 4 }} />
+				: ''}{item.name}</span>
+		);
+		const canClickFirstBread = ((pathArray.length - 1) !== key) || (((pathArray.length - 1) == key) && secondBread)
+		return (
+			[<Breadcrumb.Item key={key}>
+				{canClickFirstBread
+					? <Link to={item.router}>
+						{content}
+					</Link>
+					: content}
+			</Breadcrumb.Item>,
+			<Breadcrumb.Item>
+				{secondBread}
+			</Breadcrumb.Item>]
+		);
+	});
+
+	return (
+		<div className={styles.bread}>
+			<Breadcrumb>
+				{exception || breads}
+				{/* {breads} */}
+			</Breadcrumb>
+		</div>
+	);
+};
+
+Bread.propTypes = {
+	menu: PropTypes.array,
+};
+
+export default Bread;

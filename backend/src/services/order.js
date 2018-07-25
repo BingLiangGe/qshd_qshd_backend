@@ -1,0 +1,35 @@
+import makeApi from './index';
+
+export const defaultData = {
+	query: {
+		pagesize: 10,
+		currentPage: 1,
+	}
+};
+
+export const api = {
+	query: '/order/orderBase/list',
+	detail: '/order/orderBase/orderDetail',
+	listByOperator: '/order/orderBase/listByOperator',
+	apply: '/refund/apply',
+	finish: '/order/orderBase/finish',
+};
+
+const services = makeApi(api);
+
+const {
+	apply,
+	query,
+	detail,
+	finish,
+	listByOperator,
+} = services;
+
+export {
+	apply,
+	query,
+	detail,
+	finish,
+	listByOperator,
+};
+export default services;

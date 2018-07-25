@@ -1,0 +1,104 @@
+
+import React, { Component } from 'react';
+import { Button, Input, Modal, Select, message } from 'antd';
+import DateRange from '../../components/dateRange';
+import Export from '../../components/export';
+import { columns } from './table';
+import WxFilter, { styles, options1, options2 } from '../wxList/filter';
+
+class Filter extends WxFilter {
+	getQueryData() {
+		const { keyWord, key1, key2, dateRange = [] } = this.state;
+		return {
+			nickname: keyWord,
+			gender: key1,
+			hasMobile: key2,
+			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+			status: 2
+		};
+	}
+
+	openModal = () => {
+		const { keys } = this.props;
+		if (keys && keys.length) this.setState({ modalVisible: true });
+		else message.warning('请选择要移出黑名单的用户');
+	}
+
+	reset = () => {
+		// 清理参数，调用上层
+		this.setState({
+			key1: '',
+			key2: '',
+			keyWord: '',
+			dateRange: []
+		}, this.search);
+	}
+
+
+	delete = () => {
+		const { keys } = this.props;
+		this.setState({ modalVisible: false });
+		this.props.delete(keys);
+	}
+
+	render() {
+		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
+		const { keys, exportTitle } = this.props;
+		return (
+			<div style={styles.main}>
+				<div>
+					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
+						{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
+					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
+						{options2.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
+					<DateRange
+						defaultRange={[7, 30, 0]}
+						value={dateRange}
+						style={styles.dr}
+						onChange={this.dateChange}
+					/>
+					<div style={styles.s}>
+						<Button
+							type="primary"
+							style={styles.but}
+							onClick={this.search}
+							icon="search"
+							className="search"
+						>搜索</Button>
+						<Button onClick={this.reset} icon="sync">重置</Button>
+					</div>
+				</div>
+				<div>
+					<h3 style={styles.tie}>黑名单用户列表</h3>
+					<div style={styles.bv}>
+						<Export
+							columns={columns}
+							title={exportTitle}
+							queryData={this.getQueryData()}
+							ids={keys}
+						/>
+						<Button type="primary" onClick={this.openModal} icon="close" className="opt-but">移出黑名单</Button>
+					</div>
+				</div>
+				<Modal
+					title="移出黑名单"
+					visible={modalVisible}
+					onOk={this.delete}
+					onCancel={() => this.setState({ modalVisible: false })}
+				>
+					确定要将选中的用户移出黑名单？
+				</Modal>
+			</div>
+		);
+	}
+}
+
+Filter.propTypes = {
+
+};
+
+export default Filter;

@@ -1,0 +1,7 @@
+//为了能使用es7的装饰器
+{
+    "compilerOptions": {
+        "experimentalDecorators": true,
+        "allowJs": true
+    }
+}

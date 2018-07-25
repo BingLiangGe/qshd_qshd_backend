@@ -1,0 +1,113 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import moment from 'moment';
+import { FilterItem } from '../../components';
+import { Form, Button, Row, Col, DatePicker, Input, Cascader, Switch } from 'antd';
+
+const Search = Input.Search;
+const { RangePicker } = DatePicker;
+
+const ColProps = {
+	xs: 24,
+	sm: 12,
+	style: {
+		marginBottom: 16,
+	},
+};
+
+const TwoColProps = {
+	...ColProps,
+	xl: 96,
+};
+
+const Filter = ({
+	onAdd,
+	isMotion,
+	switchIsMotion,
+	onFilterChange,
+	filter,
+	onDel,
+	form: {
+		getFieldDecorator,
+		getFieldsValue,
+		setFieldsValue,
+	},
+}) => {
+	const handleSubmit = () => {
+		const fields = getFieldsValue();
+		onFilterChange(fields);
+	};
+
+	const handleChange = (key, values) => {
+		const fields = getFieldsValue();
+		fields[key] = values;
+		setFieldsValue(fields);
+	};
+
+	const handleReset = () => {
+		const fields = getFieldsValue();
+		for (const item in fields) {
+			if ({}.hasOwnProperty.call(fields, item)) {
+				if (fields[item] instanceof Array) {
+					fields[item] = [];
+				} else {
+					fields[item] = undefined;
+				}
+			}
+		}
+		setFieldsValue(fields);
+		handleSubmit();
+	};
+
+
+	const { username, address } = filter;
+
+	const initialCtime = [];
+	if (filter.createTime && filter.createTime[0]) {
+		initialCtime[0] = moment(filter.createTime[0]);
+	}
+	if (filter.createTime && filter.createTime[1]) {
+		initialCtime[1] = moment(filter.createTime[1]);
+	}
+
+	return (
+		<Row gutter={24} style={{ marginBottom: '1em' }}>
+			{/* <Col {...ColProps} xl={{ span: 4 }} md={{ span: 8 }}>
+				{getFieldDecorator('username', { initialValue: username })(<Search placeholder="搜索名字"  onSearch={handleSubmit} />)}
+			</Col>
+			<Col {...ColProps} xl={{ span: 6 }} md={{ span: 8 }} sm={{ span: 12 }}>
+				<FilterItem label="添加时间">
+				{getFieldDecorator('createTime', { initialValue: initialCtime })(
+					<RangePicker style={{ width: '100%' }}  onChange={handleChange.bind(null, 'createTime')} />
+				)}
+				</FilterItem>
+			</Col>
+			<Col {...TwoColProps} xl={{ span: 10 }} md={{ span: 24 }} sm={{ span: 24 }}>
+				<div style={{ textAlign: 'right' }}>
+					<div >
+						<Button type="primary"  className="margin-right" onClick={handleSubmit} icon="search" className="search">搜索</Button>
+						<Button  onClick={handleReset} icon="sync">重置</Button>
+					</div>
+					<div>
+						<Button  type="ghost" onClick={onAdd}icon="plus" className="opt-but">添加</Button>
+					</div>
+				</div>
+			</Col> */}
+			<div style={{ textAlign: 'right' }}>
+				<Button type="primary" onClick={onAdd} icon="plus" className="opt-but">添加</Button>
+				<Button type="primary" onClick={onDel} icon="delete" className="opt-but">删除</Button>
+			</div>
+		</Row>
+	);
+};
+
+Filter.propTypes = {
+	onAdd: PropTypes.func,
+	isMotion: PropTypes.bool,
+	switchIsMotion: PropTypes.func,
+	form: PropTypes.object,
+	filter: PropTypes.object,
+	onFilterChange: PropTypes.func,
+};
+
+export default Form.create()(Filter);
