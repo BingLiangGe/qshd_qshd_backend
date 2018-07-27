@@ -69,6 +69,7 @@ class FeedbackTable extends Component {
 			queryData: props.query,
 			detailData: null,
 			feedback: {
+				list: [],
 				pagination: {
 					current: 1,
 					total: 0
@@ -83,7 +84,7 @@ class FeedbackTable extends Component {
 	}
 	componentWillReceiveProps(nextProps) {
 		const newState = {
-			queryData: nextProps.query
+			queryData: { ...nextProps.query, ...this.state.queryData }
 		};
 		if (nextProps.feedback) {
 			// 改变列表的显示

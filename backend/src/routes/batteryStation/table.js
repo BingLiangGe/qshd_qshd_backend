@@ -40,6 +40,11 @@ export const columns = [
 		key: 'batterys'
 	},
 	{
+		title: '电表(kWh)',
+		dataIndex: 'energy',
+		key: 'energy'
+	},
+	{
 		title: '在线状态',
 		dataIndex: 'onlineStatus',
 		render: getOnlineStatus,

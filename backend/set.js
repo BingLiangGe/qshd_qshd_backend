@@ -63,23 +63,53 @@ const writeFile = function (writesArr, files, path, file) {
     });
 };
 
+// 读取模板文件内容，并替换为目标组件
+const readRouterFile = function (path) {
+    return new Promise((res) => {
+        let text = fs.readFileSync(path).toString();
+        const router = `{
+            path: '${app}',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/${app}'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/${app}'));
+                    }
+                }, '${app}');
+            },
+        },
+        { },`;
+        text = text.replace(/{ },/g, router);
+        res(text);
+    });
+};
+
 const writes = ['index.js', 'table.js', 'filter.js'];
 const reads = [`${tempPath}routerTemplate/index.js`, `${tempPath}routerTemplate/table.js`, `${tempPath}routerTemplate/filter.js`];
 async function creatCpt() {
     try {
         const exist = await exists();
+        // 创建model
         if (!exist.includes(modelPath)) {
             const files = await readFile([`${tempPath}modelTemplate.js`]);
             await writeFile([`${app}.js`], files, modelPath);
             console.log(`Successfully created ${app} model`);
         }
+        // 创建service
         if (!exist.includes(servicePath)) {
             const files = await readFile([`${tempPath}serviceTemplate.js`]);
             await writeFile([`${app}.js`], files, servicePath);
             console.log(`Successfully created ${app} service`);
         }
+        // 创建router文件夹
         const files = await readFile(reads);
         await writeFile(writes, files, routerPath, app);
+
+        // 构建路由
+        const routerFile = await readRouterFile('src/router.js');
+        await writeFile(['router.js'], [routerFile], 'src/');
+
         return console.log(`Successfully created ${app} routes`);
     } catch (err) {
         console.error(err);
@@ -87,14 +117,3 @@ async function creatCpt() {
 }
 
 creatCpt();
-
-const { exec } = require('child_process');
-export default function (app) {
-    exec(`node set ${app}`, (error, stdout, stderr) => {
-		if (error) {
-			console.error(`创建失败: ${error}`);
-			return;
-		}
-		console.log('创建模块文件夹成功');
-	});
-}

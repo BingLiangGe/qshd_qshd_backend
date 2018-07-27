@@ -10,14 +10,14 @@ import { tableDecorator } from '../../components/tableDecorator';
 export const columns = [
 	{
 		title: '柜门编号',
-		dataIndex: 'cabinetSno',
-		key: 'cabinetSno',
+		dataIndex: 'serial',
+		key: 'serial',
 	},
 	{
 		title: '柜门状态',
-		dataIndex: 'serial',
+		dataIndex: 'status',
 		render: v => !v ? '正常' : '故障',
-		key: 'serial'
+		key: 'status'
 	},
 	{
 		title: '是否有电池',
