@@ -25,7 +25,7 @@ export const columns = [
 		key: 'region'
 	},
 	{
-		title: '通讯模租MAC',
+		title: '通讯模组MAC',
 		dataIndex: 'mac',
 		key: 'mac'
 	},
@@ -91,7 +91,7 @@ class DeviceTable extends Component {
 
 	renderOpt = (text, record) => (
 		<div>
-			<a style={{ marginRight: 15 }} onClick={() => this.unLock(record)}>解除锁定</a>
+			{/* <a style={{ marginRight: 15 }} onClick={() => this.unLock(record)}>解除锁定</a> */}
 			<Link to={`/batteryStation/${record.sno}`}>详情</Link>
 		</div>
 	)

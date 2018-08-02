@@ -4,6 +4,8 @@ import Export from '../../components/export';
 import ImportPage from './importModal';
 import { columns } from './table';
 import AreaSelect from '../../components/areaSelect';
+import services from '../../services/batteryStation';
+import { isSuccess } from '../../configs/error';
 
 const styles = {
 	main: {
@@ -41,7 +43,7 @@ const styles = {
 };
 
 export const options = [
-	{ name: '柜点名称', value: 'name' },
+	{ name: '站点名称', value: 'name' },
 	{ name: '柜门数量', value: 'doors' },
 	{ name: 'MAC', value: 'mac' },
 ];
@@ -109,6 +111,31 @@ class Filter extends Component {
 		});
 	}
 
+	sendAll = async () => {
+		const res = await services.sendQrcode({ all: true });
+		if (isSuccess(res)) {
+			message.success('全部下发二维码成功');
+		}
+	}
+
+	sendCode = async () => {
+		const keys = this.props.keys;
+		if (!keys || !keys.length) {
+			message.warning('请选择要下发二维码的站点');
+			return;
+		}
+		const res = await services.sendQrcode({
+			all: false, snos: keys
+		});
+		if (isSuccess(res)) {
+			message.success('下发二维码成功');
+			this.props.dispatch({
+				type: 'batteryStation/set',
+				payload: { selectedRowKeys: [] }
+			});
+		}
+	}
+
 	reset = () => {
 		// 清理参数，调用上层
 		this.area.setValue([], '', () => {
@@ -158,6 +185,8 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
+					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发</Button>
+					<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>
 					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
 					<Export
 						columns={columns}

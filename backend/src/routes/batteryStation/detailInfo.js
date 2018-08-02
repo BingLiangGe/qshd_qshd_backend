@@ -147,7 +147,15 @@ class DetailInfo extends Component {
 
 	renderFeeStandard = () => {
 		const { detailData } = this.state;
-		const { feeStandard = {} } = detailData;
+		const { feeStandard } = detailData;
+		if (!feeStandard) {
+			return (
+				<Col span={8} style={styles.col}>
+					<p style={styles.label}>收费模式: </p>
+					<div>该地区暂无收费模式</div>
+				</Col>
+			);
+		}
 		return (
 			<Col span={8} style={styles.col}>
 				<p style={styles.label}>收费模式:</p>

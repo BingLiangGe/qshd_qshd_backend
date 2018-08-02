@@ -11,6 +11,7 @@ export default modelExtend(pageModel, {
 	state: {
 		creating: false,
 		tableDisplay: [],
+		selectedRowKeys: [],
 		detailData: {},
 		doorList: [],
 		doorListPagination: {}
@@ -48,10 +49,12 @@ export default modelExtend(pageModel, {
 				});
 			}
 		},
-		*update({ payload }, { call }) {
+		*update({ payload }, { call, select, put }) {
 			const res = yield call(update, payload);
 			if (isSuccess(res)) {
 				message.success('更新成功');
+				const bsState = yield select(state => state.batteryStation);
+				yield put({ type: 'detail', payload: bsState.detailData.sno });
 				return;
 			}
 		},
