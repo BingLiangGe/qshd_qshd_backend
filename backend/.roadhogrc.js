@@ -12,7 +12,7 @@ export default {
 	//接口代理示例
 	"proxy": {
 		"/api/v1": {
-			"target": "http://120.26.236.231:8080/",
+			"target": "http://47.106.39.183:8081/",
 			// "target": "http://111.230.170.27:8182",
 			"changeOrigin": true,
 			"pathRewrite": { "/api/v1": "" }
