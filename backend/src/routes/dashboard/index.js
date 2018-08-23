@@ -199,7 +199,7 @@ class Dashboard extends React.Component {
 									<Col className="gutter-row" xs={24} sm={12} md={12} lg={6} key={t.itemId}>
 										{
 											t.url ?
-												<Link to={t.url}><DigitalBoard {...t} queryData={{ productId }} /></Link>
+												<Link to={t.url[productName] || t.url}><DigitalBoard {...t} queryData={{ productId }} /></Link>
 												: <DigitalBoard {...t} queryData={{ productId }} />
 										}
 									</Col>

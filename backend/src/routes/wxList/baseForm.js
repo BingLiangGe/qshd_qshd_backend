@@ -54,7 +54,12 @@ class BaseForm extends Component {
 		return (
 			<Col span={7} offset={1} key={c.key}>
 				<FormItem label={c.title} {...itemCol}>
-					<span style={styles.span}>{c.render ? c.render(detailData[c.dataIndex], detailData) : detailData[c.dataIndex]}</span>
+					<span style={styles.span}>
+						{c.render ? c.render(detailData[c.dataIndex], detailData) :
+							c.dataIndex === 'bindMobile' ? (detailData.mobile ? '是' : '否') :
+							detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]
+						}
+					</span>
 				</FormItem>
 			</Col>
 		);

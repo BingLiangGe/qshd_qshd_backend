@@ -46,9 +46,8 @@ export const options = [
 
 export const workStatus = [
 	{ name: '设备状态', value: '' },
-	{ name: '正常', value: 8 },
-	{ name: '故障', value: 6 },
-	{ name: '告警', value: 9 },
+	{ name: '在线', value: 1 },
+	{ name: '离线', value: 2 },
 ];
 
 class Filter extends Component {
@@ -56,17 +55,17 @@ class Filter extends Component {
 		super(props, context);
 		this.state = {
 			key: 'barCode',
-			workStatusKey: '',
+			onlineStatus: '',
 			keyWord: ''
 		};
 	}
 
 	getQueryData(reload) {
-		const { key, keyWord, workStatusKey } = this.state;
+		const { key, keyWord, onlineStatus } = this.state;
 		return {
-			keyword: keyWord,
-			search: key,
-			status: workStatusKey,
+			keyword: keyWord || undefined,
+			search: key || undefined,
+			onlineStatus,
 			random: reload === 1 ? Math.random() : undefined,
 		};
 	}
@@ -80,7 +79,7 @@ class Filter extends Component {
 	}
 
 	workStatusKeyChange = key => {
-		this.setState({ workStatusKey: key });
+		this.setState({ onlineStatus: key });
 	}
 
 	search = (reload) => {
@@ -102,7 +101,7 @@ class Filter extends Component {
 		this.setState({
 			key: 'barCode',
 			keyWord: '',
-			workStatusKey: '',
+			onlineStatus: '',
 		}, this.search);
 	}
 
@@ -112,7 +111,7 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, workStatusKey, keyWord, importVisible } = this.state;
+		const { key, onlineStatus, keyWord, importVisible } = this.state;
 		const { keys, exportTitle, batteryList: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -123,7 +122,7 @@ class Filter extends Component {
 					<Input placeholder={key === 'location' ? '输入经纬度：latitude,longitude' : '输入关键字'} style={styles.input} value={keyWord} onChange={this.change} />
 
 					<div style={styles.dr}>
-						<Select style={styles.select} value={workStatusKey} onChange={this.workStatusKeyChange}>
+						<Select style={styles.select} value={onlineStatus} onChange={this.workStatusKeyChange}>
 							{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
 						</Select>
 					</div>

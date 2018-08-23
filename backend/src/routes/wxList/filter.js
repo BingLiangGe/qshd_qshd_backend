@@ -3,11 +3,9 @@ import React, { Component } from 'react';
 import { Button, Input, Modal, Select, message } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
-import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import Pc from '../../components/permissionControl';
 import { api } from '../../services/wxList';
-import { api as apiPath } from '../../services/feedback';
 import { columns } from './table';
-import { connect } from 'dva';
 
 export const styles = {
 	main: {
@@ -67,7 +65,6 @@ export const options2 = [
 	{ name: '否', value: 0 }
 ];
 
-@connect(({ app, wxList }) => ({ user: app.user, tableDisplay: wxList.tableDisplay }))
 class Filter extends Component {
 	constructor(props, context) {
 		super(props, context);
@@ -81,14 +78,12 @@ class Filter extends Component {
 
 	getQueryData() {
 		const { keyWord, key1, key2, dateRange } = this.state;
-		const { user: { permissions } } = this.props;
-		const isRelease = isReleaseVersion(permissions, apiPath.queryUser);
 		return {
-			[isRelease ? 'nickname' : 'mobile']: keyWord,
-			gender: key1,
-			hasMobile: key2,
-			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+			nickname: keyWord || undefined,
+			gender: key1 || undefined,
+			hasMobile: key2 === '' ? undefined : key2,
+			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
 			status: 1
 		};
 	}
@@ -145,31 +140,28 @@ class Filter extends Component {
 
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-		const { keys, exportTitle, tableDisplay, user: { permissions } } = this.props;
-		const isRelease = isReleaseVersion(permissions, apiPath.queryUser);
+		const { keys, exportTitle, tableDisplay } = this.props;
 		return (
 			<div style={styles.main}>
 				<div>
 					<Input
-						placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
+						placeholder={'输入关键字'}
 						style={styles.input}
 						value={keyWord}
 						onChange={this.change}
 					/>
-					{isRelease &&
-						[<Select style={styles.select} value={key1} onChange={this.keyChange1}>
-							{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
-						</Select>,
-						<Select style={styles.select} value={key2} onChange={this.keyChange2}>
-							{options2.map(o => <Option value={o.value}>{o.name}</Option>)}
-						</Select>,
-						<DateRange
-							defaultRange={[7, 30, 0]}
-							defaultValue={dateRange}
-							style={styles.dr}
-							onChange={this.dateChange}
-						/>]
-					}
+					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
+						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+					</Select>
+					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
+						{options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+					</Select>
+					<DateRange
+						defaultRange={[7, 30, 0]}
+						defaultValue={dateRange}
+						style={styles.dr}
+						onChange={this.dateChange}
+					/>
 					<div style={styles.s}>
 						<Button
 							type="primary"

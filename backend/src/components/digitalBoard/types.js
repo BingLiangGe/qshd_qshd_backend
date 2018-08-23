@@ -10,7 +10,10 @@ const types = [
 		name: '累计设备总数',
 		dataKey: 'totalCount',
 		query: getDeviceBoard,
-		url: '/deviceList'
+		url: {
+			博力威电池: '/batteryList',
+			博力威电池柜: '/batteryStation'
+		}
 	},
 	{
 		itemId: 121,
@@ -18,7 +21,10 @@ const types = [
 		name: '设备总数(台)',
 		dataKey: 'allCount',
 		query: getDeviceBoard,
-		url: '/deviceList'
+		url: {
+			博力威电池: '/batteryList',
+			博力威电池柜: '/batteryStation'
+		}
 	},
 	// {
 	// 	itemId: 33,
@@ -44,7 +50,10 @@ const types = [
 		datakey: 'activatedRate',
 		dataKey: d => `${Math.round((d.activatedRate || 0) * 100)}%`,
 		query: getDeviceBoard,
-		url: '/deviceList'
+		url: {
+			博力威电池: '/batteryList',
+			博力威电池柜: '/batteryStation'
+		}
 	},
 	{
 		itemId: 4,

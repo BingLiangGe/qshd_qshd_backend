@@ -8,7 +8,7 @@ import { columns } from './table';
 const Option = Select.Option;
 const flagOptions = [
   { label: '订单号', value: 'orderNo' },
-  { label: '手机号', value: 'mobile' },
+  // { label: '手机号', value: 'mobile' },
 ];
 
 const sty = {
@@ -75,6 +75,7 @@ export default class Filter extends Component {
         [flag]: keyword,
         beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
         endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+        currentPage: 1,
       }
     });
   }

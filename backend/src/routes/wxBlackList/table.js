@@ -145,6 +145,8 @@ class WxListTable extends Component {
 			},
 		};
 
+		const { loading } = this.props;
+
 		return (
 			<div>
 				<Table
@@ -157,6 +159,7 @@ class WxListTable extends Component {
 						onShowSizeChange: this.onShowSizeChange,
 						total: wxList.pagination.total ? wxList.pagination.total : 0
 					})}
+					loading={loading.effects['wxList/query']}
 					rowKey="id"
 				/>
 			</div>

@@ -38,32 +38,32 @@ export const columns = [
 	// 	dataIndex: 'orderBaseListDto.deviceLaunchArea',
 	// 	key: 'deviceLaunchArea'
 	// },
-	{
-		title: '设备MAC',
-		dataIndex: 'orderBaseListDto.deviceMac',
-		key: 'deviceMac'
-	},
+	// {
+	// 	title: '设备MAC',
+	// 	dataIndex: 'orderBaseListDto.deviceMac',
+	// 	key: 'deviceMac'
+	// },
 	{
 		title: '支付费用',
 		dataIndex: 'orderBaseListDto.pay',
 		render: text => `￥${text}`,
 		key: 'pay'
 	},
-	{
-		title: '支付时间',
-		dataIndex: 'orderBaseListDto.payTime',
-		key: 'payTime'
-	},
-	{
-		title: '支付类型',
-		dataIndex: 'payTypeDesc',
-		key: 'payTypeDesc'
-	},
-	{
-		title: '收费名称',
-		dataIndex: 'orderBaseListDto.serviceMode',
-		key: 'serviceMode'
-	},
+	// {
+	// 	title: '支付时间',
+	// 	dataIndex: 'orderBaseListDto.payTime',
+	// 	key: 'payTime'
+	// },
+	// {
+	// 	title: '支付类型',
+	// 	dataIndex: 'payTypeDesc',
+	// 	key: 'payTypeDesc'
+	// },
+	// {
+	// 	title: '收费名称',
+	// 	dataIndex: 'orderBaseListDto.serviceMode',
+	// 	key: 'serviceMode'
+	// },
 	{
 		title: '订单状态',
 		dataIndex: 'orderStatus',

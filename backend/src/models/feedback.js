@@ -1,9 +1,6 @@
 import modelExtend from 'dva-model-extend';
 import { queryUser, queryBusiness, userDetail, businessDetail, defaultData } from '../services/feedback';
 import { pageModel } from './common';
-import { config } from '../configs';
-
-const { prefix } = config;
 
 export default modelExtend(pageModel, {
   namespace: 'feedback',
@@ -11,7 +8,11 @@ export default modelExtend(pageModel, {
   state: {
     list: [],
     detailData: {},
-    isMobile: 1,
+    pagination: {
+			current: 1,
+			size: 10,
+			total: 0
+		},
   },
 
   subscriptions: {},
@@ -22,21 +23,12 @@ export default modelExtend(pageModel, {
       if (JSON.stringify(payload) === '{}') {
         payload = { pagesize: 10, currentPage: 1, begin: 1 };
       }
-
-      const { origin } = payload.query;
-      let data = '';
-      if (origin) {
-        data = yield call(queryUser, payload);
-      } else {
-        delete payload.query.origin;
-        data = yield call(queryBusiness, payload);
-      }
+      const data = yield call(queryUser, payload);
       if (data.code === '200') {
         const resultData = data.data;
         const startIndex = (resultData.current - 1) * resultData.size;
         resultData.records.forEach((item, index) => {
           item.index = startIndex + index + 1;
-          origin ? item.isMobile = true : item.isMobile = false;// 用于判断移动端和业务系统
         });
 
         yield put({

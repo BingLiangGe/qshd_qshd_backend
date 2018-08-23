@@ -1059,7 +1059,19 @@ const Routers = ({ history, app }) => {
 						}, 'batteryStation');
 					},
 				},
-				{ }, // 作为脚本替换路由识别的字符，不可删
+				{
+            path: 'rentList',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/rentList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/rentList'));
+                    }
+                }, 'rentList');
+            },
+        },
+        { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
 					getComponent(nextState, cb) {

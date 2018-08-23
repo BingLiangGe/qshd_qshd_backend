@@ -79,7 +79,7 @@ class BaseForm extends Component {
 					</Col>
 					<Col span={7} >
 						<FormItem label="OpenId" labelCol={{ span: 24 }} wrapperCol={{ span: 8 }} >
-							<span>{detailData.openid}</span>
+							<span>{detailData.openId}</span>
 						</FormItem>
 					</Col>
 				</Row>

@@ -1,14 +1,7 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-import { Button, Input, Modal, Select, DatePicker, Radio } from 'antd';
-import { defaultData, api } from '../../services/feedback';
-import moment from 'moment';
-import DateRange, { dayToMoment } from '../../components/dateRange';
-import { isReleaseVersion } from '../../components/permissionControl';
+import { Button, Input, Select } from 'antd';
+import DateRange from '../../components/dateRange';
 import { connect } from 'dva';
-
-const RadioButton = Radio.Button;
-const RadioGroup = Radio.Group;
 
 const styles = {
 	main: {
@@ -67,7 +60,6 @@ class Filter extends Component {
 		this.state = {
 			key: 'nickName',
 			keyWord: '',
-			origin: props.defaultOrigin,
 			dateRange: []
 		};
 	}
@@ -86,13 +78,11 @@ class Filter extends Component {
 
 	search = () => {
 		// 收集参数，调用上层
-		const { keyWord, key, dateRange, origin } = this.state;
+		const { keyWord, key, dateRange } = this.state;
 		this.props.query({
-			...defaultData.query,
-			[key]: keyWord,
-			begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-			end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-			origin
+			[key]: keyWord || undefined,
+			begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+			end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
 		});
 	}
 
@@ -104,18 +94,9 @@ class Filter extends Component {
 			dateRange: []
 		}, this.search);
 	}
-	changeRadio = e => {
-		const { value } = e.target;
-		this.props.typeChange(value);
-		this.setState({ origin: value }, this.search);
-		window.location.hash = `#${value}`;
-	}
 
 	render() {
 		const { key, keyWord, dateRange } = this.state;
-		const { user: { permissions = [] } } = this.props;
-		const isRelease = isReleaseVersion(permissions, api.queryUser);
-		console.log('isRelease', isRelease);
 		return (
 			<div style={styles.main}>
 				<div>
@@ -142,15 +123,6 @@ class Filter extends Component {
 				</div>
 				<div style={styles.rd}>
 					<h3 style={styles.head}>反馈列表</h3>
-					<div style={styles.tab}>
-						<RadioGroup value={this.state.origin} onChange={this.changeRadio}>
-							<RadioButton value={1}>移动用户端</RadioButton>
-							{isRelease && [
-								<RadioButton value={2}>移动管理端</RadioButton>,
-								<RadioButton value={0}>业务系统</RadioButton>
-							]}
-						</RadioGroup>
-					</div>
 				</div>
 			</div>
 		);

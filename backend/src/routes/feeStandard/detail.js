@@ -281,8 +281,8 @@ class Detail extends React.Component {
                             <FormItem
                                 label="满送优惠"
                                 hasFeedback {...formItemLayout}
-                                help={error.deposit}
-                                validateStatus={error.deposit ? 'error' : null}
+                                help={error.giveList}
+                                validateStatus={error.giveList ? 'error' : null}
                             >
                                 <AddItem
                                     type={2}

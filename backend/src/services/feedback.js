@@ -11,7 +11,6 @@ export const defaultData = {
 	query: {
 		size: 10,
 		current: 1,
-		origin: 1
 	}
 };
 

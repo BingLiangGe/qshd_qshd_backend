@@ -32,11 +32,6 @@ export const columns = [
 		key: 'nickName'
 	},
 	{
-		title: '手机号',
-		dataIndex: 'mobile',
-		key: 'mobile'
-	},
-	{
 		title: '押金金额',
 		dataIndex: 'money',
 		key: 'money'

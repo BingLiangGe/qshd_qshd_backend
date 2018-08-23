@@ -1,0 +1,117 @@
+/**
+ * Created by lcchen on 2018/08/20.
+ */
+
+import React, { Component } from 'react';
+import { Table } from 'antd';
+import { Link } from 'dva/router';
+import { defaultData } from '../../services/rentList';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+
+export const columns = [
+	{
+		title: '订单号',
+		key: 'orderNo',
+		dataIndex: 'orderNo',
+	},
+	{
+		title: '订单状态',
+		key: 'statusDesc',
+		dataIndex: 'statusDesc',
+	},
+	{
+		title: '用户ID',
+		key: 'userId',
+		dataIndex: 'userId',
+	},
+	{
+		title: '用户名称',
+		key: 'userName',
+		dataIndex: 'userName',
+	},
+	{
+		title: '到期时间',
+		key: 'validTime',
+		dataIndex: 'validTime',
+	},
+	{
+		title: '支付时间',
+		key: 'payTime',
+		dataIndex: 'payTime',
+	},
+	{
+		title: '前一张订单号',
+		key: 'preOrderNo',
+		dataIndex: 'preOrderNo',
+	},
+	{
+		title: '缴费城市',
+		key: 'payCity',
+		render: v => `${v.province}/${v.city}`
+	},
+	{
+		title: '时长',
+		key: 'useTime',
+		render: v => `${v.num}${v.unit}`
+	},
+	// {
+	// 	title: '操作',
+	// 	key: 'opt',
+	// }
+];
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			defaultQuery: { ...defaultData.query },
+			current: 1, size: 10,
+		};
+		this.queryApi = 'rentList/query';
+		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+	}
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	renderOpt = (text, record) => (
+		<div>
+			<Link to={`/rentList/${record.sno}`}>详情</Link>
+		</div>
+	)
+
+	render() {
+		const { select, selectedRowKeys, rentList: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { current } = this.state;
+		const rowSelection = select ? {
+			onChange: this.onChange,
+			selectedRowKeys
+		} : null;
+		return (
+			<div>
+				<Table
+					dataSource={list}
+					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+					pagination={getPagination({
+						current,
+						onChange: this.pageChange,
+						total: pagination.total,
+						onShowSizeChange: this.pagesizgeChange
+					})}
+					// rowSelection={rowSelection}
+					loading={loading.effects[this.queryApi]}
+					{...props}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+export default IndexTable;
+

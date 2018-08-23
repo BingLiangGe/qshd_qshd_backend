@@ -56,11 +56,6 @@ const styles = {
     }
 };
 
-const options = [
-    { name: '手机号', value: 'mobile' },
-    { name: '用户昵称', value: 'nickName' }
-];
-
 const blwOptions = [
     { name: '押金单号', value: 'chargeOrderNo' },
     { name: '用户昵称', value: 'nickName' }
@@ -69,11 +64,10 @@ const blwOptions = [
 class Filter extends Component {
     constructor(props, context) {
         super(props, context);
-        this.isBoliwei = isBoliweiVersion(props.user.permissions, apiPaths.queryDepositList);
         this.state = {
-            keyName: this.isBoliwei ? blwOptions[0].value : options[0].value,
+            keyName: blwOptions[0].value,
             keyValue: '',
-            status: this.isBoliwei ? '1' : undefined,
+            status: '1',
             dateRange: []
         };
 	}
@@ -101,7 +95,7 @@ class Filter extends Component {
     getQueryData = () => {
         const { keyName, keyValue, dateRange, status } = this.state;
         return {
-            status: this.isBoliwei ? status : undefined,
+            status,
             [keyName]: keyValue !== '' ? keyValue : undefined,
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
             end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
@@ -120,9 +114,9 @@ class Filter extends Component {
 
     reset = () => {
         this.setState({
-            keyName: this.isBoliwei ? blwOptions[0].value : options[0].value,
+            keyName: blwOptions[0].value,
             keyValue: '',
-            status: this.isBoliwei ? '1' : undefined,
+            status: '1',
             dateRange: []
         }, this.search);
     }
@@ -130,13 +124,11 @@ class Filter extends Component {
     render() {
         const { keyName, keyValue, dateRange } = this.state;
         const { exportTitle } = this.props;
-        let os = options;
-        if (this.isBoliwei) os = blwOptions;
         return (
             <div style={styles.main}>
                 <div>
                     <Select style={styles.select} value={keyName} onChange={this.keyNameChange}>
-                        {os.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
                     <Input placeholder="输入关键字" style={styles.input} value={keyValue} onChange={this.keyValueChange} />
                     <DateRange

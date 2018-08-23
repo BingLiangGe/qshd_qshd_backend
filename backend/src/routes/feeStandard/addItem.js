@@ -87,12 +87,17 @@ class AddItem extends Component {
 	}
 
 	validate() {
-		const { statusChange } = this.props;
+		const { statusChange, type } = this.props;
 		const { rules } = this.state;
 		let status = null;
 		statusChange(rules.find(r => {
 			const { num, price } = r;
-			status = !/^[0-9]+([.]\d{1,2})?$/.test(price) ? '请输入合法的数字,最多两位小数' : null;
+			if (type === 1) {
+				status = !/^[0-9]+([.]\d{1,2})?$/.test(price) ? '请输入合法的数字,最多两位小数' : null;
+			} else {
+				status = !/^\+?[1-9][0-9]*$/.test(price) ? '天数只能是整数' : null;
+			}
+
 			if (!status) {
 				status = !/^[0-9]+$/.test(num) ? '单位只能是整数' : null;
 			}

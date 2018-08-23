@@ -28,9 +28,9 @@ export const columns = [
 		key: 'power'
 	},
 	{
-		title: '电池状态',
-		dataIndex: 'workStatus',
-		render: v => getDeviceStatus(v)
+		title: '在线状态',
+		dataIndex: 'onlineStatus',
+		render: v => v === 1 ? '在线' : '离线'
 	},
 	{
 		title: '激活状态',

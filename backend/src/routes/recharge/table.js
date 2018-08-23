@@ -34,6 +34,11 @@ const columns = [
 		key: 'payTime'
 	},
 	{
+		title: '充值类型',
+		dataIndex: 'walletType',
+		key: 'walletType'
+	},
+	{
 		title: '充值方式',
 		render: (text, record) => {
 			return text.payType;

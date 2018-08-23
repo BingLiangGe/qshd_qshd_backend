@@ -4,7 +4,6 @@
 import createModel from './base';
 import { queryDepositList, queryDepositDetail, refund } from '../services/deposit';
 import { isSuccess } from '../configs/error';
-import { Link } from 'dva/router';
 import { message } from 'antd';
 
 const defaultDepositDetailState = {
@@ -18,7 +17,7 @@ const defaultDepositDetailState = {
         size: 10,
         total: 0
     },
-    query: {}
+    queryData: {}
 };
 
 export default createModel({
@@ -29,7 +28,7 @@ export default createModel({
     effects: {
         *queryDepositList({ payload = {} }, { select, call, put }) {
             const state = yield select(({ deposit }) => deposit);
-            const data = { ...state.pagination, query: state.query, ...payload };
+            const data = { ...state.pagination, ...payload, query: { ...state.queryData, ...payload.query } };
             const res = yield call(queryDepositList, data);
             if (isSuccess(res)) {
                 const resultData = res.data;

@@ -10,11 +10,11 @@ class Filter extends WxFilter {
 	getQueryData() {
 		const { keyWord, key1, key2, dateRange = [] } = this.state;
 		return {
-			nickname: keyWord,
-			gender: key1,
-			hasMobile: key2,
-			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+			nickname: keyWord || undefined,
+			gender: key1 || undefined,
+			hasMobile: key2 === '' ? undefined : key2,
+			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
 			status: 2
 		};
 	}

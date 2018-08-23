@@ -12,28 +12,15 @@ import { defaultData } from '../../services/feedback';
 class Feedback extends React.Component {
 	constructor(props, context) {
 		super(props, context);
-		const o = window.location.hash[1];
 		this.state = {
 			queryData: {
-				...defaultData.query,
-				origin: o ? o * 1 : defaultData.query.origin
+				origin: 1
 			}
 		};
 	}
 
 	queryChange = (queryData) => {
-		this.setState({
-			queryData
-		});
-	}
-	typeChange = (value) => {
-		// 传值用于列表的不同显示
-		this.props.dispatch({
-			type: 'feedback/querySuccess',
-			payload: {
-				isMobile: value,
-			}
-		});
+		this.setState({ queryData: { ...this.state.queryData, ...queryData } });
 	}
 
 	render() {
@@ -43,10 +30,8 @@ class Feedback extends React.Component {
 			<div className="content-inner">
 				<Filter
 					query={this.queryChange}
-					typeChange={this.typeChange}
-					defaultOrigin={queryData.origin}
 				/>
-				<Table query={queryData} />
+				<Table queryData={queryData} />
 			</div>
 		);
 	}

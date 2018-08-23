@@ -1,58 +1,79 @@
 /**
  * 充值设定
  */
-import createModel, { delay } from './base';
+import { message } from 'antd';
+import createModel from './base';
 import { isSuccess } from '../configs/error';
-import { query, add } from '../services/rechargeSettings';
+import { query, update } from '../services/rechargeSettings';
+import { projectId } from '../configs/config';
 
 export default createModel({
 	namespace: 'rechargeSettings',
 
 	state: {
-		tags: [],
-		inputValue: ''
+		rate: 0,
+		details: [
+			{
+				discountMoney: 0,
+				rechargeMoney: 0
+			}
+		]
 	},
 
 	effects: {
-		*query({ payload }, { call, put }) {
-			const res = yield call(query, payload);
+		*query(action, { call, put }) {
+			const res = yield call(query, projectId);
 			if (isSuccess(res)) {
 				yield put({
 					type: 'querySuccess',
 					payload: {
-						tags: res.data
+						...res.data,
+						data: res.data
 					}
 				});
 			} else {
 				throw res;
 			}
 		},
-		*add({ payload }, { call, put, select, race }) {
-			const state = yield select(state => state.rechargeSettings);
-			if (state.inputValue !== '') {
-				const { res, timeout } = yield race({ // 超时控制
-					res: call(add, { money: Number(state.inputValue) }),
-					timeout: call(delay)
-				});
-				if (isSuccess(res)) {
-					yield put({
-						type: 'querySuccess',
-						payload: {
-							inputValue: ''
-						}
-					});
-					yield put({
-						type: 'query'
-					});
-				}
+		*save(action, { call, put, select }) {
+			const { details, rate } = yield select(state => state.rechargeSettings);
+			if (!rate && rate !== 0) {
+				message.error('请输入自定义的优惠金额');
+				return;
 			}
-		},
+			const data = {
+				details: details.filter(d => d.rechargeMoney && d.discountMoney),
+				rate,
+				projectId
+			};
+			const res = yield call(update, data);
+			if (isSuccess(res)) {
+				message.success('保存成功');
+				yield put({
+					type: 'querySuccess',
+					payload: {
+						data
+					}
+				});
+			}
+		}
 	},
 
 	reducers: {
 		querySuccess(state, { payload }) {
-			window.state = { ...state, ...payload };
 			return { ...state, ...payload };
+		},
+		add(state, { payload = {} }) {
+			return { ...state, details: state.details.concat({ ...payload }) };
+		},
+		remove(state, { payload }) {
+			return { ...state, details: state.details.filter((v, i) => i !== payload) };
+		},
+		moneyChange(state, { payload: { index, key, value } }) {
+			return { ...state, details: state.details.map((v, i) => i === index ? { ...v, [key]: value } : v) };
+		},
+		cancel(state) {
+			return { ...state, ...state.data };
 		}
 	},
 });

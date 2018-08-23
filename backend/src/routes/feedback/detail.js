@@ -37,13 +37,9 @@ class Detail extends Component {
 	}
 
 	componentDidMount() {
-		const { id, mobile } = this.props.params;
 		this.props.dispatch({
-			type: mobile == 'true' ? 'feedback/userdetail' : 'feedback/businessdetail',
+			type: 'feedback/userdetail',
 			payload: this.props.params.id,
-			// payload: {
-			// 	id: this.props.params.id,
-			// }
 		});
 	}
 
@@ -86,18 +82,19 @@ class Detail extends Component {
 								</FormItem>
 							</Col>
 						</Row>
-						<Row>
-							<FormItem label="图片详情：" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								{detailData.pictureUrl ? detailData.pictureUrl.split(';').map((v, i) => {
-									return (
-										<Col span={6} key={`${i}img`}>
-											<img src={v} style={{ width: '90%' }} />
-										</Col>
-									);
-								}) : null}
-							</FormItem>
-
-						</Row>
+						{
+							detailData.pictureUrl ? <Row>
+								<FormItem label="图片详情：" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+									{detailData.pictureUrl.split(';').map((v, i) => {
+										return (
+											<Col span={6} key={`${i}img`}>
+												<img src={v} style={{ width: '90%' }} />
+											</Col>
+										);
+									})}
+								</FormItem>
+							</Row> : null
+						}
 						<Row>
 							<Col span={7}>
 								<FormItem label="反馈时间">

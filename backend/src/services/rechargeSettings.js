@@ -8,22 +8,19 @@ export const defaultData = {
 };
 
 const api = {
-	query: '/setting/chargeSetting/list',
-	add: '/setting/chargeSetting/add',
-	dele: '/setting/chargeSetting/delete'
+	query: '/wallet/rechargeMoneyRule/detail',
+	update: '/wallet/rechargeMoneyRule/edit',
 };
 
 const services = makeApi(api);
 
 const {
 	query,
-	add,
-	dele,
+	update,
 } = services;
 
 export {
 	query,
-	add,
-	dele,
+	update,
 };
 export default services;

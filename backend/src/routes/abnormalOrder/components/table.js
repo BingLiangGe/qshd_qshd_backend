@@ -57,7 +57,7 @@ export const columns = [
   },
 ];
 
-@connect(({ abnormalOrder }) => ({ abnormalOrder }))
+@connect(({ abnormalOrder, loading }) => ({ abnormalOrder, loading }))
 @onSetItemDecorator
 export default class BaseTable extends Component {
 
@@ -137,13 +137,14 @@ export default class BaseTable extends Component {
     dispatch({
       type: 'abnormalOrder/queryList',
       payload: {
+        currentPage: 1,
         pagesize,
       }
     });
   }
 
   render() {
-    const { abnormalOrder } = this.props;
+    const { abnormalOrder, loading } = this.props;
     const { list, selectedRowKeys, queryParams: { currentPage, pagesize, total } } = abnormalOrder;
     return (
       <Table
@@ -154,6 +155,7 @@ export default class BaseTable extends Component {
           selectedRowKeys,
         }}
         rowKey={record => record.orderBaseListDto.orderNo}
+        loading={loading.effects['abnormalOrder/queryList']}
         pagination={
           getPagination({
             current: currentPage,
