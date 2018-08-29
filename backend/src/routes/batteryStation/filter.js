@@ -118,13 +118,13 @@ class Filter extends Component {
 	
 	//2018-8-29 fzr 下发柜子密码
 	sendPwdAll = async () => {
-		const pwds = this.state.changePassword;
+		const pwds = this.state.pwdkeyWord;
 		if (!pwds || !pwds.length) {
 			message.warning('请输入要设置的柜子密码');
 			return;
 		}
 		
-		const res = await services.sendPassword({ all: true });
+		const res = await services.sendPassword({ all: true , password: pwds});
 		if (isSuccess(res)) {
 			message.success('全部下发柜子密码成功');
 		}
@@ -132,7 +132,7 @@ class Filter extends Component {
 
 	sendPwd = async () => {
 		const keys = this.props.keys; 
-		const pwds = this.state.changePassword;
+		const pwds = this.state.pwdkeyWord;
 		if (!keys || !keys.length) {
 			message.warning('请选择要下发柜子密码的站点');
 			return;
@@ -142,7 +142,7 @@ class Filter extends Component {
 			return;
 		}
 		const res = await services.sendPassword({
-			all: false, snos: keys
+			all: false, snos: keys , password: pwds
 		});
 		if (isSuccess(res)) {
 			message.success('下发柜子密码成功');
