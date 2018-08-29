@@ -110,6 +110,32 @@ class Filter extends Component {
 			payload: this.props.keys
 		});
 	}
+	
+	//2018-8-29 fzr 下发柜子密码
+	sendPwdAll = async () => {
+		const res = await services.sendPassword({ all: true });
+		if (isSuccess(res)) {
+			message.success('全部下发柜子密码成功');
+		}
+	}
+
+	sendPwd = async () => {
+		const keys = this.props.keys;
+		if (!keys || !keys.length) {
+			message.warning('请选择要下发柜子密码的站点');
+			return;
+		}
+		const res = await services.sendPassword({
+			all: false, snos: keys
+		});
+		if (isSuccess(res)) {
+			message.success('下发柜子密码成功');
+			this.props.dispatch({
+				type: 'batteryStation/set',
+				payload: { selectedRowKeys: [] }
+			});
+		}
+	}
 
 	sendAll = async () => {
 		const res = await services.sendQrcode({ all: true });
@@ -185,7 +211,9 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发</Button>
+					<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>
+					<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
+					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
 					<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>
 					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
 					<Export
