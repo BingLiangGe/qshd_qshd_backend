@@ -123,7 +123,10 @@ class Filter extends Component {
 			message.warning('请输入要设置的柜子密码');
 			return;
 		}
-		
+		if (pwds.length>20) {
+			message.warning('请设置20位长度内的密码');
+			return;
+		}
 		const res = await services.sendPassword({ all: true , password: pwds});
 		if (isSuccess(res)) {
 			message.success('全部下发柜子密码成功');
@@ -139,6 +142,10 @@ class Filter extends Component {
 		}
 		if (!pwds || !pwds.length) {
 			message.warning('请输入要设置的柜子密码');
+			return;
+		}
+		if (pwds.length>20) {
+			message.warning('请设置20位长度内的密码');
 			return;
 		}
 		const res = await services.sendPassword({
