@@ -83,7 +83,7 @@ class Filter extends Component {
 	
 	//柜子密码输入
 	changePassword = e => {
-		this.setState({ keyWord: e.target.value });
+		this.setState({ pwdkeyWord: e.target.value });
 	}
 
 	keyChange = key => {
@@ -118,7 +118,7 @@ class Filter extends Component {
 	
 	//2018-8-29 fzr 下发柜子密码
 	sendPwdAll = async () => {
-		const pwds = this.props.changePassword;
+		const pwds = this.props.pwdkeyWord;
 		if (!pwds || !pwds.length) {
 			message.warning('请输入要设置的柜子密码');
 			return;
@@ -132,7 +132,7 @@ class Filter extends Component {
 
 	sendPwd = async () => {
 		const keys = this.props.keys; 
-		const pwds = this.props.changePassword;
+		const pwds = this.props.pwdkeyWord;
 		if (!keys || !keys.length) {
 			message.warning('请选择要下发柜子密码的站点');
 			return;
@@ -195,8 +195,8 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatusKey, keyWord, importVisible, modalVisible } = this.state;
-		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
+		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, } = this.state;
+		const { keys, exportTitle, batteryStation: { tableDisplay } ,pwdkeyWord} = this.props;
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
@@ -227,7 +227,7 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-					<Input placeholder="输入下发柜子密码" style={styles.input} value={keyWord} onChange={this.changePassword} />
+					<Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} />
 					<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>
 					<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
 					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
