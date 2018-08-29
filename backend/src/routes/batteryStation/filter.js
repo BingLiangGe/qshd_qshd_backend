@@ -80,6 +80,11 @@ class Filter extends Component {
 	change = e => {
 		this.setState({ keyWord: e.target.value });
 	}
+	
+	//柜子密码输入
+	changePassword = e => {
+		this.setState({ keyWord: e.target.value });
+	}
 
 	keyChange = key => {
 		this.setState({ key, keyWord: '' });
@@ -113,6 +118,12 @@ class Filter extends Component {
 	
 	//2018-8-29 fzr 下发柜子密码
 	sendPwdAll = async () => {
+		const pwds = this.props.changePassword;
+		if (!pwds || !pwds.length) {
+			message.warning('请输入要设置的柜子密码');
+			return;
+		}
+		
 		const res = await services.sendPassword({ all: true });
 		if (isSuccess(res)) {
 			message.success('全部下发柜子密码成功');
@@ -120,9 +131,14 @@ class Filter extends Component {
 	}
 
 	sendPwd = async () => {
-		const keys = this.props.keys;
+		const keys = this.props.keys; 
+		const pwds = this.props.changePassword;
 		if (!keys || !keys.length) {
 			message.warning('请选择要下发柜子密码的站点');
+			return;
+		}
+		if (!pwds || !pwds.length) {
+			message.warning('请输入要设置的柜子密码');
 			return;
 		}
 		const res = await services.sendPassword({
@@ -211,6 +227,7 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
+					<Input placeholder="输入下发柜子密码" style={styles.input} value={keyWord} onChange={this.changePassword} />
 					<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>
 					<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
 					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
