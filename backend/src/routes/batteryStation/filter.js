@@ -118,7 +118,7 @@ class Filter extends Component {
 	
 	//2018-8-29 fzr 下发柜子密码
 	sendPwdAll = async () => {
-		const pwds = this.props.pwdkeyWord;
+		const pwds = this.state.changePassword;
 		if (!pwds || !pwds.length) {
 			message.warning('请输入要设置的柜子密码');
 			return;
@@ -132,7 +132,7 @@ class Filter extends Component {
 
 	sendPwd = async () => {
 		const keys = this.props.keys; 
-		const pwds = this.props.pwdkeyWord;
+		const pwds = this.state.changePassword;
 		if (!keys || !keys.length) {
 			message.warning('请选择要下发柜子密码的站点');
 			return;
@@ -195,8 +195,8 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, } = this.state;
-		const { keys, exportTitle, batteryStation: { tableDisplay } ,pwdkeyWord} = this.props;
+		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord} = this.state;
+		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
