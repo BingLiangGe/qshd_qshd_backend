@@ -49,16 +49,16 @@ export const columns = [
 		render: text => `￥${text}`,
 		key: 'pay'
 	},
-	// {
-	// 	title: '支付时间',
-	// 	dataIndex: 'orderBaseListDto.payTime',
-	// 	key: 'payTime'
-	// },
-	// {
-	// 	title: '支付类型',
-	// 	dataIndex: 'payTypeDesc',
-	// 	key: 'payTypeDesc'
-	// },
+	{
+		title: '支付时间',
+		dataIndex: 'orderBaseListDto.payTime',
+		key: 'payTime'
+	},
+	{
+		title: '支付类型',
+		dataIndex: 'payTypeDesc',
+		key: 'payTypeDesc'
+	},
 	// {
 	// 	title: '收费名称',
 	// 	dataIndex: 'orderBaseListDto.serviceMode',
