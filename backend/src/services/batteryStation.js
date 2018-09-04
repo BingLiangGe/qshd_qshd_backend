@@ -11,7 +11,9 @@ export const api = {
 	doorList: '/device/cabinet/doors',
 	deleteDevice: '/device/device/delete',
 	unLockDevice: '/device/device/unlock',
-	sendQrcode: '/device/device/sendQrcode'
+	sendQrcode: '/device/device/sendQrcode',
+	sendPassword: '/device/device/sendPassword',
+	
 };
 
 export const defaultData = {

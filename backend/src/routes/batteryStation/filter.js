@@ -80,6 +80,11 @@ class Filter extends Component {
 	change = e => {
 		this.setState({ keyWord: e.target.value });
 	}
+	
+	//柜子密码输入
+	changePassword = e => {
+		this.setState({ pwdkeyWord: e.target.value });
+	}
 
 	keyChange = key => {
 		this.setState({ key, keyWord: '' });
@@ -109,6 +114,50 @@ class Filter extends Component {
 			type: 'batteryStation/delete',
 			payload: this.props.keys
 		});
+	}
+	
+	//2018-8-29 fzr 下发柜子密码
+	sendPwdAll = async () => {
+		const pwds = this.state.pwdkeyWord;
+		if (!pwds || !pwds.length) {
+			message.warning('请输入要设置的柜子密码');
+			return;
+		}
+		if (pwds.length>20) {
+			message.warning('请设置20位长度内的密码');
+			return;
+		}
+		const res = await services.sendPassword({ all: true , password: pwds});
+		if (isSuccess(res)) {
+			message.success('全部下发柜子密码成功');
+		}
+	}
+
+	sendPwd = async () => {
+		const keys = this.props.keys; 
+		const pwds = this.state.pwdkeyWord;
+		if (!keys || !keys.length) {
+			message.warning('请选择要下发柜子密码的站点');
+			return;
+		}
+		if (!pwds || !pwds.length) {
+			message.warning('请输入要设置的柜子密码');
+			return;
+		}
+		if (pwds.length>20) {
+			message.warning('请设置20位长度内的密码');
+			return;
+		}
+		const res = await services.sendPassword({
+			all: false, snos: keys , password: pwds
+		});
+		if (isSuccess(res)) {
+			message.success('下发柜子密码成功');
+			this.props.dispatch({
+				type: 'batteryStation/set',
+				payload: { selectedRowKeys: [] }
+			});
+		}
 	}
 
 	sendAll = async () => {
@@ -153,7 +202,7 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatusKey, keyWord, importVisible, modalVisible } = this.state;
+		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord} = this.state;
 		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -185,7 +234,10 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发</Button>
+					<Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} />
+					<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>
+					<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
+					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
 					<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>
 					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
 					<Export
