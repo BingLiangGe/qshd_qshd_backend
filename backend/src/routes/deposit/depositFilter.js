@@ -57,6 +57,7 @@ const styles = {
 };
 
 const blwOptions = [
+    { name: '手机号', value: 'mobile' },
     { name: '押金单号', value: 'chargeOrderNo' },
     { name: '用户昵称', value: 'nickName' }
 ];

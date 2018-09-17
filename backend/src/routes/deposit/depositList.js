@@ -36,6 +36,11 @@ export const columns = [
 		dataIndex: 'money',
 		key: 'money'
 	},
+  {
+    title: '手机号码',
+    dataIndex: 'mobile',
+    key: 'mobile'
+  },
 	{
 		title: '支付时间',
 		dataIndex: 'payTime',
@@ -50,10 +55,6 @@ export const columns = [
 		title: '押金状态',
 		dataIndex: 'statusDesc',
 		key: 'statusDesc',
-	},
-	{
-		title: '操作',
-		key: 'opt',
 	}
 ];
 
@@ -90,6 +91,9 @@ class DepositList extends Component {
     render() {
         const { list, pagination, selectedRowKeys, item, modalVisible } = this.props.deposit;
 		const { dispatch, loading, user } = this.props;
+      console.dir(this)
+      console.dir(columns)
+		console.dir(this.getColumns(columns))
         const rowSelection = {
             type: 'radio',
             selectedRowKeys,
@@ -119,7 +123,7 @@ class DepositList extends Component {
                 />
                 <Table
                     rowSelection={rowSelection}
-                    columns={this.getColumns(columns)}
+                    columns={columns}
                     dataSource={list}
                     pagination={getPagination({
                         current: pagination.current,
