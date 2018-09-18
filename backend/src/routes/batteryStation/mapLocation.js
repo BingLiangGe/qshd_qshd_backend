@@ -15,8 +15,8 @@ let geocoder = null;
 const styles = {
 	if: {
 		border: 'none',
-		height: '300px',
-		width: '300px'
+		height: '500px',
+		width: '800px'
 	},
 	main: {
 		height: '500px'
