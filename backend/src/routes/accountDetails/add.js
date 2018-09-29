@@ -91,7 +91,7 @@ class AgentAdd extends Component {
 						<FormItem label="是否有系统账号" required>
 							<RadioGroup onChange={e => this.setState({ hasAccount: e.target.value })} value={hasAccount}>
 								<Radio value>有</Radio>
-								<Radio value={false}>无</Radio>
+								{/*<Radio value={false}>无</Radio>*/}
 							</RadioGroup>
 						</FormItem>
 					</div>
