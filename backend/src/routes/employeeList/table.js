@@ -1,0 +1,172 @@
+/**
+ * 订单表格
+ */
+import React, { Component } from 'react';
+import { Table } from 'antd';
+import { connect } from 'dva';
+import { Link } from 'dva/router';
+import { defaultData } from '../../services/employeeList';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { browserHistory } from 'react-router'
+
+export const columns = [
+	{
+		title: '员工昵称',
+		dataIndex: 'nickName',
+		key: 'nickName'
+	},
+	{
+		title: '所在地',
+		dataIndex: 'province',
+		key: 'province',
+    render:(text, record) => {
+      return text + record.city
+    }
+	},
+	// {
+	// 	title: '性别',
+	// 	dataIndex: 'mobile',
+	// 	key: 'mobile',
+	// },
+	{
+		title: '电话',
+		dataIndex: 'mobile',
+		key: 'mobile',
+	},
+	{
+		title: '入企时间',
+		dataIndex: 'jointime',
+		key: 'jointime'
+	},
+	{
+		title: '押金属性',
+		dataIndex: 'payType',
+		key: 'payType'
+	},
+	{
+		title: '操作',
+		key: 'opt'
+	}
+];
+
+@onSetItemDecorator
+class WxListTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			queryData: { ...defaultData.query },
+			selectedRowKeys: [],
+      employeeList: {
+				pagination: {
+					current: 1,
+					total: 0
+				}
+			}
+		};
+		this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt });
+	}
+
+	componentDidMount() {
+		this.query();
+	}
+
+	componentWillReceiveProps(nextProps) {
+		if (nextProps.employeeList) {
+			this.setState({ employeeList: nextProps.employeeList });
+		}
+		if (nextProps.employeeList.isMoveIn) {
+			this.props.dispatch({ type: 'employeeList/querySuccess', payload: { isMoveIn: false } });
+			this.query();
+		}
+	}
+
+	componentDidUpdate(prevProps, prevState) {
+		if (prevState.queryData !== this.state.queryData) {
+			this.query();
+		}
+	}
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	onShowSizeChange = (current, size) => {
+		const { queryData } = this.state;
+		this.setState({
+			queryData: { ...queryData, current: 1, size }
+		});
+	}
+
+	query() {
+		// 请求数据
+		const { dispatch, query } = this.props;
+		const { queryData } = this.state;
+		const data = { ...queryData };
+		data.query = query;
+    console.dir(data.query)
+		console.dir(query)
+		dispatch({
+			type: 'employeeList/query',
+			payload: data
+		});
+	}
+
+	pageChange = current => {
+		const { queryData } = this.state;
+		this.setState({
+			queryData: { ...queryData, current }
+		});
+	}
+  goDetails =(res)=> {
+	  console.dir('ssss')
+    console.dir(res)
+    window.sessionStorage.setItem('employeeList',JSON.stringify(res))
+    browserHistory.push('/employeeList/'+res.userID)
+  }
+	renderOpt = (text, record) => {
+    return <a  onClick={ ()=>{ this.goDetails(record)}} >详情</a>;
+	}
+
+	render() {
+		const { employeeList, selectedRowKeys } = this.state;
+		const { loading } = this.props;
+
+		const rowSelection = {
+			selectedRowKeys,
+			onChange: (selectedRowKeys, selectedRows) => {
+			  console.dir(selectedRows)
+        console.dir(selectedRowKeys)
+				this.setState({ selectedRowKeys });
+				this.props.select(selectedRows);
+			},
+		};
+
+		return (
+			<div>
+				<Table
+					rowSelection={rowSelection}
+					dataSource={employeeList.list}
+					columns={this.getColumns(this.columns)}
+					pagination={getPagination({
+						current: employeeList.pagination.current ? employeeList.pagination.current : 1,
+						onChange: this.pageChange,
+						onShowSizeChange: this.onShowSizeChange,
+						total: employeeList.pagination.total ? employeeList.pagination.total : 0
+					})}
+					loading={loading.effects['employeeList/query']}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+WxListTable.propTypes = {
+
+};
+
+export default connect(
+	({ employeeList, loading }) => ({ employeeList, loading, tableDisplay: employeeList.tableDisplay })
+)(WxListTable);
+

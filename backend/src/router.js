@@ -44,6 +44,101 @@ const Routers = ({ history, app }) => {
 						}, 'dashboard');
 					},
 				},
+        {
+          path: 'accountDetails',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/accountDetails'));
+              if (!pathChange) {
+                cb(null, require('./routes/accountDetails'));
+              }
+            }, 'accountDetails');
+          },
+        },
+        {
+          path: 'accountDetails/add',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/sysRole'));
+              registerModel(app, require('./models/accountDetails'));
+              registerModel(app, require('./models/shareBenefitRule'));
+              if (!pathChange) {
+                cb(null, require('./routes/accountDetails/add'));
+              }
+            }, 'accountDetails');
+          },
+        },
+        {
+          path: 'accountDetails/:id',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/shareBenefitRule'));
+              registerModel(app, require('./models/deviceLaunchArea'));
+              registerModel(app, require('./models/sysRole'));
+              registerModel(app, require('./models/accountDetails'));
+              if (!pathChange) {
+                cb(null, require('./routes/accountDetails/detail'));
+              }
+            }, 'accountDetails');
+          }
+        },
+        {
+          path: 'accountMessageDetails',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/accountMessageDetails'));
+              if (!pathChange) {
+                cb(null, require('./routes/accountMessageDetails'));
+              }
+            }, 'accountMessageDetails');
+          },
+        },
+        {
+          path: 'accountMessageDetails/:id',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/shareBenefitRule'));
+              registerModel(app, require('./models/deviceLaunchArea'));
+              registerModel(app, require('./models/sysRole'));
+              registerModel(app, require('./models/accountMessageDetails'));
+              if (!pathChange) {
+                cb(null, require('./routes/accountMessageDetails/detail'));
+              }
+            }, 'accountMessageDetails');
+          }
+        },
+        {
+          path: 'employeeList',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/employeeList'));
+              if (!pathChange) {
+                cb(null, require('./routes/employeeList'));
+              }
+            }, 'employeeList');
+          },
+        },
+        {
+          path: 'employeeList/:id',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              registerModel(app, require('./models/shareBenefitRule'));
+              registerModel(app, require('./models/deviceLaunchArea'));
+              registerModel(app, require('./models/sysRole'));
+              registerModel(app, require('./models/employeeList'));
+              if (!pathChange) {
+                cb(null, require('./routes/employeeList/detail'));
+              }
+            }, 'employeeList');
+          }
+        },
 				{
 					path: 'orderList',
 					getComponent(nextState, cb) {
@@ -419,6 +514,7 @@ const Routers = ({ history, app }) => {
 					getComponent(nextState, cb) {
 						pathChange = false;
 						require.ensure([], require => {
+              registerModel(app, require('./models/sysRole'));
 							registerModel(app, require('./models/wxList'));
 							if (!pathChange) {
 								cb(null, require('./routes/wxList'));

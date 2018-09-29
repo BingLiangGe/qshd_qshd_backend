@@ -1,0 +1,160 @@
+/**
+ * 企业信息列表
+ */
+import React from 'react';
+import { connect } from 'dva';
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
+import Table from './table';
+import Filter from './filter';
+import { Link } from 'dva/router';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+
+
+@shouldComponentUpdate
+@onSetItemDecorator
+class AccountDetails extends React.Component {
+
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			columns: [
+				{
+					title: '序号',
+					dataIndex: 'index',
+					key: 'index',
+					width: 70,
+				},
+        {
+          title: '企业名称',
+          dataIndex: 'companyName',
+          key: 'companyName'
+        },
+        {
+          title: '企业地址',
+          key: 'address',
+          dataIndex: 'address'
+        },
+        {
+          title: '联系人',
+          dataIndex: 'companyUsername',
+          key: 'companyUsername',
+        },
+        {
+          title: '联系电话',
+          dataIndex: 'companyMobile',
+          key: 'companyMobile',
+        },
+        {
+          title: '加入时间',
+          key: 'ctime',
+          dataIndex: 'ctime'
+        },
+        {
+          title: '操作',
+          key: 'opt',
+          dataIndex: 'opt',
+          render: (text, record) => <Link to={`/accountDetails/${record.id}`}>详情</Link>
+        }
+			],
+			selectedRowKeys: []
+		};
+	}
+
+	componentDidMount() {
+		this.query();
+	}
+
+	onShowSizeChange = (current, size) => {
+		const { dispatch } = this.props;
+		dispatch({
+			type: 'accountDetails/querybase',
+			payload: { current, size }
+		});
+	}
+
+	// 请求数据
+	query() {
+		const { dispatch } = this.props;
+		dispatch({
+			type: 'accountDetails/querybase'
+		});
+	}
+
+	queryChange = queryData => {
+		const { dispatch } = this.props;
+		dispatch({
+			type: 'accountDetails/querybase',
+			payload: {
+				query: queryData,
+				current: 1
+			}
+		});
+	}
+
+	pageChange = page => {
+		const { dispatch } = this.props;
+		dispatch({
+			type: 'accountDetails/querybase',
+			payload: { current: page }
+		});
+	}
+
+	sureDelete = () => {
+		const { dispatch } = this.props;
+		dispatch({
+			type: 'accountDetails/delete',
+			payload: this.state.selectedRowKeys
+		});
+		this.setState(
+			{
+				...this.state,
+				selectedRowKeys: []
+			});
+	}
+
+	render() {
+		const { selectedRowKeys } = this.state;
+		console.dir(this.props)
+	  const { accountDetails, tableDisplay } = this.props;
+		const { list } = accountDetails;
+		const rowSelection = {
+			selectedRowKeys,
+			onChange: (selectedRowKeys, selectedRows) => {
+				this.setState({ ...this.state, selectedRowKeys });
+			}
+		};
+		return (
+			<div className="content-inner">
+				<Filter
+					keys={selectedRowKeys}
+					query={this.queryChange}
+					exportTitle="agentExport"
+					tableDisplay={tableDisplay}
+					sureDelete={this.sureDelete.bind(this)}
+				/>
+				<div>
+
+					<Table
+						rowSelection={rowSelection}
+						exportTitle="agentExport"
+						columns={this.state.columns}
+						dataSource={accountDetails.list}
+						pagination={getPagination({
+							current: accountDetails.data.current,
+							onChange: this.pageChange,
+							onShowSizeChange: this.onShowSizeChange,
+							total: accountDetails.data.total,
+							pageSize: accountDetails.data.size
+						})}
+						rowKey="id"
+					/>
+				</div>
+			</div>
+		);
+	}
+}
+
+export default connect(
+	({ accountDetails }) => ({ accountDetails })
+)(AccountDetails);

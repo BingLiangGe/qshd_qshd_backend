@@ -1,0 +1,147 @@
+/**
+ * 运营商列表
+ */
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Table } from 'antd';
+import { connect } from 'dva';
+import { Link } from 'dva/router';
+import moment from 'moment';
+import { defaultData } from '../../services/operator';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+
+
+export const columns = [
+	{
+		title: '序号',
+		dataIndex: 'index',
+		key: 'index',
+		width: 70,
+	},
+	{
+		title: '企业名称',
+		dataIndex: 'companyName',
+		key: 'companyName'
+	},
+	{
+		title: '企业地址',
+		key: 'address',
+		dataIndex: 'address'
+	},
+	{
+		title: '联系人',
+		dataIndex: 'companyUsername',
+		key: 'companyUsername',
+	},
+	{
+		title: '联系电话',
+		dataIndex: 'companyMobile',
+		key: 'companyMobile',
+	},
+	{
+		title: '加入时间',
+		key: 'ctime',
+		dataIndex: 'ctime'
+	},
+	{
+		title: '操作',
+		key: 'opt',
+		dataIndex: 'opt',
+		render: (text, record) => <Link to={`/accountDetails/${record.id}`}>详情</Link>
+	}
+];
+
+@onSetItemDecorator
+class OperatorTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			selectedRowKeys: [],
+			queryData: { ...defaultData.query.page },
+			operator: {
+				pagination: {
+					current: 1,
+					total: 0
+				}
+			}
+		};
+		this.columns = columns;
+	}
+
+	componentDidMount() {
+		this.query();
+	}
+
+
+	componentWillReceiveProps(nextProps) {
+		if (nextProps.operator) {
+			this.setState({ operator: nextProps.operator });
+		}
+	}
+
+	componentDidUpdate(prevProps, prevState) {
+		if (prevState.queryData !== this.state.queryData) {
+			this.query();
+		}
+	}
+
+	onShowSizeChange = (current, size) => {
+		const { queryData } = this.state;
+		this.setState({
+			queryData: { ...queryData, current, size }
+		});
+	}
+
+	query() {
+		// 请求数据
+		const { dispatch, query } = this.props;
+		const { queryData } = this.state;
+		queryData.query = query;
+		dispatch({
+			type: 'operator/querybase',
+			payload: queryData
+		});
+	}
+
+	pageChange = page => {
+		const { queryData } = this.state;
+		this.setState({
+			queryData: { ...queryData, current: page }
+		});
+	}
+
+	render() {
+
+		// const { operator, selectedRowKeys } = this.state;
+		const { accountDetails, rowSelection, pagination } = this.props;
+		// const rowSelection = {
+		// 	selectedRowKeys,
+		// 	onChange: (selectedRowKeys, selectedRows) => {
+		// 		this.setState({ selectedRowKeys });
+		// 		this.props.delete(selectedRowKeys);
+		// 	},
+		// };
+
+		return (
+			<div>
+				<Table
+					rowSelection={rowSelection}
+					dataSource={accountDetails.list}
+					columns={this.getColumns(this.props.columns)}
+					pagination={pagination}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+OperatorTable.propTypes = {
+
+};
+
+export default connect(
+	({ operator, accountDetails, loading }) => ({ operator, accountDetails, loading })
+)(OperatorTable);
+
