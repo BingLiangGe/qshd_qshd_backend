@@ -22,6 +22,11 @@ export const columns = [
 		key: 'payType',
 	},
 	{
+		title: '订单状态',
+		dataIndex: 'status',
+		key: 'status',
+	},
+	{
 		title: '订单对象',
 		dataIndex: 'nickName',
 		key: 'nickName',
