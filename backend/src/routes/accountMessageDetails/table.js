@@ -10,6 +10,18 @@ import { defaultData } from '../../services/accountMessageDetails';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 
+export const statusName = [
+	{ name: 0, value: '创建' },
+	{ name: 1, value: '支付中' },
+	{ name: 2, value: '支付完成' },
+	{ name: 3, value: '支付失败' },
+	{ name: 4, value: '使用中' },
+	{ name: 5, value: '订单完成'},
+	{ name: 6, value: '退款中' },
+	{ name: 7, value: '已退款' },
+	{ name: 8, value: '退款失败' }
+];
+
 export const columns = [
 	{
 		title: '订单号',
@@ -25,6 +37,7 @@ export const columns = [
 		title: '订单状态',
 		dataIndex: 'status',
 		key: 'status',
+		render:text => statusName[text].value,
 	},
 	{
 		title: '订单对象',
