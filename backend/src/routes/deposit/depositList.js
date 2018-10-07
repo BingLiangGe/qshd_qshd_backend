@@ -91,9 +91,6 @@ class DepositList extends Component {
     render() {
         const { list, pagination, selectedRowKeys, item, modalVisible } = this.props.deposit;
 		const { dispatch, loading, user } = this.props;
-      console.dir(this)
-      console.dir(columns)
-		console.dir(this.getColumns(columns))
         const rowSelection = {
             type: 'radio',
             selectedRowKeys,

@@ -7,6 +7,14 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table';
 import Filter from './filter';
 import { defaultData } from '../../services/wxList';
+import axios from 'axios'
+import { config } from '../../configs';
+const { appKey } = config;
+import { getVersion } from '../../utils/request';
+let APIV1 = '';
+if (process.env.NODE_ENV !== 'production') {
+  APIV1 = '/api/v1';
+}
 
 @shouldComponentUpdate
 class WxList extends React.Component {
@@ -14,8 +22,12 @@ class WxList extends React.Component {
 		super(props, context);
 		this.state = {
 			queryData: { status: 1 },
+      agentFlag: false
 		};
 	}
+
+  componentDidMount() {
+  }
 
 	componentDidUpdate(prevProps, prevState) {
 		if (prevState.queryData !== this.state.queryData) {
@@ -30,10 +42,19 @@ class WxList extends React.Component {
 		let data = {};
 		data = { ...defaultData.query };
 		data.query = queryData;
-		dispatch({
-			type: 'wxList/query',
-			payload: data
-		});
+		if ( this.props.app.agentFlag != 10){
+		  if (this.props.app.agentFlag) {
+        dispatch({
+          type: 'wxList/queryAgent',
+          payload: data
+        });
+      } else{
+        dispatch({
+          type: 'wxList/query',
+          payload: data
+        });
+      }
+    }
 	}
 
 	queryChange = queryData => {
@@ -69,6 +90,7 @@ class WxList extends React.Component {
 					tableDisplay={tableDisplay}
 				/>
 				<Table
+          agentFlag={this.props.app.agentFlag}
 					select={this.select}
 					query={queryData}
 					loading={loading}
@@ -80,5 +102,5 @@ class WxList extends React.Component {
 }
 
 export default connect(
-	({ wxList, loading }) => ({ wxList, loading })
+	({ wxList, loading ,app}) => ({ wxList, loading,app })
 )(WxList);

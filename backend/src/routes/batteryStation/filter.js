@@ -6,6 +6,10 @@ import { columns } from './table';
 import AreaSelect from '../../components/areaSelect';
 import services from '../../services/batteryStation';
 import { isSuccess } from '../../configs/error';
+import axios from 'axios'
+import { config } from '../../configs';
+const { appKey } = config;
+import { getVersion } from '../../utils/request';
 
 const styles = {
 	main: {
@@ -60,9 +64,19 @@ class Filter extends Component {
 		this.state = {
 			key: 'name',
 			onlineStatusKey: '',
-			keyWord: ''
+			keyWord: '',
+      agentFlag:true
 		};
 	}
+
+  componentDidMount() {
+	  if (this.props.agentFlag != 10) {
+	    this.setState({
+        agentFlag:this.props.agentFlag
+      })
+    }
+
+  }
 
 	getQueryData(reload) {
 		const { key, keyWord, onlineStatusKey } = this.state;
@@ -80,7 +94,7 @@ class Filter extends Component {
 	change = e => {
 		this.setState({ keyWord: e.target.value });
 	}
-	
+
 	//柜子密码输入
 	changePassword = e => {
 		this.setState({ pwdkeyWord: e.target.value });
@@ -115,7 +129,7 @@ class Filter extends Component {
 			payload: this.props.keys
 		});
 	}
-	
+
 	//2018-8-29 fzr 下发柜子密码
 	sendPwdAll = async () => {
 		const pwds = this.state.pwdkeyWord;
@@ -134,7 +148,7 @@ class Filter extends Component {
 	}
 
 	sendPwd = async () => {
-		const keys = this.props.keys; 
+		const keys = this.props.keys;
 		const pwds = this.state.pwdkeyWord;
 		if (!keys || !keys.length) {
 			message.warning('请选择要下发柜子密码的站点');
@@ -234,12 +248,22 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-					<Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} />
-					<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>
-					<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
-					<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
-					<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>
-					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
+          {
+            !this.state.agentFlag ?<Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} />:null
+          }
+          {
+            !this.state.agentFlag ?<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>:null
+          }
+          {
+            !this.state.agentFlag ?<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>:null
+          }
+          {
+            !this.state.agentFlag ?<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>:null
+          }
+          {
+            !this.state.agentFlag ?<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>:null
+          }
+          <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
 					<Export
 						columns={columns}
 						title={exportTitle}
