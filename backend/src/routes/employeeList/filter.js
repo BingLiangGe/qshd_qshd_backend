@@ -74,8 +74,8 @@ export const options1 = [
 export const options2 = [
 	{ name: '押金属性', value: '' },
 	{ name: '自费', value: 1 },
-	{ name: '代缴', value: 0 },
-  { name: '未缴纳', value: 2 }
+	{ name: '代缴', value: 2 },
+    { name: '未缴纳', value: 0 }
 ];
 
 class Filter extends Component {

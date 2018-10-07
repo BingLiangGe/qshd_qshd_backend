@@ -81,7 +81,7 @@ class Filter extends Component {
 		let queryData = {
       startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
       endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      status: 1
+      status: ''
     };
 		if (this.state.keyWord && this.state.keyWord != '') {
       queryData[this.state.key1] = this.state.keyWord
