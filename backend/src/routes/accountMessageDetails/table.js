@@ -21,6 +21,36 @@ export const columns = [
 		dataIndex: 'payType',
 		key: 'payType',
 	},
+  {
+    title: '订单状态',
+    dataIndex: 'status',
+    key: 'status',
+    render:(text, record) => {
+      switch (record.status) {
+        case '-1':
+          return '过期'
+        case '0':
+          return '创建'
+        case '1':
+          return '支付中'
+        case '2':
+          return '支付完成'
+        case '3':
+          return '支付失败'
+        case '4':
+          return '使用中'
+        case '5':
+          return '订单完成'
+        case '6':
+          return '退款中'
+        case '7':
+          return '已退款'
+        case '8':
+          return '退款失败'
+        default:
+      }
+    }
+  },
 	{
 		title: '订单对象',
 		dataIndex: 'nickName',

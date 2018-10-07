@@ -195,8 +195,8 @@ class Filter extends Component {
 		});
 		this.props.query({
 			nickname: '',
-			gender: '',
-			hasMobile: '',
+			// gender: '',
+			// hasMobile: '',
 			begin: '',
 			end: '',
 		});

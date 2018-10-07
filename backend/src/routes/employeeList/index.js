@@ -13,7 +13,7 @@ class EmployeeList extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			queryData: { status: 1 },
+			queryData: { status: '' },
 		};
 	}
 
