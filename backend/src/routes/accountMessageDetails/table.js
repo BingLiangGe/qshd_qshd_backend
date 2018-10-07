@@ -63,12 +63,12 @@ export const columns = [
       }
     }
   },
-	{
-		title: '订单状态',
-		dataIndex: 'status',
-		key: 'status',
-		render:text => statusName[text].value,
-	},
+	// {
+	// 	title: '订单状态',
+	// 	dataIndex: 'status',
+	// 	key: 'status',
+	// 	render:text => statusName[text].value,
+	// },
 	{
 		title: '订单对象',
 		dataIndex: 'nickName',
