@@ -273,7 +273,7 @@ class Filter extends Component {
   }
 
   addEmployee = () => {
-    let reg = /^1[34578]\d{9}$/
+    let reg = /^(13[0-9]|14[5-9]|15[012356789]|166|17[0-8]|18[0-9]|19[8-9])[0-9]{8}$/
     console.dir(this.state.personMobile)
     if (!reg.test(this.state.personMobile)) {
       message.warning('请选择正确的手机号');
