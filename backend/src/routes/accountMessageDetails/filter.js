@@ -178,7 +178,7 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div>
-					<h3 style={styles.tie}>账号流程记录</h3>
+					<h3 style={styles.tie}>账号流水记录</h3>
 					<div style={styles.bv}>
 						{/*<Export*/}
 							{/*tableDisplay={tableDisplay}*/}
