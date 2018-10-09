@@ -263,7 +263,10 @@ class Filter extends Component {
           {
             !this.state.agentFlag ?<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>:null
           }
-          <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
+          {
+            !this.state.agentFlag ?<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>:null
+          }
+
 					<Export
 						columns={columns}
 						title={exportTitle}
@@ -271,7 +274,10 @@ class Filter extends Component {
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
-					<Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button>
+          {
+            !this.state.agentFlag ?<Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button>:null
+          }
+
 				</div>
 				<Modal
 					title="删除选中设备"
