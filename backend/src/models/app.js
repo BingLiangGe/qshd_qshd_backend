@@ -3,7 +3,7 @@ import { routerRedux, browserHistory } from 'dva/router';
 import { message } from 'antd';
 import { parse } from 'qs';
 import { config } from '../configs';
-import { getMenu } from '../services/sysUser';
+import { getMenu,queryAgent } from '../services/sysUser';
 import { query as proQuery } from '../services/product';
 import { isSuccess } from '../configs/error';
 
@@ -12,6 +12,7 @@ const { prefix } = config;
 export default {
 	namespace: 'app',
 	state: {
+    agentFlag:10,
 		user: {},
 		menuPopoverVisible: false,
 		siderFold: localStorage.getItem(`${prefix}siderFold`) === 'true',
@@ -43,6 +44,23 @@ export default {
 	},
 	effects: {
 
+
+    *queryAgent({ payload, isLogin }, { call, put }) {
+      const res = yield call(queryAgent, "");
+      if (isSuccess(res)) {
+        yield put({
+          type: 'app/agentFlag',
+          payload: res.data
+        });
+        if (!isLogin) return;
+        yield put({ type: 'login/hideLoginLoading' });
+        if (res.data) {
+        } else {
+          message.warning('您当前没有任何页面权限');
+        }
+      }
+    },
+
 		*query({ payload }, { call, put }) {
 			const data = yield call(query, parse(payload));
 			if (isSuccess(data)) {
@@ -73,6 +91,8 @@ export default {
 		},
 
 		*getMenu({ payload, isLogin }, { call, put }) {
+      console.dir(getMenu)
+      console.dir(payload)
 			const res = yield call(getMenu, payload);
 
 			if (isSuccess(res)) {
@@ -121,6 +141,7 @@ export default {
 			yield put({ type: 'query', isLogin });// 获取用户信息
 			yield put({ type: 'getProduct', isLogin });// 获取产品列表
 			yield put({ type: 'getMenu', isLogin });// 获取用户菜单`
+      yield put({ type: 'queryAgent', isLogin });// 获取判断用户是否是代理商
 		}
 	},
 	reducers: {
@@ -175,12 +196,19 @@ export default {
 			};
 		},
 
-		menu(state, { payload }) {
+    agentFlag(state, { payload }) {
 			return {
 				...state,
-				menu: payload,
+        agentFlag: payload,
 			};
 		},
+
+    menu(state, { payload }) {
+      return {
+        ...state,
+        menu: payload,
+      };
+    },
 		// setting(state) {
 		// 	return { ...state, settingVisible: !state.settingVisible };
 		// },

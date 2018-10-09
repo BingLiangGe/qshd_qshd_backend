@@ -155,10 +155,21 @@ class WxListTable extends Component {
 		const { queryData } = this.state;
 		const data = { ...queryData };
 		data.query = query;
-		dispatch({
-			type: 'wxList/query',
-			payload: data
-		});
+    console.dir(this.props.agentFlag)
+    if ( this.props.agentFlag != 10){
+      if (this.props.agentFlag) {
+        console.dir('ssss')
+        dispatch({
+          type: 'wxList/queryAgent',
+          payload: data
+        });
+      } else{
+        dispatch({
+          type: 'wxList/query',
+          payload: data
+        });
+      }
+    }
 	}
 
 	pageChange = current => {
@@ -183,7 +194,6 @@ class WxListTable extends Component {
 				this.props.select(selectedRowKeys);
 			},
 		};
-
 		return (
 			<div>
 				<Table
@@ -196,14 +206,14 @@ class WxListTable extends Component {
 						onShowSizeChange: this.onShowSizeChange,
 						total: wxList.pagination.total ? wxList.pagination.total : 0
 					})}
-					loading={loading.effects['wxList/query']}
+
 					rowKey="id"
 				/>
 			</div>
 		);
 	}
 }
-
+//{/*loading={loading.effects['wxList/query']}*/}
 WxListTable.propTypes = {
 
 };

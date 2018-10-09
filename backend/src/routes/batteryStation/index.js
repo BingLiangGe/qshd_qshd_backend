@@ -33,10 +33,11 @@ class Device extends React.Component {
 		const { queryData } = this.state;
 		const { batteryStation, loading, dispatch } = this.props;
 		const { selectedRowKeys } = batteryStation;
-
+    console.dir(this.props)
 		return (
 			<div className="content-inner">
 				<Filter
+          agentFlag={this.props.agentFlag}
 					keys={selectedRowKeys}
 					batteryStation={batteryStation}
 					query={this.queryChange}
@@ -58,5 +59,5 @@ class Device extends React.Component {
 }
 
 export default connect(
-	({ batteryStation, app, loading }) => ({ batteryStation, productId: app.productId, loading })
+	({ batteryStation, app, loading }) => ({ batteryStation, productId: app.productId, loading,agentFlag:app.agentFlag })
 )(Device);

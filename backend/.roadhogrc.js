@@ -12,8 +12,8 @@ export default {
 	//接口代理示例
 	"proxy": {
 		"/api/v1": {
-      //"target":"http://192.168.1.134:8090",//刚哥
-      "target": "http://test.qishilidian.com/",//测试环境
+      "target":"http://192.168.1.134:8090",//刚哥
+      //"target": "http://test.qishilidian.com/",//测试环境
       //"target": "http://119.23.105.38:8081/",
 			//"target": "http://120.26.236.231:8080/",
 			// "target": "http://111.230.170.27:8182",

@@ -3,6 +3,7 @@ import { getVersion } from '../utils/request';
 import makeApi from './index';
 
 export const api = {
+  queryAgent: '/device/cabinet/isAgent',
 	query: '/sys/sysUser/getListByPage',
 	create: '/sys/sysUser/add',
 	remove: '/sys/sysUser/delete',
@@ -41,7 +42,7 @@ const {
 	getMenu,
 	getDeatil,
 	updateInfo,
-	reset,
+	reset,queryAgent,
 	sendVerificationCode,
 	forgetReset,
 } = services;
@@ -49,7 +50,7 @@ const {
 export {
 	query,
 	create,
-	remove,
+	remove,queryAgent,
 	update,
 	getMenu,
 	getDeatil,

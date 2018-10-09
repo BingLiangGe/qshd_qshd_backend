@@ -11,10 +11,21 @@ class DeviceList extends Table {
 	// 		this.setState(this.defaultState);
 	// 	}
 	// }
-
+  getQueryString () {
+    let regUrl = location.href.substr(location.href.indexOf('/agentList/')+11);
+    return  parseInt(regUrl) || 0;
+  }
 	queryData(data) {
 		// 调用请求
-		return query(data);
+    console.dir(data)
+    let queryDatas = {
+      appKey:data.appKey,
+      version: data.version,
+      agent_id:this.getQueryString(),
+      currentPage:data.current,
+      pageSize:data.size,
+    }
+		return query(queryDatas);
 	}
 
 	merge() {

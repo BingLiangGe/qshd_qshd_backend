@@ -1,6 +1,6 @@
 import modelExtend from 'dva-model-extend';
 import { message } from 'antd';
-import { query, defaultData, detail, movein, moveout } from '../services/wxList';
+import { query, defaultData, detail, movein, moveout,queryAgent } from '../services/wxList';
 import { pageModel } from './common';
 import { config } from '../configs';
 import { isSuccess } from '../configs/error';
@@ -30,6 +30,33 @@ export default modelExtend(pageModel, {
 
   effects: {
 
+    *queryAgent({ payload = {} }, { call, put }) {
+      if (JSON.stringify(payload) === '{}') {
+        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+      }
+      const data = yield call(queryAgent, payload);
+      if (isSuccess(data)) {
+        const { data: resultData, display } = data;
+        const startIndex = (resultData.current - 1) * resultData.size;
+        resultData.records.forEach((item, index) => {
+          item.index = startIndex + index + 1;
+        });
+        yield put({
+          type: 'querySuccess',
+          payload: {
+            list: resultData.records,
+            tableDisplay: display,
+            pagination: {
+              current: Number(resultData.current) || 1,
+              pageSize: Number(resultData.size) || 10,
+              total: resultData.total,
+            },
+          },
+        });
+      } else {
+        throw data;
+      }
+    },
     *query({ payload = {} }, { call, put }) {
       if (JSON.stringify(payload) === '{}') {
         payload = { pagesize: 10, currentPage: 1, begin: 1 };

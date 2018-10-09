@@ -8,6 +8,7 @@ export const defaultData = {
 };
 
 export const api = {
+  queryAgent: '/user/getAgentList',
 	query: '/user/page',
 	detail: '/user/detail',
 	movein: '/user/moveIn',
@@ -19,14 +20,14 @@ const services = makeApi(api);
 const {
 	query,
 	detail,
-	movein,
+	movein,queryAgent,
 	moveout,
 } = services;
 
 export {
 	query,
 	detail,
-	movein,
+	movein,queryAgent,
 	moveout,
 };
 export default services;

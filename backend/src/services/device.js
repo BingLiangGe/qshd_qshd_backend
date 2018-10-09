@@ -5,7 +5,9 @@ import makeApi from './index';
 
 const { appKey } = config;
 export const api = {
-	query: '/device/device/list',
+  orderlist:'/packages/order/list',
+  queryAgent: '/user/getAgentList',
+	query: '/device/cabinet/agentCabinetList',
 	detail: '/device/device/detail',
 	update: '/device/device/update',
 	control: '/device/device/fire',
@@ -31,12 +33,24 @@ export const api = {
 };
 
 export const defaultData = {
+  queryAgent: {
+    size: 10,
+    current: 1,
+    asc: false,
+    orderByField: 'utime'
+  },
 	query: {
 		size: 10,
 		current: 1,
 		asc: false,
 		orderByField: 'utime'
-	}
+	},
+  orderlist:{
+    size: 10,
+    current: 1,
+    asc: false,
+    orderByField: 'utime'
+  }
 };
 
 const services = makeApi(api);
@@ -76,10 +90,10 @@ services.importDevice = async function importDevice(file, productId, onDownloadP
 const {
 	query,
 	detail,
-	update,
+	update,queryAgent,
 	control,
 	operatorList,
-	create,
+	create,orderlist,
 	realStatus,
 	runningRecordList,
 	getDeviceMapList,
@@ -100,8 +114,8 @@ const {
 
 export {
 	query,
-	detail,
-	update,
+	detail,queryAgent,
+	update,orderlist,
 	control,
 	realStatus,
 	operatorList,
