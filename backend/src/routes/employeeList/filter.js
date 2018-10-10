@@ -68,8 +68,7 @@ export const styles = {
 
 export const options1 = [
 	{ name: '员工昵称', value: 'nickname' },
-	{ name: '员工电话', value: 'mobile' },
-	{ name: '性别', value: 'gender' }
+	{ name: '员工电话', value: 'mobile' }
 ];
 export const options2 = [
 	{ name: '押金属性', value: '' },
@@ -144,7 +143,18 @@ class Filter extends Component {
       message.warning('请选择要归还的用户')
     }
   }
-
+  rentModal= () => {
+    const { keys } = this.props;
+    if (keys && keys.length) {
+      if (keys.length == 1) {
+        this.setState({ modal5Visible: true })
+      } else {
+        message.warning('请选择单个用户')
+      }
+    } else {
+      message.warning('请选择要代缴的用户')
+    }
+  }
   backModal = () => {
     const { keys } = this.props;
     if (keys && keys.length) {
@@ -188,7 +198,7 @@ class Filter extends Component {
 		const { keyWord, key1, key2, dateRange } = this.state;
 		// 清理参数，调用上层
 		this.setState({
-			key1: '',
+			key1: 'nickname',
 			key2: '',
 			keyWord: '',
 			dateRange: ['', '']
@@ -201,8 +211,31 @@ class Filter extends Component {
 			end: '',
 		});
 	}
+  rentPay  = () => {
+    console.dir(this.props.keys[0])
+    axios.post(APIV1 + '/company/companyUser/payuserWalletRent',{
+      appKey,
+      data: {
+        "city": this.props.keys[0].city,
+        "companyId":this.props.keys[0].companyId,
+        "companyUserId": this.props.keys[0].userID,
+        "province": this.props.keys[0].province
+      },
+      version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+    }).then( (res) => {
+      console.dir(res)
+      if (res.data.code == 200) {
+        message.success("代缴租金成功")
+        this.setState({ modal3Visible: false })
+        this.props.query(this.getQueryData());
+      } else {
+        message.error(res.data.message)
+      }
+    })
+  }
+
   depositPay2 = () => {
-	  if (this.props.keys[0].chargeOrderNo == '') {
+	  if (this.props.keys[0].chargeOrderNo == '' || this.props.keys[0].chargeOrderNo == null) {
 	    message.error('非代缴员工无法退还')
 	    return
     }
@@ -301,8 +334,9 @@ class Filter extends Component {
   }
 
 	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible ,modal2Visible,modal3Visible,modal4Visible} = this.state;
+		const { key1, key2, keyWord, dateRange, modalVisible ,modal2Visible,modal3Visible,modal4Visible,modal5Visible} = this.state;
 		const { keys, exportTitle, tableDisplay } = this.props;
+		console.dir(this.props.keys)
 		return (
 			<div style={styles.main}>
 				<div>
@@ -358,7 +392,9 @@ class Filter extends Component {
             {
               window.location.href.indexOf('/employeeList') != -1? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button>:null
             }
-
+            {
+              window.location.href.indexOf('/employeeList') != -1? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button>:null
+            }
 
 
 
@@ -410,6 +446,18 @@ class Filter extends Component {
             this.props.keys  ?<p>押金代缴确认 :{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
           }
         </Modal>
+
+        <Modal
+          title="租金代缴"
+          visible={modal5Visible}  style={{textAlign: 'center'}}
+          onOk={this.rentPay}
+          onCancel={() => this.setState({ modal5Visible: false })}
+        >
+          {
+            this.props.keys  ?<p>租金代缴确认 :{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
+          }
+        </Modal>
+
 			</div>
 		);
 	}

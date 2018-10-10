@@ -2,6 +2,7 @@
  * 消息列表
  */
 import React from 'react';
+import { message } from 'antd';
 import { connect } from 'dva';
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
 import Table from './table';

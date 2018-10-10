@@ -76,8 +76,6 @@ export default modelExtend(pageModel, {
       }
     },
     *moveIn({ payload }, { select, call, put }) {
-      console.dir(payload)
-      return
       const data = yield call(movein, payload);
       if (isSuccess(data)) {
         message.success('移入成功');

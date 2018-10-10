@@ -19,7 +19,6 @@ export const styles = {
 	select: {
 		width: '10em',
 		paddingLeft: '1em',
-		borderLeft: '1px solid #ccc',
 		marginRight: '10px'
 	},
 	rp: {
@@ -61,8 +60,8 @@ export const options1 = [
 ];
 export const options2 = [
 	{ name: '订单类型', value: '' },
-	{ name: '押金代缴', value: 1 },
-	{ name: '押金退还', value: 0 }
+	{ name: '押金代缴', value: 2 },
+	{ name: '租金代缴', value: 4 }
 ];
 
 class Filter extends Component {
@@ -80,14 +79,13 @@ class Filter extends Component {
 		const { keyWord, key1, key2, dateRange } = this.state;
 		let queryData = {
       startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      status: ''
+      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
     };
 		if (this.state.keyWord && this.state.keyWord != '') {
       queryData[this.state.key1] = this.state.keyWord
     }
     if (key2 != '') {
-      queryData.status = key2
+      queryData.payType = key2
     }
 		return queryData
 	}
@@ -120,6 +118,14 @@ class Filter extends Component {
 
 	search = () => {
 		// 收集参数，调用上层
+    let queryData = this.getQueryData()
+    if (queryData.chargeOrderNo) {
+      let regnum = /^[0-9]+.?[0-9]*$/
+      if (!regnum.test(queryData.chargeOrderNo)) {
+        message.warning('订单号检索只允许输入数字')
+        return
+      }
+    }
 		this.props.query(this.getQueryData());
 	}
 
@@ -148,15 +154,15 @@ class Filter extends Component {
 		return (
 			<div style={styles.main}>
 				<div>
-					<Input
-						placeholder={'输入关键字'}
-						style={styles.input}
-						value={keyWord}
-						onChange={this.change}
-					/>
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>
+          <Input
+            placeholder={'输入关键字'}
+            style={styles.input}
+            value={keyWord}
+            onChange={this.change}
+          />
 					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
 						{options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>
