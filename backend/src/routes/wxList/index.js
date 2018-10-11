@@ -83,6 +83,7 @@ class WxList extends React.Component {
 		return (
 			<div className="content-inner">
 				<Filter
+          agentFlag={this.props.app.agentFlag}
 					query={this.queryChange}
 					keys={this.state.keys}
 					delete={this.delete}

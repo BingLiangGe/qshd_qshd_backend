@@ -90,7 +90,8 @@ class Filter extends Component {
       modalVisible:false,
       modal2Visible:false,
       modal3Visible:false,
-      modal4Visible:false
+      modal4Visible:false,
+      modal5Visible:false
 		};
 	}
 

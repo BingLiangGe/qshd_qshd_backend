@@ -90,6 +90,7 @@ class MyTable extends Component {
 	render() {
 		const { notShow = [], columns, ...props } = this.props;
 		const { dataSource } = this.state;
+		console.dir(dataSource)
 		return (
 			<Table
 				dataSource={dataSource}

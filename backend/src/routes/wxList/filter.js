@@ -72,9 +72,18 @@ class Filter extends Component {
 			key1: '',
 			key2: '',
 			keyWord: '',
-			dateRange: []
+			dateRange: [],
+      agentFlag:true
 		};
 	}
+
+  componentDidMount() {
+    if (this.props.agentFlag != 10) {
+      this.setState({
+        agentFlag:this.props.agentFlag
+      })
+    }
+  }
 
 	getQueryData() {
 		const { keyWord, key1, key2, dateRange } = this.state;
@@ -184,7 +193,9 @@ class Filter extends Component {
 							ids={keys}
 						/>
 						<Pc url={api.movein}>
-							<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>
+              {
+                !this.state.agentFlag ?<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>:null
+              }
 						</Pc>
 					</div>
 				</div>

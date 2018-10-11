@@ -73,7 +73,7 @@ class DeviceFilter extends Filter {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("解除绑定成功成功")
-        this.setState({ modalVisible: false })
+        this.setState({ modal2Visible: false })
         query({
           appKey,
           version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent'),
@@ -100,6 +100,13 @@ class DeviceFilter extends Filter {
       if (res.data.code == 200) {
          message.success("绑定成功")
         this.setState({ modalVisible: false })
+        query({
+          appKey,
+          version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent'),
+          agent_id:this.getQueryString(),
+          currentPage:1,
+          pageSize:10,
+        })
       } else {
          message.error(res.data.message)
       }
