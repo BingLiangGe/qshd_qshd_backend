@@ -325,7 +325,7 @@ class DetailPage extends Component {
 							<Detail data={data} history={history} id={id} agentId={agentId} switch={this.switch} />
 						</TabPane>
 						{id && <TabPane tab="设备管理" key="device">
-							<DeviceFilter onChange={this.deviceQueryChange} />
+							<DeviceFilter onChange={this.deviceQueryChange}  />
 							<DeviceList notShow={['index']} columns={columns2} queryData={deviceQuery} creatorId={id} />
 						</TabPane>}
             <TabPane tab="订单列表" key="device2">

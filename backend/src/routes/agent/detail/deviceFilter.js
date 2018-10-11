@@ -44,18 +44,18 @@ class DeviceFilter extends Filter {
 			onlineStatus: onlineStatusKey
 		};
 	}
-  queryData(data) {
-    // 调用请求
-    console.dir(data)
-    let queryDatas = {
-      appKey:data.appKey,
-      version: data.version,
-      agent_id:this.getQueryString(),
-      currentPage:data.current,
-      pageSize:data.size,
-    }
-    return query(queryDatas);
-  }
+  // queryData(data) {
+  //   // 调用请求
+  //   console.dir(data)
+  //   let queryDatas = {
+  //     appKey:data.appKey,
+  //     version: data.version,
+  //     agent_id:this.getQueryString(),
+  //     currentPage:data.current,
+  //     pageSize:data.size,
+  //   }
+  //   return query(queryDatas);
+  // }
 
   getQueryString () {
 	  let regUrl = location.href.substr(location.href.indexOf('/agentList/')+11);
@@ -74,13 +74,14 @@ class DeviceFilter extends Filter {
       if (res.data.code == 200) {
         message.success("解除绑定成功成功")
         this.setState({ modal2Visible: false })
-        query({
+        this.props.onChange({
           appKey,
           version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent'),
           agent_id:this.getQueryString(),
           currentPage:1,
           pageSize:10,
-        })
+        });
+        this.search();
       } else {
         message.error(res.data.message)
       }
@@ -100,13 +101,14 @@ class DeviceFilter extends Filter {
       if (res.data.code == 200) {
          message.success("绑定成功")
         this.setState({ modalVisible: false })
-        query({
+        this.props.onChange({
           appKey,
           version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent'),
           agent_id:this.getQueryString(),
           currentPage:1,
           pageSize:10,
-        })
+        });
+         this.search();
       } else {
          message.error(res.data.message)
       }
@@ -127,7 +129,6 @@ class DeviceFilter extends Filter {
 		const { user } = this.props;
 		const { key, workStatusKey, onlineStatusKey, keyWord,modalVisible ,modal2Visible,mac} = this.state;
 		const isRelease = isReleaseVersion(user.permissions, apiPaths.query);
-    console.dir(this.props)
 		return (
 			<div style={styles.searchBox}>
 				<Select style={styles.select} value={key} onChange={key => this.setState({ key })}>
