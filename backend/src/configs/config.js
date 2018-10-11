@@ -4,12 +4,12 @@ let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
 	APIV1 = '/api/v1';
 }
-
+const versin = ' 版本号:1.0'
 const config = {
 	name: '设备运营管理平台',
 	appKey: 'sdsddfasdfasdfsdfasfdsf',
 	prefix: 'antdAdmin',
-	footerText: '设备运营管理平台 @2018',
+	footerText: '设备运营管理平台 @2018' + versin,
 	logo: '/logo.png',
 	YQL: ['http://www.zuimeitianqi.com'],
 	CORS: ['http://localhost:7000'],
