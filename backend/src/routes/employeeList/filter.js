@@ -228,7 +228,7 @@ class Filter extends Component {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("代缴租金成功")
-        this.setState({ modal3Visible: false })
+        this.setState({ modal5Visible: false })
         this.props.query(this.getQueryData());
       } else {
         message.error(res.data.message)
@@ -256,7 +256,7 @@ class Filter extends Component {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("归还押金成功")
-        this.setState({ modal3Visible: false })
+        this.setState({ modal4Visible: false })
         this.props.query(this.getQueryData());
       } else {
         message.error(res.data.message)
@@ -326,7 +326,7 @@ class Filter extends Component {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("添加员工成功")
-        this.setState({ modalVisible: false })
+        this.setState({ personMobile: '' })
         this.props.query(this.getQueryData());
       } else {
         message.error(res.data.message)
@@ -427,6 +427,7 @@ class Filter extends Component {
           {
             this.props.keys  ?<p>是否删除员工：{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
           }
+          <p style={{color:'#ff0000'}}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
         </Modal>
         <Modal
           title="押金归还"
