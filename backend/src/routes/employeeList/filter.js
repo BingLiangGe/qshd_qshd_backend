@@ -72,9 +72,10 @@ export const options1 = [
 ];
 export const options2 = [
 	{ name: '所有员工', value: '' },
-	{ name: '自费', value: 1 },
-	{ name: '代缴', value: 2 },
-    { name: '未缴纳', value: 0 }
+  { name: '无押金', value: 0 },
+  { name: '自费', value: 1 },
+  { name: '押金代缴', value: 2 },
+  { name: '押金退还', value: 3 }
 ];
 
 class Filter extends Component {
