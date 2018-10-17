@@ -31,15 +31,13 @@ class Detail extends React.Component {
 
   render() {
     const detailData = this.props.data;
-    console.dir(this.props)
-    console.dir(detailData)
     const { user: { permissions = [] } } = this.props;
     return (
       <div className="content-inner">
         <BaseForm detailData={detailData} />
         <Tabs defaultActiveKey='order'>
           <TabPane tab="企业员工" key="order">
-            <OederTable  />
+            <OederTable companyId={this.getQueryString()}  />
           </TabPane>
         </Tabs>
         {/*{*/}

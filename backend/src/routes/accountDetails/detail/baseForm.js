@@ -98,7 +98,7 @@ class BaseForm extends Component {
 	renderItem = (c) => {
 
 		const { detailData } = this.props;
-    console.dir(detailData);
+
 		return (
 			<Col span={7} offset={1} key={c.key}>
 				<FormItem label={c.title} {...itemCol}>
@@ -116,10 +116,9 @@ class BaseForm extends Component {
 
 	render() {
 		const { display } = this.props;
-		console.dir(columns)
+
 		const newColumns = getColumns(columns, display);
-		console.dir(display)
-    console.dir(newColumns)
+
 		return (
 			<div style={styles.out}>
 				<div style={styles.head}>

@@ -119,8 +119,6 @@ class WxListTable extends Component {
 		});
 	}
   goDetails =(res)=> {
-	  console.dir('ssss')
-    console.dir(res)
     window.sessionStorage.setItem('employeeList',JSON.stringify(res))
     browserHistory.push('/employeeList/'+res.userID)
   }
@@ -135,8 +133,6 @@ class WxListTable extends Component {
 		const rowSelection = {
 			selectedRowKeys,
 			onChange: (selectedRowKeys, selectedRows) => {
-			  console.dir(selectedRows)
-        console.dir(selectedRowKeys)
 				this.setState({ selectedRowKeys });
 				this.props.select(selectedRows);
 			},

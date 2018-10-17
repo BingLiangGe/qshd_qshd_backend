@@ -13,7 +13,9 @@ class EmployeeList extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			queryData: { status: '' },
+			queryData: {
+			  status: '',
+      }
 		};
 	}
 
@@ -58,9 +60,15 @@ class EmployeeList extends React.Component {
 	}
 
 	render() {
-		const { queryData } = this.state;
-		const { employeeList: { tableDisplay }, loading } = this.props;
-		console.dir(queryData)
+		let  queryData  = this.state.queryData;
+		const { employeeList, loading } = this.props;
+    let tableDisplay =  []
+    if (this.props.employeeList) {
+      tableDisplay = this.props.employeeList.tableDisplay
+    }
+    if (this.props.companyId) {
+      queryData.companyId = this.props.companyId
+    }
 		return (
 			<div className="content-inner">
 				<Filter

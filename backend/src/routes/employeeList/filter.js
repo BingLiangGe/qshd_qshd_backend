@@ -225,7 +225,6 @@ class Filter extends Component {
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then( (res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("代缴租金成功")
         this.setState({ modal5Visible: false })
@@ -338,7 +337,7 @@ class Filter extends Component {
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible ,modal2Visible,modal3Visible,modal4Visible,modal5Visible} = this.state;
 		const { keys, exportTitle, tableDisplay } = this.props;
-		console.dir(this.props.keys)
+
 		return (
 			<div style={styles.main}>
 				<div>
