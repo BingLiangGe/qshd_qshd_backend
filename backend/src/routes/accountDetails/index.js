@@ -48,7 +48,10 @@ class AccountDetails extends React.Component {
         {
           title: '加入时间',
           key: 'ctime',
-          dataIndex: 'ctime'
+          dataIndex: 'ctime',
+          render(text, record) {
+            return  formatDateTime(text)
+          }
         },
         {
           title: '操作',
@@ -115,7 +118,7 @@ class AccountDetails extends React.Component {
 
 	render() {
 		const { selectedRowKeys } = this.state;
-		console.dir(this.props)
+
 	  const { accountDetails, tableDisplay } = this.props;
 		const { list } = accountDetails;
 		const rowSelection = {
@@ -158,3 +161,18 @@ class AccountDetails extends React.Component {
 export default connect(
 	({ accountDetails }) => ({ accountDetails })
 )(AccountDetails);
+function formatDateTime(inputTime) {
+  var date = new Date(inputTime);
+  var y = date.getFullYear();
+  var m = date.getMonth() + 1;
+  m = m < 10 ? ('0' + m) : m;
+  var d = date.getDate();
+  d = d < 10 ? ('0' + d) : d;
+  var h = date.getHours();
+  h = h < 10 ? ('0' + h) : h;
+  var minute = date.getMinutes();
+  var second = date.getSeconds();
+  minute = minute < 10 ? ('0' + minute) : minute;
+  second = second < 10 ? ('0' + second) : second;
+  return y + '-' + m + '-' + d+' '+h+':'+minute+':'+second;
+};
