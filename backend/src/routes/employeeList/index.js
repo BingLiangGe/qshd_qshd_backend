@@ -64,10 +64,12 @@ class EmployeeList extends React.Component {
 		const { employeeList, loading } = this.props;
     let tableDisplay =  []
     if (this.props.employeeList) {
-      tableDisplay = this.props.employeeList.tableDisplay
+      if (this.props.employeeList.tableDisplay) {
+        tableDisplay = this.props.employeeList.tableDisplay
+      }
     }
     if (this.props.companyId) {
-      queryData.companyId = this.props.companyId
+      queryData.companyId =  parseInt(this.props.companyId)
     }
 		return (
 			<div className="content-inner">

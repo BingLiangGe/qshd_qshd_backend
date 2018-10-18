@@ -79,6 +79,7 @@ const Routers = ({ history, app }) => {
               registerModel(app, require('./models/deviceLaunchArea'));
               registerModel(app, require('./models/sysRole'));
               registerModel(app, require('./models/accountDetails'));
+              registerModel(app, require('./models/employeeList'));
               if (!pathChange) {
                 cb(null, require('./routes/accountDetails/detail'));
               }

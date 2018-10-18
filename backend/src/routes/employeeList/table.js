@@ -104,8 +104,6 @@ class WxListTable extends Component {
 		const { queryData } = this.state;
 		const data = { ...queryData };
 		data.query = query;
-    console.dir(data.query)
-		console.dir(query)
 		dispatch({
 			type: 'employeeList/query',
 			payload: data
@@ -163,6 +161,6 @@ WxListTable.propTypes = {
 };
 
 export default connect(
-	({ employeeList, loading }) => ({ employeeList, loading, tableDisplay: employeeList.tableDisplay })
+	({ employeeList, loading }) => ({ employeeList, loading })
 )(WxListTable);
 
