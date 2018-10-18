@@ -68,6 +68,7 @@ class WxListTable extends Component {
 	}
 
 	componentDidMount() {
+    this.props.onRef(this)
 		this.query();
 	}
 
@@ -124,10 +125,16 @@ class WxListTable extends Component {
     return <a  onClick={ ()=>{ this.goDetails(record)}} >详情</a>;
 	}
 
+	deleteRows =()=> {
+	  this.setState({
+      selectedRowKeys:[]
+    })
+  }
+
 	render() {
 		const { employeeList, selectedRowKeys } = this.state;
 		const { loading } = this.props;
-
+    console.dir(selectedRowKeys)
 		const rowSelection = {
 			selectedRowKeys,
 			onChange: (selectedRowKeys, selectedRows) => {

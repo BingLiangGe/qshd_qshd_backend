@@ -59,6 +59,15 @@ class EmployeeList extends React.Component {
 		});
 	}
 
+	deleteRows = () => {
+    this.setState({
+      keys:[]
+    })
+	  this.child.deleteRows();
+  }
+  onRef = (ref) => {
+    this.child = ref
+  }
 	render() {
 		let  queryData  = this.state.queryData;
 		const { employeeList, loading } = this.props;
@@ -74,6 +83,7 @@ class EmployeeList extends React.Component {
 		return (
 			<div className="content-inner">
 				<Filter
+          deleteRows={this.deleteRows}
 					query={this.queryChange}
 					keys={this.state.keys}
 					delete={this.delete}
@@ -81,6 +91,7 @@ class EmployeeList extends React.Component {
 					tableDisplay={tableDisplay}
 				/>
 				<Table
+          onRef={this.onRef}
 					select={this.select}
 					query={queryData}
 					loading={loading}

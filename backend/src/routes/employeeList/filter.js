@@ -122,6 +122,7 @@ class Filter extends Component {
 		this.props.delete(keys);
 	}
   closeModal =() => {
+
     const { keys } = this.props;
     if (keys && keys.length) {
       if (keys.length == 1) {
@@ -229,6 +230,7 @@ class Filter extends Component {
         message.success("代缴租金成功")
         this.setState({ modal5Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -257,6 +259,7 @@ class Filter extends Component {
         message.success("归还押金成功")
         this.setState({ modal4Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -278,6 +281,7 @@ class Filter extends Component {
         message.success("代缴押金成功")
         this.setState({ modal3Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -300,6 +304,7 @@ class Filter extends Component {
         message.success("删除员工成功")
         this.setState({ modal2Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -327,6 +332,7 @@ class Filter extends Component {
         message.success("添加员工成功")
         this.setState({ personMobile: '' })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
