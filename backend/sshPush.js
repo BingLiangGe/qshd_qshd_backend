@@ -1,7 +1,7 @@
 // 上传文件到服务器
 const { exec } = require('child_process');
 //const sshEnv = process.env.ssh;
-const sshEnv = 'test';
+const sshEnv = 'pro';
 let nodeSsh = null;
 // 服务器信息
 const services = {
@@ -14,12 +14,12 @@ const services = {
 		remotePath: '/www/tomcat-8081-backend/webapps/ROOT'
 	},
 	pro: {
-		host: '111.230.170.27',
-		port: 2222,
-		username: 'ubuntu',
-		password: 'J3#191PcHptM',
+		host: '47.106.39.183',
+		port: 22,
+		username: 'root',
+		password: 'Xs2pAW8x&7Nb',
 		distPath: './dist',
-		remotePath: '/data/boliwei/tomcat-backend/webapps/ROOT'
+		remotePath: '/www/tomcat7-8081-backend/webapps/ROOT'
 	}
 };
 const serviceName = {
