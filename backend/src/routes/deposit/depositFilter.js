@@ -91,7 +91,7 @@ class Filter extends Component {
 
     changeRadio = e => {
 		this.setState({ status: e.target.value }, this.search);
-	}
+	  }
 
     getQueryData = () => {
         const { keyName, keyValue, dateRange, status } = this.state;
@@ -111,6 +111,10 @@ class Filter extends Component {
     refund = () => {
         const { refund } = this.props;
         refund();
+    }
+    lose = () => {
+      const { lose } = this.props
+      lose();
     }
 
     reset = () => {
@@ -154,6 +158,7 @@ class Filter extends Component {
                         <RadioGroup value={this.state.status} onChange={this.changeRadio}>
                             <RadioButton value="1">已缴纳</RadioButton>
                             <RadioButton value="2">已退还</RadioButton>
+                            <RadioButton value="3">已清零</RadioButton>
                         </RadioGroup>
                     </Pc>
                     <div style={styles.s}>
@@ -165,8 +170,9 @@ class Filter extends Component {
                             />
                         </Pc>
                         <Button onClick={this.refund} icon="pay-circle-o" className="opt-but" >退款</Button>
-					</div>
-				</div>
+                        <Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>
+					        </div>
+				          </div>
             </div>
         );
     }
