@@ -103,8 +103,8 @@ class Filter extends Component {
       // nickname: keyWord || undefined,
       // gender: key1 || undefined,
       // hasMobile: key2 === '' ? undefined : key2,
-      startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
+      begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+      end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
     }
     if (this.state.keyWord  && this.state.keyWord != '') {
       queryData[this.state.key1] = this.state.keyWord
