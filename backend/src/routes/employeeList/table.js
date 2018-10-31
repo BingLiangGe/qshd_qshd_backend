@@ -68,6 +68,7 @@ class WxListTable extends Component {
 	}
 
 	componentDidMount() {
+    this.props.onRef(this)
 		this.query();
 	}
 
@@ -104,8 +105,6 @@ class WxListTable extends Component {
 		const { queryData } = this.state;
 		const data = { ...queryData };
 		data.query = query;
-    console.dir(data.query)
-		console.dir(query)
 		dispatch({
 			type: 'employeeList/query',
 			payload: data
@@ -119,8 +118,6 @@ class WxListTable extends Component {
 		});
 	}
   goDetails =(res)=> {
-	  console.dir('ssss')
-    console.dir(res)
     window.sessionStorage.setItem('employeeList',JSON.stringify(res))
     browserHistory.push('/employeeList/'+res.userID)
   }
@@ -128,15 +125,19 @@ class WxListTable extends Component {
     return <a  onClick={ ()=>{ this.goDetails(record)}} >详情</a>;
 	}
 
+	deleteRows =()=> {
+	  this.setState({
+      selectedRowKeys:[]
+    })
+  }
+
 	render() {
 		const { employeeList, selectedRowKeys } = this.state;
 		const { loading } = this.props;
-
+    console.dir(selectedRowKeys)
 		const rowSelection = {
 			selectedRowKeys,
 			onChange: (selectedRowKeys, selectedRows) => {
-			  console.dir(selectedRows)
-        console.dir(selectedRowKeys)
 				this.setState({ selectedRowKeys });
 				this.props.select(selectedRows);
 			},
@@ -167,6 +168,6 @@ WxListTable.propTypes = {
 };
 
 export default connect(
-	({ employeeList, loading }) => ({ employeeList, loading, tableDisplay: employeeList.tableDisplay })
+	({ employeeList, loading }) => ({ employeeList, loading })
 )(WxListTable);
 

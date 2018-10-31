@@ -24,11 +24,15 @@ export default createModel({
       console.dir(payload)
       const data = yield call(querybase, payload);
       if (data.code === '200') {
-        const { data: resultData, display } = data;
+        const { data: resultData } = data;
+        let display = data.display
         const startIndex = (resultData.current - 1) * resultData.size;
         resultData.records.forEach((item, index) => {
           item.index = startIndex + index + 1;
         });
+        if (display == null) {
+          display = []
+        }
         yield put({
           type: 'querySuccess',
           payload: {

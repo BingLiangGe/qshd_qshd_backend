@@ -79,6 +79,7 @@ const Routers = ({ history, app }) => {
               registerModel(app, require('./models/deviceLaunchArea'));
               registerModel(app, require('./models/sysRole'));
               registerModel(app, require('./models/accountDetails'));
+              registerModel(app, require('./models/employeeList'));
               if (!pathChange) {
                 cb(null, require('./routes/accountDetails/detail'));
               }
@@ -1165,6 +1166,18 @@ const Routers = ({ history, app }) => {
                         cb(null, require('./routes/rentList'));
                     }
                 }, 'rentList');
+            },
+        },
+        {
+            path: 'batteryLose',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/batteryLose'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/batteryLose'));
+                    }
+                }, 'batteryLose');
             },
         },
         { }, // 作为脚本替换路由识别的字符，不可删

@@ -3,7 +3,7 @@
  */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'dva/router';
+import { Link ,routerRedux } from 'dva/router';
 import { Row, Col, Form, Button } from 'antd';
 import { isReleaseVersion } from '../../components/permissionControl';
 import { api } from '../../services/employeeList';
@@ -65,6 +65,10 @@ class BaseForm extends Component {
 		);
 	}
 
+  backlast =()=> {
+    window.history.go(-1)
+  }
+
 	render() {
 		const { display } = this.props;
 		console.dir(this.props.detailData)
@@ -83,7 +87,8 @@ class BaseForm extends Component {
 				<div style={styles.head}>
 					<h3 style={styles.tie}>员工详情</h3>
 					<div style={styles.rig}>
-						<Link to="/employeeList"><Button>返回列表</Button></Link>
+            <div onClick={this.backlast}><Button>返回列表</Button></div>
+						{/*<Link to="/employeeList"><Button>返回列表</Button></Link>*/}
 					</div>
 				</div>
 				<Row>

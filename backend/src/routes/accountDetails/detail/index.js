@@ -85,7 +85,10 @@ class DetailPage extends Component {
 	async componentWillMount() {
 		const { params: { id } } = this.props;
 		const { deviceQuery, orderQuery } = this.state;
-		const res = await detail(id);
+		let paramsid ={
+      companyId: id
+    }
+		const res = await detail(paramsid);
 		if (isSuccess(res)) {
 			const { province, city, area } = res.data;
 			res.data.areaArr = [province, city, area];

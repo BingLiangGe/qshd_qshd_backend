@@ -72,9 +72,10 @@ export const options1 = [
 ];
 export const options2 = [
 	{ name: '所有员工', value: '' },
-	{ name: '自费', value: 1 },
-	{ name: '代缴', value: 2 },
-    { name: '未缴纳', value: 0 }
+  { name: '无押金', value: 0 },
+  { name: '自费', value: 1 },
+  { name: '押金代缴', value: 2 },
+  { name: '押金退还', value: 3 }
 ];
 
 class Filter extends Component {
@@ -121,6 +122,7 @@ class Filter extends Component {
 		this.props.delete(keys);
 	}
   closeModal =() => {
+
     const { keys } = this.props;
     if (keys && keys.length) {
       if (keys.length == 1) {
@@ -224,11 +226,11 @@ class Filter extends Component {
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then( (res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("代缴租金成功")
-        this.setState({ modal3Visible: false })
+        this.setState({ modal5Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -255,8 +257,9 @@ class Filter extends Component {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("归还押金成功")
-        this.setState({ modal3Visible: false })
+        this.setState({ modal4Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -278,6 +281,7 @@ class Filter extends Component {
         message.success("代缴押金成功")
         this.setState({ modal3Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -300,6 +304,7 @@ class Filter extends Component {
         message.success("删除员工成功")
         this.setState({ modal2Visible: false })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -325,8 +330,9 @@ class Filter extends Component {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("添加员工成功")
-        this.setState({ modalVisible: false })
+        this.setState({ personMobile: '' })
         this.props.query(this.getQueryData());
+        this.props.deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -337,7 +343,7 @@ class Filter extends Component {
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible ,modal2Visible,modal3Visible,modal4Visible,modal5Visible} = this.state;
 		const { keys, exportTitle, tableDisplay } = this.props;
-		console.dir(this.props.keys)
+
 		return (
 			<div style={styles.main}>
 				<div>
@@ -426,6 +432,7 @@ class Filter extends Component {
           {
             this.props.keys  ?<p>是否删除员工：{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
           }
+          <p style={{color:'#ff0000'}}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
         </Modal>
         <Modal
           title="押金归还"

@@ -12,7 +12,7 @@ const { prefix } = config;
 export default {
 	namespace: 'app',
 	state: {
-    agentFlag:10,
+    agentFlag:false,
 		user: {},
 		menuPopoverVisible: false,
 		siderFold: localStorage.getItem(`${prefix}siderFold`) === 'true',
