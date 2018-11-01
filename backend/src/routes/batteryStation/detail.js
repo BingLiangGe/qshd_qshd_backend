@@ -56,7 +56,8 @@ class Detail extends Component {
 				name: detailData.name,
 				address: detailData.address,
 				province, city, area,
-				longitude, latitude
+				longitude, latitude,
+        settlementDay:detailData.settlementDay
 			}
 		});
 	}

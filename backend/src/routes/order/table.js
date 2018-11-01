@@ -2,10 +2,10 @@
  * 设备表格
  */
 import React, { Component } from 'react';
-import { Table, Popconfirm, message } from 'antd';
+import { Table, Popconfirm, message ,Modal} from 'antd';
 import { connect } from 'dva';
-import Modal from './modal';
-import { detail, defaultData, finish, api as apiPaths } from '../../services/order';
+// import Modal from './modal';
+import { detail, defaultData, finish, lose , api as apiPaths } from '../../services/order';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
@@ -84,7 +84,9 @@ class OrderTable extends Component {
 		this.state = {
 			defaultQuery: { ...defaultData.query },
 			current: 1,
-			size: 10
+			size: 10,
+      modalVisible2:false,
+      modalVisible3:false,
 		};
 		this.isBoliwei = isBoliweiVersion(props.permissions, apiPaths.finish);
 		this.queryApi = 'order/query';
@@ -110,6 +112,18 @@ class OrderTable extends Component {
 			this.query();
 		} else message.error(res.message);
 	}
+
+  lose = async orderNo => {
+
+    const res = await detail(orderNo);
+    this.setState({
+      isShowModal:true,
+      userName:res.data.userName,
+      orderNo:orderNo
+    });
+  }
+
+
 
 	query = () => {
 		// 请求数据
@@ -137,15 +151,20 @@ class OrderTable extends Component {
                       onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
 						<a style={{ marginRight: '10px' }}>结束订单</a>
 					</Popconfirm>
+
 				)}
+        {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
+          <a onClick={() => this.lose(record.orderBaseListDto.orderNo)}>丢失</a>
+        )}
+        <br/>
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>
 		);
 	}
 
 	render() {
-		const { select, selectedRowKeys, order: { list = [], pagination }, notShow = [], loading, permissions, ...props } = this.props;
-		const { current, isShowModal, edit } = this.state;
+		const { select, selectedRowKeys,dispatch, order: { list = [], pagination }, notShow = [], loading, permissions, ...props } = this.props;
+		const { current, isShowModal, edit ,userName,orderNo} = this.state;
 		const rowSelection = select ? {
 			onChange: this.onChange,
 			selectedRowKeys
@@ -162,7 +181,6 @@ class OrderTable extends Component {
 						onShowSizeChange: this.pagesizgeChange
 					})}
 					rowSelection={rowSelection}
-					// loading={loading.effects[this.queryApi]}
 					{...props}
 					rowKey="sno"
 				/>
@@ -172,7 +190,31 @@ class OrderTable extends Component {
 					permissions={permissions}
 					handleCancel={() => this.edit(null)}
 				/>
-			</div>
+
+        <Modal
+          title="押金清零确认"
+          visible={isShowModal}
+          onOk={() =>dispatch({
+            type: 'order/withdrawing',
+            payload: {
+              orderNo:orderNo
+            }
+          },this.setState({
+            isShowModal: false,
+          }))
+
+          }
+          onCancel={() =>
+            this.setState({
+              isShowModal: false,
+            })
+          }
+          okButtonProps={{ disabled: true }}
+          cancelButtonProps={{ disabled: true }}
+        >
+          <p align="center">“{userName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
+        </Modal>
+      </div>
 		);
 	}
 }

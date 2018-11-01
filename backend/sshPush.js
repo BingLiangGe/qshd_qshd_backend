@@ -1,7 +1,7 @@
 // 上传文件到服务器
 const { exec } = require('child_process');
 //const sshEnv = process.env.ssh;
-const sshEnv = 'pro';
+const sshEnv = 'test';
 let nodeSsh = null;
 // 服务器信息
 const services = {

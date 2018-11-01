@@ -191,47 +191,47 @@ class DepositList extends Component {
                     </Row>
                 </Form>
                 </Modal>
-                <Modal
-                  title="押金清零确认"
-                  visible={modalVisible2}
-                  onOk={() => dispatch({
-                    type: 'deposit/withdrawing',
-                    payload: {
-                      modalVisible2: false,
-                    }
-                  })}
-                  onCancel={() => dispatch({
-                    type: 'deposit/querySuccess',
-                    payload: {
-                      modalVisible2: false
-                    }
-                  })}
-                  okButtonProps={{ disabled: true }}
-                  cancelButtonProps={{ disabled: true }}
-                >
-                  <p>“{item.nickName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
-                </Modal>
-                <Modal
-                  title="清除成功"
-                  visible={modalVisible3}
-                  onOk={() => dispatch({
-                    // type: 'deposit/withdrawing',
-                    payload: {
-                      modalVisible3: false,
-                    }
-                  })}
-                  // onCancel={() => dispatch({
-                  //   type: 'deposit/querySuccess',
-                  //   payload: {
-                  //     modalVisible3: false
-                  //   }
-                  // })}
-                  okButtonProps={{ disabled: true }}
-                  cancelButtonProps={{ disabled: true }}
-                >
-                  <p>清除押金:{item.money}</p>
-                  <p>清除月租:{item.fee}</p>
-                </Modal>
+              <Modal
+                title="押金清零确认"
+                visible={modalVisible2}
+                onOk={() => dispatch({
+                  type: 'deposit/withdrawing',
+                  payload: {
+                    modalVisible2: false,
+                  }
+                })}
+                onCancel={() => dispatch({
+                  type: 'deposit/querySuccess',
+                  payload: {
+                    modalVisible2: false
+                  }
+                })}
+                okButtonProps={{ disabled: true }}
+                cancelButtonProps={{ disabled: true }}
+              >
+                <p>“{item.nickName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
+              </Modal>
+              <Modal
+                title="清除成功"
+                visible={modalVisible3}
+                onOk={() => dispatch({
+                  // type: 'deposit/withdrawing',
+                  payload: {
+                    modalVisible3: false,
+                  }
+                })}
+                // onCancel={() => dispatch({
+                //   type: 'deposit/querySuccess',
+                //   payload: {
+                //     modalVisible3: false
+                //   }
+                // })}
+                okButtonProps={{ disabled: true }}
+                cancelButtonProps={{ disabled: true }}
+              >
+                <p>清除押金:{item.money}</p>
+                <p>清除月租:{item.fee}</p>
+              </Modal>
             </div>
         );
     }

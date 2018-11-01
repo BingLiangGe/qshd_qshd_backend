@@ -39,6 +39,11 @@ export const columns = [
 		dataIndex: 'batterys',
 		key: 'batterys'
 	},
+  {
+    title: '电费结算日',
+    dataIndex: 'settlementDay',
+    key: 'settlementDay'
+  },
 	{
 		title: '电表(kWh)',
 		dataIndex: 'energy',
