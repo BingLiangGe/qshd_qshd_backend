@@ -212,7 +212,7 @@ class OrderTable extends Component {
           okButtonProps={{ disabled: true }}
           cancelButtonProps={{ disabled: true }}
         >
-          <p align="center">“{userName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
+          <p>“{userName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
         </Modal>
       </div>
 		);

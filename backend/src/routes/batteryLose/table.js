@@ -55,7 +55,7 @@ export const columns = [
 
 @tableDecorator
 @onSetItemDecorator
-class IndexTable extends Component {
+class DeviceTable extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
@@ -83,26 +83,30 @@ class IndexTable extends Component {
 			onChange: this.onChange,
 			selectedRowKeys
 		} : null;
+    const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
 		return (
-			<div>
-				<Table
-					dataSource={list}
-					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
-					pagination={getPagination({
-						current,
-						onChange: this.pageChange,
-						total: pagination.total,
-						onShowSizeChange: this.pagesizgeChange
-					})}
-					rowSelection={rowSelection}
-					loading={loading.effects[this.queryApi]}
-					{...props}
-					rowKey="id"
-				/>
-			</div>
+      <div>
+        <Table
+          dataSource={list}
+          columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+          pagination={getPagination({
+            current,
+            onChange: this.pageChange,
+            total: pagination.total,
+            onShowSizeChange: this.pagesizgeChange
+          })}
+          rowSelection={rowSelection}
+          loading={loading.effects[this.queryApi]}
+          {...props}
+          rowKey="ctime"
+        />
+      </div>
 		);
 	}
 }
+DeviceTable.propTypes = {
 
-export default IndexTable;
+};
+
+export default DeviceTable;
 

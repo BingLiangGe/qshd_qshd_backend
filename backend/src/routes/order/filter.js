@@ -44,7 +44,10 @@ const styles = {
 	},
 	rd: {
 		marginTop: '2em'
-	}
+	},
+	p:{
+    align:'center'
+  }
 };
 
 export const blwOptions = [

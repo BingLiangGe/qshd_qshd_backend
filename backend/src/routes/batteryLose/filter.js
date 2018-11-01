@@ -6,7 +6,7 @@ import React, { Component } from 'react';
 import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
-import DateRange from "../../components/dateRange";
+import DateRange, {dayToMoment} from "../../components/dateRange";
 
 const styles = {
 	main: {
@@ -61,6 +61,7 @@ class IndexFilter extends Component {
 		this.state = {
 			key: '',
 			workStatusKey: '',
+      dateRange: dayToMoment(1),
 		};
 	}
   dateChange = dateRange => {
@@ -94,8 +95,7 @@ class IndexFilter extends Component {
 
 	search = (reload) => {
 		// 收集参数，调用上层
-		const data = this.getQueryData(reload);
-		this.props.query(data);
+		this.props.query(...this.getQueryData(reload));
 	}
 
 	reset = () => {
@@ -104,6 +104,7 @@ class IndexFilter extends Component {
 			key: '',
 			keyWord: undefined,
 			workStatusKey: '',
+      dateRange: dayToMoment(1)
 		}, this.search);
 	}
 

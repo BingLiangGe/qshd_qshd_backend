@@ -16,7 +16,7 @@ export const defaultData = {
 		size: 10,
 		current: 1,
 		asc: false,
-		orderByField: 'utime'
+		orderByField: 'ctime'
 	}
 };
 

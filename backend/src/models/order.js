@@ -74,7 +74,9 @@ export default createModel({
               <p>扣除用户月租金额:{res.data.fee}</p>
             </div>
           ),
-          onOk(){},
+          onOk(){
+
+          },
         })
       }
     }
