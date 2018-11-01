@@ -45,6 +45,16 @@ export const columns = [
     key: 'settlementDay'
   },
 	{
+		title: '可借电池数',
+		dataIndex: 'borrowAvail',
+		key: 'borrowAvail'
+	},
+	{
+		title: '可还电池数',
+		dataIndex: 'repayAvail',
+		key: 'repayAvail'
+	},
+	{
 		title: '电表(kWh)',
 		dataIndex: 'energy',
 		key: 'energy'
