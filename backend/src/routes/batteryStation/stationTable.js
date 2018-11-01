@@ -35,6 +35,11 @@ export const columns = [
 		dataIndex: 'power',
 		key: 'power'
 	},
+  {
+    title: '操作',
+    dataIndex: 'ctrlType',
+    key: 'ctrlType'
+  },
 ];
 
 @tableDecorator
