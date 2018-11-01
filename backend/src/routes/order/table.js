@@ -133,7 +133,8 @@ class OrderTable extends Component {
 			<div>
 				{/* {(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && ( */}
 				{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
-					<Popconfirm title="确定终止正在使用的订单吗？" onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
+					<Popconfirm title="确定终止正在使用的订单吗？"
+                      onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
 						<a style={{ marginRight: '10px' }}>结束订单</a>
 					</Popconfirm>
 				)}

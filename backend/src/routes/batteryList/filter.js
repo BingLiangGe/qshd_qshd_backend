@@ -1,8 +1,13 @@
 import React, { Component } from 'react';
-import { Button, Input, Select, message } from 'antd';
+import {Button, Input, Select, message, Radio} from 'antd';
 import Export from '../../components/export';
 import ImportPage from './importModal';
 import { columns } from './table';
+import Pc from "../../components/permissionControl";
+import {api as apiPaths} from "../../services/batteryList";
+
+const RadioGroup = Radio.Group;
+const RadioButton = Radio.Button;
 
 const styles = {
 	main: {
@@ -28,7 +33,7 @@ const styles = {
 		float: 'right'
 	},
 	rd: {
-		float: 'right',
+		// float: 'right',
 		paddingTop: '10px',
 		paddingRight: '1em'
 	},
@@ -47,7 +52,7 @@ export const options = [
 export const workStatus = [
 	{ name: '设备状态', value: '' },
 	{ name: '在线', value: 1 },
-	{ name: '离线', value: 2 },
+	{ name: '离线', value: 2 }
 ];
 
 class Filter extends Component {
@@ -56,16 +61,18 @@ class Filter extends Component {
 		this.state = {
 			key: 'barCode',
 			onlineStatus: '',
-			keyWord: ''
+			keyWord: '',
+      activateStatus:''
 		};
 	}
 
 	getQueryData(reload) {
-		const { key, keyWord, onlineStatus } = this.state;
+		const { key, keyWord, onlineStatus, activateStatus} = this.state;
 		return {
 			keyword: keyWord || undefined,
 			search: key || undefined,
 			onlineStatus,
+      activateStatus:activateStatus,
 			random: reload === 1 ? Math.random() : undefined,
 		};
 	}
@@ -81,6 +88,9 @@ class Filter extends Component {
 	workStatusKeyChange = key => {
 		this.setState({ onlineStatus: key });
 	}
+  changeRadio = e => {
+    this.setState({ activateStatus: e.target.value }, this.search);
+  }
 
 	search = (reload) => {
 		// 收集参数，调用上层
@@ -102,6 +112,7 @@ class Filter extends Component {
 			key: 'barCode',
 			keyWord: '',
 			onlineStatus: '',
+      activateStatus:'',
 		}, this.search);
 	}
 
@@ -111,7 +122,7 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatus, keyWord, importVisible } = this.state;
+		const { key, onlineStatus, keyWord, importVisible,activateStatus } = this.state;
 		const { keys, exportTitle, batteryList: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -139,6 +150,14 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
+          <Pc url={apiPaths.query}>
+            <RadioGroup value={activateStatus} onChange={this.changeRadio}>
+              <RadioButton value="">全部</RadioButton>
+              <RadioButton value="2">激活</RadioButton>
+              <RadioButton value="3">丢失</RadioButton>
+            </RadioGroup>
+          </Pc>
+          <div style={styles.s}>
 					<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>
 					<Export
 						columns={columns}
@@ -147,6 +166,7 @@ class Filter extends Component {
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
+          </div>
 				</div>
 				<ImportPage visible={importVisible} onCancel={this.onCancel} />
 			</div>

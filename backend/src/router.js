@@ -1168,6 +1168,18 @@ const Routers = ({ history, app }) => {
                 }, 'rentList');
             },
         },
+        {
+            path: 'batteryLose',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/batteryLose'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/batteryLose'));
+                    }
+                }, 'batteryLose');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',

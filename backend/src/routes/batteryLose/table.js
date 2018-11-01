@@ -1,0 +1,108 @@
+/**
+ * Created by C:\Users\CH_Wang on 2018/10/29.
+ */
+
+import React, { Component } from 'react';
+import { Table } from 'antd';
+import { Link } from 'dva/router';
+import { defaultData } from '../../services/batteryLose';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+
+export const columns = [
+	// {
+	// 	title: 'name',
+	// 	key: 'name',
+	// 	dataIndex: 'name',
+	// 	render: (text, record) => {}
+	// },
+  {
+    title: '订单号',
+    dataIndex: 'orderNo',
+    key: 'orderNo',
+  },
+  {
+    title: '电池SN号',
+    dataIndex: 'sno',
+    key: 'sno'
+  },
+  {
+    title: '用户昵称',
+    dataIndex: 'userName',
+    key: 'userName'
+  },
+  {
+    title: '操作时间',
+    dataIndex: 'ctime',
+    key: 'ctime'
+  },
+  {
+    title: '扣除押金',
+    dataIndex: 'money',
+    key: 'money'
+  },
+  {
+    title: '扣除月租',
+    dataIndex: 'fee',
+    key: 'fee'
+  },
+	{
+		title: '操作',
+		key: 'opt',
+	}
+];
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			defaultQuery: { ...defaultData.query },
+			current: 1, size: 10,
+		};
+		this.queryApi = 'batteryLose/query';
+		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+	}
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	renderOpt = (text, record) => (
+		<div>
+			<Link to={`/batteryList/${record.sno}`}>详情</Link>
+		</div>
+	)
+
+	render() {
+		const { select, selectedRowKeys, batteryLose: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { current } = this.state;
+		const rowSelection = select ? {
+			onChange: this.onChange,
+			selectedRowKeys
+		} : null;
+		return (
+			<div>
+				<Table
+					dataSource={list}
+					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+					pagination={getPagination({
+						current,
+						onChange: this.pageChange,
+						total: pagination.total,
+						onShowSizeChange: this.pagesizgeChange
+					})}
+					rowSelection={rowSelection}
+					loading={loading.effects[this.queryApi]}
+					{...props}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+export default IndexTable;
+
