@@ -54,6 +54,11 @@ export const columns = [
 		dataIndex: 'energy',
 		key: 'energy'
 	},
+  {
+    title: '绑定用户数',
+    dataIndex: 'validUserCount',
+    key: 'validUserCount'
+  },
 	{
 		title: '在线状态',
 		dataIndex: 'onlineStatus',
