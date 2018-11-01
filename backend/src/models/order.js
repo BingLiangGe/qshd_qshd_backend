@@ -1,8 +1,13 @@
 import { query, detail, defaultData } from '../services/order';
 import createModel from './base';
 import { isSuccess } from '../configs/error';
+import {lossBattery, queryDepositDetail} from "../services/deposit";
+import {message, Modal} from "antd";
 
 export default createModel({
+  item: {},
+  modalVisible2:false,
+  modalVisible3:false,
 	namespace: 'order',
 	state: {},
 	subscriptions: {},
@@ -39,7 +44,44 @@ export default createModel({
 			} else {
 				throw data;
 			}
-		}
+		},
+    *lose({ payload }, { select, put, call }) {
+        const res = yield call(detail, payload);
+        if (isSuccess(res)) {
+          yield put({
+            type: 'querySuccess',
+            payload: {
+              isShowModal: true,
+              item: res.data
+            },
+          });
+        }
+    },
+    *withdrawing({ payload = {} }, { select, put, call }) {
+      const res = yield call(lossBattery, payload.orderNo);
+      if(isSuccess(res)){
+        yield put({
+          type: 'querySuccess',
+          payload: {
+            isShowModal:false,
+          }
+        })
+        Modal.success({
+          title: '清除成功',
+          content: (
+            <div>
+              <p>扣除用户押金:{res.data.money}</p>
+              <p>扣除用户月租金额:{res.data.fee}</p>
+            </div>
+          ),
+          onOk(){},
+        })
+      }
+    }
 	},
-	reducers: {}
+	reducers: {
+    querySuccess(state, { payload }) {
+      return { ...state, ...payload };
+    }
+  }
 }, query);

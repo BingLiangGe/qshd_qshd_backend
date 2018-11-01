@@ -13,6 +13,7 @@ export const api = {
 	listByOperator: '/order/orderBase/listByOperator',
 	apply: '/refund/apply',
 	finish: '/order/orderBase/finish',
+  lose:'/order/orderBase/lossBattery',
 };
 
 const services = makeApi(api);
@@ -23,6 +24,7 @@ const {
 	detail,
 	finish,
 	listByOperator,
+  lose,
 } = services;
 
 export {
@@ -31,5 +33,6 @@ export {
 	detail,
 	finish,
 	listByOperator,
+  lose,
 };
 export default services;

@@ -173,30 +173,31 @@ class DetailInfo extends Component {
 
     render() {
 		const { detailData } = this.state;
-		const { name, address, sno, showInClient } = detailData;
+		const { name, address, sno, showInClient ,settlementDay} = detailData;
 
         return (
             <Card title="基本信息" style={styles.detail}>
                 <div style={styles.rowContainer}>
                     <Form layout="vertical">
                         <Row gutter={16} style={styles.rowStyle}>
-							{this.renderInput('站点名称', name, 'name')}
-							{this.renderItem('柜门数量', 'doors')}
-							{this.renderItem('剩余电池数量', 'batterys')}
+                          {this.renderInput('站点名称', name, 'name')}
+                          {this.renderItem('柜门数量', 'doors')}
+                          {this.renderItem('剩余电池数量', 'batterys')}
 
-							{this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
-							{this.renderComponentItem('所属行政区', <AreaSelect
-								ref={d => this.area = d}
-								placeholder="请选择所属行政区"
-							/>)}
-							{this.renderInput('详细地址', address, 'address')}
+                          {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
+                          {this.renderComponentItem('所属行政区', <AreaSelect
+                            ref={d => this.area = d}
+                            placeholder="请选择所属行政区"
+                          />)}
+                          {this.renderInput('详细地址', address, 'address')}
 
-							{this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
-							{this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
-							{this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
-                        </Row>
-						{this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
-						{this.renderFeeStandard()}
+                          {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
+                          {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
+                          {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
+                                    </Row>
+                        {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
+                        {this.renderFeeStandard()}
+                        {this.renderInput('电费结算日', settlementDay, 'settlementDay')}
                     </Form>
                 </div>
             </Card>

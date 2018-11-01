@@ -39,6 +39,11 @@ export const columns = [
 		dataIndex: 'batterys',
 		key: 'batterys'
 	},
+  {
+    title: '电费结算日',
+    dataIndex: 'settlementDay',
+    key: 'settlementDay'
+  },
 	{
 		title: '可借电池数',
 		dataIndex: 'borrowAvail',

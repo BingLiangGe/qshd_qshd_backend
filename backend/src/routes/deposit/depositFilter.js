@@ -113,8 +113,8 @@ class Filter extends Component {
         refund();
     }
     lose = () => {
-      const { lose } = this.props
-      lose();
+    const { lose } = this.props
+    lose();
     }
 
     reset = () => {
@@ -170,7 +170,7 @@ class Filter extends Component {
                             />
                         </Pc>
                         <Button onClick={this.refund} icon="pay-circle-o" className="opt-but" >退款</Button>
-                        <Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>
+                        {/*<Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>*/}
 					        </div>
 				          </div>
             </div>
