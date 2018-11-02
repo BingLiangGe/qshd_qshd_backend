@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice } = batteryStation;
+const { query, detail, update, doorList, deleteDevice,setCabinet } = batteryStation;
 
 export default modelExtend(pageModel, {
 	namespace: 'batteryStation',
@@ -92,9 +92,12 @@ export default modelExtend(pageModel, {
 		*queryDoors({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(doorList, payload);
+			console.log(data)
 			if (data) {
 				const { data: resultData } = data;
+				
 				const records = resultData.records || [];
+				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -110,6 +113,17 @@ export default modelExtend(pageModel, {
 						},
 					},
 				});
+			}
+		},
+		*setCabinet({ payload }, { call, put }) {
+			const res = yield call(setCabinet, payload);
+
+			if (isSuccess(res)) {
+
+
+			
+
+				 message.success('操作成功');
 			}
 		},
 

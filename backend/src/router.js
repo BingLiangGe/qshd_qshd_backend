@@ -1169,6 +1169,30 @@ const Routers = ({ history, app }) => {
             },
         },
         {
+            path: 'cabinetDoorFaultList',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/cabinetDoorFaultList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/cabinetDoorFaultList'));
+                    }
+                }, 'cabinetDoorFaultList');
+            },
+        },
+        {
+            path: 'Doorfailure',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/Doorfailure'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/Doorfailure'));
+                    }
+                }, 'Doorfailure');
+            },
+        },
+        {
             path: 'batteryLose',
             getComponent(nextState, cb) {
                 pathChange = false;

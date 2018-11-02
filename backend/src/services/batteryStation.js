@@ -13,6 +13,7 @@ export const api = {
 	unLockDevice: '/device/device/unlock',
 	sendQrcode: '/device/device/sendQrcode',
 	sendPassword: '/device/device/sendPassword',
+	setCabinet:'/device/cabinet/setCabinetDoorEnableStatus',
 	
 };
 
