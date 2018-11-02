@@ -92,7 +92,7 @@ export default modelExtend(pageModel, {
 		*queryDoors({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(doorList, payload);
-			console.log(data)
+			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 				
@@ -119,11 +119,25 @@ export default modelExtend(pageModel, {
 			const res = yield call(setCabinet, payload);
 
 			if (isSuccess(res)) {
+        yield put({
+          type: 'queryDoors',
+          payload: {
 
+            "pages": 1,
+            	"query": {
+            		  "sno": payload.sno,
+            		},
+
+            		"size": 10,
+            		"total": 0
+
+          },
+        });
 
 			
 
 				 message.success('操作成功');
+
 			}
 		},
 

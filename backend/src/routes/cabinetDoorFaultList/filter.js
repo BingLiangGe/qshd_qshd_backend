@@ -6,7 +6,7 @@ import React, { Component } from 'react';
 import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
-import DateRange from "../../components/dateRange";
+import DateRange, {dayToMoment} from "../../components/dateRange";
 
 const styles = {
 	main: {
@@ -61,15 +61,22 @@ class IndexFilter extends Component {
 		this.state = {
 			key: 'name',
 			workStatusKey: '',
+      dateRange: dayToMoment(1),
 		};
 	}
 
+  dateChange = dateRange => {
+    this.setState({ dateRange });
+  }
+
 	getQueryData(reload) {
-		const { key, keyWord, workStatusKey } = this.state;
+		const { key, keyWord, workStatusKey,dateRange } = this.state;
 		return {
 			[key]: keyWord,
 			status: workStatusKey,
 			random: reload === 1 ? Math.random() : undefined,
+      beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
 		};
 
 	}
