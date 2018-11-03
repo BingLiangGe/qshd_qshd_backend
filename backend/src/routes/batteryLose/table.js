@@ -23,9 +23,9 @@ export const columns = [
     key: 'orderNo',
   },
   {
-    title: '电池SN号',
-    dataIndex: 'sno',
-    key: 'sno'
+    title: '电池条码',
+    dataIndex: 'barCode',
+    key: 'barCode'
   },
   {
     title: '用户昵称',
@@ -50,7 +50,7 @@ export const columns = [
   {
     title:'是否企业用户',
     dataIndex:'isCompany',
-    render:v => v ? '是' : '否',
+    render:v => v ? '企业' : '个人',
     key:'isCompany'
   },
 	{

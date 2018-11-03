@@ -47,6 +47,8 @@ export const columns = [
 			  return '已退款'
 			case '8':
 			  return '退款失败'
+      case'9':
+        return '已丢失'
 			default:
 		  }
 		}
