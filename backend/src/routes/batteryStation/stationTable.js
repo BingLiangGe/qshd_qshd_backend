@@ -60,6 +60,7 @@ class StationTable extends Component {
 			type: 'batteryStation/setCabinet',
 			payload: {
 				mac: mac,
+        sno:sno,
 				ctrlType: ctrlType==0?1:0,
 				doors: [
 					{
@@ -68,18 +69,18 @@ class StationTable extends Component {
 				]
 			}
 		});
-		dispatch({
-			type: 'batteryStation/queryDoors',
-			payload: {
-				"pages": 1,
-				"query": {
-				  "sno": sno
-				},
-			 
-				"size": 10,
-				"total": 0
-			}
-		});
+		// dispatch({
+		// 	type: 'batteryStation/queryDoors',
+		// 	payload: {
+		// 		"pages": 1,
+		// 		"query": {
+		// 		  "sno": sno
+		// 		},
+		//
+		// 		"size": 10,
+		// 		"total": 0
+		// 	}
+		// });
 		
 	};
 	renderOpt = (text, record) => (
