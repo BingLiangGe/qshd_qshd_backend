@@ -47,6 +47,12 @@ export const columns = [
     dataIndex: 'fee',
     key: 'fee'
   },
+  {
+    title:'是否企业用户',
+    dataIndex:'isCompany',
+    render:v => v ? '是' : '否',
+    key:'isCompany'
+  },
 	{
 		title: '操作',
 		key: 'opt',

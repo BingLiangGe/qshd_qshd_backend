@@ -153,7 +153,7 @@ class OrderTable extends Component {
 
 				)}
         {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
-          <Popconfirm title="确定用户的电池是否丢失?电池丢失后将会把用户的押金、租金清空.?"
+          <Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
                       onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
             <a style={{ marginRight: '10px' }}>丢失</a>
           </Popconfirm>
