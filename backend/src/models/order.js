@@ -53,11 +53,9 @@ export default createModel({
             payload: {
               isShowModal: true,
               item: res.data
-            },
+            }
           });
-          yield put({
-            type: 'query'
-          });
+
         }
     },
     *withdrawing({ payload = {} }, { select, put, call }) {
@@ -68,7 +66,15 @@ export default createModel({
           payload: {
             isShowModal:false,
           }
-        })
+        });
+        yield put({
+            type: 'query',
+            payload: {
+              currentPage:  1,
+              pagesize: 10,
+              total: 1
+            },
+        });
         Modal.success({
           title: '清除成功',
           content: (
