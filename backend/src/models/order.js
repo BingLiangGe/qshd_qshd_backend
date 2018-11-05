@@ -55,6 +55,9 @@ export default createModel({
               item: res.data
             },
           });
+          yield put({
+            type: 'query'
+          });
         }
     },
     *withdrawing({ payload = {} }, { select, put, call }) {

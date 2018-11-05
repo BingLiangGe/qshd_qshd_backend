@@ -119,7 +119,8 @@ class OrderTable extends Component {
         type: 'order/withdrawing',
         payload: {
           orderNo:orderNo
-        }},this.query())
+        }})
+      // dispatch({ type: 'query' });
 
     }
   }
