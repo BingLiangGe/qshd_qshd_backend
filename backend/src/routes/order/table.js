@@ -152,12 +152,12 @@ class OrderTable extends Component {
 					</Popconfirm>
 
 				)}
-        {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (*/}
-          {/*<Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"*/}
-                      {/*onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">*/}
-            {/*<a style={{ marginRight: '10px' }}>丢失</a>*/}
-          {/*</Popconfirm>*/}
-        {/*)}*/}
+        {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
+          <Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
+                      onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">}
+            <a style={{ marginRight: '10px' }}>丢失</a>
+          </Popconfirm>
+        )}
         <br/>
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>
