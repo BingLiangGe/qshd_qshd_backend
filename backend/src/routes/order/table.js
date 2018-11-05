@@ -119,8 +119,8 @@ class OrderTable extends Component {
         type: 'order/withdrawing',
         payload: {
           orderNo:orderNo
-        }})
-      this.query();
+        }},this.query())
+
     }
   }
 
@@ -144,7 +144,7 @@ class OrderTable extends Component {
 		const isBoliwei = isBoliweiVersion(this.props.permissions, apiPaths.finish);
 		return (
 			<div>
-				{/* {(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && ( */}
+				 {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && (*/}
 				{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
 					<Popconfirm title="确定终止正在使用的订单吗？"
                       onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
@@ -152,12 +152,12 @@ class OrderTable extends Component {
 					</Popconfirm>
 
 				)}
-        {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (*/}
-          {/*<Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"*/}
-                      {/*onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">*/}
-            {/*<a style={{ marginRight: '10px' }}>丢失</a>*/}
-          {/*</Popconfirm>*/}
-        {/*)}*/}
+        {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
+          <Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
+                      onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">}
+            <a style={{ marginRight: '10px' }}>丢失</a>
+          </Popconfirm>
+        )}
         <br/>
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>
