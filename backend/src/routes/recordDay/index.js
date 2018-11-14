@@ -36,7 +36,7 @@ class Index extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			queryData: {id:props.params.id,sno:props.params.sno},
+			queryData: {id:props.params.id,mac:props.params.mac},
 		};
 	}
 

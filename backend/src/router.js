@@ -1157,12 +1157,12 @@ const Routers = ({ history, app }) => {
 					},
 				},
         {
-          path: 'recordDay/day/:id/:sno',
+          path: 'recordDay/day/:id/:mac',
           getComponent(nextState, cb) {
             require.ensure([], require => {
               registerModel(app, require('./models/recordDay'));
               cb(null, require('./routes/recordDay'));
-            }, 'recordDay');
+            }, 'batteryStation');
           },
         },
 				{
