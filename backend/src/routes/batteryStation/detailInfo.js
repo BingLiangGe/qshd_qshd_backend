@@ -2,10 +2,11 @@
  * 设备基本信息
  */
 import React, { Component } from 'react';
-import { Input, Card, Row, Col, Form, Switch } from 'antd';
+import {Input, Card, Row, Col, Form, Switch, Button} from 'antd';
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util';
 import MapLocation from './mapLocation';
 import AreaSelect from '../../components/areaSelect';
+import {tableDecorator} from "../../components/tableDecorator";
 
 const styles = {
     detail: {
@@ -127,6 +128,7 @@ class DetailInfo extends Component {
 		);
 	}
 
+
 	parseServiceDetails = ({ discountType, giveList, promotionList }) => {
 		if (discountType === 0) return '无优惠';
 		if (discountType === 1) {
@@ -197,7 +199,7 @@ class DetailInfo extends Component {
                                     </Row>
                         {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                         {this.renderFeeStandard()}
-                        {this.renderInput('电费结算日', settlementDay, 'settlementDay')}
+                        {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
                     </Form>
                 </div>
             </Card>

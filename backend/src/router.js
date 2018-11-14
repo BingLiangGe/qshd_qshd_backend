@@ -1156,6 +1156,15 @@ const Routers = ({ history, app }) => {
 						}, 'batteryStation');
 					},
 				},
+        {
+          path: 'recordDay/day/:id/:sno',
+          getComponent(nextState, cb) {
+            require.ensure([], require => {
+              registerModel(app, require('./models/recordDay'));
+              cb(null, require('./routes/recordDay'));
+            }, 'recordDay');
+          },
+        },
 				{
             path: 'rentList',
             getComponent(nextState, cb) {
@@ -1202,6 +1211,18 @@ const Routers = ({ history, app }) => {
                         cb(null, require('./routes/batteryLose'));
                     }
                 }, 'batteryLose');
+            },
+        },
+        {
+            path: 'recordDay',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/recordDay'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/recordDay'));
+                    }
+                }, 'recordDay');
             },
         },
         { }, // 作为脚本替换路由识别的字符，不可删

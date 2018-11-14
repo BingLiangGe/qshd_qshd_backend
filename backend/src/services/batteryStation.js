@@ -14,6 +14,9 @@ export const api = {
 	sendQrcode: '/device/device/sendQrcode',
 	sendPassword: '/device/device/sendPassword',
 	setCabinet:'/device/cabinet/setCabinetDoorEnableStatus',
+  monthList :'/device/electricalrecording/monthList',
+  dayList:'/device/cabinetEnergy/dayList',
+  settlement:'/device/electricalrecording/save',
 	
 };
 
@@ -22,7 +25,7 @@ export const defaultData = {
 		size: 10,
 		current: 1,
 		asc: false,
-		orderByField: 'utime'
+		orderByField: 'utime',
 	}
 };
 
