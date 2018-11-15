@@ -48,6 +48,7 @@ export default modelExtend(pageModel, {
 					payload: {
 						list: records,
             mac:payload.query.mac,
+            id:payload.query.id,
 						pagination: {
 							current: Number(resultData.current) || 1,
 							pageSize: Number(resultData.size) || 10,

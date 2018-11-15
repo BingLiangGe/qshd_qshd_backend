@@ -47,26 +47,56 @@ class IndexFilter extends Component {
 		super(props, context);
 		this.state = {
       dateRange: dayToMoment(1),
+      isSearch:undefined,
+      mac:this.props.recordDay.mac,
+      id:this.props.recordDay.id,
 		};
 	}
 
 	getQueryData(reload) {
-    const { key, keyWord, workStatusKey,dateRange } = this.state;
+    const { isSearch,startTime,endTime,mac,id } = this.state;
     return {
-      [key]: keyWord,
-      status: workStatusKey,
-      random: reload === 1 ? Math.random() : undefined,
+      startTime:startTime,
+      endTime:endTime,
+      mac:mac,
+      isSearch:isSearch,
+      id:id,
+    };
+  }
+  export = () => {
+    const { isSearch,startTime,endTime,mac,id } = this.state;
+    if(isSearch == undefined){
+      return{
+        mac:this.props.recordDay.mac,
+        id:this.props.recordDay.id,
+      }
+    }else{
+      return{
+        startTime:startTime,
+        endTime:endTime,
+        isSearch:isSearch,
+        mac:this.props.recordDay.mac,
+        id:this.props.recordDay.id,
+      }
+    }
+
+	}
+
+  find = () => {
+    const { dateRange } = this.state;
+    this.setState({
+      isSearch:1,
       startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD') : '',
       endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD') : '',
       mac:this.props.recordDay.mac,
-      isSearch:1,
-    };
+      id:this.props.recordDay.id,
+
+    },this.search)
   }
 
-
 	search = (reload) => {
-		// 收集参数，调用上层
-		const data = this.getQueryData(reload);
+    // 收集参数，调用上层
+    const data = this.getQueryData(reload);
 		this.props.query(data);
 	}
 
@@ -77,9 +107,25 @@ class IndexFilter extends Component {
 	reset = () => {
 		// 清理参数，调用上层
 		this.setState({
-
+      startTime: undefined,
+      endTime: undefined,
+      isSearch: undefined,
+      mac:this.props.recordDay.mac,
+      id:this.props.recordDay.id,
+      dateRange: dayToMoment(1),
 		}, this.search);
 	}
+  //
+  // export = () =>{
+  //   this.setState({
+  //     startTime: undefined,
+  //     endTime: undefined,
+  //     isSearch: undefined,
+  //     mac:this.props.recordDay.mac,
+  //     id:this.props.recordDay.id,
+  //     dateRange: dayToMoment(1),
+  //   }, this.search);
+  // }
 
 	render() {
 		const { dateRange} = this.state;
@@ -97,7 +143,7 @@ class IndexFilter extends Component {
 						<Button
 							type="primary"
 							style={styles.but}
-							onClick={this.search}
+							onClick={this.find}
 							icon="search"
 							className="search"
 						>搜索</Button>
@@ -108,7 +154,7 @@ class IndexFilter extends Component {
 					<Export
 						columns={columns}
 						title={exportTitle}
-						queryData={this.getQueryData()}
+						queryData={this.export()}
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
