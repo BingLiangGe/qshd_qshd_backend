@@ -3,8 +3,10 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
-import DateRange from "../../components/dateRange";
+import { Button } from 'antd';
+import DateRange, {dayToMoment} from "../../components/dateRange";
+import Export from '../../components/export';
+import { columns } from './table';
 
 const styles = {
 	main: {
@@ -40,53 +42,27 @@ const styles = {
 	}
 };
 
-export const options = [
-	{ name: '电池条码', value: 'barCode' },
-	{ name: '电池Mac', value: 'mac' },
-	{ name: '当前位置', value: 'location' },
-];
-
-export const workStatus = [
-	{ name: '设备状态', value: '' },
-	{ name: '正常', value: 8 },
-	{ name: '故障', value: 6 },
-	{ name: '告警', value: 9 },
-];
-
 class IndexFilter extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			key: 'barCode',
-			workStatusKey: '',
+      dateRange: dayToMoment(1),
 		};
 	}
 
 	getQueryData(reload) {
-		const { key, keyWord, workStatusKey,dateRange } = this.state;
-		return {
-			[key]: keyWord,
-			status: workStatusKey,
-			random: reload === 1 ? Math.random() : undefined,
-      beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-		};
-	}
+    const { key, keyWord, workStatusKey,dateRange } = this.state;
+    return {
+      [key]: keyWord,
+      status: workStatusKey,
+      random: reload === 1 ? Math.random() : undefined,
+      startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD') : '',
+      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD') : '',
+      mac:this.props.recordDay.mac,
+      isSearch:1,
+    };
+  }
 
-	openModal = () => {
-		const { keys } = this.props;
-		if (keys && keys.length) {
-			this.setState({ modalVisible: true });
-		} else {
-			message.warn('请选择要删除的选项');
-		}
-	}
-
-	delete = () => {
-		const { keys } = this.props;
-		// this.setState({ modalVisible: false });
-		// this.props.delete(keys);
-	}
 
 	search = (reload) => {
 		// 收集参数，调用上层
@@ -101,35 +77,22 @@ class IndexFilter extends Component {
 	reset = () => {
 		// 清理参数，调用上层
 		this.setState({
-			key: 'barCode',
-			keyWord: undefined,
-			workStatusKey: '',
+
 		}, this.search);
 	}
 
 	render() {
-		const { key, workStatusKey, keyWord, modalVisible ,dateRange} = this.state;
+		const { dateRange} = this.state;
 		const { keys, exportTitle, recordDay: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
-					{/*<Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
-						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
-					</Select>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
-
-					<div style={styles.dr}>
-						<Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
-							{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-						</Select>
-					</div>*/}
-          {/*<DateRange
+          <DateRange
             defaultRange={[1, 7, 30, 0]}
             value={dateRange}
             style={styles.dr}
             onChange={this.dateChange}
           />
-
 					<div style={styles.s}>
 						<Button
 							type="primary"
@@ -139,9 +102,9 @@ class IndexFilter extends Component {
 							className="search"
 						>搜索</Button>
 						<Button onClick={this.reset} icon="sync">重置</Button>
-					</div>*/}
+					</div>
 				</div>
-				{/*<div style={styles.rd}>
+				<div style={styles.rd}>
 					<Export
 						columns={columns}
 						title={exportTitle}
@@ -149,32 +112,7 @@ class IndexFilter extends Component {
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
-					<Button
-						type="primary"
-						style={styles.but}
-						onClick={this.props.add}
-						icon="plus"
-						className="opt-but"
-					>
-						添加
-					</Button>
-					<Button
-						icon="close"
-						type="primary"
-						className="opt-but"
-						onClick={this.openModal}
-					>
-						删除
-					</Button>
 				</div>
-				<Modal
-					title="删除选项"
-					visible={modalVisible}
-					onOk={this.delete}
-					onCancel={() => this.setState({ modalVisible: false })}
-				>
-					确定要删除所选的选项吗？
-				</Modal>*/}
 			</div>
 		);
 	}

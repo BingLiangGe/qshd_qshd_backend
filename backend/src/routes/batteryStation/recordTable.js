@@ -58,7 +58,6 @@ class RecordTable extends Component {
   }*/
 
   settlement = (record) =>{
-    alert(record.sno);
     const {dispatch} = this.props;
     dispatch({
       type: 'batteryStation/settlement',
@@ -74,7 +73,6 @@ class RecordTable extends Component {
 
   renderOpt = (text, record) => (
       <div>
-
         <Link to={`/recordDay/day/${record.id}/${record.mac}`}>日记录</Link>
         &nbsp;&nbsp;&nbsp;
         {(record.newest) && (

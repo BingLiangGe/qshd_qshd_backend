@@ -44,9 +44,10 @@ export default modelExtend(pageModel, {
 					item.index = startIndex + index + 1;
 				});
 				yield put({
-					type: 'querySuccess',
+					type: 'set',
 					payload: {
 						list: records,
+            mac:payload.query.mac,
 						pagination: {
 							current: Number(resultData.current) || 1,
 							pageSize: Number(resultData.size) || 10,
