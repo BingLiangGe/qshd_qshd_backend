@@ -14,6 +14,7 @@ export default modelExtend(pageModel, {
 		selectedRowKeys: [],
 		detailData: {},
 		doorList: [],
+    refundVisible:false,
 		doorListPagination: {}
 	},
 
@@ -111,26 +112,23 @@ export default modelExtend(pageModel, {
 							pageSize: Number(resultData.size) || 10,
 							total: resultData.total,
 						},
+            refundVisible:false,
 					},
 				});
 			}
 		},
 		*setCabinet({ payload }, { call, put }) {
 			const res = yield call(setCabinet, payload);
-
 			if (isSuccess(res)) {
         yield put({
           type: 'queryDoors',
           payload: {
-
             "pages": 1,
             	"query": {
             		  "sno": payload.sno,
             		},
-
             		"size": 10,
-            		"total": 0
-
+            		"total": 0,
           },
         });
 				 message.success('操作成功');

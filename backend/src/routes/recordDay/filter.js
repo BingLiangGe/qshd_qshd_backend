@@ -46,7 +46,7 @@ class IndexFilter extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-      dateRange: dayToMoment(1),
+      dateRange: dayToMoment(0),
       isSearch:undefined,
       mac:this.props.recordDay.mac,
       id:this.props.recordDay.id,
@@ -112,7 +112,7 @@ class IndexFilter extends Component {
       isSearch: undefined,
       mac:this.props.recordDay.mac,
       id:this.props.recordDay.id,
-      dateRange: dayToMoment(1),
+      dateRange: dayToMoment(0),
 		}, this.search);
 	}
   //

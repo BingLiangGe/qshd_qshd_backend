@@ -3,13 +3,17 @@
  */
 
 import React, { Component } from 'react';
-import { Table, Button, message } from 'antd';
+import {Table, Button, message, Form, Input, Modal} from 'antd';
 import { Link } from 'dva/router';
 import { defaultData } from '../../services/cabinetDoorFaultList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from 'moment';
+import {connect} from "dva";
+const FormItem = Form.Item;
+const TextArea = Input.TextArea;
+
 export const columns = [
 	{
 		title: '站点名称',
@@ -36,6 +40,30 @@ export const columns = [
 	}
 ];
 
+const sty = {
+  wrapper: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    padding: 20,
+  },
+  col: {
+    flex: '0 0 33%',
+    height: 60,
+  },
+  title: {
+    color: '#108ee9',
+  },
+  text: {
+    marginTop: 5,
+  },
+  textArea: {
+    resize: 'none',
+  }
+};
+
+@connect(({ cabinetDoorFaultList }) => ({ cabinetDoorFaultList }))
+@Form.create()
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
@@ -54,33 +82,82 @@ class IndexTable extends Component {
 	onChange = selectedRowKeys => {
 		this.props.select(selectedRowKeys);
 	};
-	onChanges = (mac, serial) => {
+	onChanges = (record) => {
 		const { dispatch } = this.props;
-		dispatch({
-			type: 'cabinetDoorFaultList/setCabinet',
-			payload: {
-				mac: mac,
-				ctrlType: 0,
-				doors: [
-					{
-						idx: serial
-					}
-				]
-			}
-		});
+		// dispatch({
+		// 	type: 'cabinetDoorFaultList/setCabinet',
+		// 	payload: {
+		// 		mac: mac,
+		// 		ctrlType: 0,
+		// 		doors: [
+		// 			{
+		// 				idx: serial
+		// 			}
+		// 		]
+		// 	}
+		// });
+    this.setState({
+      sno:record.cabinetSno,
+      mac:record.mac,
+      serial:record.serial,
+      ctrlType:record.ctrlType,
+    })
+    dispatch({
+      type: 'cabinetDoorFaultList/updateState',
+      payload: {
+        refundVisible: true,
+        refundItem: record,
+      }
+    });
 
 	};
 
+  cancel = () => {
+    const { dispatch } = this.props;
+    dispatch({
+      type: 'cabinetDoorFaultList/updateState',
+      payload: {
+        refundVisible: false,
+      }
+    });
+  }
+
+  ok = () => {
+    const { dispatch, form: { validateFieldsAndScroll },cabinetDoorFaultList:{refundItem} } = this.props;
+    validateFieldsAndScroll((err, values) => {
+      if (err) {
+        return;
+      }
+      dispatch({
+        type: 'cabinetDoorFaultList/setCabinet',
+        payload: {
+          mac: refundItem.mac,
+          sno:refundItem.cabinetSno,
+          ctrlType: refundItem.ctrlType==0?1:0,
+          doors: [
+            {
+              idx: refundItem.serial
+            }
+          ],
+          reason: values.reason,
+          refundVisible:false,
+        }
+      });
+    });
+  }
+
+
+
 	renderOpt = (text, record) => (
 		console.log(record, text),
-		<Button type="primary" onClick={val => this.onChanges(record.mac, record.serial)}>
+		<Button type="primary" onClick={val => this.onChanges(record)}>
 			{text == 1 ? '设为正常' : ''}
 		</Button>
 
 	)
 
 	render() {
-		const { select, selectedRowKeys, cabinetDoorFaultList: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { select, selectedRowKeys, cabinetDoorFaultList: { list, pagination,refundVisible },form: { getFieldDecorator }, notShow = [], loading, ...props } = this.props;
 		const { current } = this.state;
 		const rowSelection = select ? {
 			onChange: this.onChange,
@@ -102,6 +179,32 @@ class IndexTable extends Component {
 					{...props}
 					rowKey="id"
 				/>
+
+        <Modal
+          title="原因"
+          visible={refundVisible}
+          onCancel={this.cancel}
+          onOk={this.ok}
+        >
+          <div style={sty.wrapper}>
+            <Form style={{ flex: '0 0 100%' }}>
+              <FormItem label="启用原因">
+                {getFieldDecorator('reason', {
+                  rules: [
+                    { required: true, message: '请输入退款原因' },
+                    { max: 20, message: '最多只能输入200字' },
+                  ]
+                })(
+                  <TextArea
+                    style={sty.textArea}
+                    rows={4}
+                    max={5}
+                  />
+                )}
+              </FormItem>
+            </Form>
+          </div>
+        </Modal>
 			</div>
 		);
 	}

@@ -3,9 +3,11 @@ import modelExtend from 'dva-model-extend';
 export const model = {
   reducers: {
     updateState(state, { payload }) {
+      const {refundItem} = payload
       return {
         ...state,
         ...payload,
+        refundItem
       };
     },
   },
