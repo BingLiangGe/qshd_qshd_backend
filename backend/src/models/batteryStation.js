@@ -187,23 +187,24 @@ export default modelExtend(pageModel, {
     *settlement({ payload }, { call, put }) {
       if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
       const data = yield call(settlement, payload);
+      // const data = yield call(monthList,settlement);
       console.log(defaultData)
       if (isSuccess(data)) {
         const { data: resultData, display } = data;
-        const records = resultData.records || [];
-        const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
-        records.forEach((item, index) => {
-          item.index = startIndex + index + 1;
-        });
+        const records = resultData || [];
+        // const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+        // records.forEach((item, index) => {
+        //   item.index = startIndex + index + 1;
+        // });
         yield put({
-          type: 'set',
+          type: 'monthList',
           payload: {
-            list: records,
-            pagination: {
-              current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
-              total: resultData.total,
-            },
+            query: {sno: resultData.sno}
+            // pagination: {
+            //     current: Number(resultData.current) || 1,
+            //     pageSize: Number(resultData.size) || 10,
+            //     total: resultData.total,
+            // }
           },
         });
       }
