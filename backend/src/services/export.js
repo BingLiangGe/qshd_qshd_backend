@@ -25,6 +25,7 @@ export const api = {
 	batteryStationExport: '/cabinet/export',
 	feeStandardExport: '/fee/feeStandard/export',
   recordDayExport:'/device/cabinetEnergy/export',
+  faultRecordExport:'/device/record/export',
 };
 
 makeApi(api);

@@ -1225,6 +1225,18 @@ const Routers = ({ history, app }) => {
                 }, 'recordDay');
             },
         },
+        {
+            path: 'faultRecord',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/faultRecord'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/faultRecord'));
+                    }
+                }, 'faultRecord');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
