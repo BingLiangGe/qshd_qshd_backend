@@ -31,7 +31,7 @@ class MyModal extends React.Component {
 				onCancel={handleCancel}
 				cancelText={'关闭'}
 
-			>
+			>t
 				<Row gutter={16}>
 					<Col span={4} offset={1}>
 						<FormItem label="订单号" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
@@ -98,7 +98,7 @@ class MyModal extends React.Component {
 						</Col>,
 						<Col span={4} offset={1}>
 							<FormItem label="归还时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.reTurnTime || '---'}</span>
+								<span>{data.returnTime || '---'}</span>
 							</FormItem>
 						</Col>
 					] : [
