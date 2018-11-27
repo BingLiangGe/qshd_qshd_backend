@@ -43,21 +43,21 @@ export const columns = [
 	// 	dataIndex: 'orderBaseListDto.deviceMac',
 	// 	key: 'deviceMac'
 	// },
-	{
-		title: '支付费用',
-		dataIndex: 'orderBaseListDto.pay',
-		render: text => `￥${text}`,
-		key: 'pay'
-	},
+	// {
+	// 	title: '支付费用',
+	// 	dataIndex: 'orderBaseListDto.pay',
+	// 	render: text => `￥${text}`,
+	// 	key: 'pay'
+	// },
 	{
 		title: '支付时间',
 		dataIndex: 'orderBaseListDto.payTime',
 		key: 'payTime'
 	},
 	{
-		title: '支付类型',
-		dataIndex: 'payTypeDesc',
-		key: 'payTypeDesc'
+		title: '异常原因',
+		dataIndex: 'abnormalReasonDesc',
+		key: 'abnormalReasonDesc'
 	},
 	// {
 	// 	title: '收费名称',
