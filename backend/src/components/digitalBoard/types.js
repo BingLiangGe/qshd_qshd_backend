@@ -1,7 +1,14 @@
 /**
  * 数字看板的所有类型
  */
-import { getOrderBoard, getUserBoard, getDeviceBoard, getAlarmBoard } from '../../services/analysis';
+import { getOrderBoard, getUserBoard, getDeviceBoard, getAlarmBoard,getCountAll,
+  getTotalRent,
+  getOrderDayCount,
+  getOrderAllCount,
+  getGeneralSite,
+  getTotalBattery,
+  getNumberOfOnlineStations,
+  getDaySignCount, } from '../../services/analysis';
 
 const types = [
 	{
@@ -224,7 +231,7 @@ const types = [
 	 * 告警分析
 	 */
 	{
-		itemId: 411123,
+		itemId: 43,
 		type: 'fault',
 		name: '设备故障数',
 		dataKey: 'faultDeviceCount',
@@ -253,6 +260,67 @@ const types = [
 		datakey: 'alertDeviceRate',
 		query: getDeviceBoard
 	},
+  /**
+   * newDashboard
+   */
+  {
+    itemId: 50,
+    type: 'user',
+    name: '总租金用户',
+    dataKey: 'totalRent',
+    query: getTotalRent
+  },
+  {
+    itemId: 51,
+    type: 'order',
+    name: '今日订单数',
+    dataKey: 'orderDayCount',
+    query: getOrderDayCount
+  },
+  {
+    itemId: 52,
+    type: 'device',
+    name: '在线站点数',
+    dataKey: 'numberOfOnlineStations',
+    query: getNumberOfOnlineStations
+  },
+  {
+    itemId: 53,
+    type: 'device',
+    name: '今日打卡电池数',
+    dataKey: 'daySignCount',
+    query: getDaySignCount
+  },
+  {
+    itemId: 54,
+    type: 'user',
+    name: '总押金用户',
+    dataKey: 'countAll',
+    query: getCountAll
+  },
+  {
+    itemId: 55,
+    type: 'order',
+    name: '总订单',
+    dataKey: 'orderAllCount',
+    query: getOrderAllCount
+  },
+  {
+    itemId: 56,
+    type: 'device',
+    name: '总站点',
+    dataKey: 'generalSite',
+    query: getGeneralSite
+  },
+  {
+    itemId: 57,
+    type: 'device',
+    name: '总电池',
+    dataKey: 'totalBattery',
+    query: getTotalBattery
+  },
+
 ];
+
 
 export default types;

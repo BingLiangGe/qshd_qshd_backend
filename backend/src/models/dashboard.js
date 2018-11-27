@@ -1,7 +1,7 @@
 /**
  * 首页看板
  */
-import { getUserPanel, getPanel, update } from '../services/dashboard';
+import { getUserPanel, getPanel, update ,getYesterday,getLastWeek,getLastMonth} from '../services/dashboard';
 import { isSuccess } from '../configs/error';
 
 export default {
@@ -9,6 +9,9 @@ export default {
 	state: {
 		panels: {}, // 可以选择的选项
 		userPanels: [],
+    getYesterday:[],
+    getLastWeek:[],
+    getLastMonth:[],
 		visible: false
 	},
 	subscriptions: {
@@ -17,6 +20,9 @@ export default {
 				if (location.pathname === '/dashboard') { // 每次刷新一下，获取最新
 					dispatch({ type: 'query' });
 					dispatch({ type: 'queryPanel' });
+					dispatch({ type: 'getYesterday' });
+					dispatch({ type: 'getLastWeek'});
+					dispatch({ type: 'getLastMonth'});
 				}
 			});
 		}
@@ -58,7 +64,49 @@ export default {
 			} else {
 				throw res;
 			}
-		}
+		},
+    *getYesterday({ payload }, { call, put }) {
+      const res = yield call(getYesterday, payload);
+      if (isSuccess(res)) {
+        const getYesterday = res.data;
+        yield put({
+          type: 'set',
+          payload: {
+            getYesterday
+          }
+        });
+      } else {
+        throw res;
+      }
+    },
+    *getLastWeek({ payload }, { call, put }) {
+      const res = yield call(getLastWeek, payload);
+      if (isSuccess(res)) {
+        const getLastWeek = res.data;
+        yield put({
+          type: 'set',
+          payload: {
+            getLastWeek
+          }
+        });
+      } else {
+        throw res;
+      }
+    },
+    *getLastMonth({ payload }, { call, put }) {
+      const res = yield call(getLastMonth, payload);
+      if (isSuccess(res)) {
+        const getLastMonth = res.data;
+        yield put({
+          type: 'set',
+          payload: {
+            getLastMonth
+          }
+        });
+      } else {
+        throw res;
+      }
+    },
 	},
 	reducers: {
 		set(state, { payload }) {

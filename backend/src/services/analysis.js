@@ -25,7 +25,17 @@ export const api = {
 	statFaultAlertType: '/stat/statFaultAlertType/faultType',
 	newActivatedTrendAnalysis: '/stat/statDeviceTrend/newActivatedTrend',
 	faultAnalysis: '/stat/statDeviceTrend/faultDeviceTrend',
-	alarmAnalysis: '/stat/statDeviceTrend/alertDeviceTrend'
+	alarmAnalysis: '/stat/statDeviceTrend/alertDeviceTrend',
+  //新首页接口
+  getCountAll:'/stat/statUserWidget/getCountAll',
+  getTotalRent:'/stat/statUserWidget/getTotalRent',
+  getOrderDayCount:'/stat/statDeviceOrderWidget/getOrderDayCount',
+  getOrderAllCount:'/stat/statDeviceOrderWidget/getOrderAllCount',
+  getGeneralSite:'/stat/statDeviceOrderWidget/getGeneralSite',
+  getTotalBattery:'/stat/statDeviceOrderWidget/getTotalBattery',
+  getNumberOfOnlineStations:'stat/statDeviceOrderWidget/getNumberOfOnlineStations',
+  getDaySignCount:'/stat/statDeviceOrderWidget/getDaySignCount',
+  // 昨日 上周 上月 接口
 };
 
 const services = makeApi(api);
@@ -71,7 +81,16 @@ const {
 	statFaultAlertType,
 	newActivatedTrendAnalysis,
 	faultAnalysis,
-	alarmAnalysis
+	alarmAnalysis,
+
+  getCountAll,
+  getTotalRent,
+  getOrderDayCount,
+  getOrderAllCount,
+  getGeneralSite,
+  getTotalBattery,
+  getNumberOfOnlineStations,
+  getDaySignCount,
 } = services;
 
 export {
@@ -95,7 +114,16 @@ export {
 	statFaultAlertType,
 	newActivatedTrendAnalysis,
 	faultAnalysis,
-	alarmAnalysis
+	alarmAnalysis,
+
+  getCountAll,
+  getTotalRent,
+  getOrderDayCount,
+  getOrderAllCount,
+  getGeneralSite,
+  getTotalBattery,
+  getNumberOfOnlineStations,
+  getDaySignCount,
 };
 
 export default services;

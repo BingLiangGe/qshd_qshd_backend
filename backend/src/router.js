@@ -1237,6 +1237,18 @@ const Routers = ({ history, app }) => {
                 }, 'faultRecord');
             },
         },
+        {
+            path: 'newDashBoard',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/newDashBoard'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/newDashBoard'));
+                    }
+                }, 'newDashBoard');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
