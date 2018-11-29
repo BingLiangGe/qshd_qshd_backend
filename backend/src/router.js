@@ -499,6 +499,18 @@ const Routers = ({ history, app }) => {
 						}, 'dashboard');
 					},
 				},
+        {
+          path: 'batteryStatistics',
+          getComponent(nextState, cb) {
+            pathChange = false;
+            require.ensure([], require => {
+              // registerModel(app, require('./models/batteryStatistics'));
+              if (!pathChange) {
+                cb(null, require('./routes/batteryStatistics'));
+              }
+            }, 'batteryStatistics');
+          },
+        },
 				{
 					path: 'operatorList',
 					getComponent(nextState, cb) {
@@ -1235,6 +1247,31 @@ const Routers = ({ history, app }) => {
                         cb(null, require('./routes/faultRecord'));
                     }
                 }, 'faultRecord');
+            },
+        },
+
+        {
+            path: 'orderStatistics',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    // registerModel(app, require('./models/orderStatistics'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/orderStatistics'));
+                    }
+                }, 'orderStatistics');
+            },
+        },
+        {
+            path: 'cabinetStatistics',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    // registerModel(app, require('./models/cabinetStatistics'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/cabinetStatistics'));
+                    }
+                }, 'cabinetStatistics');
             },
         },
         { }, // 作为脚本替换路由识别的字符，不可删

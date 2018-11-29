@@ -35,7 +35,6 @@ export const api = {
   getTotalBattery:'/stat/statDeviceOrderWidget/getTotalBattery',
   getNumberOfOnlineStations:'stat/statDeviceOrderWidget/getNumberOfOnlineStations',
   getDaySignCount:'/stat/statDeviceOrderWidget/getDaySignCount',
-  // 昨日 上周 上月 接口
 };
 
 const services = makeApi(api);

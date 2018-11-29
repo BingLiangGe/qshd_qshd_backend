@@ -50,8 +50,8 @@ export const options = [
 
 export const workStatus = [
 	{ name: '设备状态', value: '' },
-	{ name: '启用', value: 0 },
-	{ name: '禁用', value: 1 },
+	{ name: '已启用', value: 0 },
+	{ name: '已禁用', value: 1 },
 	// { name: '告警', value: 9 },
 ];
 
@@ -153,32 +153,8 @@ class IndexFilter extends Component {
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
-					{/*<Button*/}
-						{/*type="primary"*/}
-						{/*style={styles.but}*/}
-						{/*onClick={this.props.add}*/}
-						{/*icon="plus"*/}
-						{/*className="opt-but"*/}
-					{/*>*/}
-						{/*添加*/}
-					{/*</Button>*/}
-					{/*<Button*/}
-						{/*icon="close"*/}
-						{/*type="primary"*/}
-						{/*className="opt-but"*/}
-						{/*onClick={this.openModal}*/}
-					{/*>*/}
-						{/*删除*/}
-					{/*</Button>*/}
 				</div>
-				{/*<Modal*/}
-					{/*title="删除选项"*/}
-					{/*visible={modalVisible}*/}
-					{/*onOk={this.delete}*/}
-					{/*onCancel={() => this.setState({ modalVisible: false })}*/}
-				{/*>*/}
-					{/*确定要删除所选的选项吗？*/}
-				{/*</Modal>*/}
+
 			</div>
 		);
 	}

@@ -319,7 +319,56 @@ const types = [
     dataKey: 'totalBattery',
     query: getTotalBattery
   },
-
+  //电池
+  {
+    itemId: 58,
+    type: 'device',
+    battery:'battery',
+    name: '注册电池数',
+    dataKey: 'totalCount',
+    query: getDeviceBoard,
+  },
+  {
+    itemId: 53,
+    type: 'device',
+    battery:'battery',
+    name: '今日打卡电池数',
+    dataKey: 'daySignCount',
+    query: getDaySignCount
+  },
+  //订单
+  {
+    itemId: 51,
+    type: 'order',
+    name: '今日订单数',
+    order:'order',
+    dataKey: 'orderDayCount',
+    query: getOrderDayCount
+  },
+  {
+    itemId: 55,
+    type: 'order',
+    name: '总订单',
+    order:'order',
+    dataKey: 'orderAllCount',
+    query: getOrderAllCount
+  },
+  {
+    itemId: 56,
+    type: 'device',
+    cabinet:'cabinet',
+    name: '注册站点',
+    dataKey: 'generalSite',
+    query: getGeneralSite
+  },
+  {
+    itemId: 52,
+    type: 'device',
+    cabinet:'cabinet',
+    name: '在线站点数',
+    dataKey: 'numberOfOnlineStations',
+    query: getNumberOfOnlineStations
+  },
 ];
 
 

@@ -59,7 +59,7 @@ class IndexFilter extends Component {
   constructor(props, context) {
     super(props, context);
     this.state = {
-      key: '',
+      key: 'orderNo',
       workStatusKey: '',
       dateRange: dayToMoment(1),
     };
@@ -126,12 +126,6 @@ class IndexFilter extends Component {
             style={styles.dr}
             onChange={this.dateChange}
           />
-          {/*<div style={styles.dr}>
-						<Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
-							{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-						</Select>
-					</div>*/}
-
           <div style={styles.s}>
             <Button
               type="primary"
@@ -144,39 +138,8 @@ class IndexFilter extends Component {
           </div>
         </div>
         <div style={styles.rd}>
-          {/*<Export
-						columns={columns}
-						title={exportTitle}
-						queryData={this.getQueryData()}
-						tableDisplay={tableDisplay}
-						ids={keys}
-					/>*/}
-          {/*<Button
-						type="primary"
-						style={styles.but}
-						onClick={this.props.add}
-						icon="plus"
-						className="opt-but"
-					>
-						添加
-					</Button>
-					<Button
-						icon="close"
-						type="primary"
-						className="opt-but"
-						onClick={this.openModal}
-					>
-						删除
-					</Button>*/}
         </div>
-        {/*<Modal
-					title="删除选项"
-					visible={modalVisible}
-					onOk={this.delete}
-					onCancel={() => this.setState({ modalVisible: false })}
-				>
-					确定要删除所选的选项吗？
-				</Modal>*/}
+
       </div>
     );
   }
