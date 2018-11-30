@@ -35,6 +35,16 @@ export const api = {
   getTotalBattery:'/stat/statDeviceOrderWidget/getTotalBattery',
   getNumberOfOnlineStations:'stat/statDeviceOrderWidget/getNumberOfOnlineStations',
   getDaySignCount:'/stat/statDeviceOrderWidget/getDaySignCount',
+  //有押无租用户数
+  getThereIsNoRent:'/stat/statUserWidget/getThereIsNoRent',
+  //今日新增押金用户数
+  getNewDepositUsersToday:'/stat/statUserWidget/getNewDepositUsersToday',
+  //今日退押金用户数
+  getUserRefundToday:'/stat/statUserWidget/getUserRefundToday',
+  //今日新增租金用户数
+  getRentIncreaseToday:'stat/statUserWidget/getRentIncreaseToday',
+  //今日纯新增用户数
+  getPureNew:'stat/statUserWidget/getPureNew',
 };
 
 const services = makeApi(api);
@@ -90,6 +100,11 @@ const {
   getTotalBattery,
   getNumberOfOnlineStations,
   getDaySignCount,
+  getThereIsNoRent,
+  getNewDepositUsersToday,
+  getUserRefundToday,
+  getRentIncreaseToday,
+  getPureNew,
 } = services;
 
 export {
@@ -123,6 +138,11 @@ export {
   getTotalBattery,
   getNumberOfOnlineStations,
   getDaySignCount,
+  getThereIsNoRent,
+  getNewDepositUsersToday,
+  getUserRefundToday,
+  getRentIncreaseToday,
+  getPureNew,
 };
 
 export default services;

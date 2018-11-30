@@ -1274,6 +1274,18 @@ const Routers = ({ history, app }) => {
                 }, 'cabinetStatistics');
             },
         },
+        {
+            path: 'userStatistics',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    // registerModel(app, require('./models/userStatistics'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/userStatistics'));
+                    }
+                }, 'userStatistics');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',

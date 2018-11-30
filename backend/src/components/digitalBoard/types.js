@@ -8,7 +8,12 @@ import { getOrderBoard, getUserBoard, getDeviceBoard, getAlarmBoard,getCountAll,
   getGeneralSite,
   getTotalBattery,
   getNumberOfOnlineStations,
-  getDaySignCount, } from '../../services/analysis';
+  getDaySignCount,
+  getThereIsNoRent,
+  getNewDepositUsersToday,
+  getUserRefundToday,
+  getRentIncreaseToday,
+  getPureNew,} from '../../services/analysis';
 
 const types = [
 	{
@@ -369,6 +374,72 @@ const types = [
     dataKey: 'numberOfOnlineStations',
     query: getNumberOfOnlineStations
   },
+  //用户
+  {
+    itemId: 5,
+    type: 'user',
+    name: '累计用户总数',
+    user:'user',
+    dataKey: 'totalCount',
+    query: getUserBoard,
+  },
+  {
+    itemId: 54,
+    type: 'user',
+    name: '总押金用户',
+    user:'user',
+    dataKey: 'countAll',
+    query: getCountAll
+  },
+  {
+    itemId: 50,
+    type: 'user',
+    name: '总租金用户',
+    user:'user',
+    dataKey: 'totalRent',
+    query: getTotalRent
+  },
+  {
+    itemId: 59,
+    type: 'user',
+    name: '有押无租用户',
+    user:'user',
+    dataKey: 'thereIsNoRent',
+    query: getThereIsNoRent
+  },
+  {
+    itemId: 60,
+    type: 'user',
+    name: '本日新增押金用户',
+    user:'user',
+    dataKey: 'newDepositUsersToday',
+    query: getNewDepositUsersToday
+  },
+  {
+    itemId: 61,
+    type: 'user',
+    name: '本日退押用户',
+    user:'user',
+    dataKey: 'userRefundToday',
+    query: getUserRefundToday
+  },
+  {
+    itemId: 61,
+    type: 'user',
+    name: '本日新增租金用户',
+    user:'user',
+    dataKey: 'rentIncreaseToday',
+    query: getRentIncreaseToday
+  },
+  {
+    itemId: 62,
+    type: 'user',
+    name: '本日纯新增用户',
+    user:'user',
+    dataKey: 'pureNew',
+    query: getPureNew
+  },
+
 ];
 
 

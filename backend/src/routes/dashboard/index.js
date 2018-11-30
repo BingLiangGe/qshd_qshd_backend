@@ -49,6 +49,9 @@ const styles = {
     overflow: 'hidden',
   'text-overflow': 'ellipsis',
   'white-space': 'nowrap'
+},
+align:{
+
 }
 };
 
@@ -280,16 +283,6 @@ class Dashboard extends React.Component {
             <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
               <div className={cass('digitalBoard', css.main, 'user')}>
                 <div>
-                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
-                  <div className={cass(css.text, 'digitalBoard-text')}>
-                    {getYesterday.monthRentNetNewCount}
-                  </div>
-                </div>
-              </div>
-            </Col>
-            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
-              <div className={cass('digitalBoard', css.main, 'user')}>
-                <div>
                   <span className={cass(css.title, 'digitalBoard-title')}>总租金用户</span>
                   <div className={cass(css.text, 'digitalBoard-text')}>
                     {getYesterday.monthRentCount}
@@ -365,16 +358,6 @@ class Dashboard extends React.Component {
             <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
               <div className={cass('digitalBoard', css.main, 'device')}>
                 <div>
-                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
-                  <div className={cass(css.text, 'digitalBoard-text')}>
-                    {getLastWeek.monthRentNetNewCount}
-                  </div>
-                </div>
-              </div>
-            </Col>
-            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
-              <div className={cass('digitalBoard', css.main, 'device')}>
-                <div>
                   <span className={cass(css.title, 'digitalBoard-title')}>总租金用户</span>
                   <div className={cass(css.text, 'digitalBoard-text')}>
                     {getLastWeek.monthRentCount}
@@ -404,7 +387,7 @@ class Dashboard extends React.Component {
             </Col>
           </Row>
         </div>
-        <div>
+        <div >
           <h2>上月</h2>
           <Row gutter={16} >
             <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
@@ -443,16 +426,6 @@ class Dashboard extends React.Component {
                   <span className={cass(css.title, 'digitalBoard-title')}>流失用户</span>
                   <div className={cass(css.text, 'digitalBoard-text')}>
                     {getLastMonth.depositLossCount}
-                  </div>
-                </div>
-              </div>
-            </Col>
-            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
-              <div className={cass('digitalBoard', css.main, 'order')}>
-                <div>
-                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
-                  <div className={cass(css.text, 'digitalBoard-text')}>
-                    {getLastMonth.monthRentNetNewCount}
                   </div>
                 </div>
               </div>
