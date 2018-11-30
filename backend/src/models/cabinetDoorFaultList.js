@@ -16,13 +16,13 @@ export default modelExtend(pageModel, {
 	state: {
         list: [],
         selectedRowKeys: [],
-		pagination: {
-			current: 1,
-			size: 10,
-			total: 0
-        },
+		    pagination: {
+			  current: 1,
+			  size: 10,
+			  total: 0
+          },
         detail: {},
-		tableDisplay: [],
+		    tableDisplay: [],
 	},
 
 	subscriptions: {
@@ -52,7 +52,7 @@ export default modelExtend(pageModel, {
 							pageSize: Number(resultData.size) || 10,
 							total: resultData.total,
 						},
-						tableDisplay: display
+						tableDisplay: display,
 					},
 				});
 			}
@@ -71,12 +71,24 @@ export default modelExtend(pageModel, {
 		},
 		*setCabinet({ payload }, { call, put }) {
 			const res = yield call(setCabinet, payload);
-
 			if (isSuccess(res)) {
 				yield put({
 					type: 'query',
-					payload: {},
+          payload: {
+            "pages": 1,
+            "query": {
+              "sno": payload.sno,
+            },
+            "size": 10,
+            "total": 0,
+          },
 				});
+        yield put({
+          type:'updateState',
+          payload: {
+            refundVisible: false,
+          }
+        })
 
 				message.success('操作成功');
 			}

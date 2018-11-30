@@ -235,3 +235,19 @@ export function uniqueArray(array, key) {
 	return result;
 }
 
+/**
+ * 格式化故障仓操作type
+ * @param type
+ * @returns {string}
+ */
+export function getfaultRecordType(type) {
+  switch (type) {
+    case 0:
+      return '已启用';
+    case 1:
+      return '已禁用';
+    default:
+      return '';
+  }
+}
+

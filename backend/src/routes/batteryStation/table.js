@@ -39,11 +39,16 @@ export const columns = [
 		dataIndex: 'batterys',
 		key: 'batterys'
 	},
-  {
+/*  {
     title: '电费结算日',
     dataIndex: 'settlementDay',
     key: 'settlementDay'
   },
+  {
+    title:'本月度数',
+    dataIndex:'sumDayuse',
+    key:'sumDayuse'
+  },*/
 	{
 		title: '可借电池数',
 		dataIndex: 'borrowAvail',
@@ -111,7 +116,6 @@ class DeviceTable extends Component {
 
 	renderOpt = (text, record) => (
 		<div>
-			{/* <a style={{ marginRight: 15 }} onClick={() => this.unLock(record)}>解除锁定</a> */}
 			<Link to={`/batteryStation/${record.sno}`}>详情</Link>
 		</div>
 	)

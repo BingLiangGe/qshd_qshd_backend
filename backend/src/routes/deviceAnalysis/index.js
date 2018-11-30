@@ -70,7 +70,7 @@ class DeviceAnalysis extends Component {
 
 	render() {
 		const { display = [] } = this.state;
-		const showTypes = types.filter(t => display.includes(typeof t.dataKey === 'function' ? t.datakey : t.dataKey));
+		const showTypes = types.filter(t =>display.includes(typeof t.dataKey === 'function' ? t.datakey : t.dataKey));
 		const { productId, productName, user: { permissions = [] } } = this.props;
 		const activeVersion = isReleaseVersion(permissions, api.deviceActiveTrendAnalysis);
 		const userVersion = isReleaseVersion(permissions, api.usePercentTrendAnalysis);

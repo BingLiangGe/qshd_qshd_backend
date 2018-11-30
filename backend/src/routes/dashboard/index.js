@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'dva';
 import { Link } from 'dva/router';
-import { Row, Col, Button } from 'antd';
+import {Row, Col, Icon,} from 'antd';
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
 import DigitalBoard from '../../components/digitalBoard';
 import boardTypes from '../../components/digitalBoard/types';
@@ -12,6 +12,8 @@ import Modal from './modal';
 import items from './items';
 import { isReleaseVersion } from '../../components/permissionControl';
 import { api } from '../../services/dashboard';
+import cass from "classnames";
+import css from "../../components/digitalBoard/style.less";
 
 
 const styles = {
@@ -26,7 +28,28 @@ const styles = {
 	},
 	but: {
 		marginLeft: '1em'
-	}
+	},
+  ht:{
+    background: '#00b1c8',
+    padding:'1em',
+    color: '#fff',
+    'text-align':'center',
+    'border-radius': '8px',
+    'margin-bottom': '1em',
+    overflow: 'hidden',
+    position: 'relative',
+    width:'30px'
+  },
+  title: {
+  'font-size': '18px',
+  'font-weight': 'bold'
+},
+  text: {
+  'font-size': '70px',
+    overflow: 'hidden',
+  'text-overflow': 'ellipsis',
+  'white-space': 'nowrap'
+}
 };
 
 function show(pro, name) {
@@ -44,7 +67,7 @@ function showPanel(pro, name) {
 
 const defaultDate = dayToMoment(7);
 
-@showInHeader(['productSelect'])
+// @showInHeader(['productSelect'])
 @shouldComponentUpdate
 class Dashboard extends React.Component {
 	constructor(props, context) {
@@ -169,13 +192,14 @@ class Dashboard extends React.Component {
 		const { dashboard, productName } = this.props;
 		const { queryData } = this.state;
 		const { productId } = queryData;
-		const { panels, userPanels, visible } = dashboard;
+		const { panels, userPanels, visible,getYesterday,getLastWeek ,getLastMonth} = dashboard;
 
 		const types = []; // 数字看板数组
 		const charts = []; // 图表数组
 
 		this.versionControl();
 
+		//过滤权限显示看板
 		userPanels.forEach(i => {
 			const board = boardTypes.find(b => b.itemId === i.itemId);
 			if (board) {
@@ -185,29 +209,286 @@ class Dashboard extends React.Component {
 				chart ? charts.push(chart) : null;
 			}
 		});
-
 		return (
 			<div className="content-inner dashboard">
-				<div style={styles.selectView}>
-					<Button onClick={this.showModal} style={styles.but}>编辑看板</Button>
-				</div>
-				<Row gutter={16} >
-					{
-						types.map(t => {
-							if (showPanel(productName, t.name)) {
-								return (
-									<Col className="gutter-row" xs={24} sm={12} md={12} lg={6} key={t.itemId}>
-										{
-											t.url ?
-												<Link to={t.url[productName] || t.url}><DigitalBoard {...t} queryData={{ productId }} /></Link>
-												: <DigitalBoard {...t} queryData={{ productId }} />
-										}
-									</Col>
-								);
-							}
-						})
-					}
-				</Row>
+				{/*<div style={styles.selectView}>*/}
+					{/*<Button onClick={this.showModal} style={styles.but}>编辑看板</Button>*/}
+				{/*</div>*/}
+				<div>
+          <Row gutter={16} >
+            {
+              types.map(t => {
+                if (showPanel(productName, t.name)) {
+                  return (
+                    <Col className="gutter-row" xs={24} sm={12} md={12} lg={6} key={t.itemId}>
+                      {
+                        t.url ?
+                          <Link to={t.url[productName] || t.url}><DigitalBoard {...t} queryData={{ productId }} /></Link>
+                          : <DigitalBoard {...t} queryData={{ productId }} />
+                      }
+                    </Col>
+                  );
+                }
+              })
+            }
+          </Row>
+        </div>
+        <div>
+          <h2>昨日</h2>
+          <Row gutter={16} >
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                {/*<i className="digitalBoard-img" />*/}
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.depositCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.depositNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.depositNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>流失用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.depositLossCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.monthRentCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.monthRentNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'user')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getYesterday.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </div>
+        <div>
+          <h2>上周</h2>
+          <Row gutter={16} >
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.depositCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.depositNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.depositNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>流失用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.depositLossCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.monthRentCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.monthRentNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'device')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastWeek.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </div>
+        <div>
+          <h2>上月</h2>
+          <Row gutter={16} >
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.depositCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.depositNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增押金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.depositNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>流失用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.depositLossCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>总租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.monthRentCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.monthRentNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+            <Col className="gutter-row" xs={24} sm={12} md={6} lg={3} >
+              <div className={cass('digitalBoard', css.main, 'order')}>
+                <div>
+                  <span className={cass(css.title, 'digitalBoard-title')}>净新增租金用户</span>
+                  <div className={cass(css.text, 'digitalBoard-text')}>
+                    {getLastMonth.monthRentNetNewCount}
+                  </div>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </div>
 				<Row gutter={16}>
 					{
 						charts.map(c => {

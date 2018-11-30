@@ -2,10 +2,13 @@
  * 设备表格
  */
 import React, { Component } from 'react';
-import { Table ,Button} from 'antd';
+import {Table, Button, Form, Modal, Input} from 'antd';
 import { defaultData } from '../../services/batteryStation';
 import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
+import {connect} from "dva";
+const FormItem = Form.Item;
+const TextArea = Input.TextArea;
 
 export const columns = [
 	{
@@ -42,6 +45,29 @@ export const columns = [
   },
 ];
 
+const sty = {
+  wrapper: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    padding: 20,
+  },
+  col: {
+    flex: '0 0 33%',
+    height: 60,
+  },
+  title: {
+    color: '#108ee9',
+  },
+  text: {
+    marginTop: 5,
+  },
+  textArea: {
+    resize: 'none',
+  }
+};
+@connect(({ batteryStation }) => ({ batteryStation }))
+@Form.create()
 @tableDecorator
 class StationTable extends Component {
 	constructor(props, context) {
@@ -52,47 +78,67 @@ class StationTable extends Component {
 		this.queryApi = 'batteryStation/queryDoors';
 		this.columns = columns.map(c => c.key === 'ctrlType' ? { ...c, render: this.renderOpt } : c)
 	}
-	onChanges = (mac, serial,ctrlType) => {
-		const { dispatch,queryData } = this.props;
-		const sno=this.props.queryData.sno;
-		console.log(sno);
-		dispatch({
-			type: 'batteryStation/setCabinet',
-			payload: {
-				mac: mac,
-        sno:sno,
-				ctrlType: ctrlType==0?1:0,
-				doors: [
-					{
-						idx: serial
-					}
-				]
-			}
-		});
-		// dispatch({
-		// 	type: 'batteryStation/queryDoors',
-		// 	payload: {
-		// 		"pages": 1,
-		// 		"query": {
-		// 		  "sno": sno
-		// 		},
-		//
-		// 		"size": 10,
-		// 		"total": 0
-		// 	}
-		// });
-		
+	onChanges = (record) => {
+		const { dispatch } = this.props;
+		this.setState({
+      sno:record.cabinetSno,
+      mac:record.mac,
+      serial:record.serial,
+      ctrlType:record.ctrlType,
+    })
+    dispatch({
+      type: 'batteryStation/updateState',
+      payload: {
+        refundVisible: true,
+        refundItem: record,
+      }
+    });
 	};
-	renderOpt = (text, record) => (
 
-		<Button  type="primary" onClick={val => this.onChanges(record.mac, record.serial,record.ctrlType)}>
+  cancel = () => {
+    const { dispatch } = this.props;
+    dispatch({
+      type: 'batteryStation/updateState',
+      payload: {
+        refundVisible: false,
+      }
+    });
+  }
+
+  ok = () => {
+    const { dispatch, form: { validateFieldsAndScroll },batteryStation:{refundItem} } = this.props;
+
+    validateFieldsAndScroll((err, values) => {
+      if (err) {
+        return;
+      }
+      dispatch({
+        type: 'batteryStation/setCabinet',
+        payload: {
+          mac: refundItem.mac,
+          sno:refundItem.cabinetSno,
+          ctrlType: refundItem.ctrlType==0?1:0,
+          doors: [
+            {
+              idx: refundItem.serial
+            }
+          ],
+          reason: values.reason,
+          refundVisible:false,
+        }
+      });
+    });
+  }
+
+	renderOpt = (text, record) => (
+		<Button  type="primary" onClick={val => this.onChanges(record)}>
 		{record.ctrlType == 0 ? '禁用舱门' : '启用舱门'}
 			</Button>
 		
 	)
 
 	render() {
-		const { batteryStation: { doorList, doorListPagination }, loading, ...props } = this.props;
+		const { batteryStation: {refundVisible, doorList, doorListPagination },form: { getFieldDecorator }, loading, ...props } = this.props;
 		const { current } = this.state;
 		return (
 			<div>
@@ -107,8 +153,39 @@ class StationTable extends Component {
 					})}
 					loading={loading.effects[this.queryApi]}
 					{...props}
-					rowKey="sno"
+					rowKey="ctime"
 				/>
+        <Modal
+          title="原因"
+          visible={refundVisible}
+          onCancel={this.cancel}
+          onOk={this.ok}
+        >
+          <div style={sty.wrapper}>
+            {/*{recolumns.map(c => (*/}
+                {/*<div style={sty.col}>*/}
+                  {/*<p style={sty.title}>{c.title}:</p>*/}
+                  {/*<p style={sty.text}>{newItem[c.dataIndex]}</p>*/}
+                {/*</div>*/}
+              {/*))}*/}
+            <Form style={{ flex: '0 0 100%' }}>
+              <FormItem label="禁用/启用原因">
+                {getFieldDecorator('reason', {
+                  rules: [
+                    { required: true, message: '请输入退款原因' },
+                    { max: 20, message: '最多只能输入200字' },
+                  ]
+                })(
+                  <TextArea
+                    style={sty.textArea}
+                    rows={4}
+                    max={5}
+                  />
+                )}
+              </FormItem>
+            </Form>
+          </div>
+        </Modal>
 			</div>
 		);
 	}

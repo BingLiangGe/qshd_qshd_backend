@@ -91,8 +91,12 @@ class MapLocation extends Component {
 			const { value } = this.state;
 			this.map = new window.AMap.Map(this.key, {
 				resizeEnable: true,
-				zoom: 12,
+				zoom: 18,
 				center: value && value.length ? value : [116.480983, 40.0958]
+			});
+			this.marker = new window.AMap.Marker({
+				position: value.lnglat,
+				map: this.map
 			});
 			this.map.on('click', this.onMapClick);
 			this.inited = true;

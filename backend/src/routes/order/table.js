@@ -43,21 +43,21 @@ export const columns = [
 	// 	dataIndex: 'orderBaseListDto.deviceMac',
 	// 	key: 'deviceMac'
 	// },
-	{
-		title: '支付费用',
-		dataIndex: 'orderBaseListDto.pay',
-		render: text => `￥${text}`,
-		key: 'pay'
-	},
+	// {
+	// 	title: '支付费用',
+	// 	dataIndex: 'orderBaseListDto.pay',
+	// 	render: text => `￥${text}`,
+	// 	key: 'pay'
+	// },
 	{
 		title: '支付时间',
 		dataIndex: 'orderBaseListDto.payTime',
 		key: 'payTime'
 	},
 	{
-		title: '支付类型',
-		dataIndex: 'payTypeDesc',
-		key: 'payTypeDesc'
+		title: '异常原因',
+		dataIndex: 'abnormalReasonDesc',
+		key: 'abnormalReasonDesc'
 	},
 	// {
 	// 	title: '收费名称',
@@ -119,7 +119,8 @@ class OrderTable extends Component {
         type: 'order/withdrawing',
         payload: {
           orderNo:orderNo
-        }},this.query())
+        }})
+      // dispatch({ type: 'query' });
 
     }
   }
@@ -152,12 +153,12 @@ class OrderTable extends Component {
 					</Popconfirm>
 
 				)}
-        {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (*/}
-          {/*<Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"*/}
-                      {/*onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">*/}
-            {/*<a style={{ marginRight: '10px' }}>丢失</a>*/}
-          {/*</Popconfirm>*/}
-        {/*)}*/}
+        {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
+          <Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
+                      onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
+            <a style={{ marginRight: '10px' }}>丢失</a>
+          </Popconfirm>
+        )}
         <br/>
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>

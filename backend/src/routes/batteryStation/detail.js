@@ -6,6 +6,8 @@ import { connect } from 'dva';
 import { Button, Card, Spin, Tabs } from 'antd';
 import DetailInfo from './detailInfo';
 import StationTable from './stationTable';
+import RecordTable from './recordTable';
+import DeviceTable from "../device/table";
 require('./detailGrid.less');
 const TabPane = Tabs.TabPane;
 
@@ -62,6 +64,8 @@ class Detail extends Component {
 		});
 	}
 
+
+
 	render() {
 		const rightButton = (
 			<div style={styles.bv}>
@@ -81,7 +85,10 @@ class Detail extends Component {
 							<TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
 								<StationTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading} />
 							</TabPane>
-						</Tabs >
+              <TabPane tab="用电记录" key="3" style={styles.tabsPanel}>
+                <RecordTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading}  />
+              </TabPane>
+            </Tabs >
 					</Card>
 				</div>
 			</Spin>

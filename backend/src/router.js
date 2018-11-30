@@ -1156,6 +1156,15 @@ const Routers = ({ history, app }) => {
 						}, 'batteryStation');
 					},
 				},
+        {
+          path: 'recordDay/day/:id/:mac',
+          getComponent(nextState, cb) {
+            require.ensure([], require => {
+              registerModel(app, require('./models/recordDay'));
+              cb(null, require('./routes/recordDay'));
+            }, 'batteryStation');
+          },
+        },
 				{
             path: 'rentList',
             getComponent(nextState, cb) {
@@ -1202,6 +1211,42 @@ const Routers = ({ history, app }) => {
                         cb(null, require('./routes/batteryLose'));
                     }
                 }, 'batteryLose');
+            },
+        },
+        {
+            path: 'recordDay',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/recordDay'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/recordDay'));
+                    }
+                }, 'recordDay');
+            },
+        },
+        {
+            path: 'faultRecord',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/faultRecord'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/faultRecord'));
+                    }
+                }, 'faultRecord');
+            },
+        },
+        {
+            path: 'newDashBoard',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/newDashBoard'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/newDashBoard'));
+                    }
+                }, 'newDashBoard');
             },
         },
         { }, // 作为脚本替换路由识别的字符，不可删
