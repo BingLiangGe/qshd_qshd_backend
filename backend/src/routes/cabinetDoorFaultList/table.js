@@ -191,7 +191,7 @@ class IndexTable extends Component {
               <FormItem label="启用原因">
                 {getFieldDecorator('reason', {
                   rules: [
-                    { required: true, message: '请输入退款原因' },
+                    { required: true, message: '请输入启用原因' },
                     { max: 20, message: '最多只能输入200字' },
                   ]
                 })(
