@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryList, { defaultData } from '../services/batteryList';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update } = batteryList;
+const { query, detail, getLocationByGps, getLocationByLbs, getTrajectoryLocation, update } = batteryList;
 
 export default modelExtend(pageModel, {
 	namespace: 'batteryList',
@@ -12,17 +12,29 @@ export default modelExtend(pageModel, {
 		creating: false,
 		tempDetail: {},
 		tableDisplay: [],
-		detailData: {}
+		detailData: {},
+		mapDataGps: {},
+		mapDataLbs: {},
+		mapDataTrajectory: [],
 	},
 
 	subscriptions: {
 		setup({ dispatch, history }) {
-			history.listen(location => {});
+			history.listen(location => { });
 		},
 	},
 
 	effects: {
-
+		*clearMapMsg({ payload }, { call, put }) {
+			yield put({//清除数据
+				type: 'set', payload: {
+					tempDetail: {},
+					mapDataGps: {},
+					mapDataLbs: {},
+					mapDataTrajectory: [],
+				}
+			});
+		},
 		*query({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(query, payload);
@@ -68,6 +80,55 @@ export default modelExtend(pageModel, {
 					}
 				});
 			}
+		},
+		*getMapMsg({ payload }, { call, put, select }) {
+			const sno = yield select(_ => _.batteryList.detailData.sno)
+			let params = payload
+			let payloads = null
+			let queryName = null
+			let typeName = ""
+			switch (params) {
+				case "mapDataGps":
+					payloads = sno
+					queryName = getLocationByGps
+					typeName = "mapDataGps"
+					break
+				case "mapDataLbs":
+					payloads = sno
+					queryName = getLocationByLbs
+					typeName = "mapDataLbs"
+					break;
+				case "mapDataTrajectory":
+					payloads = { sno, day: "-1" }
+					queryName = getTrajectoryLocation
+					typeName = "mapDataTrajectory"
+					break;
+			}
+
+			let isHave = yield select(_ => {
+				if ((typeName === "mapDataTrajectory" && _.batteryList[typeName].length > 0) || (typeName !== "mapDataTrajectory" && JSON.stringify(_.batteryList[typeName]) !== "{}")) {
+					return true
+				}
+				return false
+			})
+			if (!isHave) {
+				const res = yield call(queryName, payloads);
+				if (isSuccess(res)) {
+					const resultData = res.data;
+					if (JSON.stringify(resultData) !== "{}" && JSON.stringify(resultData) !== "[]") {
+						yield put({
+							type: 'set',
+							payload: {
+								[typeName]: resultData,
+							}
+						});
+					} else {
+						message.warning("暂无数据, 请切换到其它模式查看!")
+					}
+
+				}
+			}
+
 		},
 
 
