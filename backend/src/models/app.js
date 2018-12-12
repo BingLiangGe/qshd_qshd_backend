@@ -94,7 +94,6 @@ export default {
       console.dir(getMenu)
       console.dir(payload)
 			const res = yield call(getMenu, payload);
-
 			if (isSuccess(res)) {
 				yield put({
 					type: 'app/menu',

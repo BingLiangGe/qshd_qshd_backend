@@ -99,7 +99,7 @@ export default modelExtend(pageModel, {
 					typeName = "mapDataLbs"
 					break;
 				case "mapDataTrajectory":
-					payloads = { sno, day: "-1" }
+					payloads = { sno, showTime: String(parseInt(Date.now() / 1000) - (3600 * 1)) } //多少小时之前
 					queryName = getTrajectoryLocation
 					typeName = "mapDataTrajectory"
 					break;

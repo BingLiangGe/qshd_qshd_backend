@@ -92,8 +92,10 @@ class DeviceMap extends Component {
     }
 
     addTrajectory = () => {
+        if(this.graspRoad) return
         let { mapDataTrajectory } = this.state
         let lineArr = []
+        let graspRoadArr = []
         for (let i = 0; i < mapDataTrajectory.length; i++) {
             let item = mapDataTrajectory[i]
             item.longitude &&
@@ -105,9 +107,11 @@ class DeviceMap extends Component {
                     item.latitude < ((mapDataTrajectory[i + 1]).latitude + 1) &&
                     item.latitude > ((mapDataTrajectory[i + 1]).latitude - 1)) &&
                 lineArr.push([item.longitude, item.latitude])
+            graspRoadArr.push({ "x": item.longitude, "y": item.latitude, "sp": 10, "ag": 360, "tm": (mapDataTrajectory[0].ctime - item.ctime) })
         }
         if (this.inited) {
             let _this = this
+            let graspRoad
             this.removeAny()
             this.map = new window.AMap.Map(this.key, {
                 resizeEnable: true,
@@ -117,85 +121,109 @@ class DeviceMap extends Component {
                 center: lineArr[0] || this.state.value
             });
 
-            this.addMarker({ msg: lineArr[0] })
-            AMapUI.load(['ui/misc/PathSimplifier', 'lib/$'], function (PathSimplifier, $) {
-                if (!PathSimplifier.supportCanvas) {
-                    alert('当前环境不支持 Canvas！');
-                    return;
-                }
-                var pathSimplifierIns2 = new PathSimplifier({
-                    zIndex: 100,
-                    //autoSetFitView:false,
-                    map: _this.map, //所属的地图实例
-                    getPath: function (pathData, pathIndex) {
-                        return pathData.path;
-                    },
-                    getHoverTitle: function (pathData, pathIndex, pointIndex) {
-                        if (pointIndex >= 0) {
-                            //point 
-                            return '时间: ' + new Date(parseInt(mapDataTrajectory[pointIndex].ctime) * 1000).toLocaleString().replace(/:\d{1,2}$/, ' ') + '<br/>经度: ' + pathData.path[pointIndex][0] + '<br/>纬度: ' + pathData.path[pointIndex][1];
-                        }
-                        return pathData.name + '<br/>时间点数量: ' + pathData.path.length;
-                    },
-                    renderOptions: {
-                        renderAllPointsIfNumberBelow: -1, //绘制路线节点，如不需要可设置为-1
-                        //轨迹线的样式
-                        pathLineStyle: {
-                            strokeStyle: 'red',
-                            lineWidth: 6,
-                            borderWidth: 0,
-                            dirArrowStyle: true
-                        },
-                        //节点样式
-                        keyPointStyle: {
-                            radius: 3.5, //点的半径
-                            fillStyle: "rgb(0,122,204)",  //填充色，比如 red, rgb(255, 0, 0), rgba(0, 0, 0, 1)等 
-                            //strokeStyle: { string }, //描边色
-                            //lineWidth: 7, //描边宽度
+            //轨迹纠正
+            if (!graspRoad) {
+                graspRoad = new window.AMap.GraspRoad()
+            }
+            graspRoad.driving(graspRoadArr, function (error, result) {
+                if (!error) {
+                    var path2 = [];
+                    var newPath = result.data.points;
 
-                        },
-                        //巡航器样式
-                        "pathNavigatorStyle": {
-                            "initRotateDegree": 0,
-                            "width": 16,
-                            "height": 16,
-                            "autoRotate": true,
-                            "lineJoin": "round",
-                            "content": "defaultPathNavigator",
-                            "fillStyle": "#087EC4",
-                            "strokeStyle": "#116394",
-                            "lineWidth": 1,
-                            "pathLinePassedStyle": {
-                                "lineWidth": 6,
-                                "strokeStyle": "#000000",
-                                "borderWidth": 1,
-                                "borderStyle": "#debfbf",
-                                "dirArrowStyle": true
-                            }
-                        }
+                    for (var i = 0; i < newPath.length; i += 1) {
+                        path2.push([newPath[i].x, newPath[i].y])
                     }
-                });
-                window.pathSimplifierIns = pathSimplifierIns2;
-                //设置数据，模拟路线数据
-                pathSimplifierIns2.setData([{
-                    name: '电池使用轨迹',
-                    path: lineArr
-                }]);
-                try {
-                    //对第一条线路（即索引 0）创建一个巡航器
-                var navg1 = pathSimplifierIns2.createPathNavigator(0, {
-                    loop: true, //循环播放
-                    speed: 1000 //巡航速度，单位千米/小时
-                });
+                    _this.drawGraspRoad(path2)
+                    _this.map.setFitView()
+                }else {
+                    _this.drawGraspRoad(lineArr)
                 }
-                catch (err) {
-                    return true
-                }
-                
-                navg1.start();
-            });
+            })
 
         }
+    }
+
+    drawGraspRoad = (dataMsg) => {
+        let _this = this
+        this.addMarker({ msg: dataMsg[0] })
+        this.addMarker({ msg: dataMsg[dataMsg.length - 1], showAnimation: true })
+        // _this.addMarker({ msg: path2[path2.length - 1], animation: true})
+
+        this.graspRoad = AMapUI.load(['ui/misc/PathSimplifier', 'lib/$'], function (PathSimplifier, $) {
+            if (!PathSimplifier.supportCanvas) {
+                alert('当前环境不支持 Canvas！');
+                return;
+            }
+            var pathSimplifierIns2 = new PathSimplifier({
+                zIndex: 100,
+                //autoSetFitView:false,
+                map: _this.map, //所属的地图实例
+                getPath: function (pathData, pathIndex) {
+                    return pathData.path;
+                },
+                getHoverTitle: function (pathData, pathIndex, pointIndex) {
+                    if (pointIndex >= 0) {
+                        return /*'时间: ' + new Date(parseInt(ctimeArr[pointIndex]) * 1000).toLocaleString().replace(/:\d{1,2}$/, ' ')  + '<br/>*/'经度: ' + pathData.path[pointIndex][0] + '<br/>纬度: ' + pathData.path[pointIndex][1];
+                    }
+                    return pathData.name + '<br/>时间点数量: ' + pathData.path.length;
+                },
+                renderOptions: {
+                    renderAllPointsIfNumberBelow: -1, //绘制路线节点，如不需要可设置为-1
+                    //轨迹线的样式
+                    pathLineStyle: {
+                        strokeStyle: 'red',
+                        lineWidth: 6,
+                        borderWidth: 0,
+                        dirArrowStyle: true
+                    },
+                    //节点样式
+                    keyPointStyle: {
+                        radius: 3.5, //点的半径
+                        fillStyle: "rgb(0,122,204)",  //填充色，比如 red, rgb(255, 0, 0), rgba(0, 0, 0, 1)等 
+                        //strokeStyle: { string }, //描边色
+                        //lineWidth: 7, //描边宽度
+
+                    },
+                    //巡航器样式
+                    "pathNavigatorStyle": {
+                        "initRotateDegree": 0,
+                        "width": 16,
+                        "height": 16,
+                        "autoRotate": true,
+                        "lineJoin": "round",
+                        "content": "defaultPathNavigator",
+                        "fillStyle": "#087EC4",
+                        "strokeStyle": "#116394",
+                        "lineWidth": 1,
+                        "pathLinePassedStyle": {
+                            "lineWidth": 6,
+                            "strokeStyle": "#000000",
+                            "borderWidth": 1,
+                            "borderStyle": "#debfbf",
+                            "dirArrowStyle": true
+                        }
+                    }
+                }
+            });
+            window.pathSimplifierIns = pathSimplifierIns2;
+            //设置数据，模拟路线数据
+            pathSimplifierIns2.setData([{
+                name: '电池使用轨迹',
+                path: dataMsg
+            }]);
+            try {
+                //对第一条线路（即索引 0）创建一个巡航器
+                var navg1 = pathSimplifierIns2.createPathNavigator(0, {
+                    loop: false, //循环播放
+                    speed: 1000 //巡航速度，单位千米/小时
+                });
+            }
+            catch (err) {
+                return true
+            }
+
+            navg1.start();
+        });
     }
 
     addMarkerBefore = () => {
@@ -213,12 +241,15 @@ class DeviceMap extends Component {
     }
 
     addMarker = e => {
-        this.removeAny()
+        let _this = this
+        !e.showAnimation && this.removeAny()
         this.marker = new window.AMap.Marker({
             icon: 'http://webapi.amap.com/theme/v1.3/markers/n/mark_b.png',
             position: e.msg || e.lnglat,
-            map: this.map
+            map: _this.map,
         });
+        e.showAnimation && this.marker.setAnimation('AMAP_ANIMATION_BOUNCE');
+
     }
 
     init = () => {
