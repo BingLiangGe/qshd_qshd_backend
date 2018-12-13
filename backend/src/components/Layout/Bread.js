@@ -40,11 +40,21 @@ const Bread = ({ menu, secondBread }) => {
 		}
 	};
 	if (!current) {
-		pathArray.push(menu[0]);
-		pathArray.push({
-			id: 404,
-			name: 'Not Found',
-		});
+		if(pathToRegexp('/recordDay/day/:id/:mac').exec(location.pathname)) {
+			let recordDay = exec('/batteryStation', menu)
+			pathArray.push(recordDay)
+			pathArray.push({
+				id: recordDay.id,
+				name: '日记录',
+			})
+		}else {
+			pathArray.push(menu[0]);
+			pathArray.push({
+				id: 404,
+				name: 'Not Found',
+			});
+		}
+
 	} else {
 		getPathArray(current);
 	}
