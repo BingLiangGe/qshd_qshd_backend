@@ -64,10 +64,11 @@ class DeviceMap extends Component {
     }
 
     componentDidUpdate(prevProps, prevState) {
-        const { value, tabsIdx, mapDataTrajectory } = this.state;
+        const { value, tabsIdx, mapDataGps, mapDataLbs } = this.state;
         if (tabsIdx === "mapDataTrajectory") {
             this.addTrajectory()
         } else {
+            if(this.state.isClicked && (tabsIdx === "mapDataGps" && JSON.stringify(mapDataGps) === "{}") || (tabsIdx === "mapDataLbs" && JSON.stringify(mapDataLbs) === "{}")) return
             if (!_.isEqual(prevState.value, value) && this.inited) {
                 this.addMarkerBefore()
             }
@@ -92,11 +93,11 @@ class DeviceMap extends Component {
     }
 
     addTrajectory = () => {
-        if(this.graspRoad) return
+        if(this.graspRoad || this.state.mapDataTrajectory.length < 1) return
         let { mapDataTrajectory } = this.state
         let lineArr = []
         let graspRoadArr = []
-        for (let i = 0; i < mapDataTrajectory.length; i++) {
+        for (let i = (mapDataTrajectory.length - 1); i > 0; i--) {
             let item = mapDataTrajectory[i]
             item.longitude &&
                 item.latitude &&
