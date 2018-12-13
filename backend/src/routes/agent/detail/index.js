@@ -260,10 +260,14 @@ class DetailPage extends Component {
 		return !!permissionList.find(p => p.uri === url);
 	}
 
+	onchanges = (ref) => {
+		this.refs.searchOrderMsg.query(ref)
+	}
+
 	render() {
 		const { history, user: { permissions = [] }, params: { id: agentId }, permissionList } = this.props;
 		const { deviceQuery, activeKey, data, subAgentList, creatorId: id } = this.state;
-		console.dir(deviceQuery)
+		
 		// const { id } = data.account;
     let orderColomns = [
       {title: '订单号', key: 'orderNo', dataIndex: 'orderNo'},
@@ -329,8 +333,8 @@ class DetailPage extends Component {
 							<DeviceList notShow={['index']} columns={columns2} queryData={deviceQuery} creatorId={id} />
 						</TabPane>}
             <TabPane tab="订单列表" key="device2">
-              <OrderFilter queryData={deviceQuery} onChange={this.deviceQueryChange} />
-              <OrderList notShow={['index']} columns={orderColomns} queryData={deviceQuery} creatorId={id} />
+              <OrderFilter queryData={deviceQuery} onChange={this.deviceQueryChange} onchanges={this.onchanges} />
+              <OrderList notShow={['index']} columns={orderColomns} queryData={deviceQuery} creatorId={id} ref="searchOrderMsg" />
             </TabPane>
             <TabPane tab="用户列表" key="device3">
               <UserFilter onChange={this.deviceQueryChange} />

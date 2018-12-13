@@ -59,12 +59,18 @@ class MyTable extends Component {
 		return { ...queryData, current, size };
 	}
 
-	async query() {
-		const data = this.merge();
-		delete data[randomKey];
-		if (data.query && data.query[randomKey]) {
-			delete data.query[randomKey];
+	async query(msg) {
+		let data = null
+		if (msg) {
+			data = msg
+		} else {
+			data = this.merge();
+			delete data[randomKey];
+			if (data.query && data.query[randomKey]) {
+				delete data.query[randomKey];
+			}
 		}
+
 		const res = await this.queryData(data);
 		if (isSuccess(res)) {
 			const { total, records } = res.data;
@@ -90,7 +96,6 @@ class MyTable extends Component {
 	render() {
 		const { notShow = [], columns, ...props } = this.props;
 		const { dataSource } = this.state;
-		console.dir(dataSource)
 		return (
 			<Table
 				dataSource={dataSource}

@@ -69,7 +69,7 @@ class DeviceMap extends Component {
             this.addTrajectory()
         } else {
             if(this.state.isClicked && (tabsIdx === "mapDataGps" && JSON.stringify(mapDataGps) === "{}") || (tabsIdx === "mapDataLbs" && JSON.stringify(mapDataLbs) === "{}")) return
-            if (!_.isEqual(prevState.value, value) && this.inited) {
+            if (this.inited) {//!_.isEqual(prevState.value, value) && 
                 this.addMarkerBefore()
             }
         }

@@ -63,7 +63,6 @@ class Filter extends Component {
 	}
 
 	reset = () => {
-		console.log('this.defaultState', this.defaultState);
 		this.setState({
 			...this.defaultState
 		}, this.search);
