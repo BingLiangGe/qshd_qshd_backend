@@ -70,6 +70,7 @@ export default {
 				});
 			} else {
 				yield put({ type: 'login/hideLoginLoading' });
+				data.code === "401" && message.error('您当前没有登录权限-个人信息');
 				throw data;
 			}
 		},
