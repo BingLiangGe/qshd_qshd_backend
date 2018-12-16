@@ -18,6 +18,11 @@ export const columns = [
 		dataIndex: 'orderBaseListDto.orderNo',
 		key: 'orderNo',
 	},
+  {
+    title: '订单类型',
+    dataIndex: 'orderTypeName',
+    key: 'orderTypeName'
+  },
 	{
 		title: '用户昵称',
 		dataIndex: 'orderBaseListDto.userName',
@@ -49,11 +54,16 @@ export const columns = [
 	// 	render: text => `￥${text}`,
 	// 	key: 'pay'
 	// },
-	{
+/*	{
 		title: '支付时间',
 		dataIndex: 'orderBaseListDto.payTime',
 		key: 'payTime'
-	},
+	},*/
+  {
+    title: '下单时间',
+    dataIndex: 'orderBaseListDto.ctime',
+    key: 'ctime'
+  },
 	{
 		title: '异常原因',
 		dataIndex: 'abnormalReasonDesc',
