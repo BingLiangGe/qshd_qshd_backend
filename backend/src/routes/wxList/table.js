@@ -67,12 +67,12 @@ export const columns = [
 		title: '是否绑定手机',
 		dataIndex: 'bindMobile',
 		key: 'bindMobile'
-  },
-  {
-    title: '是否绑定微信',
-    dataIndex: 'bindWechat',
-    key: 'bindWechat',
-  },
+	},
+	{
+		title: '是否绑定微信',
+		dataIndex: 'bindWechat',
+		key: 'bindWechat',
+	},
 	{
 		title: '授权时间',
 		dataIndex: 'authorizationTime',
@@ -155,21 +155,43 @@ class WxListTable extends Component {
 		const { queryData } = this.state;
 		const data = { ...queryData };
 		data.query = query;
-    console.dir(this.props.agentFlag)
-    if ( this.props.agentFlag != 10){
-      if (this.props.agentFlag) {
-        console.dir('ssss')
-        dispatch({
-          type: 'wxList/queryAgent',
-          payload: data
-        });
-      } else{
-        dispatch({
-          type: 'wxList/query',
-          payload: data
-        });
-      }
-    }
+		const agentFlag = this.props.agentFlag
+		let time = 0
+		if(agentFlag) {
+			this.getMsg(agentFlag, dispatch, data)
+		}else {
+			let timer = setInterval(() => {
+				const agentFlagNew = this.props.agentFlag
+				if(agentFlagNew != 10 && agentFlagNew) {
+					this.getMsg(agentFlagNew, dispatch, data)
+					clearInterval(timer)
+					timer = null
+				}
+				if(time >= 3000) {
+					clearInterval(timer)
+					timer = null
+				}else{
+					time += 500
+				}
+			}, 500)
+		}
+		
+	}
+
+	getMsg = (agentFlag, dispatch, data)=> {
+		if ( agentFlag != 10) {
+			if (agentFlag) {
+				dispatch({
+					type: 'wxList/queryAgent',
+					payload: data
+				});
+			} else {
+				dispatch({
+					type: 'wxList/query',
+					payload: data
+				});
+			}
+		}
 	}
 
 	pageChange = current => {
