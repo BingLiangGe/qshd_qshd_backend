@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { connect } from 'dva';
+import { connect, List } from 'dva';
 import { Card, Radio, Spin } from 'antd';
 import _ from 'lodash';
 import mapOnLoad from '../../utils/map';
@@ -68,7 +68,7 @@ class DeviceMap extends Component {
         if (tabsIdx === "mapDataTrajectory") {
             this.addTrajectory()
         } else {
-            if(this.state.isClicked && (tabsIdx === "mapDataGps" && JSON.stringify(mapDataGps) === "{}") || (tabsIdx === "mapDataLbs" && JSON.stringify(mapDataLbs) === "{}")) return
+            if (this.state.isClicked && (tabsIdx === "mapDataGps" && JSON.stringify(mapDataGps) === "{}") || (tabsIdx === "mapDataLbs" && JSON.stringify(mapDataLbs) === "{}")) return
             if (this.inited) {//!_.isEqual(prevState.value, value) && 
                 this.addMarkerBefore()
             }
@@ -93,7 +93,7 @@ class DeviceMap extends Component {
     }
 
     addTrajectory = () => {
-        if(this.graspRoad || this.state.mapDataTrajectory.length < 1) return
+        if (this.graspRoad || this.state.mapDataTrajectory.length < 1) return
         let { mapDataTrajectory } = this.state
         let lineArr = []
         let graspRoadArr = []
@@ -136,7 +136,7 @@ class DeviceMap extends Component {
                     }
                     _this.drawGraspRoad(path2)
                     _this.map.setFitView()
-                }else {
+                } else {
                     _this.drawGraspRoad(lineArr)
                 }
             })
@@ -285,6 +285,21 @@ class DeviceMap extends Component {
 
     render() {
         const { loading } = this.props;
+        const { tabsIdx } = this.state
+        const mapDataGps = this.props.batteryList.mapDataGps
+        let longitude = JSON.stringify(mapDataGps) !== "{}" ? mapDataGps.longitude : this.props.batteryList.detailData.longitude
+        let latitude = JSON.stringify(mapDataGps) !== "{}" ? mapDataGps.latitude : this.props.batteryList.detailData.latitude
+        let address = JSON.stringify(mapDataGps) !== "{}" ? mapDataGps.address : this.props.batteryList.detailData.address
+        if(tabsIdx === "mapDataLbs") {
+            longitude = this.props.batteryList.mapDataLbs.longitude
+            latitude = this.props.batteryList.mapDataLbs.latitude
+            address = this.props.batteryList.mapDataLbs.address
+        }else if(tabsIdx === "mapDataTrajectory") {
+            const mapDataTrajectory = this.props.batteryList.mapDataTrajectory[0]
+            longitude = mapDataTrajectory ? mapDataTrajectory.longitude : ""
+            latitude = mapDataTrajectory ? mapDataTrajectory.latitude : ""
+            address = mapDataTrajectory ? mapDataTrajectory.address : ""
+        }
         return (
             <Card title="设备位置" style={styles.detail}>
                 <div id={this.key} style={styles.if}></div>
@@ -299,6 +314,10 @@ class DeviceMap extends Component {
                     <Radio.Button className="map_detail_buttons" value="mapDataLbs">LBS</Radio.Button>
                     <Radio.Button className="map_detail_buttons" value="mapDataTrajectory">轨迹</Radio.Button>
                 </Radio.Group>
+                <div>
+                    <div style={{"paddingLeft": "10px", "paddingTop": "10px"}}><span>经度: {longitude || "---"}</span><span style={{"paddingLeft": "20px"}}>纬度: {latitude || "---"}</span></div>
+                    <div style={{"paddingLeft": "10px", "paddingBottom": "10px", "paddingRight": "10px"}}>电池位置: {address || "---"}</div>
+                </div>
             </Card>
         );
     }

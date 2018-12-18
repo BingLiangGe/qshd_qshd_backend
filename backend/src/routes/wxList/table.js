@@ -161,7 +161,6 @@ class WxListTable extends Component {
 		if (!agentFlag) {
 			let timer = setInterval(() => {
 				const agentFlagNew = this.props.agentFlag
-				console.log(agentFlagNew)
 				if (agentFlagNew != 10 && agentFlagNew) {
 					this.getMsg(agentFlagNew, dispatch, data)
 					clearInterval(timer)
