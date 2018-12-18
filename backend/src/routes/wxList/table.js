@@ -157,29 +157,29 @@ class WxListTable extends Component {
 		data.query = query;
 		const agentFlag = this.props.agentFlag
 		let time = 0
-		if(agentFlag) {
-			this.getMsg(agentFlag, dispatch, data)
-		}else {
+		this.getMsg(agentFlag, dispatch, data)
+		if (!agentFlag) {
 			let timer = setInterval(() => {
 				const agentFlagNew = this.props.agentFlag
-				if(agentFlagNew != 10 && agentFlagNew) {
+				console.log(agentFlagNew)
+				if (agentFlagNew != 10 && agentFlagNew) {
 					this.getMsg(agentFlagNew, dispatch, data)
 					clearInterval(timer)
 					timer = null
 				}
-				if(time >= 3000) {
+				if (time >= 3000) {
 					clearInterval(timer)
 					timer = null
-				}else{
+				} else {
 					time += 500
 				}
 			}, 500)
 		}
-		
+
 	}
 
-	getMsg = (agentFlag, dispatch, data)=> {
-		if ( agentFlag != 10) {
+	getMsg = (agentFlag, dispatch, data) => {
+		if (agentFlag != 10) {
 			if (agentFlag) {
 				dispatch({
 					type: 'wxList/queryAgent',
