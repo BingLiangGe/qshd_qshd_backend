@@ -22,7 +22,7 @@ const columns = [
 		title: '创建时间',
 		dataIndex: 'ctime',
 		render: (text) => {
-			return moment(text.ctime).format('YYYY-MM-DD HH:mm:ss');
+			return moment(text).format('YYYY-MM-DD HH:mm:ss');
 		},
 		key: 'ctime',
 	},
@@ -86,7 +86,7 @@ const columns = [
 		title: '更新时间',
 		dataIndex: 'utime',
 		render: (text) => {
-			return moment(text.utime).format('YYYY-MM-DD HH:mm:ss');
+			return moment(text).format('YYYY-MM-DD HH:mm:ss');
 		},
 		key: 'utime'
 	},
