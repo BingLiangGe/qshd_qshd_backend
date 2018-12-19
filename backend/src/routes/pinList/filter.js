@@ -124,7 +124,7 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-					<h3 style={styles.head}>PIN列表</h3>
+					{/* <h3 style={styles.head}>PIN列表</h3> */}
 				</div>
 			</div>
 		);

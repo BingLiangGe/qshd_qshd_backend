@@ -1,5 +1,5 @@
 import modelExtend from 'dva-model-extend';
-import { queryUser, queryBusiness, userDetail, businessDetail, defaultData } from '../services/pinList';
+import { queryUser } from '../services/pinList';
 import { pageModel } from './common';
 
 export default modelExtend(pageModel, {
@@ -20,8 +20,9 @@ export default modelExtend(pageModel, {
   effects: {
 
     *query({ payload = {} }, { call, put }) {
+      console.log(payload)
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { size: 10, current: 1};
       }
       const data = yield call(queryUser, payload);
       if (data.code === '200') {
@@ -37,35 +38,9 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              size: Number(resultData.size) || 10,
               total: resultData.total,
             },
-          },
-        });
-      } else {
-        throw data;
-      }
-    },
-    *userdetail({ payload = {} }, { call, put }) {
-      const data = yield call(userDetail, payload);
-      if (data.code === '200') {
-        yield put({
-          type: 'querySuccess',
-          payload: {
-            detailData: data.data,
-          },
-        });
-      } else {
-        throw data;
-      }
-    },
-    *businessdetail({ payload = {} }, { call, put }) {
-      const data = yield call(businessDetail, payload);
-      if (data.code === '200') {
-        yield put({
-          type: 'querySuccess',
-          payload: {
-            detailData: data.data,
           },
         });
       } else {
@@ -76,19 +51,6 @@ export default modelExtend(pageModel, {
   },
 
   reducers: {
-
-    showModal(state, { payload }) {
-      return { ...state, ...payload, modalVisible: true };
-    },
-
-    hideModal(state) {
-      return { ...state, modalVisible: false };
-    },
-
-    switchIsMotion(state) {
-      return { ...state, isMotion: !state.isMotion };
-    },
-
     querySuccess(state, { payload }) {
       return { ...state, ...payload };
     }

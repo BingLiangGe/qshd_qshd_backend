@@ -14,6 +14,9 @@ const columns = [
 		title: '订单编号',
 		dataIndex: 'orderNo',
 		key: 'orderNo',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '创建时间',
@@ -26,37 +29,58 @@ const columns = [
 	{
 		title: '用户id',
 		dataIndex: 'userId',
-		key: 'userId'
+		key: 'userId',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '用户昵称',
 		dataIndex: 'userNickName',
-		key: 'userNickName'
+		key: 'userNickName',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '站点',
 		dataIndex: 'cabinetName',
 		key: 'cabinetName',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '归还电池',
 		dataIndex: 'inBarSn',
-		key: 'inBarSn'
+		key: 'inBarSn',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '借出电池',
 		dataIndex: 'outBarSn',
-		key: 'outBarSn'
+		key: 'outBarSn',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '归还状态',
 		dataIndex: 'inOrderStatusStr',
-		key: 'inOrderStatusStr'
+		key: 'inOrderStatusStr',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '借出状态',
 		dataIndex: 'outOrderStatusStr',
-		key: 'outOrderStatusStr'
+		key: 'outOrderStatusStr',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
 	},
 	{
 		title: '更新时间',
@@ -76,8 +100,8 @@ class pinListTable extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			currentPage: 1,
-			pagesize: 10,
+			current: 1,
+			size: 10,
 		};
 		this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt });
 	}
@@ -88,31 +112,32 @@ class pinListTable extends Component {
 
 	componentWillReceiveProps(nextProps) {
 		if (!_.isEqual(nextProps.queryData, this.props.queryData)) {
-			this.setState({ currentPage: 1 });
+			this.setState({ current: 1 });
 		}
 	}
 	componentDidUpdate(prevProps, prevState) {
-		const { currentPage, pagesize } = this.state;
+		const { current, size } = this.state;
 		const { queryData } = this.props;
-		if (!_.isEqual(prevProps.queryData, queryData) || currentPage !== prevState.currentPage || pagesize !== prevState.pagesize) {
+		if (!_.isEqual(prevProps.queryData, queryData) || current !== prevState.current || size !== prevState.size) {
 			this.query();
 		}
 	}
 
 	query() {
 		const { dispatch, queryData } = this.props;
-		const { currentPage, pagesize } = this.state;
+		const { current, size } = this.state;
 		dispatch({
 			type: 'pinList/query',
-			payload: { currentPage, pagesize, query: queryData }
+			payload: { current, size, query: queryData }
 		});
 	}
 
-	pageChange = currentPage => {
-		this.setState({ currentPage });
+	pageChange = current => {
+		console.log(current)
+		this.setState({ current });
 	}
-	pageSizeChange = (currentPage, pagesize) => {
-		this.setState({ currentPage: 1, pagesize });
+	sizeChange = (current, size) => {
+		this.setState({ current: 1, size });
 	}
 	renderOpt = (text, record) => {
 		return <Link to={`pinList/${record.id}/${record.isMobile}`}>详情</Link>;
@@ -120,7 +145,7 @@ class pinListTable extends Component {
 
 	render() {
 		const { pinList, loading } = this.props;
-		const { list, pagination: { currentPage, total } } = pinList;
+		const { list, pagination: { current, total } } = pinList;
 		return (
 			<div>
 				<Table
@@ -128,12 +153,12 @@ class pinListTable extends Component {
 					columns={this.columns}
 					pagination={getPagination({
 						total,
-						currentPage,
+						current,
 						onChange: this.pageChange,
-						onShowSizeChange: this.pageSizeChange,
+						onShowSizeChange: this.sizeChange,
 					})}
 					loading={loading.effects['pinList/query']}
-					rowKey="id"
+					rowKey="1015451436232424920"
 				/>
 			</div>
 		);

@@ -2,9 +2,6 @@ import makeApi from './index';
 
 export const api = {
 	queryUser: '/cabinet/pinkey/getPinkeyOrder',
-	queryBusiness: '/message/feedbackBusiness/list',
-	userDetail: '/message/feedbackUser/detail',
-	businessDetail: '/message/feedbackBusiness/detail'
 };
 
 export const defaultData = {
@@ -18,16 +15,10 @@ const services = makeApi(api);
 
 const {
 	queryUser,
-	queryBusiness,
-	userDetail,
-	businessDetail,
 } = services;
 
 export {
 	queryUser,
-	queryBusiness,
-	userDetail,
-	businessDetail,
 };
 export default services;
 
