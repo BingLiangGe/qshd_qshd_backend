@@ -1286,6 +1286,18 @@ const Routers = ({ history, app }) => {
                 }, 'userStatistics');
             },
         },
+        {
+            path: 'pinList',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/pinList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/pinList'));
+                    }
+                }, 'pinList');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
