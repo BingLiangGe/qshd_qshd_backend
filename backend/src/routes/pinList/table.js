@@ -51,14 +51,6 @@ const columns = [
 		},
 	},
 	{
-		title: '归还电池',
-		dataIndex: 'inBarSn',
-		key: 'inBarSn',
-		render: (text) => {
-			return text && text !== "null" ? text : "---"
-		},
-	},
-	{
 		title: '借出电池',
 		dataIndex: 'outBarSn',
 		key: 'outBarSn',
@@ -67,17 +59,25 @@ const columns = [
 		},
 	},
 	{
-		title: '归还状态',
-		dataIndex: 'inOrderStatusStr',
-		key: 'inOrderStatusStr',
+		title: '借出状态',
+		dataIndex: 'outOrderStatusStr',
+		key: 'outOrderStatusStr',
 		render: (text) => {
 			return text && text !== "null" ? text : "---"
 		},
 	},
 	{
-		title: '借出状态',
-		dataIndex: 'outOrderStatusStr',
-		key: 'outOrderStatusStr',
+		title: '归还电池',
+		dataIndex: 'inBarSn',
+		key: 'inBarSn',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
+	},
+	{
+		title: '归还状态',
+		dataIndex: 'inOrderStatusStr',
+		key: 'inOrderStatusStr',
 		render: (text) => {
 			return text && text !== "null" ? text : "---"
 		},
