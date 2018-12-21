@@ -21,6 +21,10 @@ export const styles = {
 		borderLeft: '1px solid #ccc',
 		marginRight: '10px'
 	},
+	select3: {
+		width: '10em',
+		marginRight: '10px'
+	},
 	rp: {
 		display: 'inline-block',
 		width: '200px',
@@ -54,6 +58,10 @@ export const styles = {
 	}
 };
 
+export const options3 = [
+	{ name: '用户ID', value: "userId" },
+	{ name: '用户昵称', value: "nickname" },
+];
 export const options1 = [
 	{ name: '性别', value: '' },
 	{ name: '男', value: 1 },
@@ -71,25 +79,26 @@ class Filter extends Component {
 		this.state = {
 			key1: '',
 			key2: '',
+			key3: 'userId',
 			keyWord: '',
 			dateRange: [],
-      agentFlag:true
+			agentFlag: true
 		};
 	}
 
-  componentDidMount() {
-    if (this.props.agentFlag != 10) {
-      this.setState({
-        agentFlag:this.props.agentFlag
-      })
-    }
-  }
+	componentDidMount() {
+		if (this.props.agentFlag != 10) {
+			this.setState({
+				agentFlag: this.props.agentFlag
+			})
+		}
+	}
 
 	getQueryData() {
-		const { keyWord, key1, key2, dateRange } = this.state;
+		const { keyWord, key1, key2, key3, dateRange } = this.state;
 		return {
-			nickname: keyWord || undefined,
 			gender: key1 || undefined,
+			[key3]: keyWord,
 			hasMobile: key2 === '' ? undefined : key2,
 			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
 			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
@@ -115,6 +124,9 @@ class Filter extends Component {
 
 	change = e => {
 		this.setState({ keyWord: e.target.value });
+	}
+	keyChange3 = key => {
+		this.setState({ key3: key, keyWord: "" });
 	}
 	keyChange1 = key => {
 		this.setState({ key1: key });
@@ -148,11 +160,14 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
+		const { key1, key2, key3, keyWord, dateRange, modalVisible } = this.state;
 		const { keys, exportTitle, tableDisplay } = this.props;
 		return (
 			<div style={styles.main}>
 				<div>
+					<Select style={styles.select3} value={key3} onChange={this.keyChange3}>
+						{options3.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+					</Select>
 					<Input
 						placeholder={'输入关键字'}
 						style={styles.input}
@@ -193,9 +208,9 @@ class Filter extends Component {
 							ids={keys}
 						/>
 						<Pc url={api.movein}>
-              {
-                !this.state.agentFlag ?<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>:null
-              }
+							{
+								!this.state.agentFlag ? <Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button> : null
+							}
 						</Pc>
 					</div>
 				</div>

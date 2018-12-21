@@ -43,6 +43,7 @@ const styles = {
 
 export const options = [
 	{ name: '订单号', value: 'orderNo' },
+	{ name: '用户ID', value: 'userId' },
 	{ name: '用户呢称', value: 'userName' },
 	// { name: '用户手机号', value: 'userMobile' },
 ];

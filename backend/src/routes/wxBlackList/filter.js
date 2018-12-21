@@ -4,13 +4,13 @@ import { Button, Input, Modal, Select, message } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { columns } from './table';
-import WxFilter, { styles, options1, options2 } from '../wxList/filter';
+import WxFilter, { styles, options1, options2, options3 } from '../wxList/filter';
 
 class Filter extends WxFilter {
 	getQueryData() {
-		const { keyWord, key1, key2, dateRange = [] } = this.state;
+		const { keyWord, key1, key2, key3, dateRange = [] } = this.state;
 		return {
-			nickname: keyWord || undefined,
+			[key3]: keyWord,
 			gender: key1 || undefined,
 			hasMobile: key2 === '' ? undefined : key2,
 			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
@@ -30,6 +30,7 @@ class Filter extends WxFilter {
 		this.setState({
 			key1: '',
 			key2: '',
+			key3: 'userId',
 			keyWord: '',
 			dateRange: []
 		}, this.search);
@@ -43,11 +44,14 @@ class Filter extends WxFilter {
 	}
 
 	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
+		const { key1, key2, key3, keyWord, dateRange, modalVisible } = this.state;
 		const { keys, exportTitle } = this.props;
 		return (
 			<div style={styles.main}>
 				<div>
+					<Select style={styles.select3} value={key3} onChange={this.keyChange3}>
+						{options3.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
 					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
