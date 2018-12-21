@@ -30,6 +30,11 @@ export const columns = [
 		key: 'mac'
 	},
 	{
+		title: '版本号',
+		dataIndex: 'version',
+		key: 'version'
+	},
+	{
 		title: '柜门数量',
 		dataIndex: 'doors',
 		key: 'doors'
