@@ -60,11 +60,11 @@ export const blwOptions = [
 
 const sels = [
 	{ name: '全部', value: '' },
-	{ name: '支付完成', value: '2' },
+	// { name: '支付完成', value: '2' },
 	{ name: '租赁中', value: '4' },
 	{ name: '已完成', value: '5' },
 	// { name: '退款中', value: '6' },
-	{ name: '已退款', value: '7' }
+	// { name: '已退款', value: '7' }
 ];
 class Filter extends Component {
 	constructor(props, context) {
