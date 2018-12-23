@@ -38,6 +38,11 @@ export const columns = [
 		dataIndex: 'barCode',
 		key: 'barCode'
 	},
+  {
+    title: '归还地点',
+    dataIndex: 'returnCabinetName',
+    key: 'returnCabinetName'
+  },
 	// {
 	// 	title: '投放点',
 	// 	dataIndex: 'orderBaseListDto.deviceLaunchArea',
