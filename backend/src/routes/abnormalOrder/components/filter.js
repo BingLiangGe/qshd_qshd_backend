@@ -8,7 +8,7 @@ import { columns } from './table';
 const Option = Select.Option;
 const flagOptions = [
   { label: '订单号', value: 'orderNo' },
-  // { label: '手机号', value: 'mobile' },
+  { label: '用户ID', value: 'userId' }
 ];
 
 const sty = {

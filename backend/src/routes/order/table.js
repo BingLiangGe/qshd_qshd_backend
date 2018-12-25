@@ -19,9 +19,9 @@ export const columns = [
 		key: 'orderNo',
 	},
   {
-    title: '订单类型',
-    dataIndex: 'orderTypeName',
-    key: 'orderTypeName'
+    title: '用户ID',
+    dataIndex: 'orderBaseListDto.userId',
+    key: 'userId'
   },
 	{
 		title: '用户昵称',

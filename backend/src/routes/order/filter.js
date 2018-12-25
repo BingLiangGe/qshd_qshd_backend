@@ -55,8 +55,9 @@ export const blwOptions = [
 	// { name: '电池条码', value: 'barCode' },
 	{ name: '用户ID', value: 'userId' },
 	{ name: '用户呢称', value: 'userName' },
-	{ name: '设备MAC', value: 'deviceMac' },
-	{ name: '租借地点', value: 'leaseLocation' }
+  { name: '设备MAC', value: 'deviceMac' },
+	{ name: '租借地点', value: 'leaseLocation' },
+  { name: '用户ID', value: 'userId' }
 ];
 
 const sels = [

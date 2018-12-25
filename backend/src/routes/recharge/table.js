@@ -15,6 +15,11 @@ const columns = [
 		dataIndex: 'chargeNo',
 		key: 'chargeNo',
 	},
+  {
+    title: '用户ID',
+    dataIndex: 'userId',
+    key: 'userId'
+  },
 	{
 		title: '用户呢称',
 		dataIndex: 'nickName',
