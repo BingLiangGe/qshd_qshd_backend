@@ -28,7 +28,13 @@ export const columns = [
 		dataIndex: 'orderBaseListDto.userName',
 		key: 'userName'
 	},
-	{
+   {
+    title: '订单类型',
+    dataIndex: 'orderTypeName',
+     key: 'orderTypeName'
+  },
+
+{
 		title: '租借地点',
 		dataIndex: 'leaseLocation',
 		key: 'leaseLocation'
