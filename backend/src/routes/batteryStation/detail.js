@@ -45,7 +45,7 @@ class Detail extends Component {
 		});
 	}
 
-	save = () => {
+	save = (status) => {
 		const [detailData, lal, ssq] = this.detail.getValue();
 		console.log(detailData, lal);
 		const [longitude, latitude] = lal;
@@ -59,7 +59,8 @@ class Detail extends Component {
 				address: detailData.address,
 				province, city, area,
 				longitude, latitude,
-        settlementDay:detailData.settlementDay
+				settlementDay: detailData.settlementDay,
+				activationSave: status
 			}
 		});
 	}
@@ -69,7 +70,8 @@ class Detail extends Component {
 	render() {
 		const rightButton = (
 			<div style={styles.bv}>
-				{this.state.k === '1' ? <Button type="primary" onClick={this.save}>保存</Button> : null}
+				{this.state.k === '1' ? <Button type="primary" onClick={()=> this.save(true)}>激活保存</Button> : null}
+				{this.state.k === '1' ? <Button type="primary" style={styles.back} onClick={()=> this.save(false)}>保存</Button> : null}
 				<Button style={styles.back} onClick={() => window.history.back()}>返回列表</Button>
 			</div>
 		);
