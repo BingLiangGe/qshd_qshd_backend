@@ -31,7 +31,7 @@ class MyModal extends React.Component {
 				onCancel={handleCancel}
 				cancelText={'关闭'}
 
-			>t
+			>
 				<Row gutter={16}>
 					<Col span={4} offset={1}>
 						<FormItem label="订单号" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
@@ -43,60 +43,43 @@ class MyModal extends React.Component {
 							<span>{data.userName || '---'}</span>
 						</FormItem>
 					</Col>
-					<Col span={4} offset={1}>
-						<FormItem label="支付费用" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>￥{data.pay || data.pay === 0 ? data.pay : '---'}</span>
-						</FormItem>
-					</Col>
 					<Col span={5} offset={1}>
 						<FormItem label="下单时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
 							<span>{data.orderTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
 						</FormItem>
 					</Col>
+          <Col span={4} offset={1}>
+            <FormItem label="订单状态" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+              <span>{data.orderStatus || '---'}</span>
+            </FormItem>
+          </Col>
 				</Row>
 				<Row gutter={16}>
-					<Col span={4} offset={1}>
-						<FormItem label="订单状态" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.orderStatus || '---'}</span>
-						</FormItem>
-					</Col>
-					{isBoliwei ? (
+          <Col span={5} offset={1}>
+            <FormItem label="租借时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+              <span>{data.rentalTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
+            </FormItem>
+          </Col>
 						<Col span={4} offset={1}>
 							<FormItem label="租借地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
 								<span>{data.leaseLocation || '---'}</span>
 							</FormItem>
 						</Col>
-					) : (
-						<Col span={4} offset={1}>
-							<FormItem label="设备使用时长" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{`${time[0]}天${time[1]}小时${time[2]}分钟`}</span>
-							</FormItem>
-						</Col>
-					)}
-					<Col span={4} offset={1}>
-						<FormItem label="支付方式" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.payType || '---'}</span>
-						</FormItem>
-					</Col>
-					<Col span={4} offset={1}>
-						<FormItem label="支付时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.payTime ? moment(data.payTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
-						</FormItem>
-					</Col>
+          <Col span={4} offset={1}>
+            <FormItem label="电池条码" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+              <span>{data.barCode || '---'}</span>
+            </FormItem>
+          </Col>
 				</Row>
 				<Row gutter={16}>
 					{isBoliwei ? [
-						<Col span={4} offset={1}>
-							<FormItem label="电池条码" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.barCode || '---'}</span>
-							</FormItem>
-						</Col>,
+
 						<Col span={4} offset={1}>
 							<FormItem label="归还地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
 								<span>{data.returnPlace || '---'}</span>
 							</FormItem>
 						</Col>,
-						<Col span={4} offset={1}>
+						<Col span={5} offset={1}>
 							<FormItem label="归还时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
 								<span>{data.returnTime || '---'}</span>
 							</FormItem>
@@ -124,6 +107,18 @@ class MyModal extends React.Component {
 						</Col>
 					]}
 				</Row>
+
+        <Row gutter={16}>
+
+            <Col span={24} offset={1}>
+              <FormItem label="操作流程" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                <span>{data.flowProcess || '---'}</span>
+              </FormItem>
+            </Col>
+
+        </Row>
+
+
 
 			</Modal>
 		);

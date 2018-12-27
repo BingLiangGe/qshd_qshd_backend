@@ -14,6 +14,11 @@ export const columns = [
     detailIndex: 'orderNo',
   },
   {
+    title: '用户ID',
+    dataIndex: 'orderBaseListDto.userId',
+    key: 'id'
+  },
+  {
     title: '用户昵称',
     dataIndex: 'orderBaseListDto.userName',
     detailIndex: 'userName',

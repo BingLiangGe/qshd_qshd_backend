@@ -10,11 +10,11 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 
 export const columns = [
-	{
+/*	{
 		title: '用户ID',
 		dataIndex: 'id',
 		key: 'id'
-	},
+	},*/
 	{
 		title: '头像',
 		dataIndex: 'avatar',
@@ -33,6 +33,11 @@ export const columns = [
 		dataIndex: 'account',
 		key: 'account',
 	},
+  {
+    title: '用户ID',
+    dataIndex: 'id',
+    key: 'id'
+  },
 	{
 		title: '呢称',
 		dataIndex: 'nickname',

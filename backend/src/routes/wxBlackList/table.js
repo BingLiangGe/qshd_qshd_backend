@@ -22,6 +22,11 @@ export const columns = [
 		},
 		width: 120
 	},
+  {
+    title: '用户ID',
+    dataIndex: 'id',
+    key: 'id'
+  },
 	{
 		title: '呢称',
 		dataIndex: 'nickname',

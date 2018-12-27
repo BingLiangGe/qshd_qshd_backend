@@ -19,16 +19,22 @@ export const columns = [
 		key: 'orderNo',
 	},
   {
-    title: '订单类型',
-    dataIndex: 'orderTypeName',
-    key: 'orderTypeName'
+    title: '用户ID',
+    dataIndex: 'orderBaseListDto.userId',
+    key: 'userId'
   },
 	{
 		title: '用户昵称',
 		dataIndex: 'orderBaseListDto.userName',
 		key: 'userName'
 	},
-	{
+   {
+    title: '订单类型',
+    dataIndex: 'orderTypeName',
+     key: 'orderTypeName'
+  },
+
+{
 		title: '租借地点',
 		dataIndex: 'leaseLocation',
 		key: 'leaseLocation'
@@ -38,6 +44,11 @@ export const columns = [
 		dataIndex: 'barCode',
 		key: 'barCode'
 	},
+  {
+    title: '归还地点',
+    dataIndex: 'returnCabinetName',
+    key: 'returnCabinetName'
+  },
 	// {
 	// 	title: '投放点',
 	// 	dataIndex: 'orderBaseListDto.deviceLaunchArea',

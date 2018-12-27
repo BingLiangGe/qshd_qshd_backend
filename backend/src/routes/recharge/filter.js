@@ -59,8 +59,8 @@ const styles = {
 
 const options = [
 	{ name: '充值单号', value: 'chargeNo' },
-	{ name: '用户ID', value: 'userId' },
-	{ name: '用户昵称', value: 'nickName' }
+	{ name: '用户昵称', value: 'nickName' },
+  { name: '用户ID', value: 'userId' }
 ];
 
 const defaultState = {
