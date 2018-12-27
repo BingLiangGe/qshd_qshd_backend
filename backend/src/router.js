@@ -1298,6 +1298,64 @@ const Routers = ({ history, app }) => {
                 }, 'pinList');
             },
         },
+        {
+            path: 'vehicleList',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/vehicleList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/vehicleList'));
+                    }
+                }, 'vehicleList');
+            },
+        },
+        {
+            path: 'vehicleList/:id',
+            getComponent(nextState, cb) {
+				pathChange = false;
+				require.ensure([], require => {
+					registerModel(app, require('./models/vehicleList'));
+					cb(null, require('./routes/vehicleList/detail'));
+				}, 'vehicleList');
+            },
+        },
+        {
+            path: 'recordList',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/recordList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/recordList'));
+                    }
+                }, 'recordList');
+            },
+        },
+        {
+            path: 'recordList/:mouth',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/recordMouth'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/recordMouth'));
+                    }
+                }, 'recordMouth');
+            },
+        },
+        {
+            path: 'recordList/:mouth/:id',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/vehicleList'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/vehicleList/detail'));
+                    }
+                }, 'merchantsReturnDetail');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
