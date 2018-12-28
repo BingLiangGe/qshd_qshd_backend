@@ -7,18 +7,20 @@ export const api = {
 	detail: '/device/cabinet/detail',
 	update: '/device/cabinet/update',
 	downloadTem: '/device/cabinet/template',
-    importDevice: '/device/cabinet/upload',
+	importDevice: '/device/cabinet/upload',
 	doorList: '/device/cabinet/doors',
 	deleteDevice: '/device/device/delete',
 	unLockDevice: '/device/device/unlock',
 	sendQrcode: '/device/device/sendQrcode',
 	sendPassword: '/device/device/sendPassword',
 	rebootDevice: '/device/device/sendCabinetReboot',
-	setCabinet:'/device/cabinet/setCabinetDoorEnableStatus',
-  monthList :'/device/electricalrecording/monthList',
-  dayList:'/device/cabinetEnergy/dayList',
-  settlement:'/device/electricalrecording/save',
-	
+	setCabinet: '/device/cabinet/setCabinetDoorEnableStatus',
+	monthList: '/device/electricalrecording/monthList',
+	devicePassworldNotes: '/device/cabinet/cabinetPasswordList',
+	cabinetRebootList: '/device/cabinet/cabinetRebootList',
+	dayList: '/device/cabinetEnergy/dayList',
+	settlement: '/device/electricalrecording/save',
+
 };
 
 export const defaultData = {
@@ -38,7 +40,7 @@ services.downloadTem = function downloadTem(onDownloadProgress) {
 		responseType: 'blob',
 		onDownloadProgress,
 		headers: {
-            Authorization: window.localStorage.getItem('access_token'),
+			Authorization: window.localStorage.getItem('access_token'),
 			Version: getVersion(api.exportQrcode)
 		}
 	});
