@@ -65,18 +65,18 @@ class Filter extends Component {
 			key: 'name',
 			onlineStatusKey: '',
 			keyWord: '',
-      agentFlag:true
+			agentFlag: true
 		};
 	}
 
-  componentDidMount() {
-	  if (this.props.agentFlag != 10) {
-	    this.setState({
-        agentFlag:this.props.agentFlag
-      })
-    }
+	componentDidMount() {
+		if (this.props.agentFlag != 10) {
+			this.setState({
+				agentFlag: this.props.agentFlag
+			})
+		}
 
-  }
+	}
 
 	getQueryData(reload) {
 		const { key, keyWord, onlineStatusKey } = this.state;
@@ -137,11 +137,11 @@ class Filter extends Component {
 			message.warning('请输入要设置的柜子密码');
 			return;
 		}
-		if (pwds.length>20) {
+		if (pwds.length > 20) {
 			message.warning('请设置20位长度内的密码');
 			return;
 		}
-		const res = await services.sendPassword({ all: true , password: pwds});
+		const res = await services.sendPassword({ all: true, password: pwds });
 		if (isSuccess(res)) {
 			message.success('全部下发柜子密码成功');
 		}
@@ -158,12 +158,12 @@ class Filter extends Component {
 			message.warning('请输入要设置的柜子密码');
 			return;
 		}
-		if (pwds.length>20) {
+		if (pwds.length > 20) {
 			message.warning('请设置20位长度内的密码');
 			return;
 		}
 		const res = await services.sendPassword({
-			all: false, snos: keys , password: pwds
+			all: false, snos: keys, password: pwds
 		});
 		if (isSuccess(res)) {
 			message.success('下发柜子密码成功');
@@ -199,6 +199,25 @@ class Filter extends Component {
 		}
 	}
 
+	rebootDevice = async () => {
+		const keys = this.props.keys;
+		const pwds = this.state.pwdkeyWord;
+		if (!keys || !keys.length) {
+			message.warning('请选择要下发柜子密码的站点');
+			return;
+		}
+		const res = await services.rebootDevice({
+			all: false, snos: keys
+		});
+		if (isSuccess(res)) {
+			message.success('柜子重启成功');
+			this.props.dispatch({
+				type: 'batteryStation/set',
+				payload: { selectedRowKeys: [] }
+			});
+		}
+	}
+
 	reset = () => {
 		// 清理参数，调用上层
 		this.area.setValue([], '', () => {
@@ -216,7 +235,7 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord} = this.state;
+		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord } = this.state;
 		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -248,24 +267,27 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div style={styles.rd}>
-          {
-            !this.state.agentFlag ?<Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} />:null
-          }
-          {
-            !this.state.agentFlag ?<Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button>:null
-          }
-          {
-            !this.state.agentFlag ?<Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>:null
-          }
-          {
-            !this.state.agentFlag ?<Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>:null
-          }
-          {
-            !this.state.agentFlag ?<Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>:null
-          }
-          {
-            !this.state.agentFlag ?<Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button>:null
-          }
+					{
+						!this.state.agentFlag ? <Button icon="sync" className="opt-but" onClick={this.rebootDevice}>远程重启设备</Button> : null
+					}
+					{
+						!this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} /> : null
+					}
+					{
+						!this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button> : null
+					}
+					{
+						!this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button> : null
+					}
+					{
+						!this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button> : null
+					}
+					{
+						!this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button> : null
+					}
+					{
+						!this.state.agentFlag ? <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button> : null
+					}
 
 					<Export
 						columns={columns}
@@ -274,9 +296,9 @@ class Filter extends Component {
 						tableDisplay={tableDisplay}
 						ids={keys}
 					/>
-          {
-            !this.state.agentFlag ?<Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button>:null
-          }
+					{
+						!this.state.agentFlag ? <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button> : null
+					}
 
 				</div>
 				<Modal
