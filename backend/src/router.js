@@ -1349,9 +1349,9 @@ const Routers = ({ history, app }) => {
             getComponent(nextState, cb) {
                 pathChange = false;
                 require.ensure([], require => {
-                    registerModel(app, require('./models/vehicleList'));
+                    registerModel(app, require('./models/recordMouth'));
                     if (!pathChange) {
-                        cb(null, require('./routes/vehicleList/detail'));
+                        cb(null, require('./routes/recordMouth/detail'));
                     }
                 }, 'merchantsReturnDetail');
             },

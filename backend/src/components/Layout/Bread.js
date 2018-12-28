@@ -27,6 +27,14 @@ const Bread = ({ menu, secondBread }) => {
 		exception = (<span>账号设置</span>);
 	} else if (location.pathname === '/shareBenefitInfo') {
 		exception = (<span>分润信息</span>);
+	} else if (pathToRegexp('/recordList/:mouth').exec(location.pathname)) {
+		let pathArr = location.pathname.split("/")
+		exception = (<span>{pathArr[pathArr.length - 1]}月返点详情</span>)
+	} else if (pathToRegexp('/recordList/:mouth/:id').exec(location.pathname)) {
+		let pathArr = location.pathname.split("/")
+		const mouth = pathArr[pathArr.length - 2]
+		const merchant = pathArr[pathArr.length - 1]
+		exception = (<div><Link to={{ pathname: `/recordList/${mouth}` }} replace ><span style={{ color: "#333" }}>{mouth}月返点详情 </span></Link> / <span>{merchant}</span></div>)
 	}
 	if (!menu || !menu.length) return null;
 	// 匹配当前路由
@@ -40,14 +48,14 @@ const Bread = ({ menu, secondBread }) => {
 		}
 	};
 	if (!current) {
-		if(pathToRegexp('/recordDay/day/:id/:mac').exec(location.pathname)) {
+		if (pathToRegexp('/recordDay/day/:id/:mac').exec(location.pathname)) {
 			let recordDay = exec('/batteryStation', menu)
 			pathArray.push(recordDay)
 			pathArray.push({
 				id: recordDay.id,
 				name: '日记录',
 			})
-		}else {
+		} else {
 			pathArray.push(menu[0]);
 			pathArray.push({
 				id: 404,
