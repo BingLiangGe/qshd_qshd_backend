@@ -1297,7 +1297,19 @@ const Routers = ({ history, app }) => {
                     }
                 }, 'pinList');
             },
-        },
+		},
+		{
+            path: 'monthlyFreezing',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/monthlyFreezing'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/monthlyFreezing'));
+                    }
+                }, 'monthlyFreezing');
+            },
+		},
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
