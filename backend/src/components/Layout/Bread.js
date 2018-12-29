@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Breadcrumb, Icon } from 'antd';
-import { Link } from 'dva/router';
+import { Link, browserHistory } from 'dva/router';
 import styles from './Bread.less';
 import pathToRegexp from 'path-to-regexp';
 import { queryArray } from '../../configs';
@@ -27,18 +27,18 @@ const Bread = ({ menu, secondBread }) => {
 		exception = (<span>账号设置</span>);
 	} else if (location.pathname === '/shareBenefitInfo') {
 		exception = (<span>分润信息</span>);
-	} else if (pathToRegexp('/recordList/:mouth').exec(location.pathname)) {
+	} else if (pathToRegexp('/recordList/:mouth').exec(location.pathname.split("?")[0])) {
 		let pathArr = location.pathname.split("/")
 		let date = new Date(parseInt(pathArr[pathArr.length - 1]))
 		const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
 		exception = (<span>{M}月返点详情</span>)
-	} else if (pathToRegexp('/recordList/:mouth/:id').exec(location.pathname)) {
+	} else if (pathToRegexp('/recordList/:mouth/:id').exec(location.pathname.split("?")[0])) {
 		let pathArr = location.pathname.split("/")
 		const mouth = pathArr[pathArr.length - 2]
 		const merchant = pathArr[pathArr.length - 1]
 		let date = new Date(parseInt(mouth))
 		const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
-		exception = (<div><Link to={{ pathname: `/recordList/${mouth}` }} replace ><span style={{ color: "#333" }}>{M}月返点详情 </span></Link> / <span>{decodeURI(merchant)}</span></div>)
+		exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={()=> browserHistory.goBack()}>{M}月返点详情 </span> / <span>{decodeURI(merchant)}</span></div>)
 	}
 	if (!menu || !menu.length) return null;
 	// 匹配当前路由

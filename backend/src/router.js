@@ -1353,7 +1353,7 @@ const Routers = ({ history, app }) => {
                     if (!pathChange) {
                         cb(null, require('./routes/recordMouth/detail'));
                     }
-                }, 'merchantsReturnDetail');
+                }, 'recordMouth');
             },
         },
         { }, // 作为脚本替换路由识别的字符，不可删
