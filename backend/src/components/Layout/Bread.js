@@ -29,12 +29,16 @@ const Bread = ({ menu, secondBread }) => {
 		exception = (<span>分润信息</span>);
 	} else if (pathToRegexp('/recordList/:mouth').exec(location.pathname)) {
 		let pathArr = location.pathname.split("/")
-		exception = (<span>{pathArr[pathArr.length - 1]}月返点详情</span>)
+		let date = new Date(parseInt(pathArr[pathArr.length - 1]))
+		const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
+		exception = (<span>{M}月返点详情</span>)
 	} else if (pathToRegexp('/recordList/:mouth/:id').exec(location.pathname)) {
 		let pathArr = location.pathname.split("/")
 		const mouth = pathArr[pathArr.length - 2]
 		const merchant = pathArr[pathArr.length - 1]
-		exception = (<div><Link to={{ pathname: `/recordList/${mouth}` }} replace ><span style={{ color: "#333" }}>{mouth}月返点详情 </span></Link> / <span>{merchant}</span></div>)
+		let date = new Date(parseInt(mouth))
+		const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
+		exception = (<div><Link to={{ pathname: `/recordList/${mouth}` }} replace ><span style={{ color: "#333" }}>{M}月返点详情 </span></Link> / <span>{decodeURI(merchant)}</span></div>)
 	}
 	if (!menu || !menu.length) return null;
 	// 匹配当前路由

@@ -104,7 +104,7 @@ class Filter extends Component {
 
 
   getQueryData = ()=> {
-		const { key,keyWord, key1, key2, dateRange } = this.state;
+		const { key,keyWord, key1, key2, key3, dateRange } = this.state;
 		return {
       [key]: keyWord || undefined,
 			gender: key1 || undefined,
