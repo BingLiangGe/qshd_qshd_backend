@@ -217,7 +217,7 @@ class Filter extends Component {
 		const keys = this.props.keys;
 		const deviceStatusKey = this.state.deviceStatusKey;
 		if (!keys || !keys.length) {
-			message.warning('请选择要下发柜子密码的站点');
+			message.warning('请选择要重启的柜子');
 			return;
 		}
 		if (!deviceStatusKey) {
@@ -232,6 +232,10 @@ class Filter extends Component {
 			this.props.dispatch({
 				type: 'batteryStation/set',
 				payload: { selectedRowKeys: [] }
+			});
+			this.props.dispatch({
+				type: 'batteryStation/query',
+				payload: {}
 			});
 		}
 	}
