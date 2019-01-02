@@ -93,12 +93,10 @@ export default modelExtend(pageModel, {
 		*queryDoors({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(doorList, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -137,11 +135,9 @@ export default modelExtend(pageModel, {
 		*monthList({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(monthList, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -160,13 +156,11 @@ export default modelExtend(pageModel, {
 			}
 		},
 		*devicePassworldNotes({ payload }, { call, put }) {
-			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
 			const data = yield call(devicePassworldNotes, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -185,13 +179,11 @@ export default modelExtend(pageModel, {
 			}
 		},
 		*cabinetRebootList({ payload }, { call, put }) {
-			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
 			const data = yield call(cabinetRebootList, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -212,11 +204,9 @@ export default modelExtend(pageModel, {
 		*dayList({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(dayList, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -238,7 +228,6 @@ export default modelExtend(pageModel, {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(settlement, payload);
 			// const data = yield call(monthList,settlement);
-			console.log(defaultData)
 			if (isSuccess(data)) {
 				const { data: resultData, display } = data;
 				const records = resultData || [];

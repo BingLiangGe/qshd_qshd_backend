@@ -63,7 +63,7 @@ export const onlineStatus = [
 
 export const deviceStatus = [
 	{ name: '重启类型', value: '' },
-	{ name: '重启柜子', value: 1 },
+	{ name: '重启程序', value: 1 },
 	{ name: '重启系统', value: 2 }
 ];
 
