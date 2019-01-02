@@ -6,15 +6,11 @@ import { columns } from './table';
 import AreaSelect from '../../components/areaSelect';
 import services from '../../services/batteryStation';
 import { isSuccess } from '../../configs/error';
-import axios from 'axios'
-import { config } from '../../configs';
-const { appKey } = config;
-import { getVersion } from '../../utils/request';
+import "./detailGrid.less";
 
 const styles = {
 	main: {
 		margin: '1em 0',
-		marginBottom: '3.7em'
 	},
 	select: {
 		width: '10em'
@@ -40,9 +36,16 @@ const styles = {
 		paddingTop: '10px',
 		paddingRight: '1em',
 	},
+	ld: {
+		float: 'right',
+		padding: '10px',
+	},
 	searchBox: {
 		padding: '10px',
 		borderRadius: '6px'
+	},
+	marginLeft: {
+		marginLeft: "10px"
 	}
 };
 
@@ -58,12 +61,19 @@ export const onlineStatus = [
 	{ name: '离线', value: 2 }
 ];
 
+export const deviceStatus = [
+	{ name: '重启类型', value: '' },
+	{ name: '重启程序', value: 1 },
+	{ name: '重启系统', value: 2 }
+];
+
 class Filter extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
 			key: 'name',
 			onlineStatusKey: '',
+			deviceStatusKey: '',
 			keyWord: '',
 			agentFlag: true
 		};
@@ -106,6 +116,10 @@ class Filter extends Component {
 
 	onlineStatusKeyChange = key => {
 		this.setState({ onlineStatusKey: key });
+	}
+
+	deviceStatusKeyChange = key => {
+		this.setState({ deviceStatusKey: key });
 	}
 
 	search = (reload) => {
@@ -201,19 +215,27 @@ class Filter extends Component {
 
 	rebootDevice = async () => {
 		const keys = this.props.keys;
-		const pwds = this.state.pwdkeyWord;
+		const deviceStatusKey = this.state.deviceStatusKey;
 		if (!keys || !keys.length) {
-			message.warning('请选择要下发柜子密码的站点');
+			message.warning('请选择要重启的柜子');
+			return;
+		}
+		if (!deviceStatusKey) {
+			message.warning('请选择要重启的类型');
 			return;
 		}
 		const res = await services.rebootDevice({
-			all: false, snos: keys
+			all: false, snos: keys, level: deviceStatusKey
 		});
 		if (isSuccess(res)) {
 			message.success('柜子重启成功');
 			this.props.dispatch({
 				type: 'batteryStation/set',
 				payload: { selectedRowKeys: [] }
+			});
+			this.props.dispatch({
+				type: 'batteryStation/query',
+				payload: {}
 			});
 		}
 	}
@@ -235,7 +257,7 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key, onlineStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord } = this.state;
+		const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord } = this.state;
 		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -268,9 +290,6 @@ class Filter extends Component {
 				</div>
 				<div style={styles.rd}>
 					{
-						!this.state.agentFlag ? <Button icon="sync" className="opt-but" onClick={this.rebootDevice}>远程重启设备</Button> : null
-					}
-					{
 						!this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} /> : null
 					}
 					{
@@ -301,6 +320,16 @@ class Filter extends Component {
 					}
 
 				</div>
+				<div className="clear"></div>
+				<div style={styles.ld}>
+					<Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}>
+						{deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
+					{
+						!this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
+					}
+				</div>
+				<div className="clear"></div>
 				<Modal
 					title="删除选中设备"
 					visible={modalVisible}
