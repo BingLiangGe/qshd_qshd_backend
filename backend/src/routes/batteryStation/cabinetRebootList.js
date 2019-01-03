@@ -27,6 +27,11 @@ export const columns = [
     render: text => text === 1 ? "重启程序" : text === 2 ? "重启系统" : "---"
   },
   {
+    title: '执行结果',
+    dataIndex: 'info',
+    key: 'info'
+  },
+  {
     title: '日志类型',
     dataIndex: 'type',
     key: 'type',
