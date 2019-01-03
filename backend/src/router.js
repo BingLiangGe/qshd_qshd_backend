@@ -1310,6 +1310,15 @@ const Routers = ({ history, app }) => {
                 }, 'monthlyFreezing');
             },
 		},
+		{
+			path: 'monthlyFreezing/:id',
+			getComponent(nextState, cb) {
+				require.ensure([], require => {
+					registerModel(app, require('./models/monthlyFreezing'));
+					cb(null, require('./routes/monthlyFreezing/detail'));
+				}, 'monthlyFreezing');
+			},
+		},
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
