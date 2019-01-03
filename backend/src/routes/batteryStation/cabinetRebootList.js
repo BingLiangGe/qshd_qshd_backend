@@ -56,12 +56,12 @@ class CabinetRebootList extends Component {
   }
 
   render() {
-    const { batteryStation: { list, pagination }, notShow = [], loading, ...props } = this.props;
+    const { batteryStation: { cabinetRebootList, pagination }, notShow = [], loading, ...props } = this.props;
     const { current } = this.state;
     return (
       <div>
         <Table
-          dataSource={list}
+          dataSource={cabinetRebootList}
           columns={columns}
           pagination={getPagination({
             current,

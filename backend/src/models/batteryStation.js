@@ -145,7 +145,7 @@ export default modelExtend(pageModel, {
 				yield put({
 					type: 'set',
 					payload: {
-						list: records,
+						monthList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
 							pageSize: Number(resultData.size) || 10,
@@ -168,7 +168,7 @@ export default modelExtend(pageModel, {
 				yield put({
 					type: 'set',
 					payload: {
-						list: records,
+						devicePassworList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
 							pageSize: Number(resultData.size) || 10,
@@ -191,7 +191,7 @@ export default modelExtend(pageModel, {
 				yield put({
 					type: 'set',
 					payload: {
-						list: records,
+						cabinetRebootList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
 							pageSize: Number(resultData.size) || 10,
