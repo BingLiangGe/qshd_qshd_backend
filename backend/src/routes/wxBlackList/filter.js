@@ -4,13 +4,55 @@ import { Button, Input, Modal, Select, message } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { columns } from './table';
-import WxFilter, { styles, options1, options2 } from '../wxList/filter';
+import /*WxFilter,*/ {styles, /*options1, options2*/} from '../wxList/filter';
+import {isReleaseVersion} from "../../components/permissionControl";
+import {api as apiPath} from "../../services/feedback";
 
-class Filter extends WxFilter {
+export const options = [
+  { name: '用户ID', value: 'userId' }
+/*  { name: '用户昵称', value: 'nickname' }*/
+   /*{ name: '手机号码', value: 'mobile' }*/
+];
+
+export const options1 = [
+  { name: '性别', value: '' },
+  { name: '男', value: 1 },
+  { name: '女', value: 2 }
+];
+export const options2 = [
+  { name: '是否绑定手机', value: '' },
+  { name: '是', value: 1 },
+  { name: '否', value: 0 }
+];
+
+class Filter extends Component {
+
+  constructor(props, context) {
+    super(props, context);
+    this.state = {
+      key: 'userId',
+      key1: '',
+      key2: '',
+      keyWord: '',
+      dateRange: [],
+      agentFlag:true
+    };
+  }
+
+  componentDidMount() {
+    if (this.props.agentFlag != 10) {
+      this.setState({
+        agentFlag:this.props.agentFlag
+      })
+    }
+  }
+
 	getQueryData() {
-		const { keyWord, key1, key2, dateRange = [] } = this.state;
+		const { key,keyWord, key1, key2, dateRange = [] } = this.state;
+    console.log(key)
 		return {
-			nickname: keyWord || undefined,
+      [key]: keyWord || undefined,
+			// nickname: keyWord || undefined,
 			gender: key1 || undefined,
 			hasMobile: key2 === '' ? undefined : key2,
 			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
@@ -25,7 +67,7 @@ class Filter extends WxFilter {
 		else message.warning('请选择要移出黑名单的用户');
 	}
 
-	reset = () => {
+	/*reset = () => {
 		// 清理参数，调用上层
 		this.setState({
 			key1: '',
@@ -33,8 +75,45 @@ class Filter extends WxFilter {
 			keyWord: '',
 			dateRange: []
 		}, this.search);
-	}
+	}*/
 
+  reset = () => {
+    const { keyWord, key1, key2, dateRange } = this.state;
+    // 清理参数，调用上层
+    this.setState({
+      key1: '',
+      key2: '',
+      keyWord: '',
+      dateRange: ['', '']
+    });
+    this.props.query({
+      nickname: '',
+      gender: '',
+      hasMobile: '',
+      begin: '',
+      end: '',
+    });
+  }
+
+  search = () => {
+    // 收集参数，调用上层
+    this.props.query(this.getQueryData());
+  }
+
+  change = e => {
+    this.setState({ keyWord: e.target.value });
+  }
+
+  keyChange = key => {
+    this.setState({ key, keyWord: '' });
+  }
+
+  keyChange1 = key => {
+    this.setState({ key1: key });
+  }
+  keyChange2 = key => {
+    this.setState({ key2: key });
+  }
 
 	delete = () => {
 		const { keys } = this.props;
@@ -43,12 +122,21 @@ class Filter extends WxFilter {
 	}
 
 	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-		const { keys, exportTitle } = this.props;
+		const { key,key1, key2, keyWord, dateRange, modalVisible } = this.state;
+    const { keys, exportTitle, tableDisplay } = this.props;
+    const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
 		return (
 			<div style={styles.main}>
 				<div>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+          <Select style={styles.select1} value={key} onChange={this.keyChange}>
+            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+          </Select>
+          <Input
+            placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
+            style={styles.input}
+            value={keyWord}
+            onChange={this.change}
+          />
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
 					</Select>

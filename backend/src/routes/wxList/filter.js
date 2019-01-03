@@ -3,9 +3,10 @@ import React, { Component } from 'react';
 import { Button, Input, Modal, Select, message } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
-import Pc from '../../components/permissionControl';
 import { api } from '../../services/wxList';
 import { columns } from './table';
+import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import { api as apiPath } from '../../services/feedback';
 
 export const styles = {
 	main: {
@@ -15,6 +16,9 @@ export const styles = {
 		float: 'right',
 		paddingTop: '20px'
 	},
+  select1: {
+    width: '10em'
+  },
 	select: {
 		width: '10em',
 		paddingLeft: '1em',
@@ -54,6 +58,12 @@ export const styles = {
 	}
 };
 
+export const options = [
+  { name: '用户ID', value: 'userId' }
+ /* { name: '用户昵称', value: 'nickname' },
+  { name: '手机号码', value: 'mobile' }*/
+];
+
 export const options1 = [
 	{ name: '性别', value: '' },
 	{ name: '男', value: 1 },
@@ -69,6 +79,7 @@ class Filter extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
+      key: 'userId',
 			key1: '',
 			key2: '',
 			keyWord: '',
@@ -85,10 +96,10 @@ class Filter extends Component {
     }
   }
 
-	getQueryData() {
-		const { keyWord, key1, key2, dateRange } = this.state;
+  getQueryData = ()=> {
+		const { key,keyWord, key1, key2, dateRange } = this.state;
 		return {
-			nickname: keyWord || undefined,
+      [key]: keyWord || undefined,
 			gender: key1 || undefined,
 			hasMobile: key2 === '' ? undefined : key2,
 			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
@@ -116,6 +127,9 @@ class Filter extends Component {
 	change = e => {
 		this.setState({ keyWord: e.target.value });
 	}
+  keyChange = key => {
+    this.setState({ key, keyWord: '' });
+  }
 	keyChange1 = key => {
 		this.setState({ key1: key });
 	}
@@ -148,17 +162,21 @@ class Filter extends Component {
 	}
 
 	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
+		const { key, key1, key2, keyWord, dateRange, modalVisible } = this.state;
 		const { keys, exportTitle, tableDisplay } = this.props;
+    const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
 		return (
 			<div style={styles.main}>
 				<div>
-					<Input
-						placeholder={'输入关键字'}
-						style={styles.input}
-						value={keyWord}
-						onChange={this.change}
-					/>
+          <Select style={styles.select1} value={key} onChange={this.keyChange}>
+            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+          </Select>
+          <Input
+            placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
+            style={styles.input}
+            value={keyWord}
+            onChange={this.change}
+          />
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>

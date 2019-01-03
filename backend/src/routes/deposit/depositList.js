@@ -27,6 +27,11 @@ export const columns = [
 		dataIndex: 'chargeOrderNo',
 		key: 'chargeOrderNo'
 	},
+  {
+    title: '用户ID',
+    dataIndex: 'userId',
+    key: 'userId'
+  },
 	{
 		title: '用户昵称',
 		dataIndex: 'nickName',

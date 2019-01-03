@@ -18,6 +18,11 @@ export const columns = [
 		dataIndex: 'orderBaseListDto.orderNo',
 		key: 'orderNo',
 	},
+  {
+    title: '用户ID',
+    dataIndex: 'orderBaseListDto.userId',
+    key: 'userId'
+  },
 	{
 		title: '用户昵称',
 		dataIndex: 'orderBaseListDto.userName',
