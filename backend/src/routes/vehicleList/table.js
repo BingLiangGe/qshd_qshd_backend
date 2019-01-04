@@ -37,10 +37,10 @@ export const columnsCar = [
 	},
 	{
 		title: '更新时间',
-		dataIndex: '[electricVehicle].ctime',
-		key: '[electricVehicle].ctime',
+		dataIndex: 'ctime',
+		key: 'ctime',
 		render: (text) => {
-			return moment(text).format('YYYY-MM-DD HH:mm:ss');
+			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---";
 		},
 	},
 	{
