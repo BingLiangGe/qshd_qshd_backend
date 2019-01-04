@@ -52,7 +52,7 @@ export const columnsIndex = [
 		title: '活动状态',
 		key: 'stat',
 		dataIndex: 'stat',
-		render: text => text === 3 ? "待开始" : text === 1 ? "已开始" : text === 2 ? "进行中" : "---"//0 待开始 1 已开始 2进行中
+		render: text => text === 3 ? "待开始" : text === 1 ? "已结束" : text === 2 ? "进行中" : "---"//0 待开始 1 已结束 2进行中
 	},
 	{
 		title: '操作',
