@@ -19,18 +19,30 @@ export const columns = [
 		title: '站点名称',
 		key: 'name',
 		dataIndex: 'name',
-		// render: (text, record) => {}
+		render: (text, record) => text || "---"
 	},
 	{
 		title: '仓门编号',
 		key: 'serial',
 		dataIndex: 'serial',
-		// render: (text, record) => {}
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '设置原因',
+		key: 'reason',
+		dataIndex: 'reason',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '操作人',
+		key: 'userName',
+		dataIndex: 'userName',
+		render: (text, record) => text || "---"
 	},
 	{
 		title: '故障时间',
-		key: 'utime',
-		dataIndex: 'utime',
+		key: 'ctime',
+		dataIndex: 'ctime',
 		render: text => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : '',
 	},
 	{

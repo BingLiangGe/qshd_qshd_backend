@@ -51,7 +51,7 @@ class Index extends React.Component {
 					cabinetDoorFaultList={cabinetDoorFaultList}
 					query={this.queryChange}
 					dispatch={dispatch}
-					exportTitle={'cabinetDoorFaultListExport'}
+					exportTitle={'cabinetExport'}
 				/>
 				<Table
 					select={this.select}
@@ -60,7 +60,7 @@ class Index extends React.Component {
 					queryData={queryData}
 					loading={loading}
 					dispatch={dispatch}
-					exportTitle={'cabinetDoorFaultListExport'}
+					exportTitle={'cabinetExport'}
 				/>
 			</div>
 		);

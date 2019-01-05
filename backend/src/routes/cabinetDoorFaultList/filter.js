@@ -6,7 +6,7 @@ import React, { Component } from 'react';
 import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
-import DateRange, {dayToMoment} from "../../components/dateRange";
+import DateRange, { dayToMoment } from "../../components/dateRange";
 
 const styles = {
 	main: {
@@ -61,22 +61,22 @@ class IndexFilter extends Component {
 		this.state = {
 			key: 'name',
 			workStatusKey: '',
-      dateRange: dayToMoment(1),
+			dateRange: dayToMoment(1),
 		};
 	}
 
-  dateChange = dateRange => {
-    this.setState({ dateRange });
-  }
+	dateChange = dateRange => {
+		this.setState({ dateRange });
+	}
 
 	getQueryData(reload) {
-		const { key, keyWord, workStatusKey,dateRange } = this.state;
+		const { key, keyWord, workStatusKey, dateRange } = this.state;
 		return {
 			[key]: keyWord,
 			status: workStatusKey,
 			random: reload === 1 ? Math.random() : undefined,
-      beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-      endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+			beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
 		};
 
 	}
@@ -121,7 +121,7 @@ class IndexFilter extends Component {
 	}
 
 	render() {
-		const { key, workStatusKey, keyWord, dateRange,modalVisible } = this.state;
+		const { key, workStatusKey, keyWord, dateRange, modalVisible } = this.state;
 		const { keys, exportTitle, cabinetDoorFaultList: { tableDisplay } } = this.props;
 		return (
 			<div style={styles.main}>
@@ -132,17 +132,17 @@ class IndexFilter extends Component {
 					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
 
 					{/*<div style={styles.dr}>*/}
-						{/*<Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>*/}
-							{/*{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}*/}
-						{/*</Select>*/}
+					{/*<Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>*/}
+					{/*{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}*/}
+					{/*</Select>*/}
 					{/*</div>*/}
 
-          <DateRange
-            defaultRange={[1,7, 30, 0]}
-            defaultValue={dateRange}
-            style={styles.dr}
-            onChange={this.dateChange}
-          />
+					<DateRange
+						defaultRange={[1, 7, 30, 0]}
+						defaultValue={dateRange}
+						style={styles.dr}
+						onChange={this.dateChange}
+					/>
 
 					<div style={styles.s}>
 						<Button
@@ -155,40 +155,41 @@ class IndexFilter extends Component {
 						<Button onClick={this.reset} icon="sync">重置</Button>
 					</div>
 				</div>
-				{/*<div style={styles.rd}>*/}
-					{/*<Export*/}
-						{/*columns={columns}*/}
-						{/*title={exportTitle}*/}
-						{/*queryData={this.getQueryData()}*/}
-						{/*tableDisplay={tableDisplay}*/}
-						{/*ids={keys}*/}
-					{/*/>*/}
+				<div style={styles.rd}>
+					<Export
+						columns={columns}
+						title={exportTitle}
+						queryData={this.getQueryData()}
+						tableDisplay={tableDisplay}
+						ids={keys}
+					/>
 					{/*<Button*/}
-						{/*type="primary"*/}
-						{/*style={styles.but}*/}
-						{/*onClick={this.props.add}*/}
-						{/*icon="plus"*/}
-						{/*className="opt-but"*/}
+					{/*type="primary"*/}
+					{/*style={styles.but}*/}
+					{/*onClick={this.props.add}*/}
+					{/*icon="plus"*/}
+					{/*className="opt-but"*/}
 					{/*>*/}
-						{/*添加*/}
+					{/*添加*/}
 					{/*</Button>*/}
 					{/*<Button*/}
-						{/*icon="close"*/}
-						{/*type="primary"*/}
-						{/*className="opt-but"*/}
-						{/*onClick={this.openModal}*/}
+					{/*icon="close"*/}
+					{/*type="primary"*/}
+					{/*className="opt-but"*/}
+					{/*onClick={this.openModal}*/}
 					{/*>*/}
-						{/*删除*/}
+					{/*删除*/}
 					{/*</Button>*/}
-				{/*</div>*/}
-				{/*<Modal*/}
+					{/*</div>*/}
+					{/*<Modal*/}
 					{/*title="删除选项"*/}
 					{/*visible={modalVisible}*/}
 					{/*onOk={this.delete}*/}
 					{/*onCancel={() => this.setState({ modalVisible: false })}*/}
-				{/*>*/}
+					{/*>*/}
 					{/*确定要删除所选的选项吗？*/}
-				{/*</Modal>*/}
+					{/*</Modal>*/}
+				</div>
 			</div>
 		);
 	}
