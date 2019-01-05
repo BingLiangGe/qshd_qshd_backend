@@ -50,12 +50,12 @@ class DevicePasswordRecording extends Component {
 	}
 
 	render() {
-		const { batteryStation: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { batteryStation: { devicePassworList, pagination }, notShow = [], loading, ...props } = this.props;
 		const { current } = this.state;
 		return (
 			<div>
 				<Table
-					dataSource={list}
+					dataSource={devicePassworList}
 					columns={columns}
 					pagination={getPagination({
 						current,

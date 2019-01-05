@@ -38,10 +38,9 @@ export const columnsCar = [
 	{
 		title: '更新时间',
 		dataIndex: 'ctime',
-		render: v => v === 1 ? '在线' : '离线',
 		key: 'ctime',
 		render: (text) => {
-			return moment(text).format('YYYY-MM-DD HH:mm:ss');
+			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---";
 		},
 	},
 	{
