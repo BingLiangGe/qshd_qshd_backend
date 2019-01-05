@@ -153,7 +153,7 @@ class StationTable extends Component {
 					})}
 					loading={loading.effects[this.queryApi]}
 					{...props}
-					rowKey="ctime"
+					rowKey="serial"
 				/>
         <Modal
           title="原因"
