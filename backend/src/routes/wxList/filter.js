@@ -64,9 +64,9 @@ export const styles = {
 
 
 export const options = [
-  { name: '用户ID', value: 'userId' }
- /* { name: '用户昵称', value: 'nickname' },
-  { name: '手机号码', value: 'mobile' }*/
+  { name: '用户ID', value: 'userId' },
+  { name: '用户昵称', value: 'nickname' },
+  { name: '手机号码', value: 'mobile' }
 ];
 
 export const options1 = [
@@ -87,7 +87,7 @@ class Filter extends Component {
       key: 'userId',
 			key1: '',
 			key2: '',
-			key3: 'userId',
+			key3: '',
 			keyWord: '',
 			dateRange: [],
 			agentFlag: true
