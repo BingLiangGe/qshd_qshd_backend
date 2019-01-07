@@ -86,19 +86,21 @@ export default modelExtend(pageModel, {
 				payload: {}
 			})
 		},
-		*add({ payload }, { call, put }) {
-			const res = yield call(add, payload);
+		*add({ payload }, { call, put, select }) {
+			const res = yield call(add, payload.msg);
 			if (isSuccess(res)) {
 				yield put({
 					type: "query",
 					payload: {}
 				})
 				message.success('添加月卡冻结成功!');
+				yield put({
+					type: "edit",
+					payload: false
+				})
+				payload.callBack()
 			}
-			yield put({
-				type: "edit",
-				payload: false
-			})
+			
 		},
 		*remove({ payload }, { call, put }) {
 			const res = yield call(remove, payload);
@@ -121,22 +123,22 @@ export default modelExtend(pageModel, {
 			resolve && resolve(1)
 		},
 		*editItem({ payload }, { call, put }) {
-			const res = yield call(edit, payload);
-			yield put({
-				type: "edit",
-				payload: false
-			})
-			yield put({
-				type: "changeVisibleStatus",
-				payload: {}
-			})
-			
+			const res = yield call(edit, payload.msg);
 			if (isSuccess(res)) {
 				message.success('修改成功!');
 				yield put({
 					type: "query",
 					payload: {}
 				})
+				yield put({
+					type: "edit",
+					payload: false
+				})
+				yield put({
+					type: "changeVisibleStatus",
+					payload: {}
+				})
+				payload.callBack()
 			}
 			
 		},

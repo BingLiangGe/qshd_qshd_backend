@@ -130,12 +130,15 @@ class MyModal extends React.Component {
 			d.id = id
 			dispatch({
 				type: "monthlyFreezing/editItem",
-				payload: { ...d }
+				payload: {
+					msg: { ...d },
+					callBack: this.clearState
+				}
 			})
 		} else {
-			onOk(d)
+			onOk({ t: d, c: this.clearState })
 		}
-		this.clearState()
+
 	}
 
 	clearState = () => {
@@ -158,7 +161,6 @@ class MyModal extends React.Component {
 				EditStatus: null
 			}
 		})
-
 
 	}
 
@@ -189,6 +191,14 @@ class MyModal extends React.Component {
 		})
 	}
 
+	dateChange = val => {
+		this.setState({
+			timeError: "",
+			functionOpenTime: val[0] ? val[0].format('YYYY-MM-DD HH:mm:ss') : '',
+			functionEndTime: val[1] ? val[1].format('YYYY-MM-DD HH:mm:ss') : '',
+		})
+	}
+
 	render() {
 		const { name, day, count, city, functionOpenTime, functionEndTime, title, timeError, dayError, countError, cityError } = this.state;
 		const { data, handleCancel, cityMsg, modalVisible, loading, monthlyFreezing } = this.props;
@@ -216,12 +226,13 @@ class MyModal extends React.Component {
 							// moment(moment(functionEndTime || Date.now()).format(dateFormat), dateFormat)]}
 							showTime
 							format="YYYY/MM/DD HH:mm:ss"
-							placeholder={title == "编辑" ? 
-							[moment(functionOpenTime || Date.now()).format(dateFormat), 
-								moment(functionEndTime || Date.now()).format(dateFormat)] : 
-								["开始时间", "结束时间"]
-						}
-							onChange={() => this.setState({ timeError: "" })}
+							value={[functionOpenTime ? moment(moment(functionOpenTime).format(dateFormat), dateFormat) : "", functionOpenTime ? moment(moment(functionEndTime).format(dateFormat), dateFormat) : ""]}
+							// placeholder={title == "编辑" ?
+							// 	[moment(functionOpenTime || Date.now()).format(dateFormat),
+							// 	moment(functionEndTime || Date.now()).format(dateFormat)] :
+							// 	["开始时间", "结束时间"]
+							// }
+							onChange={this.dateChange}
 							onOk={this.getTime}
 						/>
 					</FormItem>

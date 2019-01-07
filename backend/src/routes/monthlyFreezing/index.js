@@ -39,12 +39,15 @@ class Index extends React.Component {
 		})
 	}
 
-	handleOk = t => {
+	handleOk = ({t, c}) => {
 		// 保存更改
 		const { dispatch } = this.props;
 		const action = {
 			type: 'monthlyFreezing/add',
-			payload: t
+			payload: {
+				msg: t,
+				callBack: c
+			}
 		};
 		dispatch(action);
 	}
