@@ -17,7 +17,7 @@ const styles = {
 const dateFormat = 'YYYY-MM-DD HH:mm:ss';
 
 let citys = [
-	{ name: "全部", value: "全部" },
+	{ name: "全地区", value: "全地区" },
 ]
 
 const formItemLayout = {
@@ -35,7 +35,7 @@ class MyModal extends React.Component {
 	state = {
 		day: '1',
 		count: '1',
-		city: '全部',
+		city: '全地区',
 		functionOpenTime: '',
 		functionEndTime: '',
 		dayError: '',
@@ -142,7 +142,7 @@ class MyModal extends React.Component {
 		this.setState({
 			day: '1',
 			count: '1',
-			city: '全部',
+			city: '全地区',
 			functionOpenTime: '',
 			functionEndTime: '',
 			dayError: '',

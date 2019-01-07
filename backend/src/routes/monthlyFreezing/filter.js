@@ -55,7 +55,7 @@ export const workStatus1 = [//0 待开始 1 已开始 2进行中
 
 let workStatus2 = [
 	{ name: '活动地区', value: '' },
-	{ name: '全部', value: '全部' },
+	{ name: '全地区', value: '全地区' },
 ];
 
 export const options = [
