@@ -104,6 +104,9 @@ class MyModal extends React.Component {
 			});
 			return;
 		}
+		if(!this.getDValue()) {
+			return
+		}
 		if (!count) {
 			this.setState({
 				countError: '请输入冻结次数'
@@ -164,6 +167,19 @@ class MyModal extends React.Component {
 
 	}
 
+	getDValue = () => {
+		const { functionOpenTime, functionEndTime, day} = this.state
+		const startTime = moment(functionOpenTime).valueOf()
+		const endTime = moment(functionEndTime).valueOf()
+		if(startTime + (86400000 * day) > endTime) {
+			this.setState({
+				dayError: '冻结天数必须小于等于结束时间'
+			});
+			return false
+		}
+		return true
+	}
+
 	change = (val, itemName) => {
 		const { list, data } = this.props;
 		const state = {
@@ -187,8 +203,10 @@ class MyModal extends React.Component {
 		}
 		this.setState({
 			functionOpenTime: startTime,
-			functionEndTime: endTime
+			functionEndTime: endTime,
+			dayError: ""
 		})
+		
 	}
 
 	dateChange = val => {
