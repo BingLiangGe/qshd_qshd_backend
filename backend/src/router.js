@@ -1377,6 +1377,18 @@ const Routers = ({ history, app }) => {
 				}, 'monthlyFreezing');
 			},
 		},
+        {
+            path: 'enterpriseOperationRecord',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/enterpriseOperationRecord'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/enterpriseOperationRecord'));
+                    }
+                }, 'enterpriseOperationRecord');
+            },
+		},
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
