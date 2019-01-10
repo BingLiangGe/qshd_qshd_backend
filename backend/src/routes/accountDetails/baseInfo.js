@@ -113,48 +113,6 @@ class BaseInfo extends Component {
 							})(<Input placeholder="请输入联系人手机" />)}
 						</FormItem>
 					</Col>
-					<Col span={8}>
-						<FormItem label="企业员工单人押金总额" hasFeedback >
-							{getFieldDecorator('depositSingle', {
-								initialValue: data.depositSingle,
-								rules: [
-									{
-										required: true,
-										pattern: /^(\d)*$/,
-										message: '请输入正确的企业员工单人押金总额!',
-									}
-								],
-							})(<Input placeholder="请输入企业员工单人押金总额" />)}
-						</FormItem>
-					</Col>
-					<Col span={8}>
-						<FormItem label="单次扣除保证金金额" hasFeedback >
-							{getFieldDecorator('depositLose', {
-								initialValue: data.depositLose,
-								rules: [
-									{
-										required: true,
-										pattern: /^(\d)*$/,
-										message: '请输入正确的单次扣除保证金金额!',
-									}
-								],
-							})(<Input placeholder="请输入单次扣除保证金金额" />)}
-						</FormItem>
-					</Col>
-					<Col span={8}>
-						<FormItem label="最低保证金金额" hasFeedback >
-							{getFieldDecorator('depositMininum', {
-								initialValue: data.depositMininum,
-								rules: [
-									{
-										required: true,
-										pattern: /^(\d)*$/,
-										message: '请输入正确的最低保证金金额!',
-									}
-								],
-							})(<Input placeholder="请输入最低保证金金额" />)}
-						</FormItem>
-					</Col>
 					{data.id ? [
 						<Col style={{ minHeight: '88.5px' }} span={8}>
 							<FormItem label="代理商状态" hasFeedback >
