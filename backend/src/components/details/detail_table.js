@@ -16,7 +16,7 @@ export default class DetailTable extends Component {
     dispatch({
       type: `${namespace}/${tableType}_query`,
       payload: {
-        size: 10,
+        size: 20,
         current: 1,
         query: payload,
       },

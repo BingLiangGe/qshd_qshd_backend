@@ -105,7 +105,7 @@ class OrderTable extends Component {
 		this.state = {
 			defaultQuery: { ...defaultData.query },
 			current: 1,
-			size: 10,
+			size: 20,
 		};
 		this.isBoliwei = isBoliweiVersion(props.permissions, apiPaths.finish);
 		this.queryApi = 'order/query';

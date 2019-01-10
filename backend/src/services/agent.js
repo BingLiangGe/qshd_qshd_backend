@@ -21,7 +21,7 @@ export const api = {
 
 export const defaultData = {// 请求数据
 	current: 1,
-	size: 10,
+	size: 20,
 	total: 0
 };
 

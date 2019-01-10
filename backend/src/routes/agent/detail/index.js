@@ -172,7 +172,7 @@ class DetailPage extends Component {
 		],
 		subAgent: {
 			current: 1,
-			size: 10
+			size: 20
 		}
 	}
 
@@ -236,7 +236,8 @@ class DetailPage extends Component {
 	data = {
 		subAgentPagination: {
 			current: 1,
-			size: 10
+			size: 20
+
 		}
 	}
 

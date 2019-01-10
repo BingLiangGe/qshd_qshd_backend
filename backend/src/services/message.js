@@ -2,7 +2,7 @@ import makeApi from './index';
 
 export const defaultData = {
 	query: {
-		size: 10,
+		size: 20,
 		current: 1,
 		type: 1
 	}

@@ -10,7 +10,7 @@ export const api = {
 
 export const defaultData = {
 	query: {
-		pageSize: 10,
+		pageSize: 20,
 		currentPage: 1,
 		begin: 1
 	}

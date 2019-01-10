@@ -9,7 +9,7 @@ export default modelExtend(pageModel, {
   state: {
     list: [],
     queryData: {
-      size: 10,
+      size: 20,
       current: 1,
       query: {},
     },

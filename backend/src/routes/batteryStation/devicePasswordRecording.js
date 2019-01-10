@@ -44,7 +44,7 @@ class DevicePasswordRecording extends Component {
 		this.state = {
 			defaultQuery: { ...defaultData },
 			current: 1,
-			size: 10,
+			size: 20,
 		};
 		this.queryApi = 'batteryStation/devicePassworldNotes';
 	}

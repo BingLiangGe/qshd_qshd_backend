@@ -93,7 +93,7 @@ export default class Filter extends Component {
         beginTime: '',
         endTime: '',
         currentPage: 1,
-        pagesize: 10,
+        pagesize: 20,
       }
     });
   }

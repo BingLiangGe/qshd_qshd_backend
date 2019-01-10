@@ -87,7 +87,7 @@ class DeviceTable extends Component {
 		this.state = {
 			queryData: { ...defaultData.query },
 			page: 1,
-			size: 10
+			size: 20
 		};
 	}
 

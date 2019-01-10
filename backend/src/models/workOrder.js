@@ -18,17 +18,17 @@ export default modelExtend(pageModel, {
     selectedRowKeys: [],
     pagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
     handlePagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
     placePagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
   },

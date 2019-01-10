@@ -30,7 +30,7 @@ export default createModel({
 	effects: {
 		*querybase({ payload = {} }, { call, put }) {
 			if (JSON.stringify(payload) == '{}') {
-				payload = { pagesize: 10, currentPage: 1, begin: 1 };
+				payload = { pagesize: 20, currentPage: 1, begin: 1 };
 			}
 			const data = yield call(querybase, payload);
 			if (data.code == '200') {

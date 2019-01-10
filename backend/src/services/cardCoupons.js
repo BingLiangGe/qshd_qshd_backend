@@ -12,7 +12,7 @@ const api = {
 
 export const defaultData = {
   query: {
-    size: 10,
+    size: 20,
     current: 1,
     //   asc: false,
     //   orderByField: 'utime'

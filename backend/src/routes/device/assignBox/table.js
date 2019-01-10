@@ -67,7 +67,7 @@ class MyTable extends Table {
 			this.setState({
 				dataSource: [],
 				current: 1,
-				size: 10,
+				size: 20,
 				total: 0
 			}, () => this.query());
 			this.columns = columnObj[nextProps.target] || [];

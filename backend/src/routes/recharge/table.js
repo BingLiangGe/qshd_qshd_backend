@@ -63,7 +63,7 @@ class rechargeTable extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			queryData: { current: 1, size: 10 }
+			queryData: { current: 1, size: 20 }
 		};
 	}
 

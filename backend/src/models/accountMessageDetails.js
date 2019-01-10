@@ -34,7 +34,7 @@ export default modelExtend(pageModel, {
       console.dir(query)
       console.dir(payload)
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { pagesize: 20, currentPage: 1, begin: 1 };
       }
       const data = yield call(query, payload);
       if (isSuccess(data)) {
