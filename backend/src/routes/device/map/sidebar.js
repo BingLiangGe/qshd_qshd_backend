@@ -50,7 +50,7 @@ class Sidebar extends Component {
 		queryData: {
 			begin: 1,
 			currentPage: 1,
-			pagesize: 10
+			pagesize: 20
 		}
 	}
 
@@ -65,7 +65,7 @@ class Sidebar extends Component {
 				queryData: {
 					begin: 1,
 					currentPage: 1,
-					pagesize: 10
+					pagesize: 20
 				}
 			});
 		}

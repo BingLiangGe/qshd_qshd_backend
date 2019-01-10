@@ -27,7 +27,7 @@ export const queryData = {
 	openSort: true,
 	isAsc: false,
 	orderByField: 'ctime',
-	size: 10
+	size: 20
 };
 
 const columns = [
@@ -60,7 +60,8 @@ class OperationHistory extends Component {
 		page: 1,
 		data: [],
 		total: 0,
-		size: 10
+		size: 20
+
 	}
 
 	componentWillMount() {

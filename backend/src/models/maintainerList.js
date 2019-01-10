@@ -11,7 +11,7 @@ export default modelExtend(pageModel, {
     selectedKeys: [],
     addVisible: false,
     queryData: {
-      size: 10,
+      size: 20,
       current: 1,
       total: 0,
       query: {},

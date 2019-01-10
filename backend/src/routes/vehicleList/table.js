@@ -93,7 +93,7 @@ class DeviceTable extends Component {
 		const { status } = this.props
 		this.state = {
 			defaultQuery: { ...defaultData.query },
-			current: 1, size: 10,
+			current: 1, size: 20,
 		};
 		this.queryApi = status ? 'vehicleList/detail' : 'vehicleList/query';
 	}

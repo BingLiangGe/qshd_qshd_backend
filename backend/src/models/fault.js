@@ -29,7 +29,7 @@ export default modelExtend(pageModel, {
 
     *query({ payload = {} }, { call, put }) {
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { pagesize: 20, currentPage: 1, begin: 1 };
       }
       const data = yield call(query, payload);
       if (data.code === '200') {
@@ -93,7 +93,7 @@ export default modelExtend(pageModel, {
         yield put({
           type: 'query',
           payload: {
-            pageSize: 10, currentPage: 1, begin: 1, type: 1
+            pageSize: 20, currentPage: 1, begin: 1, type: 1
           }
         });
       }

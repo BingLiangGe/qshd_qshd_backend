@@ -71,7 +71,7 @@ export default createModel({
             type: 'query',
             payload: {
               currentPage:  1,
-              pagesize: 10,
+              pagesize: 20,
               total: 1
             },
         });

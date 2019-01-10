@@ -43,7 +43,7 @@ class Detail extends Component {
 		super(props, context);
 		this.state = {
 			defaultQuery: { ...defaultData.query },
-			current: 1, size: 10,
+			current: 1, size: 20,
 		};
 		this.queryApi = 'recordDay/query';
 		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);

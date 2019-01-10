@@ -32,7 +32,7 @@ export default modelExtend(pageModel, {
 
     *queryAgent({ payload = {} }, { call, put }) {
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { pagesize: 20, currentPage: 1, begin: 1 };
       }
       const data = yield call(queryAgent, payload);
       if (isSuccess(data)) {
@@ -59,7 +59,7 @@ export default modelExtend(pageModel, {
     },
     *query({ payload = {} }, { call, put }) {
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { pagesize: 20, currentPage: 1, begin: 1 };
       }
       const data = yield call(query, payload);
       if (isSuccess(data)) {

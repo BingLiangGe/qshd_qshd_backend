@@ -58,7 +58,7 @@ export default createModel({
         ],
         pagination: { // 分页参数
             current: 1,
-            size: 10,
+            size: 20,
             total: 0
         },
         queryData: { // filter参数

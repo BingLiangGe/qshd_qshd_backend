@@ -15,7 +15,7 @@ class card extends React.Component {
             type: 'card/querybase',
             payload: {
                 current: 1,
-                size: 10
+                size: 20
             }
         });
     }

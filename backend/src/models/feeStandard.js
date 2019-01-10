@@ -18,7 +18,7 @@ export default modelExtend(pageModel, {
         selectedRowKeys: [],
 		pagination: {
 			current: 1,
-			size: 10,
+			size: 20,
 			total: 0
         },
         detail: null,

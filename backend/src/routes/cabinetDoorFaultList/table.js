@@ -84,7 +84,7 @@ class IndexTable extends Component {
 		this.state = {
 			defaultQuery: { ...defaultData.query },
 			dateText: '处理故障',
-			current: 1, size: 10,
+			current: 1, size: 20,
 
 		};
 		this.queryApi = 'cabinetDoorFaultList/query';

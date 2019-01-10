@@ -10,7 +10,7 @@ export default modelExtend(pageModel, {
     detailData: {},
     pagination: {
 			current: 1,
-			size: 10,
+			size: 20,
 			total: 0
 		},
   },
@@ -22,7 +22,7 @@ export default modelExtend(pageModel, {
     *query({ payload = {} }, { call, put }) {
       console.log(payload)
       if (JSON.stringify(payload) === '{}') {
-        payload = { size: 10, current: 1};
+        payload = { size: 20, current: 1};
       }
       const data = yield call(queryUser, payload);
       if (data.code === '200') {

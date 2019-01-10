@@ -19,7 +19,7 @@ const api = {
 
 const defaultData = {
 	query: {
-		size: 10,
+		size: 20,
 		current: 1,
 		asc: false,
 		orderByField: 'utime'
@@ -27,13 +27,13 @@ const defaultData = {
 };
 const defaultHandleData = {
 	query: {
-		size: 10,
+		size: 20,
 		current: 1,
 	}
 };
 const defaultPlaceData = {
 	query: {
-		size: 10,
+		size: 20,
 		current: 1,
 	}
 };
