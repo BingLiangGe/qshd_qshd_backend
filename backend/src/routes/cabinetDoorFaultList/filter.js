@@ -61,7 +61,7 @@ class IndexFilter extends Component {
 		this.state = {
 			key: 'name',
 			workStatusKey: '',
-			dateRange: dayToMoment(1),
+			dateRange: "",
 		};
 	}
 

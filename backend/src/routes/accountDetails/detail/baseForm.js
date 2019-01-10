@@ -81,9 +81,24 @@ const columns = [
     dataIndex: 'balance'
   },
   {
-    title: '冻结余额',
+    title: '保证金',
     key: 'moneyfrozen',
     dataIndex: 'moneyfrozen'
+  },
+  {
+    title: '企业员工单人押金金额',
+    key: 'depositSingle',
+    dataIndex: 'depositSingle'
+  },
+  {
+    title: '单次扣除保证金金额',
+    key: 'depositLose',
+    dataIndex: 'depositLose'
+  },
+  {
+    title: '最低保证金金额',
+    key: 'depositMininum',
+    dataIndex: 'depositMininum'
   }
 ]
 
