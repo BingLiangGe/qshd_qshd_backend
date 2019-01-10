@@ -67,6 +67,14 @@ const columns = [
 		},
 	},
 	{
+		title: '网络状态',
+		dataIndex: 'isOnline',
+		key: 'isOnline',
+		render: (text) => {
+			return text === 0 ? "离线" : text === 1 ? "在线" : "---"
+		},
+	},
+	{
 		title: '归还电池',
 		dataIndex: 'inBarSn',
 		key: 'inBarSn',
