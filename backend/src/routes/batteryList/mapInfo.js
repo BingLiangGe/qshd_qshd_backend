@@ -309,15 +309,15 @@ class DeviceMap extends Component {
                         ? <Spin spinning={loading.effects['batteryList/getMapMsg']} size="large" className="map_loading_icon"></Spin>
                         : null
                 }
+                <div>
+                    <div style={{"paddingLeft": "10px", "paddingTop": "10px"}}><span>经度: {longitude || "---"}</span><span style={{"paddingLeft": "20px"}}>纬度: {latitude || "---"}</span></div>
+                    <div style={{"paddingLeft": "10px", "paddingBottom": "10px", "paddingRight": "10px"}}>电池位置: {address || "---"}</div>
+                </div>
                 <Radio.Group defaultValue={this.state.tabsIdx} buttonStyle="solid" className="map_detail_buttons_container" onChange={this.changeMapTabs}>
                     <Radio.Button className="map_detail_buttons" value="mapDataGps">GPS</Radio.Button>
                     <Radio.Button className="map_detail_buttons" value="mapDataLbs">LBS</Radio.Button>
                     <Radio.Button className="map_detail_buttons" value="mapDataTrajectory">轨迹</Radio.Button>
                 </Radio.Group>
-                <div>
-                    <div style={{"paddingLeft": "10px", "paddingTop": "10px"}}><span>经度: {longitude || "---"}</span><span style={{"paddingLeft": "20px"}}>纬度: {latitude || "---"}</span></div>
-                    <div style={{"paddingLeft": "10px", "paddingBottom": "10px", "paddingRight": "10px"}}>电池位置: {address || "---"}</div>
-                </div>
             </Card>
         );
     }
