@@ -25,7 +25,9 @@ class DeviceLaunchArea extends React.Component {
 		dispatch({
 			type: 'deviceLaunchArea/query',
 			payload: {
-				query: { selfOperating: true }
+				query: { selfOperating: true },
+				current: 1,
+				size: 20,
 			}
 		});
 	}

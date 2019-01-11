@@ -74,6 +74,8 @@ class StationTable extends Component {
     super(props, context);
     this.state = {
       defaultQuery: { ...defaultData.query },
+      current: 1,
+      size: 20,
     };
     this.queryApi = 'batteryStation/queryDoors';
     this.columns = columns.map(c => c.key === 'ctrlType' ? { ...c, render: this.renderOpt } : c)
