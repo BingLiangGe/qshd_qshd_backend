@@ -171,7 +171,7 @@ class IndexFilter extends Component {
 					</div>
 				</div>
 				{status === 1 ? null : <div style={styles.rd}>
-					<PermissionControl url="/product/productCategory/add">
+					<PermissionControl url="/sysConfPackage/add">
 						<Button
 							type="primary"
 							style={styles.but}
