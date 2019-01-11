@@ -18,86 +18,95 @@ if (process.env.NODE_ENV !== 'production') {
 console.dir(APIV1)
 
 export const styles = {
-	main: {
-		margin: '1em 0'
-	},
-	bv: {
-		float: 'right',
-		paddingTop: '20px'
-	},
-	select: {
-		width: '10em',
-		paddingRight: '1em',
-		//borderRight: '1px solid #ccc',
-		marginRight: '10px'
-	},
-	rp: {
-		display: 'inline-block',
-		width: '200px',
-		borderLeft: '1px solid #ccc',
-		paddingLeft: '10px',
-	},
-	input: {
-		width: '10em',
-		margin: '0 1em',
-    marginLeft: '0em'
-	},
-	dr: {
-		display: 'inline-block',
-		paddingLeft: '1em',
+  main: {
+    margin: '1em 0'
+  },
+  bv: {
+    float: 'right',
+    paddingTop: '20px'
+  },
+  select: {
+    width: '10em',
     paddingRight: '1em',
-		borderLeft: '1px solid #ccc'
-	},
-	but: {
-		marginRight: '1em'
-	},
-	s: {
-		float: 'right'
-	},
-	rd: {
-		marginTop: '2em'
-	},
-	tie: {
-		fontSize: '18px',
-		paddingLeft: '15px',
-		paddingBottom: '10px',
-		paddingTop: '20px',
-		display: 'inline-block'
-	}
+    //borderRight: '1px solid #ccc',
+    marginRight: '10px'
+  },
+  rp: {
+    display: 'inline-block',
+    width: '200px',
+    borderLeft: '1px solid #ccc',
+    paddingLeft: '10px',
+  },
+  input: {
+    width: '10em',
+    margin: '0 1em',
+    marginLeft: '0em'
+  },
+  dr: {
+    display: 'inline-block',
+    paddingLeft: '1em',
+    paddingRight: '1em',
+    borderLeft: '1px solid #ccc'
+  },
+  but: {
+    marginRight: '1em'
+  },
+  s: {
+    float: 'right'
+  },
+  rd: {
+    marginTop: '2em'
+  },
+  tie: {
+    fontSize: '18px',
+    paddingLeft: '15px',
+    paddingBottom: '10px',
+    paddingTop: '20px',
+    display: 'inline-block'
+  }
 };
 
 export const options1 = [
-	{ name: '员工昵称', value: 'nickname' },
-	{ name: '员工电话', value: 'mobile' }
+  { name: '员工昵称', value: 'nickname' },
+  { name: '员工电话', value: 'mobile' },
+  { name: '员工ID', value: 'userId' }
 ];
+
 export const options2 = [
-	{ name: '所有员工', value: '' },
+  { name: '所有员工', value: '' },
   { name: '无押金', value: 0 },
   { name: '自费', value: 1 },
   { name: '押金代缴', value: 2 }
 ];
 
+export const options3 = [
+  { name: '员工ID', value: 'userId' },
+  { name: '手机号', value: 'userMobile' },
+];
+
 class Filter extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			key1: 'nickname',
-			key2: '',
-			keyWord: '',
-			dateRange: [],
+  constructor(props, context) {
+    super(props, context);
+    this.state = {
+      key1: 'nickname',
+      key2: '',
+      key3: 'userId',
+      keyWord: '',
+      keyWord1: '',
+      dateRange: [],
 
       personMobile: '',
-      modalVisible:false,
-      modal2Visible:false,
-      modal3Visible:false,
-      modal4Visible:false,
-      modal5Visible:false
-		};
-	}
+      modalVisible: false,
+      modal2Visible: false,
+      modal3Visible: false,
+      modal4Visible: false,
+      modal5Visible: false
+    };
+  }
 
-	getQueryData() {
-		const { keyWord, key1, key2, dateRange } = this.state;
-		console.dir(key1)
+  getQueryData() {
+    const { keyWord, key1, key2, dateRange } = this.state;
+    console.dir(key1)
     let queryData = {
       // nickname: keyWord || undefined,
       // gender: key1 || undefined,
@@ -105,22 +114,22 @@ class Filter extends Component {
       begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
       end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
     }
-    if (this.state.keyWord  && this.state.keyWord != '') {
+    if (this.state.keyWord && this.state.keyWord != '') {
       queryData[this.state.key1] = this.state.keyWord
     }
     if (key2 != '') {
       queryData.status = key2
     }
     console.dir(queryData)
-		return queryData;
-	}
+    return queryData;
+  }
 
-	delete = () => {
-		const { keys } = this.props;
-		this.setState({ modalVisible: false });
-		this.props.delete(keys);
-	}
-  closeModal =() => {
+  delete = () => {
+    const { keys } = this.props;
+    this.setState({ modalVisible: false });
+    this.props.delete(keys);
+  }
+  closeModal = () => {
 
     const { keys } = this.props;
     if (keys && keys.length) {
@@ -145,7 +154,7 @@ class Filter extends Component {
       message.warning('请选择要归还的用户')
     }
   }
-  rentModal= () => {
+  rentModal = () => {
     const { keys } = this.props;
     if (keys && keys.length) {
       if (keys.length == 1) {
@@ -170,61 +179,64 @@ class Filter extends Component {
     }
   }
 
-	openModal = () => {
+  openModal = () => {
     this.setState({ modalVisible: true })
-	}
+  }
 
-	dateChange = dateRange => {
-		this.setState({ dateRange });
-	}
+  dateChange = dateRange => {
+    this.setState({ dateRange });
+  }
   change2 = e => {
     this.setState({ keyWord: e.target.value });
   }
-	change = e => {
-		this.setState({ personMobile: e.target.value });
-	}
-	keyChange1 = key => {
-		this.setState({ key1: key });
-	}
-	keyChange2 = key => {
-		this.setState({ key2: key });
-	}
+  change = e => {
+    this.setState({ keyWord1: e.target.value });
+  }
+  keyChange1 = key => {
+    this.setState({ key1: key });
+  }
+  keyChange2 = key => {
+    this.setState({ key2: key });
+  }
+  keyChange3 = key => {
+    this.setState({ key3: key });
+  }
 
-	search = () => {
-		// 收集参数，调用上层
-		this.props.query(this.getQueryData());
-	}
+  search = () => {
+    // 收集参数，调用上层
+    this.props.query(this.getQueryData());
+  }
 
 
-	reset = () => {
-		const { keyWord, key1, key2, dateRange } = this.state;
-		// 清理参数，调用上层
-		this.setState({
-			key1: 'nickname',
-			key2: '',
-			keyWord: '',
-			dateRange: ['', '']
-		});
-		this.props.query({
-			nickname: '',
-			// gender: '',
-			// hasMobile: '',
-			begin: '',
-			end: '',
-		});
-	}
-  rentPay  = () => {
+  reset = () => {
+    const { keyWord, key1, key2, dateRange } = this.state;
+    // 清理参数，调用上层
+    this.setState({
+      key1: 'nickname',
+      key2: '',
+      keyWord: '',
+      dateRange: ['', '']
+    });
+    this.props.query({
+      nickname: '',
+      // gender: '',
+      // hasMobile: '',
+      begin: '',
+      end: '',
+    });
+  }
+  rentPay = () => {
     console.dir(this.props.keys[0])
-    axios.post(APIV1 + '/company/companyUser/payuserWalletRent',{
+    axios.post(APIV1 + '/company/companyUser/payuserWalletRent', {
       appKey,
       data: {
         "city": this.props.keys[0].city,
-        "companyId":this.props.keys[0].companyId,
+        "companyId": this.props.keys[0].companyId,
         "companyUserId": this.props.keys[0].userID,
         "province": this.props.keys[0].province
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
+    }).then((res) => {
       if (res.data.code == 200) {
         message.success("代缴租金成功")
         this.setState({ modal5Visible: false })
@@ -237,22 +249,22 @@ class Filter extends Component {
   }
 
   depositPay2 = () => {
-	  if (this.props.keys[0].chargeOrderNo == '' || this.props.keys[0].chargeOrderNo == null) {
-	    message.error('非代缴员工无法退还')
-	    return
+    if (this.props.keys[0].chargeOrderNo == '' || this.props.keys[0].chargeOrderNo == null) {
+      message.error('非代缴员工无法退还')
+      return
     }
 
-    axios.post(APIV1 + '/company/companyUser/remanCompanyuser',{
+    axios.post(APIV1 + '/company/companyUser/remanCompanyuser', {
       appKey,
       data: {
         "city": this.props.keys[0].city,
-        "companyId":this.props.keys[0].companyId,
+        "companyId": this.props.keys[0].companyId,
         "companyUserId": this.props.keys[0].userID,
-        "chargeOrderNo":this.props.keys[0].chargeOrderNo,
+        "chargeOrderNo": this.props.keys[0].chargeOrderNo,
         "province": this.props.keys[0].province
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
+    }).then((res) => {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("归还押金成功")
@@ -264,17 +276,17 @@ class Filter extends Component {
       }
     })
   }
-  depositPay  = () => {
-    axios.post(APIV1 + '/company/companyUser/payuserWallet',{
+  depositPay = () => {
+    axios.post(APIV1 + '/company/companyUser/payuserWallet', {
       appKey,
       data: {
         "city": this.props.keys[0].city,
-        "companyId":this.props.keys[0].companyId,
+        "companyId": this.props.keys[0].companyId,
         "companyUserId": this.props.keys[0].userID,
         "province": this.props.keys[0].province
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
+    }).then((res) => {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("代缴押金成功")
@@ -288,16 +300,16 @@ class Filter extends Component {
   }
 
   deletePerson = () => {
-    axios.post(APIV1 + '/company/companyUser/delete',{
+    axios.post(APIV1 + '/company/companyUser/delete', {
       appKey,
       data: {
         "city": this.props.keys[0].city,
-        "companyId":this.props.keys[0].companyId,
+        "companyId": this.props.keys[0].companyId,
         "companyUserId": this.props.keys[0].userID,
         "province": this.props.keys[0].province
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
+    }).then((res) => {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("删除员工成功")
@@ -311,25 +323,25 @@ class Filter extends Component {
   }
 
   addEmployee = () => {
+    const { key3, keyWord1 } = this.state
     let reg = /^(13[0-9]|14[5-9]|15[012356789]|166|17[0-8]|18[0-9]|19[8-9])[0-9]{8}$/
-    console.dir(this.state.personMobile)
-    if (!reg.test(this.state.personMobile)) {
+    if (key3 === "userMobile" && !reg.test(keyWord1)) {
       message.warning('请选择正确的手机号');
       return
     }
-    axios.post(APIV1 + '/company/companyUser/add',{
+    axios.post(APIV1 + '/company/companyUser/add', {
       appKey,
       data: {
         //"companyId": 0,
-        "userMobile": this.state.personMobile
+        [key3]: keyWord1
         // companyUserId:12164
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
+    }).then((res) => {
       console.dir(res)
       if (res.data.code == 200) {
         message.success("添加员工成功")
-        this.setState({ personMobile: '' })
+        this.setState({ keyWord1: '' })
         this.props.query(this.getQueryData());
         this.props.deleteRows();
       } else {
@@ -339,16 +351,16 @@ class Filter extends Component {
 
   }
 
-	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible ,modal2Visible,modal3Visible,modal4Visible,modal5Visible} = this.state;
-		const { keys, exportTitle, tableDisplay } = this.props;
+  render() {
+    const { key1, key2, key3, keyWord, keyWord1, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible } = this.state;
+    const { keys, exportTitle, tableDisplay } = this.props;
 
-		return (
-			<div style={styles.main}>
-				<div>
-					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
-						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-					</Select>
+    return (
+      <div style={styles.main}>
+        <div>
+          <Select style={styles.select} value={key1} onChange={this.keyChange1}>
+            {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+          </Select>
           <Input
             placeholder={'输入关键字'}
             style={styles.input}
@@ -356,118 +368,121 @@ class Filter extends Component {
             onChange={this.change2}
           />
 
-					<DateRange
-						defaultRange={[1,7, 30, 0]}
-						defaultValue={dateRange}
-						style={styles.dr}
-						onChange={this.dateChange}
-					/>
+          <DateRange
+            defaultRange={[1, 7, 30, 0]}
+            defaultValue={dateRange}
+            style={styles.dr}
+            onChange={this.dateChange}
+          />
           <Select style={styles.select} value={key2} onChange={this.keyChange2}>
             {options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
           </Select>
-					<div style={styles.s}>
-						<Button
-							type="primary"
-							style={styles.but}
-							onClick={this.search}
-							icon="search"
-							className="search"
-						>搜索</Button>
-						<Button onClick={this.reset} icon="plus">重置</Button>
-					</div>
-				</div>
-				<div>
-					<h3 style={styles.tie}>企业员工列表</h3>
-					<div style={styles.bv}>
-						{/*<Export*/}
-							{/*tableDisplay={tableDisplay}*/}
-							{/*columns={columns}*/}
-							{/*title={exportTitle}*/}
-							{/*queryData={this.getQueryData()}*/}
-							{/*ids={keys}*/}
-						{/*/>*/}
+          <div style={styles.s}>
+            <Button
+              type="primary"
+              style={styles.but}
+              onClick={this.search}
+              icon="search"
+              className="search"
+            >搜索</Button>
+            <Button onClick={this.reset} icon="plus">重置</Button>
+          </div>
+        </div>
+        <div>
+          <h3 style={styles.tie}>企业员工列表</h3>
+          <div style={styles.bv}>
+            {/*<Export*/}
+            {/*tableDisplay={tableDisplay}*/}
+            {/*columns={columns}*/}
+            {/*title={exportTitle}*/}
+            {/*queryData={this.getQueryData()}*/}
+            {/*ids={keys}*/}
+            {/*/>*/}
             {
-              window.location.href.indexOf('/employeeList') != -1?<Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button>:null
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
             }
             {
-              window.location.href.indexOf('/employeeList') != -1? <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button>:null
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button> : null
             }
             {
-              window.location.href.indexOf('/employeeList') != -1?<Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button>:null
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
             }
             {
-              window.location.href.indexOf('/employeeList') != -1? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button>:null
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
             }
             {
-              window.location.href.indexOf('/employeeList') != -1? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button>:null
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
             }
 
 
 
-						{/*<Pc url={api.movein}>*/}
-							{/*<Button onClick={this.openModal} icon="plus" className="opt-but">移入黑名单</Button>*/}
-						{/*</Pc>*/}
-					</div>
-				</div>
-				<Modal
-					title="添加员工"
-					visible={modalVisible}  style={{textAlign: 'center'}}
-					onOk={this.addEmployee}
-					onCancel={() => this.setState({ modalVisible: false })}
-				>
-					<Input
-            placeholder={'添加员工手机号'}
+            {/*<Pc url={api.movein}>*/}
+            {/*<Button onClick={this.openModal} icon="plus" className="opt-but">移入黑名单</Button>*/}
+            {/*</Pc>*/}
+          </div>
+        </div>
+        <Modal
+          title="添加员工"
+          visible={modalVisible} style={{ textAlign: 'center' }}
+          onOk={this.addEmployee}
+          onCancel={() => this.setState({ modalVisible: false })}
+        >
+          <Select style={styles.select} value={key3} onChange={this.keyChange3}>
+            {options3.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+          </Select>
+          <Input
+            placeholder={'输入关键字'}
             style={styles.input}
-            value={this.state.personMobile}
+            value={keyWord1}
             onChange={this.change}
           />
-				</Modal>
+        </Modal>
         <Modal
           title="删除员工"
-          visible={modal2Visible}  style={{textAlign: 'center'}}
+          visible={modal2Visible} style={{ textAlign: 'center' }}
           onOk={this.deletePerson}
           onCancel={() => this.setState({ modal2Visible: false })}
         >
           {
-            this.props.keys  ?<p>是否删除员工：{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
+            this.props.keys ? <p>是否删除员工：{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
           }
-          <p style={{color:'#ff0000'}}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
+          <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
         </Modal>
         <Modal
           title="押金归还"
-          visible={modal4Visible}  style={{textAlign: 'center'}}
+          visible={modal4Visible} style={{ textAlign: 'center' }}
           onOk={this.depositPay2}
           onCancel={() => this.setState({ modal4Visible: false })}
         >
           {
-            this.props.keys  ?<p>押金归还确认 :{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
+            this.props.keys ? <p>押金归还确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
           }
         </Modal>
         <Modal
           title="押金代缴"
-          visible={modal3Visible}  style={{textAlign: 'center'}}
+          visible={modal3Visible} style={{ textAlign: 'center' }}
           onOk={this.depositPay}
           onCancel={() => this.setState({ modal3Visible: false })}
         >
           {
-            this.props.keys  ?<p>押金代缴确认 :{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
+            this.props.keys ? <p>押金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
           }
         </Modal>
 
         <Modal
           title="租金代缴"
-          visible={modal5Visible}  style={{textAlign: 'center'}}
+          visible={modal5Visible} style={{ textAlign: 'center' }}
           onOk={this.rentPay}
           onCancel={() => this.setState({ modal5Visible: false })}
         >
           {
-            this.props.keys  ?<p>租金代缴确认 :{ this.props.keys.length >= 1 ?this.props.keys[0].nickName:null}</p>:null
+            this.props.keys ? <p>租金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
           }
         </Modal>
 
-			</div>
-		);
-	}
+      </div>
+    );
+  }
 }
 
 Filter.propTypes = {
