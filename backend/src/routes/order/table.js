@@ -5,7 +5,7 @@ import React, { Component } from 'react';
 import { Table, Popconfirm, message } from 'antd';
 import { connect } from 'dva';
 import Modal from './modal';
-import { detail, defaultData, finish, lose , api as apiPaths } from '../../services/order';
+import { detail, defaultData, finish, lose, api as apiPaths } from '../../services/order';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
@@ -18,37 +18,42 @@ export const columns = [
 		dataIndex: 'orderBaseListDto.orderNo',
 		key: 'orderNo',
 	},
-  {
-    title: '用户ID',
-    dataIndex: 'orderBaseListDto.userId',
-    key: 'userId'
-  },
+	{
+		title: '用户ID',
+		dataIndex: 'orderBaseListDto.userId',
+		key: 'userId'
+	},
 	{
 		title: '用户昵称',
 		dataIndex: 'orderBaseListDto.userName',
 		key: 'userName'
 	},
-   {
-    title: '订单类型',
-    dataIndex: 'orderTypeName',
-     key: 'orderTypeName'
-  },
+	{
+		title: '订单类型',
+		dataIndex: 'orderTypeName',
+		key: 'orderTypeName'
+	},
 
-{
+	{
 		title: '租借地点',
 		dataIndex: 'leaseLocation',
 		key: 'leaseLocation'
+	},
+	{
+		title: '归还地点',
+		dataIndex: 'returnPlace',
+		key: 'returnPlace'
 	},
 	{
 		title: '电池条码',
 		dataIndex: 'barCode',
 		key: 'barCode'
 	},
-  {
-    title: '归还地点',
-    dataIndex: 'returnCabinetName',
-    key: 'returnCabinetName'
-  },
+	{
+		title: '归还地点',
+		dataIndex: 'returnCabinetName',
+		key: 'returnCabinetName'
+	},
 	// {
 	// 	title: '投放点',
 	// 	dataIndex: 'orderBaseListDto.deviceLaunchArea',
@@ -65,16 +70,16 @@ export const columns = [
 	// 	render: text => `￥${text}`,
 	// 	key: 'pay'
 	// },
-/*	{
-		title: '支付时间',
-		dataIndex: 'orderBaseListDto.payTime',
-		key: 'payTime'
-	},*/
-  {
-    title: '下单时间',
-    dataIndex: 'orderBaseListDto.ctime',
-    key: 'ctime'
-  },
+	/*	{
+			title: '支付时间',
+			dataIndex: 'orderBaseListDto.payTime',
+			key: 'payTime'
+		},*/
+	{
+		title: '下单时间',
+		dataIndex: 'orderBaseListDto.ctime',
+		key: 'ctime'
+	},
 	{
 		title: '异常原因',
 		dataIndex: 'abnormalReasonDesc',
@@ -115,7 +120,7 @@ class OrderTable extends Component {
 
 	edit = async orderNo => {
 		if (!orderNo) {
-			this.setState({ isShowModal: false});
+			this.setState({ isShowModal: false });
 			return;
 		}
 		const res = await detail(orderNo);
@@ -132,19 +137,20 @@ class OrderTable extends Component {
 		} else message.error(res.message);
 	}
 
-  lose = async orderNo => {
-    const res = await detail(orderNo);
-    if (res.code === '200') {
-      const { dispatch } = this.props;
-      dispatch({
-        type: 'order/withdrawing',
-        payload: {
-          orderNo:orderNo
-        }})
-      // dispatch({ type: 'query' });
+	lose = async orderNo => {
+		const res = await detail(orderNo);
+		if (res.code === '200') {
+			const { dispatch } = this.props;
+			dispatch({
+				type: 'order/withdrawing',
+				payload: {
+					orderNo: orderNo
+				}
+			})
+			// dispatch({ type: 'query' });
 
-    }
-  }
+		}
+	}
 
 	query = () => {
 		// 请求数据
@@ -166,29 +172,29 @@ class OrderTable extends Component {
 		const isBoliwei = isBoliweiVersion(this.props.permissions, apiPaths.finish);
 		return (
 			<div>
-				 {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && (*/}
+				{/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && (*/}
 				{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
 					<Popconfirm title="确定终止正在使用的订单吗？"
-                      onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
+						onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
 						<a style={{ marginRight: '10px' }}>结束订单</a>
 					</Popconfirm>
 
 				)}
-        {(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
-          <Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
-                      onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
-            <a style={{ marginRight: '10px' }}>丢失</a>
-          </Popconfirm>
-        )}
-        <br/>
+				{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && (
+					<Popconfirm title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
+						onConfirm={() => this.lose(record.orderBaseListDto.orderNo)} okText="确定" cancelText="取消">
+						<a style={{ marginRight: '10px' }}>丢失</a>
+					</Popconfirm>
+				)}
+				<br />
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>
 		);
 	}
 
 	render() {
-		const { select, selectedRowKeys,dispatch, order: { list = [], pagination }, notShow = [], loading, permissions, ...props } = this.props;
-		const { current, isShowModal,isShowModal2, edit ,userName,orderNo} = this.state;
+		const { select, selectedRowKeys, dispatch, order: { list = [], pagination }, notShow = [], loading, permissions, ...props } = this.props;
+		const { current, isShowModal, isShowModal2, edit, userName, orderNo } = this.state;
 		const rowSelection = select ? {
 			onChange: this.onChange,
 			selectedRowKeys
@@ -215,7 +221,7 @@ class OrderTable extends Component {
 					handleCancel={() => this.edit(null)}
 				/>
 
-       {/* <Modal
+				{/* <Modal
           title="押金清零确认"
           visible={isShowModal2}
           onOk={() =>dispatch({
@@ -238,7 +244,7 @@ class OrderTable extends Component {
         >
           <p>“{userName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
         </Modal>*/}
-      </div>
+			</div>
 		);
 	}
 }
