@@ -5,7 +5,7 @@ import { amapKey } from '../configs/config';
 import { randomStr } from './util';
 
 const key = randomStr();
-const mapApiUrl = `http://webapi.amap.com/maps?v=1.4.11&key=${amapKey}&callback=${key}&plugin=AMap.Riding&plugin=AMap.GraspRoad&plugin=AMap.Autocomplete`;//v=1.3
+const mapApiUrl = `http://webapi.amap.com/maps?v=1.4.11&key=${amapKey}&callback=${key}&plugin=AMap.Riding,AMap.GraspRoad,AMap.Autocomplete`;//v=1.3
 const mapUi = 'http://webapi.amap.com/ui/1.0/main-async.js'
 
 let scriptOnload = false;

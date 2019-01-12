@@ -31,7 +31,8 @@ export default modelExtend(pageModel, {
 					tempDetail: {},
 					mapDataGps: {},
 					mapDataLbs: {},
-					mapDataTrajectory: [],
+          mapDataTrajectory: [],
+          detailData: {}
 				}
 			});
 		},

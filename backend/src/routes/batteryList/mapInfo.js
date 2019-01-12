@@ -81,7 +81,8 @@ class DeviceMap extends Component {
             mapDataLbs: {},
             mapDataTrajectory: [],
             tabsIdx: "mapDataGps",
-            isClicked: false
+            isClicked: false,
+            detailData: {}
         })
         this.props.dispatch({
             type: "batteryList/clearMapMsg",
