@@ -97,10 +97,11 @@ class Filter extends Component {
 
       personMobile: '',
       modalVisible: false,
-      modal2Visible: false,
+      modal2Visible: 0,
       modal3Visible: false,
       modal4Visible: false,
-      modal5Visible: false
+      modal5Visible: false,
+      modal6Visible: false,
     };
   }
 
@@ -134,7 +135,7 @@ class Filter extends Component {
     const { keys } = this.props;
     if (keys && keys.length) {
       if (keys.length == 1) {
-        this.setState({ modal2Visible: true })
+        this.setState({ modal2Visible: 1 })
       } else {
         message.warning('请选择单个用户')
       }
@@ -152,6 +153,14 @@ class Filter extends Component {
       }
     } else {
       message.warning('请选择要归还的用户')
+    }
+  }
+  retreat = () => {
+    const { keys } = this.props;
+    if (keys && keys.length) {
+      this.setState({ modal2Visible: 2 })
+    } else {
+      message.warning('请选择要退租的员工')
     }
   }
   rentModal = () => {
@@ -248,6 +257,10 @@ class Filter extends Component {
     })
   }
 
+  depositPay3 = () => {
+
+  }
+
   depositPay2 = () => {
     if (this.props.keys[0].chargeOrderNo == '' || this.props.keys[0].chargeOrderNo == null) {
       message.error('非代缴员工无法退还')
@@ -287,7 +300,6 @@ class Filter extends Component {
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then((res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("代缴押金成功")
         this.setState({ modal3Visible: false })
@@ -300,22 +312,34 @@ class Filter extends Component {
   }
 
   deletePerson = () => {
-    axios.post(APIV1 + '/company/companyUser/delete', {
+    const { modal2Visible } = this.state
+    const { keys, query, deleteRows } = this.props
+    let url,queryData;
+    if(modal2Visible === 1) {
+      url = "/company/companyUser/delete"
+      queryData = {
+        "city": keys[0].city,
+        "companyId": keys[0].companyId,
+        "companyUserId": keys[0].userID,
+        "province": keys[0].province
+      }
+    }else if(modal2Visible === 2) {
+      queryData = []
+      url = "/company/companyUser/retreat"
+      keys.forEach((item, index)=> {
+        queryData.push(item.userID)
+      })
+    }
+    axios.post(APIV1 + url, {
       appKey,
-      data: {
-        "city": this.props.keys[0].city,
-        "companyId": this.props.keys[0].companyId,
-        "companyUserId": this.props.keys[0].userID,
-        "province": this.props.keys[0].province
-      },
+      data: queryData,
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then((res) => {
-      console.dir(res)
       if (res.data.code == 200) {
-        message.success("删除员工成功")
-        this.setState({ modal2Visible: false })
-        this.props.query(this.getQueryData());
-        this.props.deleteRows();
+        message.success(modal2Visible === 2 ? "退租成功" : "删除员工成功")
+        this.setState({ modal2Visible: 0 })
+        query(this.getQueryData());
+        deleteRows();
       } else {
         message.error(res.data.message)
       }
@@ -352,7 +376,7 @@ class Filter extends Component {
   }
 
   render() {
-    const { key1, key2, key3, keyWord, keyWord1, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible } = this.state;
+    const { key1, key2, key3, keyWord, keyWord1, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
     const { keys, exportTitle, tableDisplay } = this.props;
 
     return (
@@ -399,6 +423,9 @@ class Filter extends Component {
             {/*ids={keys}*/}
             {/*/>*/}
             {
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
+            }
+            {
               window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
             }
             {
@@ -438,15 +465,21 @@ class Filter extends Component {
           />
         </Modal>
         <Modal
-          title="删除员工"
+          title={modal2Visible === 2 ? "给员工退租" : "删除员工"}
           visible={modal2Visible} style={{ textAlign: 'center' }}
           onOk={this.deletePerson}
-          onCancel={() => this.setState({ modal2Visible: false })}
+          onCancel={() => this.setState({ modal2Visible: 0 })}
         >
           {
-            this.props.keys ? <p>是否删除员工：{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
+            this.props.keys ? <p>{`是否${modal2Visible === 2 ? "给员工退租" : "删除员工"}：`}{
+              modal2Visible === 2 ? this.props.keys.map((item, index) => {
+                return <span style={{ paddingRight: "10px" }}>{item.nickName}</span>
+              }) : this.props.keys.length >= 1 ? this.props.keys[0].nickName : null
+            }</p> : null
           }
-          <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
+          {
+            modal2Visible === 1 ? <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p> : null
+          }
         </Modal>
         <Modal
           title="押金归还"

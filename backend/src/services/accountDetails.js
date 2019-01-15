@@ -8,6 +8,7 @@ export const api = {
   update: '/company/company/edit',
   detail: '/company/company/detail',
   querybase: '/company/company/list',
+  addMoney: '/company/companyWallet/addMoney',
 
   switchStatus: '/agent/switch',
 
@@ -23,7 +24,8 @@ const {
   create,
   update,
   detail,
-  querybase
+  querybase,
+  addMoney
 } = services;
 
 services.querybase = function querybase(params) {
@@ -44,7 +46,8 @@ export {
   create,
   update,
   detail,	bindingAccountList,
-  querybase
+  querybase,
+  addMoney
 };
 
 export default services;

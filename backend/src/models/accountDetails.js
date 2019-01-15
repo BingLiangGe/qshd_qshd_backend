@@ -1,7 +1,7 @@
 /**
  * 代理商
  */
-import { create, update, defaultData, querybase } from '../services/accountDetails';
+import { create, update, defaultData, querybase, addMoney } from '../services/accountDetails';
 import createModel from './base';
 import { message } from 'antd';
 import { isSuccess } from '../configs/error';
@@ -61,6 +61,22 @@ export default createModel({
         message.error(res.message);
       }
     },
+    *addMoney({ payload, resolve }, { call, put }) {
+      const res = yield call(addMoney, payload);
+      if (isSuccess(res) && res.data) {
+        message.success("修改成功");
+        resolve(1)
+        yield put({
+          type: 'querySuccess',
+          payload: {
+            changeIndexGetMsg: true
+          },
+        });
+      } else {
+        message.error(res.message);
+      }
+    },
+
   },
   reducers: {
     querySuccess(state, { payload }) {

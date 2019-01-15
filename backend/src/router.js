@@ -1389,6 +1389,18 @@ const Routers = ({ history, app }) => {
                 }, 'enterpriseOperationRecord');
             },
 		},
+        {
+            path: 'financialRecords',
+            getComponent(nextState, cb) {
+                pathChange = false;
+                require.ensure([], require => {
+                    registerModel(app, require('./models/financialRecords'));
+                    if (!pathChange) {
+                        cb(null, require('./routes/financialRecords'));
+                    }
+                }, 'financialRecords');
+            },
+        },
         { }, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
