@@ -76,6 +76,7 @@ class StationTable extends Component {
       defaultQuery: { ...defaultData.query },
       current: 1,
       size: 20,
+      reasonContent: "",
     };
     this.queryApi = 'batteryStation/queryDoors';
     this.columns = columns.map(c => c.key === 'ctrlType' ? { ...c, render: this.renderOpt } : c)
@@ -109,11 +110,11 @@ class StationTable extends Component {
 
   ok = () => {
     const { dispatch, form: { validateFieldsAndScroll }, batteryStation: { refundItem } } = this.props;
-
     validateFieldsAndScroll((err, values) => {
       if (err) {
         return;
       }
+      this.setState({reasonContent: values.reason})
       dispatch({
         type: 'batteryStation/setCabinet',
         payload: {
@@ -141,7 +142,7 @@ class StationTable extends Component {
 
   render() {
     const { batteryStation: { refundVisible, doorList, doorListPagination }, form: { getFieldDecorator }, loading, ...props } = this.props;
-    const { current, ctrlType } = this.state;
+    const { current, ctrlType, reasonContent } = this.state;
     return (
       <div>
         <Table
@@ -175,6 +176,7 @@ class StationTable extends Component {
                 <Form style={{ flex: '0 0 100%' }}>
                   <FormItem label={`${ctrlType === 0 ? "禁用" : "启用"}原因`}>
                     {getFieldDecorator('reason', {
+                      initialValue: reasonContent || "",
                       rules: [
                         { required: true, message: `请输入${ctrlType === 0 ? "禁用" : "启用"}原因` },
                         { max: 20, message: '最多只能输入200字' },

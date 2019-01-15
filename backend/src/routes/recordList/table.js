@@ -42,7 +42,7 @@ export const columns = [
 	{
 		title: '确认状态',
 		dataIndex: 'status',
-		render: v => v === 0 ? '未缴费' : v === 1 ? '已缴费未确定' : v === 2 ? '已缴费已确定' : v === 3 ? '已返点' : '---',
+		render: v => (v === 1 || v === 2) ? '确认中' : (v === 3 || v === 0) ? '已返点' : '---',
 		key: 'status',
 	},
 	{

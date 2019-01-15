@@ -56,7 +56,6 @@ export const workStatusIndex = [
 	{ name: '返点状态', value: '' },
 	{ name: '已返点', value: 3 },
 	{ name: '确认中', value: 1 },
-	{ name: '无返点', value: 0 },
 ];
 export const workStatusDetail = [//暂时不用
 	{ name: '所属商', value: '' },
