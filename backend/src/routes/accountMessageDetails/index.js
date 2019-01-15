@@ -50,7 +50,7 @@ class AccountMessageDetails extends React.Component {
 			console.dir(res)
 			if (res.data.code == 200) {
 				this.setState({
-					moneytotal: res.data.data.usercount + "/" + res.data.data.depositUserNum,
+					moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
 					balance: res.data.data.balance,
 					moneyfrozen: res.data.data.moneyfrozen,
 				})
