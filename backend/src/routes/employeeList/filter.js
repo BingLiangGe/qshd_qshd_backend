@@ -314,8 +314,8 @@ class Filter extends Component {
   deletePerson = () => {
     const { modal2Visible } = this.state
     const { keys, query, deleteRows } = this.props
-    let url,queryData;
-    if(modal2Visible === 1) {
+    let url, queryData;
+    if (modal2Visible === 1) {
       url = "/company/companyUser/delete"
       queryData = {
         "city": keys[0].city,
@@ -323,10 +323,10 @@ class Filter extends Component {
         "companyUserId": keys[0].userID,
         "province": keys[0].province
       }
-    }else if(modal2Visible === 2) {
+    } else if (modal2Visible === 2) {
       queryData = []
       url = "/company/companyUser/retreat"
-      keys.forEach((item, index)=> {
+      keys.forEach((item, index) => {
         queryData.push(item.userID)
       })
     }
@@ -423,9 +423,6 @@ class Filter extends Component {
             {/*ids={keys}*/}
             {/*/>*/}
             {
-              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
-            }
-            {
               window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
             }
             {
@@ -433,6 +430,9 @@ class Filter extends Component {
             }
             {
               window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
+            }
+            {
+              window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
             }
             {
               window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
