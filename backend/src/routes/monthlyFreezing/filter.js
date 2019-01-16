@@ -46,10 +46,10 @@ const styles = {
 	}
 };
 
-export const workStatus1 = [//0 待开始 1 已开始 2进行中
+export const workStatus1 = [//0 待开始 1 已结束 2进行中
 	{ name: '进行状态', value: '' },
 	{ name: '待开始', value: 3 },
-	{ name: '已开始', value: 1 },
+	{ name: '已结束', value: 1 },
 	{ name: '进行中', value: 2 },
 ];
 

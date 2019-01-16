@@ -22,13 +22,13 @@ export const columnsIndex = [
 		title: '开始时间',
 		key: 'functionOpenTime',
 		dataIndex: 'functionOpenTime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 	},
 	{
 		title: '结束时间',
 		key: 'functionEndTime',
 		dataIndex: 'functionEndTime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 	},
 	{
 		title: '冻结天数',
@@ -76,13 +76,22 @@ export const columnsDetail = [
 		title: '冻结开始时间',
 		key: 'startBlockedTime',
 		dataIndex: 'startBlockedTime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => {
+			console.log("++++++++++")
+			console.log(text, moment(text).format('YYYY-MM-DD HH:mm:ss'))
+			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
+		}
 	},
 	{
 		title: '解冻时间',
 		key: 'thawTime',
 		dataIndex: 'thawTime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => {
+			
+			console.log(text, moment(text).format('YYYY-MM-DD HH:mm:ss'))
+			console.log("++++++++++")
+			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
+		}
 	},
 	{
 		title: '解冻方式',
