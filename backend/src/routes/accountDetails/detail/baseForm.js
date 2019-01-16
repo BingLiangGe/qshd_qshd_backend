@@ -94,6 +94,19 @@ const columns = [
         key: 'balance',
         dataIndex: 'balance'
     },
+    {
+        title: '免押人数',
+        key: 'userDepositcount',
+        dataIndex: 'userDepositcount',
+        // render: (text, record, index ) => {
+        //     return record.userDepositcount + "/" + record.depositUserNum
+        // }
+    },
+    {
+        title: '可免押总人数',
+        key: 'depositUserNum',
+        dataIndex: 'depositUserNum'
+    },
 
 ]
 

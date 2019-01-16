@@ -478,7 +478,9 @@ class Filter extends Component {
             }</p> : null
           }
           {
-            modal2Visible === 1 ? <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p> : null
+            modal2Visible === 1 ?  
+            <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
+            : <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
           }
         </Modal>
         <Modal
