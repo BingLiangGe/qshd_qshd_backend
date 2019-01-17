@@ -43,7 +43,7 @@ const styles = {
 };
 
 export const optionsIndex = [
-	{ name: '商名称', value: 'affiliatedEnterprises' },
+	{ name: '所属商名称', value: 'affiliatedEnterprises' },
 ];
 export const optionsDetail = [
 	{ name: '车牌号', value: 'licensePlateNumber' },
@@ -54,7 +54,7 @@ export const optionsDetail = [
 
 export const workStatusIndex = [
 	{ name: '返点状态', value: '' },
-	{ name: '已返点', value: 3 },
+	{ name: '已确认', value: 3 },
 	{ name: '确认中', value: 1 },
 ];
 export const workStatusDetail = [//暂时不用

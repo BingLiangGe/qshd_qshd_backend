@@ -38,7 +38,7 @@ export const columnsQuery = [
 	{
 		title: '确认状态',
 		dataIndex: 'status',
-		render: v => (v === 1 || v === 2) ? '确认中' : (v === 3 || v === 0) ? '已返点' : '---',
+		render: v => v === 1 ? '确认中' : (v === 3 || v === 0) ? '已确认' : '---',
 		key: 'status',
 	},
 	{
