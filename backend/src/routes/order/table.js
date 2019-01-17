@@ -40,11 +40,6 @@ export const columns = [
 		key: 'leaseLocation'
 	},
 	{
-		title: '归还地点',
-		dataIndex: 'returnPlace',
-		key: 'returnPlace'
-	},
-	{
 		title: '电池条码',
 		dataIndex: 'barCode',
 		key: 'barCode'
@@ -52,7 +47,8 @@ export const columns = [
 	{
 		title: '归还地点',
 		dataIndex: 'returnCabinetName',
-		key: 'returnCabinetName'
+		key: 'returnCabinetName',
+		render: text=> text || "---"
 	},
 	// {
 	// 	title: '投放点',
