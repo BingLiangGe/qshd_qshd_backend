@@ -61,7 +61,7 @@ class IndexFilter extends Component {
     this.state = {
       key: 'orderNo',
       workStatusKey: '',
-      dateRange: dayToMoment(1),
+      dateRange: dayToMoment(0),
     };
   }
   dateChange = dateRange => {
@@ -103,10 +103,10 @@ class IndexFilter extends Component {
   reset = () => {
     // 清理参数，调用上层
     this.setState({
-      key: '',
+      key: 'orderNo',
       keyWord: undefined,
       workStatusKey: '',
-      dateRange: dayToMoment(1)
+      dateRange: dayToMoment(0)
     }, this.search);
   }
 

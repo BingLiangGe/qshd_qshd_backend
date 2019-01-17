@@ -117,6 +117,7 @@ class IndexFilter extends Component {
 			key: '站点名称',
 			keyWord: undefined,
 			workStatusKey: '',
+			dateRange: ""
 		}, this.search);
 	}
 
