@@ -6,7 +6,8 @@ import Export from '../../components/export';
 import Pc from '../../components/permissionControl';
 import { api } from '../../services/enterpriseOperationRecord';
 import { columns } from './table';
-
+import { options } from '../Doorfailure/filter';
+const ButtonGroup = Button.Group;
 
 export const styles = {
 	main: {
@@ -59,9 +60,26 @@ export const options1 = [
 	{ name: '用户昵称', value: 'nickName' }
 ];
 export const options2 = [
-	{ name: '订单类型', value: '' },
+	{ name: '操作类型', value: '' },
 	{ name: '押金代缴', value: 2 },
-	{ name: '租金代缴', value: 4 }
+	{ name: '押金退还', value: 3 },
+	{ name: '账户充值', value: 5 },
+];
+
+export const options3 = [
+	{ name: '操作类型', value: '' },
+	// { name: '无押金', value: 0 },
+	// { name: '自费', value: 1 },
+	// { name: '押金代缴', value: 2 },
+	{ name: '押金扣除', value: 7 },
+	// { name: '押金退还', value: 3 },
+	// { name: '租金代缴', value: 4 },
+	// { name: '账户充值', value: 5 },
+	// { name: '租金归还', value: 6 },
+	// { name: '财务充值租金', value: 8 },
+	{ name: '财务充值保证金', value: 9 },
+	// { name: '财务撤销租金', value: 10 },
+	// { name: '财务撤销保证金', value: 11 },
 ];
 
 class Filter extends Component {
@@ -78,15 +96,15 @@ class Filter extends Component {
 	getQueryData() {
 		const { keyWord, key1, key2, dateRange } = this.state;
 		let queryData = {
-      begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
-    };
+			begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+			end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
+		};
 		if (this.state.keyWord && this.state.keyWord != '') {
-      queryData[this.state.key1] = this.state.keyWord
-    }
-    if (key2 != '') {
-      queryData.payType = key2
-    }
+			queryData[this.state.key1] = this.state.keyWord
+		}
+		if (key2 != '') {
+			queryData.payTypeIds = [key2]
+		}
 		return queryData
 	}
 
@@ -118,14 +136,14 @@ class Filter extends Component {
 
 	search = () => {
 		// 收集参数，调用上层
-    let queryData = this.getQueryData()
-    if (queryData.chargeOrderNo) {
-      let regnum = /^[0-9]+.?[0-9]*$/
-      if (!regnum.test(queryData.chargeOrderNo)) {
-        message.warning('订单号检索只允许输入数字')
-        return
-      }
-    }
+		let queryData = this.getQueryData()
+		if (queryData.chargeOrderNo) {
+			let regnum = /^[0-9]+.?[0-9]*$/
+			if (!regnum.test(queryData.chargeOrderNo)) {
+				message.warning('订单号检索只允许输入数字')
+				return
+			}
+		}
 		this.props.query(this.getQueryData());
 	}
 
@@ -148,23 +166,39 @@ class Filter extends Component {
 		});
 	}
 
+	onButtonClick = (type) => {
+		const { dispatch } = this.props
+		let arr = [2, 3, 5]
+		if (type === 2) {
+			arr = [7, 9]
+		}
+		this.reset()
+		dispatch({
+			type: "enterpriseOperationRecord/query",
+			payLoad: {},
+			payTypeIds: arr
+		})
+	}
+
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-		const { keys, exportTitle, tableDisplay } = this.props;
+		const { keys, exportTitle, payTypeIds } = this.props;
+		const btnGroupTrigger = JSON.stringify(payTypeIds) === "[2,3,5]"
+		const optionsAll = btnGroupTrigger ? options2 : options3
 		return (
 			<div style={styles.main}>
 				<div>
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>
-          <Input
-            placeholder={'输入关键字'}
-            style={styles.input}
-            value={keyWord}
-            onChange={this.change}
-          />
+					<Input
+						placeholder={'输入关键字'}
+						style={styles.input}
+						value={keyWord}
+						onChange={this.change}
+					/>
 					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
-						{options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+						{optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>
 					<DateRange
 						defaultRange={[7, 30, 0]}
@@ -184,17 +218,28 @@ class Filter extends Component {
 					</div>
 				</div>
 				<div>
-					<h3 style={styles.tie}>账号流水记录</h3>
+					<div style={styles.tie}>
+						<ButtonGroup>
+							<Button
+								type={btnGroupTrigger ? "primary" : "default"}
+								onClick={() => this.onButtonClick(1)}
+							>余额流水记录</Button>
+							<Button
+								type={!btnGroupTrigger ? "primary" : "default"}
+								onClick={() => this.onButtonClick(2)}
+							>保证金流水记录</Button>
+						</ButtonGroup>
+					</div>
 					<div style={styles.bv}>
 						{/*<Export*/}
-							{/*tableDisplay={tableDisplay}*/}
-							{/*columns={columns}*/}
-							{/*title={exportTitle}*/}
-							{/*queryData={this.getQueryData()}*/}
-							{/*ids={keys}*/}
+						{/*tableDisplay={tableDisplay}*/}
+						{/*columns={columns}*/}
+						{/*title={exportTitle}*/}
+						{/*queryData={this.getQueryData()}*/}
+						{/*ids={keys}*/}
 						{/*/>*/}
 						{/*<Pc url={api.movein}>*/}
-							{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
+						{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
 						{/*</Pc>*/}
 					</div>
 				</div>

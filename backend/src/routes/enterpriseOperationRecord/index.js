@@ -14,7 +14,7 @@ const { appKey } = config;
 import { getVersion } from '../../utils/request';
 let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
-  APIV1 = '/api/v1';
+	APIV1 = '/api/v1';
 }
 
 
@@ -25,14 +25,14 @@ class EnterpriseOperationRecord extends React.Component {
 		this.state = {
 			queryData: { status: 1 },
 
-      moneytotal:0,
-      balance:0,
-      moneyfrozen:0,
+			moneytotal: 0,
+			balance: 0,
+			moneyfrozen: 0,
 		};
 	}
-  componentDidMount() {
-    this.getDatass()
-  }
+	componentDidMount() {
+		this.getDatass()
+	}
 
 	componentDidUpdate(prevProps, prevState) {
 		if (prevState.queryData !== this.state.queryData) {
@@ -40,25 +40,24 @@ class EnterpriseOperationRecord extends React.Component {
 		}
 	}
 
-	getDatass(){
-    axios.post(APIV1 + '/company/company/detail',{
-      appKey,
-      data: {
-      },
-      version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
-      console.dir(res)
-      if (res.data.code == 200) {
-        this.setState({
-          moneytotal: res.data.data.moneytotal,
-          balance: res.data.data.balance,
-          moneyfrozen: res.data.data.moneyfrozen,
-        })
-      } else {
-        message.error(res.data.message)
-      }
-    })
-  }
+	getDatass() {
+		axios.post(APIV1 + '/company/company/detail', {
+			appKey,
+			data: {
+			},
+			version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+		}).then((res) => {
+			if (res.data.code == 200) {
+				this.setState({
+					moneytotal: res.data.data.moneytotal,
+					balance: res.data.data.balance,
+					moneyfrozen: res.data.data.moneyfrozen,
+				})
+			} else {
+				message.error(res.data.message)
+			}
+		})
+	}
 
 
 	query() {
@@ -96,11 +95,10 @@ class EnterpriseOperationRecord extends React.Component {
 
 	render() {
 		const { queryData } = this.state;
-		const { enterpriseOperationRecord: { tableDisplay }, loading } = this.props;
-		console.dir(this.props)
+		const { enterpriseOperationRecord: { tableDisplay, payTypeIds }, loading, dispatch } = this.props;
 		return (
 			<div className="content-inner">
-        {/* <div><h3 style={{
+				{/* <div><h3 style={{
           fontSize: '18px',
         paddingLeft: '15px',
         paddingBottom: '10px',
@@ -113,6 +111,8 @@ class EnterpriseOperationRecord extends React.Component {
           <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>冻结:<span>{this.state.moneyfrozen}</span></div>
         </div> */}
 				<Filter
+					payTypeIds={payTypeIds}
+					dispatch={dispatch}
 					query={this.queryChange}
 					keys={this.state.keys}
 					delete={this.delete}

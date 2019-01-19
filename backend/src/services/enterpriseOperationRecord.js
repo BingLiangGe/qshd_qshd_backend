@@ -1,9 +1,10 @@
 import makeApi from './index';
 
 export const defaultData = {
+  current: 1,
+  size: 20,
   query: {
-    size: 20,
-    current: 1,
+    
   }
 };
 
@@ -16,7 +17,6 @@ export const api = {
 };
 
 const services = makeApi(api);
-console.dir(services)
 const {
   query,
   detail,
