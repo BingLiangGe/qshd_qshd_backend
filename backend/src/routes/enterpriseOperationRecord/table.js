@@ -12,62 +12,42 @@ import { onSetItemDecorator } from '../../components/export';
 
 
 export const columns = [
-	// {
-	// 	title: '订单号',
-	// 	dataIndex: 'chargeOrderNo',
-	// 	key: 'chargeOrderNo'
-	// },
 	{
-		title: '操作类型',
+		title: '流水号',
+		dataIndex: 'tradeNo',
+		key: 'tradeNo',
+		render: text => text || "---",
+	},
+	{
+		title: '类型',
 		dataIndex: 'operationTypeName',
 		key: 'operationTypeName',
+		render: text => text || "---",
 	},
-	// {
-	// title: '订单状态',
-	// dataIndex: 'status',
-	// key: 'status',
-	// render:(text, record) => {
-	//   switch (record.status) {
-	// 	case '-1':
-	// 	  return '过期'
-	// 	case '0':
-	// 	  return '创建'
-	// 	case '1':
-	// 	  return '支付中'
-	// 	case '2':
-	// 	  return '支付完成'
-	// 	case '3':
-	// 	  return '支付失败'
-	// 	case '4':
-	// 	  return '使用中'
-	// 	case '5':
-	// 	  return '订单完成'
-	// 	case '6':
-	// 	  return '退款中'
-	// 	case '7':
-	// 	  return '已退款'
-	// 	case '8':
-	// 	  return '退款失败'
-	//   case'9':
-	//     return '已丢失'
-	// 	default:
-	//   }
-	// }
-	// },
 	{
-		title: '操作人',
+		title: '对象',
 		dataIndex: 'nickName',
 		key: 'nickName',
+		render: text => text || "---",
 	},
 	{
-		title: '操作时间',
+		title: '时间',
 		dataIndex: 'ctime',
 		key: 'ctime',
+		render: text => text || "---",
 	},
 	{
 		title: '金额',
 		dataIndex: 'money',
-		key: 'money'
+		key: 'money',
+		render: (text, record) => {
+			const type = record.operationType
+			if(type === 7 || type === 3 || type === 6 || type === 10 || type === 11) {
+				return "-" + text
+			}else {
+				return "+" + text
+			}
+		},
 	},
 	// {
 	// 	title: '操作',

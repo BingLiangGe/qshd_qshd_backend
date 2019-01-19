@@ -86,18 +86,18 @@ const Routers = ({ history, app }) => {
             }, 'accountDetails');
           }
         },
-        {
-          path: 'accountMessageDetails',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/accountMessageDetails'));
-              if (!pathChange) {
-                cb(null, require('./routes/accountMessageDetails'));
-              }
-            }, 'accountMessageDetails');
-          },
-        },
+        // {//企业管理>账号信息管理页面
+        //   path: 'accountMessageDetails',
+        //   getComponent(nextState, cb) {
+        //     pathChange = false;
+        //     require.ensure([], require => {
+        //       registerModel(app, require('./models/accountMessageDetails'));
+        //       if (!pathChange) {
+        //         cb(null, require('./routes/accountMessageDetails'));
+        //       }
+        //     }, 'accountMessageDetails');
+        //   },
+        // },
         {
           path: 'accountMessageDetails/:id',
           getComponent(nextState, cb) {

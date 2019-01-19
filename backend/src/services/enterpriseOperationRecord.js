@@ -11,23 +11,14 @@ export const defaultData = {
 export const api = {
   //query: '/user/page',POST /company/companyWalletChargeOrder/companyRecordList
   query: '/company/companyWalletUseRecord/companyRecordList',
-  detail: '/user/detail',
-  movein: '/user/moveIn',
-  moveout: '/user/moveOut'
 };
 
 const services = makeApi(api);
 const {
   query,
-  detail,
-  movein,
-  moveout,
 } = services;
 
 export {
   query,
-  detail,
-  movein,
-  moveout,
 };
 export default services;

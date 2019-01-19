@@ -64,7 +64,7 @@ export default createModel({
     *addMoney({ payload, resolve }, { call, put }) {
       const res = yield call(addMoney, payload);
       if (isSuccess(res) && res.data) {
-        message.success("修改成功");
+        message.success("添加" + (parseInt(payload.type) === 1 ? "余额" : "保证金") + "成功");
         resolve(1)
         yield put({
           type: 'querySuccess',

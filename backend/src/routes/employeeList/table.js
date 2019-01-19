@@ -134,7 +134,6 @@ class WxListTable extends Component {
 	render() {
 		const { employeeList, selectedRowKeys } = this.state;
 		const { loading } = this.props;
-    console.dir(selectedRowKeys)
 		const rowSelection = {
 			selectedRowKeys,
 			onChange: (selectedRowKeys, selectedRows) => {

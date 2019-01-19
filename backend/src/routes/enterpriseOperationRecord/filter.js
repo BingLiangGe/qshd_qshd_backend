@@ -49,7 +49,7 @@ export const styles = {
 	tie: {
 		fontSize: '18px',
 		paddingLeft: '15px',
-		paddingBottom: '10px',
+		paddingBottom: '20px',
 		paddingTop: '20px',
 		display: 'inline-block'
 	}
@@ -187,7 +187,34 @@ class Filter extends Component {
 		const optionsAll = btnGroupTrigger ? options2 : options3
 		return (
 			<div style={styles.main}>
+
 				<div>
+					<div style={styles.tie}>
+						<ButtonGroup>
+							<Button
+								type={btnGroupTrigger ? "primary" : "default"}
+								onClick={() => this.onButtonClick(1)}
+							>余额流水记录</Button>
+							<Button
+								type={!btnGroupTrigger ? "primary" : "default"}
+								onClick={() => this.onButtonClick(2)}
+							>保证金流水记录</Button>
+						</ButtonGroup>
+					</div>
+					<div style={styles.bv}>
+						{/*<Export*/}
+						{/*tableDisplay={tableDisplay}*/}
+						{/*columns={columns}*/}
+						{/*title={exportTitle}*/}
+						{/*queryData={this.getQueryData()}*/}
+						{/*ids={keys}*/}
+						{/*/>*/}
+						{/*<Pc url={api.movein}>*/}
+						{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
+						{/*</Pc>*/}
+					</div>
+				</div>
+				<div style={{marginBottom: "25px"}}>
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>
@@ -217,32 +244,7 @@ class Filter extends Component {
 						<Button onClick={this.reset} icon="sync">重置</Button>
 					</div>
 				</div>
-				<div>
-					<div style={styles.tie}>
-						<ButtonGroup>
-							<Button
-								type={btnGroupTrigger ? "primary" : "default"}
-								onClick={() => this.onButtonClick(1)}
-							>余额流水记录</Button>
-							<Button
-								type={!btnGroupTrigger ? "primary" : "default"}
-								onClick={() => this.onButtonClick(2)}
-							>保证金流水记录</Button>
-						</ButtonGroup>
-					</div>
-					<div style={styles.bv}>
-						{/*<Export*/}
-						{/*tableDisplay={tableDisplay}*/}
-						{/*columns={columns}*/}
-						{/*title={exportTitle}*/}
-						{/*queryData={this.getQueryData()}*/}
-						{/*ids={keys}*/}
-						{/*/>*/}
-						{/*<Pc url={api.movein}>*/}
-						{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
-						{/*</Pc>*/}
-					</div>
-				</div>
+
 				<Modal
 					title="移入黑名单"
 					visible={modalVisible}

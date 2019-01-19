@@ -8,7 +8,7 @@ import { message } from 'antd';
 import enterpriseOperationRecord, { defaultData } from '../services/enterpriseOperationRecord';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail } = enterpriseOperationRecord;
+const { query } = enterpriseOperationRecord;
 
 export default modelExtend(pageModel, {
 	namespace: 'enterpriseOperationRecord',
@@ -69,18 +69,6 @@ export default modelExtend(pageModel, {
 						},
 						tableDisplay: display
 					},
-				});
-			}
-		},
-		*detail({ payload }, { call, put }) {
-			const res = yield call(detail, payload);
-			if (isSuccess(res)) {
-				const resultData = res.data;
-				yield put({
-					type: 'set',
-					payload: {
-						detailData: resultData,
-					}
 				});
 			}
 		},

@@ -98,18 +98,19 @@ class EnterpriseOperationRecord extends React.Component {
 		const { enterpriseOperationRecord: { tableDisplay, payTypeIds }, loading, dispatch } = this.props;
 		return (
 			<div className="content-inner">
-				{/* <div><h3 style={{
-          fontSize: '18px',
-        paddingLeft: '15px',
-        paddingBottom: '10px',
-        paddingTop: '20px',
-        display: 'inline-block'}}>
-          账号信息</h3><div style={{float: 'right', paddingTop: '20px'}}></div></div>
-        <div style={{textAlign:'center'}}>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>总额:<span>{this.state.moneytotal}</span></div>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>可用余额:<span>{this.state.balance}</span></div>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>冻结:<span>{this.state.moneyfrozen}</span></div>
-        </div> */}
+				<div><h3 style={{
+					fontSize: '18px',
+					paddingLeft: '15px',
+					paddingBottom: '10px',
+					paddingTop: '20px',
+					display: 'inline-block'
+				}}>
+					账号信息</h3><div style={{ float: 'right', paddingTop: '20px' }}></div></div>
+				<div style={{ textAlign: 'center', margin: "30px 0 60px" }}>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>可用余额: <span>{this.state.balance}</span></div>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>保证金: <span>{this.state.moneyfrozen}</span></div>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>免押人数: <span>{this.state.moneytotal}</span></div>
+				</div>
 				<Filter
 					payTypeIds={payTypeIds}
 					dispatch={dispatch}
