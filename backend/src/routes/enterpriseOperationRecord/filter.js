@@ -61,9 +61,10 @@ export const options1 = [
 ];
 export const options2 = [
 	{ name: '操作类型', value: '' },
-	{ name: '押金代缴', value: 2 },
-	{ name: '押金退还', value: 3 },
+	{ name: '租金代缴', value: 4 },
 	{ name: '账户充值', value: 5 },
+	{ name: '租金归还', value: 6 },
+	{ name: '财务充值租金', value: 8 },
 ];
 
 export const options3 = [
@@ -168,7 +169,7 @@ class Filter extends Component {
 
 	onButtonClick = (type) => {
 		const { dispatch } = this.props
-		let arr = [2, 3, 5]
+		let arr = [4, 5, 6, 8]
 		if (type === 2) {
 			arr = [7, 9]
 		}
@@ -183,7 +184,7 @@ class Filter extends Component {
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
 		const { keys, exportTitle, payTypeIds } = this.props;
-		const btnGroupTrigger = JSON.stringify(payTypeIds) === "[2,3,5]"
+		const btnGroupTrigger = JSON.stringify(payTypeIds) === "[4,5,6,8]"
 		const optionsAll = btnGroupTrigger ? options2 : options3
 		return (
 			<div style={styles.main}>
@@ -214,7 +215,7 @@ class Filter extends Component {
 						{/*</Pc>*/}
 					</div>
 				</div>
-				<div style={{marginBottom: "25px"}}>
+				<div style={{ marginBottom: "25px" }}>
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
 					</Select>

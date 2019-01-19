@@ -23,7 +23,7 @@ export default modelExtend(pageModel, {
 		},
 		detail: {},
 		tableDisplay: [],
-		payTypeIds: [2, 3, 5],//[2, 3, 5]=余额流水记录 , [7, 9]=保证金流水记录
+		payTypeIds: [4, 5, 6, 8],//[4, 5, 6, 8]=余额流水记录 , [7, 9]=保证金流水记录
 	},
 
 	subscriptions: {

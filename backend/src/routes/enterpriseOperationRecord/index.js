@@ -49,7 +49,7 @@ class EnterpriseOperationRecord extends React.Component {
 		}).then((res) => {
 			if (res.data.code == 200) {
 				this.setState({
-					moneytotal: res.data.data.moneytotal,
+					moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
 					balance: res.data.data.balance,
 					moneyfrozen: res.data.data.moneyfrozen,
 				})
