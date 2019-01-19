@@ -56,7 +56,7 @@ export const styles = {
 };
 
 export const options1 = [
-	{ name: '订单号', value: 'chargeOrderNo' },
+	{ name: '流水号', value: 'tradeNo' },
 	{ name: '用户昵称', value: 'nickName' }
 ];
 export const options2 = [
