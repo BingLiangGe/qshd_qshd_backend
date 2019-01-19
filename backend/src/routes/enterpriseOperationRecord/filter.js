@@ -64,7 +64,7 @@ export const options2 = [
 	{ name: '租金代缴', value: 4 },
 	{ name: '账户充值', value: 5 },
 	{ name: '租金归还', value: 6 },
-	{ name: '财务充值租金', value: 8 },
+	// { name: '财务充值租金', value: 8 },
 ];
 
 export const options3 = [
