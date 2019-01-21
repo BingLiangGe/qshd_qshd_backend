@@ -58,10 +58,52 @@ const styles = {
 
 const columns = [
   {
-    title: '流水号',
-    dataIndex: 'tradeNo',
-    key: 'tradeNo',
-    render: text => text || "---",
+    title: 'ID',
+    dataIndex: 'Id',
+  },
+  {
+    title: '添加时间',
+    dataIndex: 'ctime',
+  },
+  {
+    title: '省份',
+    dataIndex: 'province',
+  },
+  {
+    title: '城市',
+    dataIndex: 'city',
+  },
+  {
+    title: '押金统计数量',
+    dataIndex: 'depositCount',
+  },
+  {
+    title: '净新增押金用户统计',
+    dataIndex: 'depositNetNewCount',
+  },
+  {
+    title: '新增押金用户统计',
+    dataIndex: 'depositNewCount',
+  },
+  {
+    title: '流失押金用户统计',
+    dataIndex: 'depositLossCount',
+  },
+  {
+    title: '月租统计数量',
+    dataIndex: 'monthRentCount',
+  },
+  {
+    title: '净新增月租统计',
+    dataIndex: 'monthRentNetNewCount',
+  },
+  {
+    title: '新增月租统计',
+    dataIndex: 'monthRentNewCount',
+  },
+  {
+    title: '月租统计人数量',
+    dataIndex: 'monthRentManCount',
   },
 ];
 
@@ -247,7 +289,6 @@ class Dashboard extends React.Component {
           // tableDisplay={null}
           columns={columns}
           title={"dashboardExport"}
-          custom={false}
           // queryData={this.getQueryData()}
           // ids={id}
         />
