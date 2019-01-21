@@ -28,7 +28,7 @@ export const columns = [
 		title: '订单类型',
 		key: 'payType',
 		dataIndex: 'payType',
-		render: (text, record) => text === 8 ? "财务充值余额" : text === 9 ? "财务充值保证金" : "---"
+		render: (text, record) => text === 8 ? "余额充值" : text === 9 ? "保证金充值" : "---"
 	},
 	{
 		title: '操作金额',
