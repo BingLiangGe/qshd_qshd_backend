@@ -117,14 +117,14 @@ class EnterpriseOperationRecord extends React.Component {
 					query={this.queryChange}
 					keys={this.state.keys}
 					delete={this.delete}
-					exportTitle="userExport"
+					exportTitle="enterpriseExport"
 					tableDisplay={tableDisplay}
 				/>
 				<Table
 					select={this.select}
 					query={queryData}
 					loading={loading}
-					exportTitle="userExport"
+					exportTitle="enterpriseExport"
 				/>
 			</div>
 		);

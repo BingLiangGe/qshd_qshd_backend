@@ -49,7 +49,7 @@ export const styles = {
 	tie: {
 		fontSize: '18px',
 		paddingLeft: '15px',
-		paddingBottom: '20px',
+		paddingBottom: '10px',
 		paddingTop: '20px',
 		display: 'inline-block'
 	}
@@ -57,7 +57,9 @@ export const styles = {
 
 export const options1 = [
 	{ name: '流水号', value: 'tradeNo' },
-	{ name: '用户昵称', value: 'nickName' }
+	{ name: '用户昵称', value: 'nickName' },
+	{ name: '用户ID', value: 'userID' },
+	{ name: '手机号码', value: 'mobile' },
 ];
 export const options2 = [
 	{ name: '操作类型', value: '' },
@@ -87,7 +89,7 @@ class Filter extends Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			key1: 'nickName',
+			key1: 'tradeNo',
 			key2: '',
 			keyWord: '',
 			dateRange: []
@@ -153,7 +155,7 @@ class Filter extends Component {
 		const { keyWord, key1, key2, dateRange } = this.state;
 		// 清理参数，调用上层
 		this.setState({
-			key1: 'nickName',
+			key1: 'tradeNo',
 			key2: '',
 			keyWord: '',
 			dateRange: ['', '']
@@ -183,11 +185,41 @@ class Filter extends Component {
 
 	render() {
 		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-		const { keys, exportTitle, payTypeIds } = this.props;
+		const { keys, exportTitle, payTypeIds, tableDisplay } = this.props;
 		const btnGroupTrigger = JSON.stringify(payTypeIds) === "[4,5,6,8]"
 		const optionsAll = btnGroupTrigger ? options2 : options3
 		return (
 			<div style={styles.main}>
+				<div>
+					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
+						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+					</Select>
+					<Input
+						placeholder={'输入关键字'}
+						style={styles.input}
+						value={keyWord}
+						onChange={this.change}
+					/>
+					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
+						{optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+					</Select>
+					<DateRange
+						defaultRange={[1, 7, 30, 0]}
+						defaultValue={dateRange}
+						style={styles.dr}
+						onChange={this.dateChange}
+					/>
+					<div style={styles.s}>
+						<Button
+							type="primary"
+							style={styles.but}
+							onClick={this.search}
+							icon="search"
+							className="search"
+						>搜索</Button>
+						<Button onClick={this.reset} icon="sync">重置</Button>
+					</div>
+				</div>
 
 				<div>
 					<div style={styles.tie}>
@@ -203,46 +235,16 @@ class Filter extends Component {
 						</ButtonGroup>
 					</div>
 					<div style={styles.bv}>
-						{/*<Export*/}
-						{/*tableDisplay={tableDisplay}*/}
-						{/*columns={columns}*/}
-						{/*title={exportTitle}*/}
-						{/*queryData={this.getQueryData()}*/}
-						{/*ids={keys}*/}
-						{/*/>*/}
+						{/* <Export
+							tableDisplay={tableDisplay}
+							columns={columns}
+							title={exportTitle}
+							queryData={this.getQueryData()}
+							ids={keys}
+						/> */}
 						{/*<Pc url={api.movein}>*/}
 						{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
 						{/*</Pc>*/}
-					</div>
-				</div>
-				<div style={{ marginBottom: "25px" }}>
-					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
-						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-					</Select>
-					<Input
-						placeholder={'输入关键字'}
-						style={styles.input}
-						value={keyWord}
-						onChange={this.change}
-					/>
-					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
-						{optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-					</Select>
-					<DateRange
-						defaultRange={[7, 30, 0]}
-						defaultValue={dateRange}
-						style={styles.dr}
-						onChange={this.dateChange}
-					/>
-					<div style={styles.s}>
-						<Button
-							type="primary"
-							style={styles.but}
-							onClick={this.search}
-							icon="search"
-							className="search"
-						>搜索</Button>
-						<Button onClick={this.reset} icon="sync">重置</Button>
 					</div>
 				</div>
 

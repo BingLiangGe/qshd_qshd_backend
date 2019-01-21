@@ -27,6 +27,7 @@ export const api = {
 	recordDayExport: '/device/cabinetEnergy/export',
 	faultRecordExport: '/device/record/export',
 	cabinetExport: '/device/cabinet/export',
+	dashboardExport: '/dashboard/export',
 };
 
 makeApi(api);

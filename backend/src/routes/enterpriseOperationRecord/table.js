@@ -31,6 +31,18 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
+		title: '手机号码',
+		dataIndex: 'mobile',
+		key: 'mobile',
+		render: text => text || "---",
+	},
+	{
+		title: '用户ID',
+		dataIndex: 'userID',
+		key: 'userID',
+		render: text => text || "---",
+	},
+	{
 		title: '时间',
 		dataIndex: 'ctime',
 		key: 'ctime',

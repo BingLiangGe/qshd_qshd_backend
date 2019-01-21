@@ -176,6 +176,7 @@ class Export extends Component {
 
 	render() {
 		const { columns, mode, title, custom = true, tableDisplay } = this.props;
+		console.log(custom)
 		const { titleModal, selectedKeys, exporting, expored } = this.state;
 		return (
 			<Pc url={apiPaths[title]}>
