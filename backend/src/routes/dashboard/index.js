@@ -53,6 +53,9 @@ const styles = {
   },
   align: {
 
+  },
+  exportContainer: {
+    marginBottom: "20px",
   }
 };
 
@@ -280,14 +283,13 @@ class Dashboard extends React.Component {
         {/*<div style={styles.selectView}>*/}
         {/*<Button onClick={this.showModal} style={styles.but}>编辑看板</Button>*/}
         {/*</div>*/}
-        
-        <Export
-          // tableDisplay={null}
-          columns={columns}
-          title={"dashboardExport"}
-          // queryData={this.getQueryData()}
-          // ids={id}
-        />
+
+        <div style={styles.exportContainer}>
+          <Export
+            columns={columns}
+            title={"dashboardExport"}
+          />
+        </div>
 
         <div>
           <Row gutter={16} >
