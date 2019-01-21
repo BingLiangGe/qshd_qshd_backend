@@ -54,7 +54,7 @@ export const columns = [
 		key: 'money',
 		render: (text, record) => {
 			const type = record.operationType
-			if(type === 7 || type === 3 || type === 6 || type === 10 || type === 11) {
+			if(type === 7 || type === 3 || type === 4 || type === 10 || type === 11) {
 				return "-" + text
 			}else {
 				return "+" + text
