@@ -58,10 +58,6 @@ const styles = {
 
 const columns = [
   {
-    title: 'ID',
-    dataIndex: 'Id',
-  },
-  {
     title: '添加时间',
     dataIndex: 'ctime',
   },
