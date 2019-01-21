@@ -61,7 +61,7 @@ const styles = {
 
 const columns = [
   {
-    title: '添加时间',
+    title: '统计时间',
     dataIndex: 'ctime',
   },
   {
@@ -77,32 +77,32 @@ const columns = [
     dataIndex: 'depositCount',
   },
   {
-    title: '净新增押金用户统计',
+    title: '净新增押金总数',
     dataIndex: 'depositNetNewCount',
   },
   {
-    title: '新增押金用户统计',
+    title: '新增押金总数',
     dataIndex: 'depositNewCount',
   },
   {
-    title: '流失押金用户统计',
+    title: '流失押金总数',
     dataIndex: 'depositLossCount',
   },
   {
-    title: '月租统计数量',
+    title: '月租总数',
     dataIndex: 'monthRentCount',
   },
   {
-    title: '净新增月租统计',
-    dataIndex: 'monthRentNetNewCount',
-  },
-  {
-    title: '新增月租统计',
+    title: '新增月租总数',
     dataIndex: 'monthRentNewCount',
   },
   {
-    title: '月租统计人数量',
+    title: '有效月租用户总数',
     dataIndex: 'monthRentManCount',
+  },
+  {
+    title: '首次缴月租总数',
+    dataIndex: 'monthRentNetNewCount',
   },
 ];
 
