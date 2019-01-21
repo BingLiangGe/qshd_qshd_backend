@@ -95,6 +95,7 @@ export default modelExtend(pageModel, {
 		*detail({ payload }, { call, put, select }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			payload.query.enterpriseId = yield select(_ => _.recordMouth.enterpriseId)
+			payload.query.month = yield select(_ => _.recordMouth.month)
 			const data = yield call(detail, payload);
 			yield put({
 				type: "callBack",
