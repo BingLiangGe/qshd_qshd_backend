@@ -64,7 +64,7 @@ export const options1 = [
 export const options2 = [
 	{ name: '操作类型', value: '' },
 	{ name: '租金代缴', value: 4 },
-	{ name: '账户充值', value: 5 },
+	{ name: '余额充值', value: 5 },
 	{ name: '租金归还', value: 6 },
 	// { name: '财务撤销租金', value: 10 },
 ];
@@ -74,13 +74,13 @@ export const options3 = [
 	// { name: '无押金', value: 0 },
 	// { name: '自费', value: 1 },
 	// { name: '押金代缴', value: 2 },
-	{ name: '押金扣除', value: 7 },
+	{ name: '电池丢失', value: 7 },
 	// { name: '押金退还', value: 3 },
 	// { name: '租金代缴', value: 4 },
 	// { name: '账户充值', value: 5 },
 	// { name: '租金归还', value: 6 },
 	// { name: '财务充值租金', value: 8 },
-	{ name: '财务充值保证金', value: 9 },
+	{ name: '保证金充值', value: 9 },
 	// { name: '财务撤销租金', value: 10 },
 	// { name: '财务撤销保证金', value: 11 },
 ];

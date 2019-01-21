@@ -12,8 +12,10 @@ export default {
 	//接口代理示例
 	"proxy": {
 		"/api/v1": {
-			"target":"http://192.168.1.135:8090",
-			// "target": "http://test.qishilidian.com/",//测试环境
+			//"target":"http://192.168.0.135:8080",//超辉哥
+			//  "target":"http://192.168.0.141:8090",//泽哥
+			//"target":"http://192.168.1.199:8090",//双哥
+			"target": "http://test.qishilidian.com/",//测试环境
 			// "target": "http://backend.qishiyidian.com/",//生产环境
 			"changeOrigin": true,
 			"pathRewrite": { "/api/v1": "" }
@@ -44,6 +46,7 @@ export default {
 			"extraBabelPlugins": [
 				"transform-runtime",
 				"transform-decorators-legacy",
+				"transform-remove-console",
 				["module-resolver", {
 					"alias": {
 						"@": `${__dirname}/src`,
