@@ -118,9 +118,9 @@ class Filter extends Component {
     if (this.state.keyWord && this.state.keyWord != '') {
       queryData[this.state.key1] = this.state.keyWord
     }
-    if (key2 != '') {
-      queryData.status = key2
-    }
+
+    queryData.status = key2
+    
     console.dir(queryData)
     return queryData;
   }
