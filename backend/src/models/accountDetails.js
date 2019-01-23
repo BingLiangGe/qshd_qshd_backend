@@ -72,8 +72,6 @@ export default createModel({
             changeIndexGetMsg: true
           },
         });
-      } else {
-        message.error(res.message);
       }
     },
 
