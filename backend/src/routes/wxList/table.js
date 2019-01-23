@@ -104,7 +104,7 @@ export const columns = [
 		title: '企业名称',
 		dataIndex: 'companyName',
 		key: 'companyName',
-		render: text=> text || "---"
+		render: (text, record)=> text && record.depositType === 2 ? text : "---"
 	},
 	{
 		title: '押金类型',
