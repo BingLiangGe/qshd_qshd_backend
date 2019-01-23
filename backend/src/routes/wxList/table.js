@@ -10,11 +10,11 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 
 export const columns = [
-/*	{
-		title: '用户ID',
-		dataIndex: 'id',
-		key: 'id'
-	},*/
+	/*	{
+			title: '用户ID',
+			dataIndex: 'id',
+			key: 'id'
+		},*/
 	{
 		title: '头像',
 		dataIndex: 'avatar',
@@ -33,11 +33,11 @@ export const columns = [
 		dataIndex: 'account',
 		key: 'account',
 	},
-  {
-    title: '用户ID',
-    dataIndex: 'id',
-    key: 'id'
-  },
+	{
+		title: '用户ID',
+		dataIndex: 'id',
+		key: 'id'
+	},
 	{
 		title: '呢称',
 		dataIndex: 'nickname',
@@ -99,6 +99,18 @@ export const columns = [
 		dataIndex: 'balance',
 		key: 'balance',
 		render: balance => `￥${balance || 0}`
+	},
+	{
+		title: '企业名称',
+		dataIndex: 'companyName',
+		key: 'companyName',
+		render: text=> text || "---"
+	},
+	{
+		title: '押金类型',
+		dataIndex: 'DepositType',
+		key: 'DepositType',
+		render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : "---"
 	},
 	{
 		title: '操作',

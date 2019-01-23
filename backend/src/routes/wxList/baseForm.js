@@ -64,10 +64,11 @@ class BaseForm extends Component {
 			</Col>
 		);
 	}
-
+	
 	render() {
 		const { display } = this.props;
 		const newColumns = getColumns(columns, display);
+		console.log(display)
 		return (
 			<div style={styles.out}>
 				<div style={styles.head}>
