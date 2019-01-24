@@ -1,6 +1,6 @@
 import modelExtend from 'dva-model-extend';
 import { message } from 'antd';
-import { query, defaultData, detail, movein, moveout,queryAgent, updateMobile } from '../services/wxList';
+import { query, defaultData, detail, movein, moveout, queryAgent, updateMobile } from '../services/wxList';
 import { pageModel } from './common';
 import { config } from '../configs';
 import { isSuccess } from '../configs/error';
@@ -11,8 +11,8 @@ export default modelExtend(pageModel, {
   namespace: 'wxList',
 
   state: {
-		detailData: {},
-		detailDisplay: []
+    detailData: {},
+    detailDisplay: []
   },
 
   subscriptions: {
@@ -90,12 +90,10 @@ export default modelExtend(pageModel, {
         yield put({
           type: 'querySuccess',
           payload: {
-						detailData: data.data,
-						detailDisplay: data.display
+            detailData: data.data,
+            detailDisplay: data.display
           },
         });
-      } else {
-        throw data;
       }
     },
     *moveIn({ payload }, { select, call, put }) {
@@ -129,12 +127,16 @@ export default modelExtend(pageModel, {
     *updateMobile({ payload, resolve }, { select, call, put }) {
       const data = yield call(updateMobile, payload);
       if (isSuccess(data)) {
-        message.success('更改成功');
-        resolve(1)
-        yield put({
-          type: 'detail',
-          payload: payload.id
-        });
+        if (data.data) {
+          message.success('更改成功');
+          yield put({
+            type: 'detail',
+            payload: payload.userId
+          });
+          resolve(1)
+        } else {
+          message.error('更改失败');
+        }
       }
     },
 

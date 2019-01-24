@@ -84,7 +84,7 @@ class BaseForm extends Component {
 			dispatch({
 				type: "wxList/updateMobile",
 				payload: {
-					id,
+					userId: id,
 					mobile: modalVal
 				},
 				resolve
