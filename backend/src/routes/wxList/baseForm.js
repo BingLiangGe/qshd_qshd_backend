@@ -70,7 +70,10 @@ class BaseForm extends Component {
 		this.setState({
 			visibleModal: type,
 			modalVal: ""
-		});
+    }, ()=> {
+      this.refs.MobileInput.refs.input.focus()
+    });
+    
 	}
 
 	handleOk = () => {
@@ -133,7 +136,8 @@ class BaseForm extends Component {
 											width="300px"
 										>
 											<div style={{ "textAlign": "center" }}>
-												<Input value={modalVal}
+                        <Input value={modalVal}
+                           ref="MobileInput"
 													style={{ width: "70%" }}
 													onPressEnter={this.handleOk}
 													disabled={loading.effects[`wxList/updateMobile`]}
