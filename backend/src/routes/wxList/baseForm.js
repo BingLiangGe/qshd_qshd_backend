@@ -4,7 +4,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'dva/router';
-import { Row, Col, Form, Button } from 'antd';
+import { Row, Col, Form, Button, Modal, Input, message } from 'antd';
 import { isReleaseVersion } from '../../components/permissionControl';
 import { api } from '../../services/wxList';
 import { getColumns } from '../../components/export';
@@ -14,6 +14,16 @@ import { connect } from 'dva';
 const FormItem = Form.Item;
 
 const styles = {
+	addBtnContainer: {
+		display: "inline-block",
+		marginLeft: "10px",
+		fontSize: "18px",
+	},
+	changeBtn: {
+		padding: "0 10px",
+		height: "auto",
+		marginLeft: "10px"
+	},
 	out: {
 		marginBottom: '25px',
 		paddingTop: '10px',
@@ -37,7 +47,7 @@ const styles = {
 	},
 	span: {
 		minHeight: '1em',
-    display: 'inline-block'
+		display: 'inline-block'
 	}
 };
 
@@ -48,27 +58,109 @@ const itemCol = {
 
 @connect(({ app, wxList }) => ({ user: app.user, display: wxList.detailDisplay }))
 class BaseForm extends Component {
+	constructor(props) {
+		super(props);
+		this.state = {
+			visibleModal: 0,
+			modalVal: '',
+		}
+	}
+
+	showModal = (type) => {
+		this.setState({
+			visibleModal: type,
+			modalVal: ""
+		});
+	}
+
+	handleOk = () => {
+		const { modalVal } = this.state
+		const { dispatch, id } = this.props
+		if (!(/^1[34578]\d{9}$/.test(modalVal))) {
+			message.warning("手机号码有误，请重填");
+			return false;
+		}
+		new Promise(resolve => {
+			dispatch({
+				type: "wxList/updateMobile",
+				payload: {
+					id,
+					mobile: modalVal
+				},
+				resolve
+			})
+		}).then(res => {
+			if (res === 1) {
+				this.handleCancel()
+			}
+		})
+	}
+
+	handleCancel = () => {
+		this.setState({
+			visibleModal: 0,
+		});
+	}
+
+	testInputVal = (e) => {
+		const val = e.target.value
+		const reg = /\d/
+		if (reg.test(val)) {
+			this.setState({ modalVal: val })
+		}
+	}
 
 	renderItem = (c) => {
-		const { detailData } = this.props;
+		const { detailData, loading } = this.props;
+		const { modalVal, visibleModal } = this.state
 		return (
 			<Col span={7} offset={1} key={c.key}>
-				<FormItem label={c.title} {...itemCol}>
+				<FormItem label={
+					<div>
+						<span>{c.title}</span>
+						<span>
+							{
+								c.dataIndex === "mobile" ?
+									<div style={styles.addBtnContainer}>
+										<Button type="primary" onClick={() => this.showModal(1)} style={styles.changeBtn}>修改</Button>
+										<Modal
+											title="修改手机号码"
+											visible={visibleModal}
+											onOk={this.handleOk}
+											confirmLoading={loading.effects[`wxList/updateMobile`]}
+											onCancel={this.handleCancel}
+											centered={true}
+											width="300px"
+										>
+											<div style={{ "textAlign": "center" }}>
+												<Input value={modalVal}
+													style={{ width: "70%" }}
+													onPressEnter={this.handleOk}
+													disabled={loading.effects[`wxList/updateMobile`]}
+													onChange={this.testInputVal} />
+											</div>
+										</Modal>
+									</div>
+									: null
+							}
+						</span>
+					</div>
+				} {...itemCol}>
 					<span style={styles.span}>
 						{c.render ? c.render(detailData[c.dataIndex], detailData) :
-							c.dataIndex === 'bindMobile' ? (detailData.mobile ? '是' : '否') :
-							detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]
+							c.dataIndex === 'bindMobile' ?
+								(detailData.mobile ? '是' : '否') :
+								detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]
 						}
 					</span>
 				</FormItem>
 			</Col>
 		);
 	}
-	
+
 	render() {
 		const { display } = this.props;
 		const newColumns = getColumns(columns, display);
-		console.log(display)
 		return (
 			<div style={styles.out}>
 				<div style={styles.head}>

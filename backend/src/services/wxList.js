@@ -12,7 +12,8 @@ export const api = {
 	query: '/user/page',
 	detail: '/user/detail',
 	movein: '/user/moveIn',
-	moveout: '/user/moveOut'
+	moveout: '/user/moveOut',
+	updateMobile: '/user/updateMobile',
 };
 
 const services = makeApi(api);
@@ -22,6 +23,7 @@ const {
 	detail,
 	movein,queryAgent,
 	moveout,
+	updateMobile,
 } = services;
 
 export {
@@ -29,5 +31,6 @@ export {
 	detail,
 	movein,queryAgent,
 	moveout,
+	updateMobile,
 };
 export default services;

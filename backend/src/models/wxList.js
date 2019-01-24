@@ -1,6 +1,6 @@
 import modelExtend from 'dva-model-extend';
 import { message } from 'antd';
-import { query, defaultData, detail, movein, moveout,queryAgent } from '../services/wxList';
+import { query, defaultData, detail, movein, moveout,queryAgent, updateMobile } from '../services/wxList';
 import { pageModel } from './common';
 import { config } from '../configs';
 import { isSuccess } from '../configs/error';
@@ -124,6 +124,17 @@ export default modelExtend(pageModel, {
         });
       } else {
         message.error(data.message);
+      }
+    },
+    *updateMobile({ payload, resolve }, { select, call, put }) {
+      const data = yield call(updateMobile, payload);
+      if (isSuccess(data)) {
+        message.success('更改成功');
+        resolve(1)
+        yield put({
+          type: 'detail',
+          payload: payload.id
+        });
       }
     },
 
