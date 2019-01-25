@@ -70,17 +70,21 @@ class BaseForm extends Component {
 		this.setState({
 			visibleModal: type,
 			modalVal: ""
-    }, ()=> {
-      this.refs.MobileInput.refs.input.focus()
-    });
-    
+		}, () => {
+			this.refs.MobileInput.refs.input.focus()
+		});
+
 	}
 
-	handleOk = () => {
+	handleOk = (phone) => {
 		const { modalVal } = this.state
 		const { dispatch, id } = this.props
 		if (!(/^1[34578]\d{9}$/.test(modalVal))) {
 			message.warning("手机号码有误，请重填");
+			return false;
+		}
+		if (phone === modalVal) {
+			message.warning("新手机号码不能与旧手机号码一样")
 			return false;
 		}
 		new Promise(resolve => {
@@ -129,17 +133,17 @@ class BaseForm extends Component {
 										<Modal
 											title="修改手机号码"
 											visible={visibleModal}
-											onOk={this.handleOk}
+											onOk={() => this.handleOk(detailData[c.dataIndex])}
 											confirmLoading={loading.effects[`wxList/updateMobile`]}
 											onCancel={this.handleCancel}
 											centered={true}
 											width="300px"
 										>
 											<div style={{ "textAlign": "center" }}>
-                        <Input value={modalVal}
-                           ref="MobileInput"
+												<Input value={modalVal}
+													ref="MobileInput"
 													style={{ width: "70%" }}
-													onPressEnter={this.handleOk}
+													onPressEnter={() => this.handleOk(detailData[c.dataIndex])}
 													disabled={loading.effects[`wxList/updateMobile`]}
 													onChange={this.testInputVal} />
 											</div>
