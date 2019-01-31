@@ -63,9 +63,7 @@ export default modelExtend(pageModel, {
 				message.success('撤销成功!');
 				yield put({
 					type: "query",
-					payload: {
-
-					}
+					payload: {...defaultData.query}
 				})
 			}else{
 				message.error('撤销失败!');

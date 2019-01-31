@@ -66,7 +66,8 @@ export default modelExtend(pageModel, {
 			}
 		},
 		*query({ payload }, { call, put }) {
-			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData.query }; }
+			console.log(payload)
 			const data = yield call(query, payload);
 			yield put({
 				type: "callBack",
@@ -91,7 +92,7 @@ export default modelExtend(pageModel, {
 			if (isSuccess(res)) {
 				yield put({
 					type: "query",
-					payload: {}
+					payload: {...defaultData.query}
 				})
 				message.success('添加月卡冻结成功!');
 				yield put({
@@ -107,7 +108,7 @@ export default modelExtend(pageModel, {
 			if (isSuccess(res)) {
 				yield put({
 					type: "query",
-					payload: {}
+					payload: {...defaultData.query}
 				})
 				message.success('删除成功!');
 			}
@@ -128,7 +129,7 @@ export default modelExtend(pageModel, {
 				message.success('修改成功!');
 				yield put({
 					type: "query",
-					payload: {}
+					payload: {...defaultData.query}
 				})
 				yield put({
 					type: "edit",
