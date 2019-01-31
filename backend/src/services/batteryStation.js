@@ -20,7 +20,7 @@ export const api = {
 	cabinetRebootList: '/device/cabinet/cabinetRebootList',
 	dayList: '/device/cabinetEnergy/dayList',
 	settlement: '/device/electricalrecording/save',
-
+	openDoor: "/device/cabinet/openDoor",
 };
 
 export const defaultData = {

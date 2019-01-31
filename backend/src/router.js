@@ -44,102 +44,102 @@ const Routers = ({ history, app }) => {
 						}, 'dashboard');
 					},
 				},
-        {
-          path: 'accountDetails',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/accountDetails'));
-              if (!pathChange) {
-                cb(null, require('./routes/accountDetails'));
-              }
-            }, 'accountDetails');
-          },
-        },
-        {
-          path: 'accountDetails/add',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/sysRole'));
-              registerModel(app, require('./models/accountDetails'));
-              registerModel(app, require('./models/shareBenefitRule'));
-              if (!pathChange) {
-                cb(null, require('./routes/accountDetails/add'));
-              }
-            }, 'accountDetails');
-          },
-        },
-        {
-          path: 'accountDetails/:id',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/shareBenefitRule'));
-              registerModel(app, require('./models/deviceLaunchArea'));
-              registerModel(app, require('./models/sysRole'));
-              registerModel(app, require('./models/accountDetails'));
-              registerModel(app, require('./models/employeeList'));
-              if (!pathChange) {
-                cb(null, require('./routes/accountDetails/detail'));
-              }
-            }, 'accountDetails');
-          }
-        },
-        // {//企业管理>账号信息管理页面
-        //   path: 'accountMessageDetails',
-        //   getComponent(nextState, cb) {
-        //     pathChange = false;
-        //     require.ensure([], require => {
-        //       registerModel(app, require('./models/accountMessageDetails'));
-        //       if (!pathChange) {
-        //         cb(null, require('./routes/accountMessageDetails'));
-        //       }
-        //     }, 'accountMessageDetails');
-        //   },
-        // },
-        {
-          path: 'accountMessageDetails/:id',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/shareBenefitRule'));
-              registerModel(app, require('./models/deviceLaunchArea'));
-              registerModel(app, require('./models/sysRole'));
-              registerModel(app, require('./models/accountMessageDetails'));
-              if (!pathChange) {
-                cb(null, require('./routes/accountMessageDetails/detail'));
-              }
-            }, 'accountMessageDetails');
-          }
-        },
-        {
-          path: 'employeeList',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/employeeList'));
-              if (!pathChange) {
-                cb(null, require('./routes/employeeList'));
-              }
-            }, 'employeeList');
-          },
-        },
-        {
-          path: 'employeeList/:id',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              registerModel(app, require('./models/shareBenefitRule'));
-              registerModel(app, require('./models/deviceLaunchArea'));
-              registerModel(app, require('./models/sysRole'));
-              registerModel(app, require('./models/employeeList'));
-              if (!pathChange) {
-                cb(null, require('./routes/employeeList/detail'));
-              }
-            }, 'employeeList');
-          }
-        },
+				{
+					path: 'accountDetails',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/accountDetails'));
+							if (!pathChange) {
+								cb(null, require('./routes/accountDetails'));
+							}
+						}, 'accountDetails');
+					},
+				},
+				{
+					path: 'accountDetails/add',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/sysRole'));
+							registerModel(app, require('./models/accountDetails'));
+							registerModel(app, require('./models/shareBenefitRule'));
+							if (!pathChange) {
+								cb(null, require('./routes/accountDetails/add'));
+							}
+						}, 'accountDetails');
+					},
+				},
+				{
+					path: 'accountDetails/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/shareBenefitRule'));
+							registerModel(app, require('./models/deviceLaunchArea'));
+							registerModel(app, require('./models/sysRole'));
+							registerModel(app, require('./models/accountDetails'));
+							registerModel(app, require('./models/employeeList'));
+							if (!pathChange) {
+								cb(null, require('./routes/accountDetails/detail'));
+							}
+						}, 'accountDetails');
+					}
+				},
+				// {//企业管理>账号信息管理页面
+				//   path: 'accountMessageDetails',
+				//   getComponent(nextState, cb) {
+				//     pathChange = false;
+				//     require.ensure([], require => {
+				//       registerModel(app, require('./models/accountMessageDetails'));
+				//       if (!pathChange) {
+				//         cb(null, require('./routes/accountMessageDetails'));
+				//       }
+				//     }, 'accountMessageDetails');
+				//   },
+				// },
+				{
+					path: 'accountMessageDetails/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/shareBenefitRule'));
+							registerModel(app, require('./models/deviceLaunchArea'));
+							registerModel(app, require('./models/sysRole'));
+							registerModel(app, require('./models/accountMessageDetails'));
+							if (!pathChange) {
+								cb(null, require('./routes/accountMessageDetails/detail'));
+							}
+						}, 'accountMessageDetails');
+					}
+				},
+				{
+					path: 'employeeList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/employeeList'));
+							if (!pathChange) {
+								cb(null, require('./routes/employeeList'));
+							}
+						}, 'employeeList');
+					},
+				},
+				{
+					path: 'employeeList/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/shareBenefitRule'));
+							registerModel(app, require('./models/deviceLaunchArea'));
+							registerModel(app, require('./models/sysRole'));
+							registerModel(app, require('./models/employeeList'));
+							if (!pathChange) {
+								cb(null, require('./routes/employeeList/detail'));
+							}
+						}, 'employeeList');
+					}
+				},
 				{
 					path: 'orderList',
 					getComponent(nextState, cb) {
@@ -499,18 +499,18 @@ const Routers = ({ history, app }) => {
 						}, 'dashboard');
 					},
 				},
-        {
-          path: 'batteryStatistics',
-          getComponent(nextState, cb) {
-            pathChange = false;
-            require.ensure([], require => {
-              // registerModel(app, require('./models/batteryStatistics'));
-              if (!pathChange) {
-                cb(null, require('./routes/batteryStatistics'));
-              }
-            }, 'batteryStatistics');
-          },
-        },
+				{
+					path: 'batteryStatistics',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							// registerModel(app, require('./models/batteryStatistics'));
+							if (!pathChange) {
+								cb(null, require('./routes/batteryStatistics'));
+							}
+						}, 'batteryStatistics');
+					},
+				},
 				{
 					path: 'operatorList',
 					getComponent(nextState, cb) {
@@ -527,7 +527,7 @@ const Routers = ({ history, app }) => {
 					getComponent(nextState, cb) {
 						pathChange = false;
 						require.ensure([], require => {
-              registerModel(app, require('./models/sysRole'));
+							registerModel(app, require('./models/sysRole'));
 							registerModel(app, require('./models/wxList'));
 							if (!pathChange) {
 								cb(null, require('./routes/wxList'));
@@ -1168,252 +1168,300 @@ const Routers = ({ history, app }) => {
 						}, 'batteryStation');
 					},
 				},
-        {
-          path: 'recordDay/day/:id/:mac',
-          getComponent(nextState, cb) {
-            require.ensure([], require => {
-              registerModel(app, require('./models/recordDay'));
-              cb(null, require('./routes/recordDay'));
-            }, 'batteryStation');
-          },
-        },
 				{
-            path: 'rentList',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/rentList'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/rentList'));
-                    }
-                }, 'rentList');
-            },
-        },
-        {
-            path: 'cabinetDoorFaultList',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/cabinetDoorFaultList'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/cabinetDoorFaultList'));
-                    }
-                }, 'cabinetDoorFaultList');
-            },
-        },
-        {
-            path: 'Doorfailure',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/Doorfailure'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/Doorfailure'));
-                    }
-                }, 'Doorfailure');
-            },
-        },
-        {
-            path: 'batteryLose',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/batteryLose'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/batteryLose'));
-                    }
-                }, 'batteryLose');
-            },
-        },
-        {
-            path: 'recordDay',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/recordDay'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/recordDay'));
-                    }
-                }, 'recordDay');
-            },
-        },
-        {
-            path: 'faultRecord',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/faultRecord'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/faultRecord'));
-                    }
-                }, 'faultRecord');
-            },
-        },
+					path: 'recordDay/day/:id/:mac',
+					getComponent(nextState, cb) {
+						require.ensure([], require => {
+							registerModel(app, require('./models/recordDay'));
+							cb(null, require('./routes/recordDay'));
+						}, 'batteryStation');
+					},
+				},
+				{
+					path: 'rentList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/rentList'));
+							if (!pathChange) {
+								cb(null, require('./routes/rentList'));
+							}
+						}, 'rentList');
+					},
+				},
+				{
+					path: 'cabinetDoorFaultList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/cabinetDoorFaultList'));
+							if (!pathChange) {
+								cb(null, require('./routes/cabinetDoorFaultList'));
+							}
+						}, 'cabinetDoorFaultList');
+					},
+				},
+				{
+					path: 'Doorfailure',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/Doorfailure'));
+							if (!pathChange) {
+								cb(null, require('./routes/Doorfailure'));
+							}
+						}, 'Doorfailure');
+					},
+				},
+				{
+					path: 'batteryLose',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/batteryLose'));
+							if (!pathChange) {
+								cb(null, require('./routes/batteryLose'));
+							}
+						}, 'batteryLose');
+					},
+				},
+				{
+					path: 'recordDay',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/recordDay'));
+							if (!pathChange) {
+								cb(null, require('./routes/recordDay'));
+							}
+						}, 'recordDay');
+					},
+				},
+				{
+					path: 'faultRecord',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/faultRecord'));
+							if (!pathChange) {
+								cb(null, require('./routes/faultRecord'));
+							}
+						}, 'faultRecord');
+					},
+				},
 
-        {
-            path: 'orderStatistics',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    // registerModel(app, require('./models/orderStatistics'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/orderStatistics'));
-                    }
-                }, 'orderStatistics');
-            },
-        },
-        {
-            path: 'cabinetStatistics',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    // registerModel(app, require('./models/cabinetStatistics'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/cabinetStatistics'));
-                    }
-                }, 'cabinetStatistics');
-            },
-        },
-        {
-            path: 'userStatistics',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    // registerModel(app, require('./models/userStatistics'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/userStatistics'));
-                    }
-                }, 'userStatistics');
-            },
-        },
-        {
-            path: 'pinList',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/pinList'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/pinList'));
-                    }
-                }, 'pinList');
-            },
-        },
-        {
-            path: 'vehicleList',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/vehicleList'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/vehicleList'));
-                    }
-                }, 'vehicleList');
-            },
-        },
-        {
-            path: 'vehicleList/:id',
-            getComponent(nextState, cb) {
-				pathChange = false;
-				require.ensure([], require => {
-					registerModel(app, require('./models/vehicleList'));
-					cb(null, require('./routes/vehicleList/detail'));
-				}, 'vehicleList');
-            },
-        },
-        {
-            path: 'recordList',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/recordList'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/recordList'));
-                    }
-                }, 'recordList');
-            },
-        },
-        {
-            path: 'recordList/:mouth',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/recordMouth'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/recordMouth'));
-                    }
-                }, 'recordMouth');
-            },
-        },
-        {
-            path: 'recordList/:mouth/:id',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/recordMouth'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/recordMouth/detail'));
-                    }
-                }, 'recordMouth');
-            },
-		},
-		{
-            path: 'monthlyFreezing',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/monthlyFreezing'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/monthlyFreezing'));
-                    }
-                }, 'monthlyFreezing');
-            },
-		},
-		{
-			path: 'monthlyFreezing/:id',
-			getComponent(nextState, cb) {
-				require.ensure([], require => {
-					registerModel(app, require('./models/monthlyFreezing'));
-					cb(null, require('./routes/monthlyFreezing/detail'));
-				}, 'monthlyFreezing');
-			},
-		},
-        {
-            path: 'enterpriseOperationRecord',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/enterpriseOperationRecord'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/enterpriseOperationRecord'));
-                    }
-                }, 'enterpriseOperationRecord');
-            },
-		},
-        {
-            path: 'financialRecords',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/financialRecords'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/financialRecords'));
-                    }
-                }, 'financialRecords');
-            },
-        },
-        {
-            path: 'abnormalBattery',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/abnormalBattery'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/abnormalBattery'));
-                    }
-                }, 'abnormalBattery');
-            },
-        },
-        { }, // 作为脚本替换路由识别的字符，不可删
+				{
+					path: 'orderStatistics',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							// registerModel(app, require('./models/orderStatistics'));
+							if (!pathChange) {
+								cb(null, require('./routes/orderStatistics'));
+							}
+						}, 'orderStatistics');
+					},
+				},
+				{
+					path: 'cabinetStatistics',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							// registerModel(app, require('./models/cabinetStatistics'));
+							if (!pathChange) {
+								cb(null, require('./routes/cabinetStatistics'));
+							}
+						}, 'cabinetStatistics');
+					},
+				},
+				{
+					path: 'userStatistics',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							// registerModel(app, require('./models/userStatistics'));
+							if (!pathChange) {
+								cb(null, require('./routes/userStatistics'));
+							}
+						}, 'userStatistics');
+					},
+				},
+				{
+					path: 'pinList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/pinList'));
+							if (!pathChange) {
+								cb(null, require('./routes/pinList'));
+							}
+						}, 'pinList');
+					},
+				},
+				{
+					path: 'vehicleList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/vehicleList'));
+							if (!pathChange) {
+								cb(null, require('./routes/vehicleList'));
+							}
+						}, 'vehicleList');
+					},
+				},
+				{
+					path: 'vehicleList/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/vehicleList'));
+							cb(null, require('./routes/vehicleList/detail'));
+						}, 'vehicleList');
+					},
+				},
+				{
+					path: 'recordList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/recordList'));
+							if (!pathChange) {
+								cb(null, require('./routes/recordList'));
+							}
+						}, 'recordList');
+					},
+				},
+				{
+					path: 'recordList/:mouth',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/recordMouth'));
+							if (!pathChange) {
+								cb(null, require('./routes/recordMouth'));
+							}
+						}, 'recordMouth');
+					},
+				},
+				{
+					path: 'recordList/:mouth/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/recordMouth'));
+							if (!pathChange) {
+								cb(null, require('./routes/recordMouth/detail'));
+							}
+						}, 'recordMouth');
+					},
+				},
+				{
+					path: 'monthlyFreezing',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/monthlyFreezing'));
+							if (!pathChange) {
+								cb(null, require('./routes/monthlyFreezing'));
+							}
+						}, 'monthlyFreezing');
+					},
+				},
+				{
+					path: 'monthlyFreezing/:id',
+					getComponent(nextState, cb) {
+						require.ensure([], require => {
+							registerModel(app, require('./models/monthlyFreezing'));
+							cb(null, require('./routes/monthlyFreezing/detail'));
+						}, 'monthlyFreezing');
+					},
+				},
+				{
+					path: 'enterpriseOperationRecord',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/enterpriseOperationRecord'));
+							if (!pathChange) {
+								cb(null, require('./routes/enterpriseOperationRecord'));
+							}
+						}, 'enterpriseOperationRecord');
+					},
+				},
+				{
+					path: 'financialRecords',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/financialRecords'));
+							if (!pathChange) {
+								cb(null, require('./routes/financialRecords'));
+							}
+						}, 'financialRecords');
+					},
+				},
+				{
+					path: 'abnormalBattery',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/abnormalBattery'));
+							if (!pathChange) {
+								cb(null, require('./routes/abnormalBattery'));
+							}
+						}, 'abnormalBattery');
+					},
+				},
+				{
+					path: 'miniAppAannouncement',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/miniAppAannouncement'));
+							if (!pathChange) {
+								cb(null, require('./routes/miniAppAannouncement'));
+							}
+						}, 'miniAppAannouncement');
+					},
+				},
+				{
+					path: 'miniAppAannouncement/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/miniAppAannouncement'));
+							if (!pathChange) {
+								cb(null, require('./routes/miniAppAannouncement/detail'));
+							}
+						}, 'miniAppAannouncement');
+					},
+				},
+				{
+					path: 'depositRdefund',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/depositRdefund'));
+							if (!pathChange) {
+								cb(null, require('./routes/depositRdefund'));
+							}
+						}, 'depositRdefund');
+					},
+				},
+				{
+					path: 'userIncomeDetail',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/userIncomeDetail'));
+							if (!pathChange) {
+								cb(null, require('./routes/userIncomeDetail'));
+							}
+						}, 'userIncomeDetail');
+					},
+				},
+				{}, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
 					getComponent(nextState, cb) {

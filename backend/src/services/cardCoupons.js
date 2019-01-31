@@ -37,7 +37,7 @@ export {
   getInfo,
   sync,
   syncStatus,
-  api
+  api,
 };
 
 export default services;

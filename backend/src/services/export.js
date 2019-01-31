@@ -28,6 +28,7 @@ export const api = {
 	faultRecordExport: '/device/record/export',
 	cabinetExport: '/device/cabinet/export',
 	dashboardExport: '/dashboard/export',
+	userIncomeDetailExport: '/statUserDayTimepack/export',
 };
 
 makeApi(api);

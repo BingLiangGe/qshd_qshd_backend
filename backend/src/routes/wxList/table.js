@@ -104,13 +104,13 @@ export const columns = [
 		title: '企业名称',
 		dataIndex: 'companyName',
 		key: 'companyName',
-		render: (text, record)=> text && record.depositType === 2 ? text : "---"
+		render: (text, record)=> text || "---"
 	},
 	{
 		title: '押金类型',
 		dataIndex: 'depositType',
 		key: 'depositType',
-		render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : "---"
+		render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : text === 2 ? "企业代缴, 自费" : "---"
 	},
 	{
 		title: '操作',

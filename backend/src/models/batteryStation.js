@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice, setCabinet, monthList, devicePassworldNotes,cabinetRebootList,  dayList, settlement } = batteryStation;
+const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, monthList, devicePassworldNotes,cabinetRebootList,  dayList, settlement } = batteryStation;
 
 export default modelExtend(pageModel, {
 	namespace: 'batteryStation',
@@ -79,7 +79,7 @@ export default modelExtend(pageModel, {
 				if (hasSuccess) {
 					yield put({
 						type: 'query',
-						payload: {},
+						payload: {...defaultData},
 					});
 					yield put({
 						type: 'updateState',
@@ -118,18 +118,44 @@ export default modelExtend(pageModel, {
 		*setCabinet({ payload }, { call, put }) {
 			const res = yield call(setCabinet, payload);
 			if (isSuccess(res)) {
-				yield put({
-					type: 'queryDoors',
-					payload: {
-						"pages": 1,
-						"query": {
-							"sno": payload.sno,
+				if(res.data) {
+					yield put({
+						type: 'queryDoors',
+						payload: {
+							"pages": 1,
+							"query": {
+								"sno": payload.sno,
+							},
+							"size": 20,
+							"total": 0,
 						},
-						"size": 10,
-						"total": 0,
-					},
-				});
-				message.success('操作成功');
+					});
+					message.success('操作成功');
+				}else {
+					message.success('操作失败');
+				}
+			}
+		},
+		*openDoor({ payload }, { call, put }) {
+			console.log(payload)
+			const res = yield call(openDoor, payload);
+			if (isSuccess(res)) {
+				if(res.data) {
+					yield put({
+						type: 'queryDoors',
+						payload: {
+							"pages": 1,
+							"query": {
+								"sno": payload.sno,
+							},
+							"size": 20,
+							"total": 0,
+						},
+					});
+					message.success('开启空仓成功');
+				}else {
+					message.success('开启空仓失败');
+				}
 			}
 		},
 		*monthList({ payload }, { call, put }) {
