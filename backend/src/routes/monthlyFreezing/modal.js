@@ -47,6 +47,7 @@ class MyModal extends React.Component {
 	}
 
 	componentDidMount() {
+		console.log(111)
 		this.props.dispatch({
 			type: "monthlyFreezing/getCity",
 			payload: {}

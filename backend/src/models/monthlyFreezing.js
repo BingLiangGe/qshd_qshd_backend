@@ -57,7 +57,7 @@ export default modelExtend(pageModel, {
 						list: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 						tableDisplay: display
@@ -67,7 +67,6 @@ export default modelExtend(pageModel, {
 		},
 		*query({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData.query }; }
-			console.log(payload)
 			const data = yield call(query, payload);
 			yield put({
 				type: "callBack",

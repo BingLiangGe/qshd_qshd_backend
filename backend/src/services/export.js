@@ -29,6 +29,7 @@ export const api = {
 	cabinetExport: '/device/cabinet/export',
 	dashboardExport: '/dashboard/export',
 	userIncomeDetailExport: '/statUserDayTimepack/export',
+	monthlyCardRefundRecordExport: '/packages/refundOrder/export',
 };
 
 makeApi(api);

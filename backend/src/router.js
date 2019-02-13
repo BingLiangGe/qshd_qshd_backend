@@ -1461,6 +1461,19 @@ const Routers = ({ history, app }) => {
 						}, 'userIncomeDetail');
 					},
 				},
+				{
+					path: 'monthlyCardRefundRecord',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/monthlyCardRefundRecord'));
+							registerModel(app, require('./models/monthlyFreezing'));
+							if (!pathChange) {
+								cb(null, require('./routes/monthlyCardRefundRecord'));
+							}
+						}, 'monthlyCardRefundRecord');
+					},
+				},
 				{}, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',

@@ -38,7 +38,7 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              size: Number(resultData.size) || 10,
+              size: Number(resultData.size) || 20,
               total: resultData.total,
             },
           },

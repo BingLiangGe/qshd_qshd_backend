@@ -52,7 +52,7 @@ export default modelExtend(pageModel, {
 						list: resultData.records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 						tableDisplay: display
@@ -164,7 +164,7 @@ export default modelExtend(pageModel, {
 						operatorList: resultData.records,
 						operatorPagination: {
 							current: Number(payload.page) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						}
 					},

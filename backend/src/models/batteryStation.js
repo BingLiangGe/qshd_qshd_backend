@@ -42,7 +42,7 @@ export default modelExtend(pageModel, {
 						list: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 						tableDisplay: display
@@ -107,7 +107,7 @@ export default modelExtend(pageModel, {
 						doorList: records,
 						doorListPagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 						refundVisible: false,
@@ -174,7 +174,7 @@ export default modelExtend(pageModel, {
 						monthList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 					},
@@ -197,7 +197,7 @@ export default modelExtend(pageModel, {
 						devicePassworList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 					},
@@ -220,7 +220,7 @@ export default modelExtend(pageModel, {
 						cabinetRebootList: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 					},
@@ -243,7 +243,7 @@ export default modelExtend(pageModel, {
 						list: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 					},
@@ -267,7 +267,7 @@ export default modelExtend(pageModel, {
 						query: { sno: resultData.sno }
 						// pagination: {
 						//     current: Number(resultData.current) || 1,
-						//     pageSize: Number(resultData.size) || 10,
+						//     pageSize: Number(resultData.size) || 20,
 						//     total: resultData.total,
 						// }
 					},

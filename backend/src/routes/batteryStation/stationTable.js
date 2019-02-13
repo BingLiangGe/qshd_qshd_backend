@@ -116,7 +116,7 @@ class StationTable extends Component {
       type: 'batteryStation/openDoor',
       payload: {
         barCode: record.barCode,
-        door: record.doors,
+        door: record.serial,
         sno: record.cabinetSno,
         ctrlType: 1
       }

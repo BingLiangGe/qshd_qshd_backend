@@ -77,8 +77,6 @@ export const columnsDetail = [
 		key: 'startBlockedTime',
 		dataIndex: 'startBlockedTime',
 		render: (text) => {
-			console.log("++++++++++")
-			console.log(text, moment(text).format('YYYY-MM-DD HH:mm:ss'))
 			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 		}
 	},
@@ -87,9 +85,6 @@ export const columnsDetail = [
 		key: 'thawTime',
 		dataIndex: 'thawTime',
 		render: (text) => {
-			
-			console.log(text, moment(text).format('YYYY-MM-DD HH:mm:ss'))
-			console.log("++++++++++")
 			return text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 		}
 	},
