@@ -108,9 +108,10 @@ export const columns = [
 	},
 	{
 		title: '押金类型',
-		dataIndex: 'depositType',
-		key: 'depositType',
-		render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : text === 2 ? "企业代缴, 自费" : "---"
+		dataIndex: 'depositTypeDesc',
+		key: 'depositTypeDesc',
+		// render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : text === 2 ? "企业代缴, 自费" : "---"
+		render: text => text || "---",
 	},
 	{
 		title: '操作',

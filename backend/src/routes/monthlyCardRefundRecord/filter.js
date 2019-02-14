@@ -99,7 +99,6 @@ class IndexFilter extends Component {
 		if(cityMsg && cityMsg.length) {
 			workStatus = [...workStatus, ...cityMsg];
 		}
-		console.log(workStatus)
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
