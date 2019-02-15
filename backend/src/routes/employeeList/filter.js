@@ -77,7 +77,8 @@ export const styles = {
 export const options1 = [
   { name: '员工昵称', value: 'nickname' },
   { name: '员工电话', value: 'mobile' },
-  { name: '员工ID', value: 'userId' }
+  { name: '员工ID', value: 'userId' },
+  { name: '备注', value: 'remark' },
 ];
 
 export const options2 = [
@@ -212,7 +213,7 @@ class Filter extends Component {
     this.setState({ keyWord2: e.target.value });
   }
   keyChange1 = key => {
-    this.setState({ key1: key });
+    this.setState({ key1: key, keyWord: "" });
   }
   keyChange2 = key => {
     this.setState({ key2: key });
@@ -373,7 +374,7 @@ class Filter extends Component {
     }).then((res) => {
       if (res.data.code == 200) {
         message.success("添加员工成功")
-        this.setState({ keyWord1: '', keyWord2: '' })
+        this.setState({ keyWord1: '', keyWord2: '', modalVisible: false })
         this.props.query(this.getQueryData());
         this.props.deleteRows();
       } else {
@@ -417,7 +418,7 @@ class Filter extends Component {
               icon="search"
               className="search"
             >搜索</Button>
-            <Button onClick={this.reset} icon="plus">重置</Button>
+            <Button onClick={this.reset} icon="sync">重置</Button>
           </div>
         </div>
         <div>
