@@ -45,6 +45,12 @@ export const columns = [
 		key: 'payType'
 	},
 	{
+		title: '备注',
+		dataIndex: 'remark',
+		key: 'remark',
+		render: text => text || "---"
+	},
+	{
 		title: '操作',
 		key: 'opt'
 	}

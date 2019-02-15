@@ -10,12 +10,12 @@ import axios from 'axios'
 import { config } from '../../configs';
 const { appKey } = config;
 import { getVersion } from '../../utils/request';
+const { TextArea } = Input;
 
 let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
   APIV1 = '/api/v1';
 }
-console.dir(APIV1)
 
 export const styles = {
   main: {
@@ -63,6 +63,14 @@ export const styles = {
     paddingBottom: '10px',
     paddingTop: '20px',
     display: 'inline-block'
+  },
+  remarkTitle: {
+    display: "inline-block",
+    width: "5em",
+  },
+  remarkInput: {
+    display: "inline-block",
+    width: "15em",
   }
 };
 
@@ -93,6 +101,7 @@ class Filter extends Component {
       key3: 'userId',
       keyWord: '',
       keyWord1: '',
+      keyWord2: '',
       dateRange: [],
 
       personMobile: '',
@@ -107,7 +116,6 @@ class Filter extends Component {
 
   getQueryData() {
     const { keyWord, key1, key2, dateRange } = this.state;
-    console.dir(key1)
     let queryData = {
       // nickname: keyWord || undefined,
       // gender: key1 || undefined,
@@ -120,8 +128,7 @@ class Filter extends Component {
     }
 
     queryData.status = key2
-    
-    console.dir(queryData)
+
     return queryData;
   }
 
@@ -201,6 +208,9 @@ class Filter extends Component {
   change = e => {
     this.setState({ keyWord1: e.target.value });
   }
+  changeRemark = e => {
+    this.setState({ keyWord2: e.target.value });
+  }
   keyChange1 = key => {
     this.setState({ key1: key });
   }
@@ -235,7 +245,6 @@ class Filter extends Component {
     });
   }
   rentPay = () => {
-    console.dir(this.props.keys[0])
     axios.post(APIV1 + '/company/companyUser/payuserWalletRent', {
       appKey,
       data: {
@@ -278,7 +287,6 @@ class Filter extends Component {
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then((res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("归还押金成功")
         this.setState({ modal4Visible: false })
@@ -347,7 +355,7 @@ class Filter extends Component {
   }
 
   addEmployee = () => {
-    const { key3, keyWord1 } = this.state
+    const { key3, keyWord1, keyWord2 } = this.state
     let reg = /^(13[0-9]|14[5-9]|15[012356789]|166|17[0-8]|18[0-9]|19[8-9])[0-9]{8}$/
     if (key3 === "userMobile" && !reg.test(keyWord1)) {
       message.warning('请选择正确的手机号');
@@ -357,15 +365,15 @@ class Filter extends Component {
       appKey,
       data: {
         //"companyId": 0,
-        [key3]: keyWord1
+        [key3]: keyWord1,
+        remark: keyWord2,
         // companyUserId:12164
       },
       version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
     }).then((res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("添加员工成功")
-        this.setState({ keyWord1: '' })
+        this.setState({ keyWord1: '', keyWord2: '' })
         this.props.query(this.getQueryData());
         this.props.deleteRows();
       } else {
@@ -376,7 +384,7 @@ class Filter extends Component {
   }
 
   render() {
-    const { key1, key2, key3, keyWord, keyWord1, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
+    const { key1, key2, key3, keyWord, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
     const { keys, exportTitle, tableDisplay } = this.props;
 
     return (
@@ -454,15 +462,27 @@ class Filter extends Component {
           onOk={this.addEmployee}
           onCancel={() => this.setState({ modalVisible: false })}
         >
-          <Select style={styles.select} value={key3} onChange={this.keyChange3}>
-            {options3.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-          </Select>
-          <Input
-            placeholder={'输入关键字'}
-            style={styles.input}
-            value={keyWord1}
-            onChange={this.change}
-          />
+          <div>
+            <Select style={styles.select} value={key3} onChange={this.keyChange3}>
+              {options3.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+            </Select>
+            <Input
+              placeholder={'请输入信息'}
+              style={styles.input}
+              value={keyWord1}
+              onChange={this.change}
+            />
+          </div>
+          <div style={styles.rd}>
+            <span style={{ ...styles.select, ...styles.remarkTitle }}>备注:</span>
+            <TextArea
+              rows={4}
+              placeholder={'请输入需要备注的信息'}
+              style={{ ...styles.input, ...styles.remarkInput }}
+              value={keyWord2}
+              onChange={this.changeRemark}
+            />
+          </div>
         </Modal>
         <Modal
           title={modal2Visible === 2 ? "给员工退租" : "删除员工"}
@@ -478,9 +498,9 @@ class Filter extends Component {
             }</p> : null
           }
           {
-            modal2Visible === 1 ?  
-            <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
-            : <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
+            modal2Visible === 1 ?
+              <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
+              : <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
           }
         </Modal>
         <Modal
