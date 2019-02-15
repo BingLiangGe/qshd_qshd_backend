@@ -81,7 +81,7 @@ export const options = [
 
 export const workStatus = [
 	{ name: '状态', value: '' },
-	{ name: '待发布', value: 0 },
+	{ name: '待发布', value: 3 },
 	{ name: '发布中', value: 1 },
 	{ name: '已失效', value: 2 },
 ];

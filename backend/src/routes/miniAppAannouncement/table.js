@@ -62,7 +62,7 @@ export const columns = [
 		title: '状态',
 		dataIndex: 'stat',
 		key: 'stat',
-		render: (text, record) => text === 0 ? "待发布" : text === 1 ? "发布中" : text === 2 ? "已失效" : "---",//状态 0 待发布 1 发布中 2 已失效
+		render: (text, record) => text === 3 ? "待发布" : text === 1 ? "发布中" : text === 2 ? "已失效" : "---",//状态 0 待发布 1 发布中 2 已失效
 	},
 	{
 		title: '创建人',
