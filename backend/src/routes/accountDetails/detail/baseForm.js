@@ -8,7 +8,7 @@ import { Row, Col, Form, Button, Modal, InputNumber } from 'antd';
 import { getColumns } from '../../../components/export';
 //import { columns } from './../table';
 import { connect } from 'dva';
-import { api } from '../../../services/cardCoupons';
+import { api } from '../../../services/accountDetails';
 import Pc from "../../../components/permissionControl";
 
 const FormItem = Form.Item;
@@ -175,41 +175,42 @@ class BaseForm extends Component {
         const { detailData, loading } = this.props;
         const { visibleModal, modalVal } = this.state;
         return (
-            <Pc url={api.addMoney}>
-                <Col span={7} offset={1} key={c.key}>
-                    <FormItem label={
-                        <div><span>{c.title}</span>{c.dataIndex === "moneyfrozen" || c.dataIndex === "balance" ?
-                            <div style={styles.addBtnContainer}>
+
+            <Col span={7} offset={1} key={c.key}>
+                <FormItem label={
+                    <div><span>{c.title}</span>{c.dataIndex === "moneyfrozen" || c.dataIndex === "balance" ?
+                        <div style={styles.addBtnContainer}>
+                            <Pc url={api.addMoney}>
                                 <Button type="primary" icon="plus" style={styles.addBtn} onClick={() => this.showModal(c.dataIndex === "moneyfrozen" ? 2 : 1)}></Button>
-                                <Modal
-                                    title={`增加${visibleModal === 1 ? "余额" : "保证金"}金额`}
-                                    visible={visibleModal}
-                                    onOk={this.handleOk}
-                                    confirmLoading={loading.effects[`accountDetails/addMoney`]}
-                                    onCancel={this.handleCancel}
-                                    centered={true}
-                                    width="300px"
-                                >
-                                    <div style={{ "textAlign": "center" }}>
-                                        <p style={{ "marginBottom": "15px" }}>操作企业: {detailData.companyName}</p>
-                                        <p style={{ "marginBottom": "15px" }}>操作类型: {`${visibleModal === 1 ? "余额" : "保证金"}充值`}</p>
-                                        <InputNumber min={0} disabled={loading.effects[`accountDetails/addMoney`]} value={modalVal}
-                                            onChange={v => this.testInputVal(v)} />
-                                    </div>
-                                </Modal>
-                            </div>
-                            : null}</div>
-                    } {...itemCol}>
-                        <span style={styles.span}>
-                            {detailData ? detailData[c.dataIndex] : null}
-                            {/*{c.render ? c.render(detailData[c.dataIndex], detailData) :*/}
-                            {/*c.dataIndex === 'bindMobile' ? (detailData.mobile ? '是' : '否') :*/}
-                            {/*detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]*/}
-                            {/*}*/}
-                        </span>
-                    </FormItem>
-                </Col>
-            </Pc>
+                            </Pc>
+                            <Modal
+                                title={`增加${visibleModal === 1 ? "余额" : "保证金"}金额`}
+                                visible={visibleModal}
+                                onOk={this.handleOk}
+                                confirmLoading={loading.effects[`accountDetails/addMoney`]}
+                                onCancel={this.handleCancel}
+                                centered={true}
+                                width="300px"
+                            >
+                                <div style={{ "textAlign": "center" }}>
+                                    <p style={{ "marginBottom": "15px" }}>操作企业: {detailData.companyName}</p>
+                                    <p style={{ "marginBottom": "15px" }}>操作类型: {`${visibleModal === 1 ? "余额" : "保证金"}充值`}</p>
+                                    <InputNumber min={0} disabled={loading.effects[`accountDetails/addMoney`]} value={modalVal}
+                                        onChange={v => this.testInputVal(v)} />
+                                </div>
+                            </Modal>
+                        </div>
+                        : null}</div>
+                } {...itemCol}>
+                    <span style={styles.span}>
+                        {detailData ? detailData[c.dataIndex] : null}
+                        {/*{c.render ? c.render(detailData[c.dataIndex], detailData) :*/}
+                        {/*c.dataIndex === 'bindMobile' ? (detailData.mobile ? '是' : '否') :*/}
+                        {/*detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]*/}
+                        {/*}*/}
+                    </span>
+                </FormItem>
+            </Col>
         );
     }
 

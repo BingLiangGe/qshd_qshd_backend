@@ -22,7 +22,7 @@ export const columns = [
 		title: '更新时间',
 		key: 'utime',
 		dataIndex: 'utime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 	},
 	{
 		title: '订单号',
@@ -40,7 +40,7 @@ export const columns = [
 		title: '统计时间',
 		key: 'ctime',
 		dataIndex: 'ctime',
-		render: (text) => text ? moment(text).format('YYYY-MM-DD hh:mm:ss') : "---"
+		render: (text) => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : "---"
 	},
 	{
 		title: '负责人',
