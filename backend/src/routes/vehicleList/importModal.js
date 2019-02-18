@@ -27,7 +27,7 @@ class ImportPage extends Component {
 
 	unloadTemp = async () => {
 		// 上传
-		const { onCancel, pageType } = this.props;
+		const { onCancel, pageType, dispatch } = this.props;
 		const { file, fileName, ev } = this.state;
 		if (this.uploading || !file || !fileName) return;
 		this.uploading = true;
@@ -40,6 +40,12 @@ class ImportPage extends Component {
 			if (ev.target) ev.target.value = '';
 			this.setState({ file: undefined, fileName: '' });
 			onCancel(true);
+			pageType === 1 && dispatch({
+				type: "vehicleList/query",
+				payload: {
+
+				}
+			})
 		}
 	}
 

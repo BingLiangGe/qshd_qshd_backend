@@ -34,6 +34,7 @@ export default modelExtend(pageModel, {
 	effects: {
 
 		*query({ payload }, { call, put }) {
+			console.log(payload)
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(query, payload);
 			if (isSuccess(data)) {
@@ -79,7 +80,7 @@ export default modelExtend(pageModel, {
             "query": {
               "sno": payload.sno,
             },
-            "size": 10,
+            "size": 20,
             "total": 0,
           },
 				});

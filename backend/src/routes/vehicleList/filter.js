@@ -13,6 +13,18 @@ const styles = {
 	select: {
 		width: '10em'
 	},
+	widthLg: {
+		width: '15em',
+	},
+	overflowLine1: {
+		overflow: "hidden",
+		height: "28px",
+
+	},
+	workWrap: {
+		width: "100%",
+		whiteSpace: "normal",
+	},
 	selectLeftBorder: {
 		paddingLeft: '1em',
 		borderRight: '1px solid #ccc',
@@ -43,7 +55,9 @@ const styles = {
 	},
 	searchBox: {
 		padding: '10px',
-		borderRadius: '6px'
+		borderRadius: '6px',
+		display: "flex",
+		alignItem: "middle",
 	}
 };
 
@@ -123,7 +137,7 @@ class Filter extends Component {
 
 	render() {
 		const { key, enterpriseId, keyWord, importVisible, dateRange } = this.state;
-		const { keys, exportTitle, vehicleList: { list, tempDetail: { merchantMsg } }, status, } = this.props;
+		const { keys, exportTitle, vehicleList: { list, tempDetail: { merchantMsg } }, status, dispatch } = this.props;
 		const title = status ? (<div>车架号：{status || "---"}</div>) : "车辆列表"
 		const options = status ? optionsUser : optionsCar
 		const merchantMsgNew = merchantMsg || []
@@ -146,8 +160,12 @@ class Filter extends Component {
 						onChange={this.dateChange}
 					/>
 					{status ? null : <div style={styles.dr}>
-						<Select style={styles.select} value={enterpriseId} onChange={this.workStatusKeyChange}>
-							{workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+						<Select style={{ ...styles.widthLg, ...styles.overflowLine1 }} value={enterpriseId} onChange={this.workStatusKeyChange}>
+							{workStatus.map(o => <Option value={o.value} title={o.name}>
+								<div style={styles.workWrap}>
+									{o.name}
+								</div>
+							</Option>)}
 						</Select>
 					</div>}
 
@@ -172,7 +190,7 @@ class Filter extends Component {
 </Button>
 					</div>}
 				</div>
-				<ImportPage visible={importVisible} pageType={this.state.type} onCancel={this.onCancel} />
+				<ImportPage visible={importVisible} pageType={this.state.type} onCancel={this.onCancel} dispatch={dispatch} />
 
 			</div>
 		);

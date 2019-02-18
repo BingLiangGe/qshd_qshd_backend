@@ -7,6 +7,7 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table';
 import Filter from './filter';
 import Modal from './modal';
+import "./index.less";
 // import showInHeader from '../../components/decorator/showInHeader';
 
 // @showInHeader(['productSelect'])

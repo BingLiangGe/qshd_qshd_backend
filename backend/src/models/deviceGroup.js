@@ -51,6 +51,7 @@ export default modelExtend(pageModel, {
         message[res.data.includes('成功') ? 'success' : 'warn'](res.data);
         yield put({
           type: 'query',
+          payload: {}
         });
       } else {
         yield put({ type: 'list', list });

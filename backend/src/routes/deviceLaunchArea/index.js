@@ -130,7 +130,7 @@ class DeviceLaunchArea extends React.Component {
 	render() {
 		const { deviceLaunchArea, loading, dispatch } = this.props;
 		const { list, currentItem, selectedRowKeys, total, page } = deviceLaunchArea;
-
+		
 		return (
 			<div className="content-inner">
 				<Filter

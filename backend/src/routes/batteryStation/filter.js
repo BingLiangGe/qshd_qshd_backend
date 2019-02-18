@@ -258,7 +258,7 @@ class Filter extends Component {
 
 	render() {
 		const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord } = this.state;
-		const { keys, exportTitle, batteryStation: { tableDisplay } } = this.props;
+		const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch } = this.props;
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
@@ -338,7 +338,7 @@ class Filter extends Component {
 				>
 					确定要删除选择中的设备吗？
 				</Modal>
-				<ImportPage visible={importVisible} onCancel={this.onCancel} />
+				<ImportPage visible={importVisible} onCancel={this.onCancel} dispatch={dispatch} />
 			</div>
 		);
 	}

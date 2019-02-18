@@ -6,7 +6,9 @@ export const defaultData = {
 		searchCount: true,
 		openSort: true,
 		isAsc: false,
-		orderByField: 'utime'
+		orderByField: 'utime',
+		current: 1,
+		size: 20,
 	}
 };
 
