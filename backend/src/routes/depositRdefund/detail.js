@@ -111,7 +111,7 @@ class Detail extends React.Component {
 			<div className="content-inner">
 				<div style={styles.out}>
 					<div style={styles.head}>
-						<h3 style={styles.tie}>用户详情</h3>
+						<h3 style={styles.tie}>押金退款详情</h3>
 						<div style={styles.rig}>
 							<Link to="/depositRdefund"><Button>返回列表</Button></Link>
 						</div>
