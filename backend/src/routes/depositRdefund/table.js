@@ -43,15 +43,15 @@ export const columns = [
 		render: (text, record) => text || "---",
 	},
 	{
-		title: '原因',
+		title: '失败原因',
 		key: 'remake',
 		dataIndex: 'remake',
 		render: (text, record) => text || "---",
 	},
-	// {
-	// 	title: '操作',
-	// 	key: 'opt',
-	// }
+	{
+		title: '操作',
+		key: 'opt',
+	}
 ];
 
 @tableDecorator
@@ -73,7 +73,7 @@ class IndexTable extends Component {
 
 	renderOpt = (text, record) => (
 		<div>
-			<Link to={`/depositRdefund/${record.sno}`}>详情</Link>
+			<Link to={`/depositRdefund/${record.id}`}>详情</Link>
 		</div>
 	)
 

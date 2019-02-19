@@ -1450,6 +1450,18 @@ const Routers = ({ history, app }) => {
 					},
 				},
 				{
+					path: 'depositRdefund/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/depositRdefund'));
+							if (!pathChange) {
+								cb(null, require('./routes/depositRdefund/detail'));
+							}
+						}, 'depositRdefund');
+					},
+				},
+				{
 					path: 'userIncomeDetail',
 					getComponent(nextState, cb) {
 						pathChange = false;

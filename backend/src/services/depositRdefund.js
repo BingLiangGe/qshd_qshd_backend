@@ -7,7 +7,7 @@ import makeApi from './index';
 
 export const api = {
 	query: '/wallet/userWalletUseRecord/refundList',
-	detail: '/detail',
+	detail: '/wallet/userWalletUseRecord/getById',
 };
 
 export const defaultData = {

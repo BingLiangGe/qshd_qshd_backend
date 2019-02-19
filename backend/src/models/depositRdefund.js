@@ -14,20 +14,20 @@ export default modelExtend(pageModel, {
 	namespace: 'depositRdefund',
 
 	state: {
-        list: [],
-        selectedRowKeys: [],
+		list: [],
+		selectedRowKeys: [],
 		pagination: {
 			current: 1,
 			size: 20,
 			total: 0
-        },
-        detail: {},
+		},
+		detailData: {},
 		tableDisplay: [],
 	},
 
 	subscriptions: {
 		setup({ dispatch, history }) {
-			history.listen(location => {});
+			history.listen(location => { });
 		},
 	},
 
@@ -57,15 +57,15 @@ export default modelExtend(pageModel, {
 				});
 			}
 		},
-		*detail({ payload }, { call, put }) {
-			const res = yield call(detail, payload);
-			if (isSuccess(res)) {
-				const resultData = res.data;
+		*detail({ payload }, { select, call, put }) {
+			const data = yield call(detail, payload);
+			if (isSuccess(data)) {
 				yield put({
 					type: 'set',
 					payload: {
-						detailData: resultData,
-					}
+						detailData: data.data,
+						detailDisplay: data.display
+					},
 				});
 			}
 		},
