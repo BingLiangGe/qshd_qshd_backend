@@ -40,10 +40,6 @@ class ImportPage extends Component {
 			if (ev.target) ev.target.value = '';
 			this.setState({ file: undefined, fileName: '' });
 			onCancel(true);
-			dispatch({
-				type: "batteryStation/query",
-				paylaod: {}
-			})
 		}
 	}
 
