@@ -168,6 +168,13 @@ class StationTable extends Component {
 
   )
 
+  textAreaChange = (e)=> {
+    const { form: { setFieldsValue, getFieldsValue } } = this.props;
+    const val = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
+    e.target.value = val
+		setFieldsValue({ reason: val });
+  }
+
   render() {
     const { batteryStation: { refundVisible, doorList, doorListPagination }, form: { getFieldDecorator }, loading, ...props } = this.props;
     const { current, ctrlType, reasonContent } = this.state;
@@ -219,7 +226,7 @@ class StationTable extends Component {
                     {getFieldDecorator('reason', {
                       initialValue: reasonContent || "",
                       rules: [
-                        { required: true, message: `请输入${ctrlType === 0 ? "禁用" : "启用"}原因` },
+                        { required: true, message: `请输入${ctrlType === 0 ? "禁用" : "启用"}原因`, whitespace: true },
                         { max: 20, message: '最多只能输入200字' },
                       ]
                     })(
@@ -227,6 +234,7 @@ class StationTable extends Component {
                         style={sty.textArea}
                         rows={4}
                         max={5}
+                        onChange={this.textAreaChange}
                       />
                     )}
                   </FormItem>

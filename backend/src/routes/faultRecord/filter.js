@@ -52,7 +52,7 @@ export const workStatus = [
 	{ name: '设备状态', value: '' },
 	{ name: '已启用', value: 0 },
 	{ name: '已禁用', value: 1 },
-	// { name: '告警', value: 9 },
+	{ name: '开空仓', value: 4 },
 ];
 
 class IndexFilter extends Component {
