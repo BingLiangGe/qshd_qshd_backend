@@ -16,7 +16,7 @@ class Index extends React.Component {
 			queryData: {},
 		};
 	}
-	//test
+
 	
 	componentDidMount() {
 		this.props.dispatch({
