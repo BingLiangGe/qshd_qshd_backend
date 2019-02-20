@@ -62,9 +62,9 @@ export const columns = [
 	},
 	{
 		title: '结果',
-		key: 'status',
-		dataIndex: 'status',
-		render: text => text === 7 ? "退款成功" : text === 8 ? "退款失败" : "---",
+		key: 'resultCode',
+		dataIndex: 'resultCode',
+		render: text => text === "SUCCESS" ? "成功" : text === "FAIL" ? "失败" : "---",
 	},
 	// {
 	// 	title: '操作',
