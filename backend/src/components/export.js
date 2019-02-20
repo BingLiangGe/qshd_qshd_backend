@@ -8,6 +8,7 @@ import { appKey, api } from '../configs/config';
 import { download } from '../utils/browser';
 import services, { api as apiPaths } from '../services/export';
 import Pc from './permissionControl';
+import ExportItem from "../routes/dashboard/exportItem"
 
 const styles = {
 	main: {
@@ -105,7 +106,11 @@ class Export extends Component {
 			titleModal: false,
 			selectedKeys: this.saveKeys,
 			exporting: false,
-			expored: 0
+			expored: 0,
+			startTime: "",
+			endTime: "",
+			city: "",
+			province: ""
 		};
 	}
 
@@ -135,6 +140,13 @@ class Export extends Component {
 
 	exportData = async () => {
 		const { queryData, ids, columns, title, status } = this.props;
+		const { startTime, endTime, city, province } = this.state
+		const newMsg = title === "dashboardExport" ? {
+			province,
+			city,
+			startTime,
+			endTime
+		} : {}
 		const { selectedKeys } = this.state;
 		if (title === 'refundExport' && (status !== this.state.different)) {
 			localStorage.removeItem('refundExport__export');
@@ -162,7 +174,7 @@ class Export extends Component {
 		const res = await services[title](
 			{
 				ids,
-				query: queryData,
+				query: { ...queryData, ...newMsg },
 				properties,
 				titles
 			},
@@ -172,6 +184,20 @@ class Export extends Component {
 		);
 		this.setState({ exporting: false, expored: 0 });
 		download(res.data, `${title}.xls`);
+	}
+
+	getTime = dateRange => {
+		this.setState({
+			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+		})
+	}
+
+	getCity = msg => {
+		this.setState({
+			province: msg[0],
+			city: msg[1]
+		})
 	}
 
 	render() {
@@ -212,6 +238,9 @@ class Export extends Component {
 								{c.title}
 							</Checkbox>
 						))}
+						{
+							title === "dashboardExport" ? <ExportItem getTime={this.getTime} getCity={this.getCity} /> : null
+						}
 					</Modal>
 				</div>
 			</Pc>

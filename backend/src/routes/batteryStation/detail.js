@@ -7,6 +7,8 @@ import { Button, Card, Spin, Tabs } from 'antd';
 import DetailInfo from './detailInfo';
 import StationTable from './stationTable';
 import RecordTable from './recordTable';
+import DevicePasswordRecording from './devicePasswordRecording';
+import CabinetRebootList from './cabinetRebootList';
 import DeviceTable from "../device/table";
 require('./detailGrid.less');
 const TabPane = Tabs.TabPane;
@@ -36,7 +38,7 @@ const styles = {
 };
 
 class Detail extends Component {
-	state={ k: '1' }
+	state = { k: '1' }
 
 	componentWillMount() {
 		this.props.dispatch({
@@ -45,7 +47,7 @@ class Detail extends Component {
 		});
 	}
 
-	save = () => {
+	save = (status) => {
 		const [detailData, lal, ssq] = this.detail.getValue();
 		console.log(detailData, lal);
 		const [longitude, latitude] = lal;
@@ -59,7 +61,8 @@ class Detail extends Component {
 				address: detailData.address,
 				province, city, area,
 				longitude, latitude,
-        settlementDay:detailData.settlementDay
+				settlementDay: detailData.settlementDay,
+				activationSave: status
 			}
 		});
 	}
@@ -69,7 +72,8 @@ class Detail extends Component {
 	render() {
 		const rightButton = (
 			<div style={styles.bv}>
-				{this.state.k === '1' ? <Button type="primary" onClick={this.save}>保存</Button> : null}
+				{this.state.k === '1' ? <Button type="primary" onClick={() => this.save(true)}>激活保存</Button> : null}
+				{this.state.k === '1' ? <Button type="primary" style={styles.back} onClick={() => this.save(false)}>保存</Button> : null}
 				<Button style={styles.back} onClick={() => window.history.back()}>返回列表</Button>
 			</div>
 		);
@@ -85,10 +89,18 @@ class Detail extends Component {
 							<TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
 								<StationTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading} />
 							</TabPane>
-              <TabPane tab="用电记录" key="3" style={styles.tabsPanel}>
-                <RecordTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading}  />
-              </TabPane>
-            </Tabs >
+							<TabPane tab="用电记录" key="3" style={styles.tabsPanel}>
+								<RecordTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading} />
+							</TabPane>
+							<TabPane tab="设备下发设置密码记录" key="4" style={styles.tabsPanel}>
+								<DevicePasswordRecording batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
+							</TabPane>
+							<TabPane tab="下发重启设备记录" key="5" style={styles.tabsPanel}>
+								<CabinetRebootList batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
+							</TabPane>
+
+
+						</Tabs >
 					</Card>
 				</div>
 			</Spin>

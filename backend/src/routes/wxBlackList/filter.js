@@ -72,6 +72,7 @@ class Filter extends Component {
 		this.setState({
 			key1: '',
 			key2: '',
+			key3: 'userId',
 			keyWord: '',
 			dateRange: []
 		}, this.search);

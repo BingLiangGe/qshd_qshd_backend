@@ -60,7 +60,7 @@ class FeedbackTable extends Component {
 		super(props, context);
 		this.state = {
 			current: 1,
-			size: 10,
+			size: 20,
 		};
 		this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt });
 	}

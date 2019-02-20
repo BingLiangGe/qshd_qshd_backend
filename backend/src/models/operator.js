@@ -29,8 +29,13 @@ export default createModel({
 
 	effects: {
 		*querybase({ payload = {} }, { call, put }) {
-			if (JSON.stringify(payload) == '{}') {
-				payload = { pagesize: 10, currentPage: 1, begin: 1 };
+			if (
+				JSON.stringify(payload) == '{}' ||
+				JSON.stringify(payload.query) == '{}' ||
+				!payload.current ||
+				!payload.size
+			) {
+				payload = { ...payload, current: 1, size: 20, begin: 1 };
 			}
 			const data = yield call(querybase, payload);
 			if (data.code == '200') {
@@ -45,7 +50,7 @@ export default createModel({
 						list: resultData.records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 					},

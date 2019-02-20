@@ -45,6 +45,12 @@ export const columns = [
 		key: 'payType'
 	},
 	{
+		title: '备注',
+		dataIndex: 'remark',
+		key: 'remark',
+		render: text => text || "---"
+	},
+	{
 		title: '操作',
 		key: 'opt'
 	}
@@ -134,7 +140,6 @@ class WxListTable extends Component {
 	render() {
 		const { employeeList, selectedRowKeys } = this.state;
 		const { loading } = this.props;
-    console.dir(selectedRowKeys)
 		const rowSelection = {
 			selectedRowKeys,
 			onChange: (selectedRowKeys, selectedRows) => {

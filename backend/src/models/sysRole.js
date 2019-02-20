@@ -16,12 +16,20 @@ export default createModel({
 	subscriptions: {
 		setup({ dispatch, history }) {
 			dispatch({
-				type: 'query'
+				type: 'query',
+				payload: {
+					current: 1,
+					size: 20,
+				}
 			});
 			history.listen(location => {
 				if (location.pathname === '/sysRole') { // 每次刷新一下，获取最新
 					dispatch({
-						type: 'query'
+						type: 'query',
+						payload: {
+							current: 1,
+							size: 20,
+						}
 					});
 				}
 			});

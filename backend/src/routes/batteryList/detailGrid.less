@@ -1,11 +1,25 @@
 :global {
-    .ant-card-grid{
+    .ant-card-grid {
         box-shadow: 0 0 0 0 white
     }
-    .ant-card-body{
+    .ant-card-body {
         padding: 0 0 !important
     }
-    .ant-spin-blur:after{
+    .ant-spin-blur:after {
         opacity: .1 !important
+    }
+    .map_detail_buttons_container {
+        width: 100%;
+        text-align: center;
+        .map_detail_buttons.ant-radio-button-wrapper-checked {
+            background-color: #108ee9;
+            color: #fff;
+        }
+    }
+    .map_loading_icon{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
     }
 }

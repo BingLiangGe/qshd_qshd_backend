@@ -48,7 +48,8 @@ class MapLocation extends Component {
 		this.state = {
 			inputValue: '',
 			value: [],
-			visible: false
+			visible: false,
+			oldValue: []//旧的经纬度
 		};
 		this.key = randomStr();
 		geocoder ? null : mapOnLoad(() => window.AMap.service('AMap.Geocoder', () => geocoder = new window.AMap.Geocoder({})));
@@ -66,13 +67,17 @@ class MapLocation extends Component {
 	}
 
 	onChange = () => {
-		this.setState({ visible: false });
+		const { oldValue, value } = this.state
+		const newValue = oldValue.length ? oldValue : value
+		this.setState({ visible: false, value: newValue});
 		const { onChange } = this.props;
-		onChange ? onChange(this.value) : null;
+		onChange ? onChange(newValue) : null;
 	}
 
 	onMapClick = e => {
-		this.setState({ value: e.lnglat.toString().split(',') });
+		let value = e.lnglat ? [e.lnglat.lng.toString(), e.lnglat.lat.toString()] : [e.lng.toString(), e.lat.toString()]
+		this.setState({ oldValue: value });
+		this.addMarker({ lnglat: value });
 	}
 
 	setData(data) {
@@ -85,18 +90,34 @@ class MapLocation extends Component {
 	}
 
 	init = () => {
+		let _this = this
 		this.setState({ visible: true });
 		if (this.inited) return;
 		setTimeout(() => {
 			const { value } = this.state;
 			this.map = new window.AMap.Map(this.key, {
 				resizeEnable: true,
-				zoom: 18,
+				zoom: 20,
 				center: value && value.length ? value : [116.480983, 40.0958]
 			});
 			this.marker = new window.AMap.Marker({
-				position: value.lnglat,
+				position: value,
 				map: this.map
+			});
+			AMap.plugin('AMap.Autocomplete', function () {//回调函数
+				var autoOptions = {
+					city: "", //城市，默认全国
+					input: "tipinput",//使用联想输入的input的id
+					citylimit: true,//是否强制在默认设置城市里搜索
+				};
+				var autocomplete = new AMap.Autocomplete(autoOptions);
+
+				AMap.event.addListener(autocomplete, "select", data => {
+					_this.handleClickChange(true)
+					data.poi.location ? _this.onMapClick(data.poi.location) : message.warning("暂未搜索到地址, 请重新搜索!")
+					_this.map.setCenter([data.poi.location.lng, data.poi.location.lat])
+					_this.map.setZoom(20)
+				});
 			});
 			this.map.on('click', this.onMapClick);
 			this.inited = true;
@@ -105,24 +126,40 @@ class MapLocation extends Component {
 
 	addMarker = e => {
 		if (!this.inited) return;
-		if (this.marker) this.map.remove(this.marker);
+		if (this.marker) this.map.clearMap()
 		this.marker = new window.AMap.Marker({
 			position: e.lnglat,
-			map: this.map
+			map: this.map,
 		});
+
 	}
 
-	search = _.debounce(() => {
-		const { inputValue } = this.state;
-		geocoder.getLocation(inputValue, (status, result) => {
-			if (status === 'complete' && result.info === 'OK' && result.geocodes.length) {
-				this.setState({ value: result.geocodes[0].location.toString().split(',') });
-				this.map.setCenter(result.geocodes[0].location);
-			} else {
-				message.error('搜索失败，请在地图上选择');
-			}
+	// search = _.debounce(() => {
+	// 	const { inputValue } = this.state;
+	// 	geocoder.getLocation(inputValue, (status, result) => {
+	// 		if (status === 'complete' && result.info === 'OK' && result.geocodes.length) {
+	// 			this.setState({ value: result.geocodes[0].location.toString().split(',') });
+	// 			this.map.setCenter(result.geocodes[0].location);
+	// 		} else {
+	// 			message.error('搜索失败，请重新选择');
+	// 		}
+	// 	});
+	// }, 300)
+
+	handleClickChange = (visible) => {
+		const { value } = this.state
+		if(!visible) {
+			this.map.clearMap()
+			this.marker = new window.AMap.Marker({
+				position: value,
+				map: this.map,
+			});
+			this.map.setCenter(value)
+		}
+		this.setState({
+			visible
 		});
-	}, 300)
+	}
 
 	render() {
 		const { params, visible: v, ...props } = this.props;
@@ -130,6 +167,7 @@ class MapLocation extends Component {
 		return (
 			<Popover
 				visible={visible}
+				onVisibleChange={this.handleClickChange}
 				trigger="click"
 				placement="bottomLeft"
 				overlayClassName="ant-popover-inner-content-no-border"
@@ -141,8 +179,8 @@ class MapLocation extends Component {
 							<Button type="primary" onClick={this.onChange}>确定</Button>
 						</div>
 						<div style={styles.inputView}>
-							<Input style={styles.input} vlaue={inputValue} onChange={e => this.setState({ inputValue: e.target.value })} />
-							<Button type="primary" onClick={this.search} style={styles.search} icon="search" className="search">搜索</Button>
+							<Input style={styles.input} id="tipinput" vlaue={inputValue} placeholder="搜索位置,关键字" onChange={e => this.setState({ inputValue: e.target.value })} />
+							{/* <Button type="primary" onClick={this.search} style={styles.search} icon="search" className="search">搜索</Button> */}
 						</div>
 					</div>
 				}

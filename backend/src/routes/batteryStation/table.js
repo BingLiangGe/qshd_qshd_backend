@@ -30,6 +30,11 @@ export const columns = [
 		key: 'mac'
 	},
 	{
+		title: '版本号',
+		dataIndex: 'version',
+		key: 'version'
+	},
+	{
 		title: '柜门数量',
 		dataIndex: 'doors',
 		key: 'doors'
@@ -88,7 +93,7 @@ class DeviceTable extends Component {
 		super(props, context);
 		this.state = {
 			defaultQuery: { ...defaultData.query },
-			current: 1, size: 10,
+			current: 1, size: 20,
 		};
 		this.queryApi = 'batteryStation/query';
 	}

@@ -61,7 +61,7 @@ const defaultCardDetailState = {
     ],
     orderListPagination: { // 分页参数
         current: 1,
-        size: 10,
+        size: 20,
         total: 0
     },
     chargeList: [],
@@ -96,7 +96,7 @@ const defaultCardDetailState = {
     ],
     chargeListPagination: { // 分页参数
         current: 1,
-        size: 10,
+        size: 20,
         total: 0
     },
     operateList: [],
@@ -131,7 +131,7 @@ const defaultCardDetailState = {
     ],
     operateListPagination: { // 分页参数
         current: 1,
-        size: 10,
+        size: 20,
         total: 0
     }
 };
@@ -155,21 +155,23 @@ export default createModel({
                     type: 'queryOrderList',
                     payload: {
                         current: 1,
-                        size: 10
+                        size: 20
                     }
                 });
                 yield put({
                     type: 'queryChargeList',
                     payload: {
                         current: 1,
-                        size: 10
+                        size: 20
+
                     }
                 });
                 yield put({
                     type: 'queryOperateList',
                     payload: {
                         current: 1,
-                        size: 10
+                        size: 20
+
                     }
                 });
             }

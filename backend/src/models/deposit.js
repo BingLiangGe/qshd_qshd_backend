@@ -14,7 +14,7 @@ const defaultDepositDetailState = {
     selectedRowKeys: [],
     pagination: { // 分页参数
         current: 1,
-        size: 10,
+        size: 20,
         total: 0
     },
     queryData: {}
@@ -27,6 +27,8 @@ export default createModel({
 
     effects: {
         *queryDepositList({ payload = {} }, { select, call, put }) {
+            yield put({type: "querySuccess", payload: {queryData: {}}})
+            // console.log()
             const state = yield select(({ deposit }) => deposit);
             const data = { ...state.pagination, ...payload, query: { ...state.queryData, ...payload.query } };
             const res = yield call(queryDepositList, data);

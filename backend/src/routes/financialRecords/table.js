@@ -1,0 +1,129 @@
+/**
+ * Created by C:\Users\admin on 2019/01/14.
+ */
+
+import React, { Component } from 'react';
+import { Table, Popconfirm } from 'antd';
+import { Link } from 'dva/router';
+import { defaultData } from '../../services/financialRecords';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+import moment from "moment";
+
+export const columns = [
+	{
+		title: '订单号',
+		key: 'chargeOrderNo',
+		dataIndex: 'chargeOrderNo',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '企业名称',
+		key: 'username',
+		dataIndex: 'username',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '订单类型',
+		key: 'payType',
+		dataIndex: 'payType',
+		render: (text, record) => text === 8 ? "余额充值" : text === 9 ? "保证金充值" : "---"
+	},
+	{
+		title: '操作金额',
+		key: 'fee',
+		dataIndex: 'fee',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '操作时间',
+		key: 'sysUtime',
+		dataIndex: 'sysUtime',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '操作账户',
+		key: 'sysUserName',
+		dataIndex: 'sysUserName',
+		render: (text, record) => text || "---"
+	},
+	{
+		title: '状态',
+		key: 'status',
+		dataIndex: 'status',
+		render: (text, record) => text === -1 ? "已撤销" : text === 5 ? "订单完成" : "---"
+	},
+	{
+		title: '操作',
+		key: 'opt',
+	}
+];
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			defaultQuery: { ...defaultData.query },
+			current: 1, size: 20,
+		};
+		this.queryApi = 'financialRecords/query';
+		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+	}
+
+	onChange = selectedRowKeys => {
+		this.props.select(selectedRowKeys);
+	};
+
+	revoke = (chargeOrderNo) => {
+		const { dispatch } = this.props
+		dispatch({
+			type: "financialRecords/revoke",
+			payload: chargeOrderNo
+		})
+	}
+
+	renderOpt = (text, record) => {
+		if (moment(record.sysUtime).valueOf() + (1000 * 60 * 60 * 24) > Date.now() && record.status !== -1) {
+			return (
+				<Popconfirm title="确定要撤销?"
+					onConfirm={() => this.revoke(record.chargeOrderNo)} okText="确定" cancelText="取消">
+					<a>撤销</a>
+				</Popconfirm>
+			)
+		}
+		return null
+	}
+
+	render() {
+		const { select, selectedRowKeys, financialRecords: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { current } = this.state;
+		const rowSelection = select ? {
+			onChange: this.onChange,
+			selectedRowKeys
+		} : null;
+		return (
+			<div>
+				<Table
+					dataSource={list}
+					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+					pagination={getPagination({
+						current,
+						onChange: this.pageChange,
+						total: pagination.total,
+						onShowSizeChange: this.pagesizgeChange
+					})}
+					rowSelection={rowSelection}
+					loading={loading.effects[this.queryApi]}
+					{...props}
+					rowKey="id"
+				/>
+			</div>
+		);
+	}
+}
+
+export default IndexTable;
+

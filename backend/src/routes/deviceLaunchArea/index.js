@@ -25,7 +25,9 @@ class DeviceLaunchArea extends React.Component {
 		dispatch({
 			type: 'deviceLaunchArea/query',
 			payload: {
-				query: { selfOperating: true }
+				query: { selfOperating: true },
+				current: 1,
+				size: 20,
 			}
 		});
 	}
@@ -128,7 +130,7 @@ class DeviceLaunchArea extends React.Component {
 	render() {
 		const { deviceLaunchArea, loading, dispatch } = this.props;
 		const { list, currentItem, selectedRowKeys, total, page } = deviceLaunchArea;
-
+		
 		return (
 			<div className="content-inner">
 				<Filter

@@ -18,17 +18,17 @@ export default modelExtend(pageModel, {
     selectedRowKeys: [],
     pagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
     handlePagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
     placePagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
   },
@@ -46,7 +46,7 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },
@@ -63,7 +63,7 @@ export default modelExtend(pageModel, {
             placeList: resultData.records || [],
             placePagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },
@@ -80,7 +80,7 @@ export default modelExtend(pageModel, {
             handleList: resultData.records || [],
             handlePagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },

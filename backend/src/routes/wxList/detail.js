@@ -30,11 +30,11 @@ class Detail extends React.Component {
 
 	render() {
 		const { detailData } = this.props.wxList;
-		const { user: { permissions = [] }, params: { id } } = this.props;
+		const { user: { permissions = [] }, params: { id }, loading } = this.props;
 		const isRelease = isReleaseVersion(permissions, api.getUserPanel);
 		return (
 			<div className="content-inner">
-				<BaseForm detailData={detailData} />
+				<BaseForm detailData={detailData} id={id} loading={loading}/>
 				{
 					detailData.id ? (
 						<Tabs defaultActiveKey={isRelease ? 'order' : 'order123'}>

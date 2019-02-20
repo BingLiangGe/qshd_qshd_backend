@@ -14,7 +14,7 @@ const { appKey } = config;
 import { getVersion } from '../../utils/request';
 let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
-  APIV1 = '/api/v1';
+	APIV1 = '/api/v1';
 }
 
 
@@ -25,14 +25,14 @@ class AccountMessageDetails extends React.Component {
 		this.state = {
 			queryData: { status: 1 },
 
-      moneytotal:0,
-      balance:0,
-      moneyfrozen:0,
+			moneytotal: 0,
+			balance: 0,
+			moneyfrozen: 0,
 		};
 	}
-  componentDidMount() {
-    this.getDatass()
-  }
+	componentDidMount() {
+		this.getDatass()
+	}
 
 	componentDidUpdate(prevProps, prevState) {
 		if (prevState.queryData !== this.state.queryData) {
@@ -40,25 +40,25 @@ class AccountMessageDetails extends React.Component {
 		}
 	}
 
-	getDatass(){
-    axios.post(APIV1 + '/company/company/detail',{
-      appKey,
-      data: {
-      },
-      version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-    }).then( (res) => {
-      console.dir(res)
-      if (res.data.code == 200) {
-        this.setState({
-          moneytotal: res.data.data.moneytotal,
-          balance: res.data.data.balance,
-          moneyfrozen: res.data.data.moneyfrozen,
-        })
-      } else {
-        message.error(res.data.message)
-      }
-    })
-  }
+	getDatass() {
+		axios.post(APIV1 + '/company/company/detail', {
+			appKey,
+			data: {
+			},
+			version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+		}).then((res) => {
+			console.dir(res)
+			if (res.data.code == 200) {
+				this.setState({
+					moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
+					balance: res.data.data.balance,
+					moneyfrozen: res.data.data.moneyfrozen,
+				})
+			} else {
+				message.error(res.data.message)
+			}
+		})
+	}
 
 
 	query() {
@@ -100,18 +100,19 @@ class AccountMessageDetails extends React.Component {
 		console.dir(this.props)
 		return (
 			<div className="content-inner">
-        <div><h3 style={{
-          fontSize: '18px',
-        paddingLeft: '15px',
-        paddingBottom: '10px',
-        paddingTop: '20px',
-        display: 'inline-block'}}>
-          账号信息</h3><div style={{float: 'right', paddingTop: '20px'}}></div></div>
-        <div style={{textAlign:'center'}}>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>总额:<span>{this.state.moneytotal}</span></div>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>可用余额:<span>{this.state.balance}</span></div>
-          <div style={{ fontSize: '28px',width:'33%',display: 'inline-block'}}>冻结:<span>{this.state.moneyfrozen}</span></div>
-        </div>
+				<div><h3 style={{
+					fontSize: '18px',
+					paddingLeft: '15px',
+					paddingBottom: '10px',
+					paddingTop: '20px',
+					display: 'inline-block'
+				}}>
+					账号信息</h3><div style={{ float: 'right', paddingTop: '20px' }}></div></div>
+				<div style={{ textAlign: 'center', margin: "30px 0 60px" }}>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>可用余额: <span>{this.state.balance}</span></div>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>保证金: <span>{this.state.moneyfrozen}</span></div>
+					<div style={{ fontSize: '28px', width: '33%', display: 'inline-block' }}>免押人数: <span>{this.state.moneytotal}</span></div>
+				</div>
 				<Filter
 					query={this.queryChange}
 					keys={this.state.keys}

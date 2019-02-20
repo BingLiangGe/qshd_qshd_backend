@@ -15,12 +15,12 @@ export default modelExtend(pageModel, {
 		},
 		pagination: {
 			current: 1,
-			size: 10,
+			size: 20,
 			total: 0
 		},
 		detailPagination: {
 			current: 1,
-			size: 10,
+			size: 20,
 			total: 0
 		},
 		selectedOrderIds: [],
@@ -39,7 +39,7 @@ export default modelExtend(pageModel, {
 
 		*query({ payload = {} }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') {
-				payload = { pagesize: 10, currentPage: 1, begin: 1 };
+				payload = { pagesize: 20, currentPage: 1, begin: 1 };
 			}
 			const data = yield call(query, payload);
 			if (data.code === '200') {
@@ -73,7 +73,7 @@ export default modelExtend(pageModel, {
 					detailList: [],
 					detailPagination: {
 						current: 1,
-						size: 10,
+						size: 20,
 						total: 0
 					}
 				}

@@ -2,10 +2,11 @@
  * 产品品类
  */
 import { message } from 'antd';
-import { query, create, remove, update } from '../services/productType';
+import { query, create, remove, update, defaultData } from '../services/productType';
 import createModel from './base';
 import { config } from '../configs';
 import error from '../configs/error';
+import { isSuccess } from '../configs/error';
 
 const { prefix } = config;
 
@@ -29,6 +30,27 @@ export default createModel({
 	},
 
 	effects: {
+		*query({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}' || !payload) {
+				payload = { ...defaultData.query };
+			}
+			const res = yield call(query, payload);
+			if (isSuccess(res)) {
+				const { data: resultData, display } = res;
+				yield put({
+					type: 'querySuccess',
+					payload: {
+						list: resultData.records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+						tableDisplay: display
+					},
+				});
+			}
+		},
 		*update({ payload }, { select, call, put }) {
 			const old = yield select(state => state.productType.list.find(t => t.id === payload.id));
 			const currentItem = yield select(state => state.productType.currentItem);

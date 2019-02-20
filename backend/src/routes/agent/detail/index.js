@@ -22,68 +22,92 @@ import { connect } from 'dva';
 import config from '../../../configs/config';
 
 const columns2 = [
-  {
-    title: 'MAC',
-    dataIndex: 'mac',
-    key: 'mac',
-  },
-  {
-    title: '序列号',
-    dataIndex: 'sno',
-    key: 'sno'
-  },
-  {
-    title: '设备名称',
-    dataIndex: 'name',
-    key: 'name'
-  },
-  // {
-  //   title: '所属产品',
-  //   dataIndex: 'product',
-  //   key: 'product'
-  // },
-  {
-    title: '投放点',
-    dataIndex: 'launchArea',
-    key: 'launchArea'
-  },
-  {
-    title: '当前归属',
-    dataIndex: 'belongOperatorName',
-    key: 'belongOperatorName'
-  },
-  {
-    title: '收费名称',
-    dataIndex: 'serviceMode',
-    key: 'serviceMode'
-  },
-  {
-    title: '最后上线时间',
-    dataIndex: 'lastOnLineTime',
-    render: (text, record) => record.lastOnLineTime ? moment(record.lastOnLineTime).format('YYYY-MM-DD HH:mm:ss') : '',
-    key: 'lastOnLineTime'
-  },
-  {
-    title: '设备状态',
-    dataIndex: 'workStatusDesc',
-    key: 'workStatusDesc'
-  },
-  {
-    title: '在线状态',
-    dataIndex: 'onlineStatus',
-    key: 'onlineStatus'
-  },
-  {
-    title: '激活状态',
-    dataIndex: 'activateStatusDesc',
-    key: 'activateStatusDesc'
-  },
-  {
-    title: '操作',
-    key: 'opt',
-    // 运营商和代理设备列表操作详情
-    render: (text, record) => <Link to={`/deviceList/${record.sno}`}>详情</Link>
-  }
+	{
+		title: 'MAC',
+		dataIndex: 'mac',
+		key: 'mac',
+	},
+	{
+		title: '序列号',
+		dataIndex: 'sno',
+		key: 'sno'
+	},
+	{
+		title: '设备名称',
+		dataIndex: 'name',
+		key: 'name'
+	},
+	// {
+	//   title: '所属产品',
+	//   dataIndex: 'product',
+	//   key: 'product'
+	// },
+	{
+		title: '投放点',
+		dataIndex: 'address',
+		key: 'address'
+	},
+	// {
+	//   title: '当前归属',
+	//   dataIndex: 'belongOperatorName',
+	//   key: 'belongOperatorName'
+	// },
+	// {
+	//   title: '收费名称',
+	//   dataIndex: 'serviceMode',
+	//   key: 'serviceMode'
+	// },
+	// {
+	//   title: '最后上线时间',
+	//   dataIndex: 'lastOnLineTime',
+	//   render: (text, record) => record.lastOnLineTime ? moment(record.lastOnLineTime).format('YYYY-MM-DD HH:mm:ss') : '',
+	//   key: 'lastOnLineTime'
+	// },
+	{
+		title: '设备状态',
+		dataIndex: 'workStatus',
+		key: 'workStatus',
+		render: text => {
+			return text === 1 ? "在线" :
+				text === 2 ? "离线" :
+					text === 3 ? "使用中" :
+						text === 4 ? "空闲" :
+							text === 5 ? "禁用" :
+								text === 6 ? "故障" :
+									text === 7 ? "待机" :
+										text === 8 ? "正常" :
+											"---"
+		}
+	},
+	{
+		title: '在线状态',
+		dataIndex: 'onlineStatus',
+		key: 'onlineStatus',
+		render: text => {
+			return text === -1 ? "锁定" :
+				text === 1 ? "在线" :
+					text === 2 ? "离线" :
+						text === 3 ? "使用中" :
+							text === 4 ? "空闲" :
+								text === 5 ? "禁用" :
+									text === 6 ? "故障" :
+										text === 7 ? "待机" :
+											text === 8 ? "正常" :
+												text === 9 ? "丢失" :
+													"---"
+		}
+	},
+	// {
+	//   title: '激活状态',
+	//   dataIndex: 'activateStatusDesc',
+	//   key: 'activateStatusDesc'
+	// },
+	{
+		title: '操作',
+		key: 'opt',
+		// 运营商和代理设备列表操作详情
+		render: (text, record) => <Link to={`/deviceList/${record.sno}`}>详情</Link>
+	}
 ];
 
 const TabPane = Tabs.TabPane;
@@ -148,7 +172,7 @@ class DetailPage extends Component {
 		],
 		subAgent: {
 			current: 1,
-			size: 10
+			size: 20
 		}
 	}
 
@@ -212,7 +236,8 @@ class DetailPage extends Component {
 	data = {
 		subAgentPagination: {
 			current: 1,
-			size: 10
+			size: 20
+
 		}
 	}
 
@@ -260,61 +285,65 @@ class DetailPage extends Component {
 		return !!permissionList.find(p => p.uri === url);
 	}
 
+	onchanges = (ref) => {
+		this.refs.searchOrderMsg.query(ref)
+	}
+
 	render() {
 		const { history, user: { permissions = [] }, params: { id: agentId }, permissionList } = this.props;
 		const { deviceQuery, activeKey, data, subAgentList, creatorId: id } = this.state;
-		console.dir(deviceQuery)
+
 		// const { id } = data.account;
-    let orderColomns = [
-      {title: '订单号', key: 'orderNo', dataIndex: 'orderNo'},
-      {title: '订单状态', key: 'statusDesc', dataIndex: 'statusDesc'},
-      {title: '用户ID', key: 'userId', dataIndex: 'userId'},
-      {title: '用户名称', key: 'userName', dataIndex: 'userName'},
-      {title: '到期时间', key: 'validTime', dataIndex: 'validTime'},
-      {title: '支付时间', key: 'payTime', dataIndex: 'payTime'},
-      {title: '前一张订单号', key: 'preOrderNo', dataIndex: 'preOrderNo'},
-      {title: '缴费城市', key: 'payCity', render: v => `${v.province}/${v.city}`},
-      {title: '时长', key: 'useTime', render: v => `${v.num}${v.unit}`}
-    ]
-    let userColomns = [	{
-      title: '头像',
-      dataIndex: 'avatar',
-      key: 'x',
-      render: (text) => {
-        return (
-          <span>
-					<img style={{ width: '30px', verticalAlign: 'bottom' }} src={text} />
-				</span>
-        );
-      },
-      width: 120
-    },	{
-      title: '呢称',
-      dataIndex: 'nickname',
-      key: 'nickname'
-    },	{
-      title: 'openID',
-      dataIndex: 'openid',
-      key: 'openid'
-    },	{
-      title: '所在地',
-      dataIndex: 'region',
-      key: 'region'
-    },
-      {
-        title: '性别',
-        dataIndex: 'genderDesc',
-        key: 'genderDesc'
-      },	{
-        title: '是否绑定手机',
-        dataIndex: 'bindMobile',
-        key: 'bindMobile'
-      },
-      {
-        title: '授权时间',
-        dataIndex: 'authorizationTime',
-        key: 'authorizationTime'
-      }]
+		let orderColomns = [
+			{ title: '订单号', key: 'orderNo', dataIndex: 'orderNo' },
+			{ title: '订单状态', key: 'statusDesc', dataIndex: 'statusDesc' },
+			{ title: '用户ID', key: 'userId', dataIndex: 'userId' },
+			{ title: '用户名称', key: 'userName', dataIndex: 'userName' },
+			{ title: '到期时间', key: 'validTime', dataIndex: 'validTime' },
+			{ title: '支付时间', key: 'payTime', dataIndex: 'payTime' },
+			{ title: '前一张订单号', key: 'preOrderNo', dataIndex: 'preOrderNo' },
+			{ title: '缴费城市', key: 'payCity', render: v => `${v.province}/${v.city}` },
+			{ title: '时长', key: 'useTime', render: v => `${v.num}${v.unit}` }
+		]
+		let userColomns = [{
+			title: '头像',
+			dataIndex: 'avatar',
+			key: 'x',
+			render: (text) => {
+				return (
+					<span>
+						<img style={{ width: '30px', verticalAlign: 'bottom' }} src={text} />
+					</span>
+				);
+			},
+			width: 120
+		}, {
+			title: '呢称',
+			dataIndex: 'nickname',
+			key: 'nickname'
+		}, {
+			title: 'openID',
+			dataIndex: 'openid',
+			key: 'openid'
+		}, {
+			title: '所在地',
+			dataIndex: 'region',
+			key: 'region'
+		},
+		{
+			title: '性别',
+			dataIndex: 'genderDesc',
+			key: 'genderDesc'
+		}, {
+			title: '是否绑定手机',
+			dataIndex: 'bindMobile',
+			key: 'bindMobile'
+		},
+		{
+			title: '授权时间',
+			dataIndex: 'authorizationTime',
+			key: 'authorizationTime'
+		}]
 		const isRelease = isReleaseVersion(permissions, api.subList);
 		return (
 			<div className="content-inner">
@@ -325,43 +354,43 @@ class DetailPage extends Component {
 							<Detail data={data} history={history} id={id} agentId={agentId} switch={this.switch} />
 						</TabPane>
 						{id && <TabPane tab="设备管理" key="device">
-							<DeviceFilter onChange={this.deviceQueryChange}  />
+							<DeviceFilter onChange={this.deviceQueryChange} />
 							<DeviceList notShow={['index']} columns={columns2} queryData={deviceQuery} creatorId={id} />
 						</TabPane>}
-            <TabPane tab="订单列表" key="device2">
-              <OrderFilter queryData={deviceQuery} onChange={this.deviceQueryChange} />
-              <OrderList notShow={['index']} columns={orderColomns} queryData={deviceQuery} creatorId={id} />
-            </TabPane>
-            <TabPane tab="用户列表" key="device3">
-              <UserFilter onChange={this.deviceQueryChange} />
-              <UserList  notShow={['index']} columns={userColomns} queryData={deviceQuery} creatorId={id} />
-            </TabPane>
-            {/*{id && <TabPane tab="分润账单" key="device">*/}
-              {/*<DeviceFilter onChange={this.deviceQueryChange} />*/}
-              {/*<DeviceList notShow={['index']} columns={deviceColomns} queryData={deviceQuery} creatorId={id} />*/}
-            {/*</TabPane>}*/}
+						<TabPane tab="订单列表" key="device2">
+							<OrderFilter queryData={deviceQuery} onChange={this.deviceQueryChange} onchanges={this.onchanges} />
+							<OrderList notShow={['index']} columns={orderColomns} queryData={deviceQuery} creatorId={id} ref="searchOrderMsg" />
+						</TabPane>
+						<TabPane tab="用户列表" key="device3">
+							<UserFilter onChange={this.deviceQueryChange} />
+							<UserList notShow={['index']} columns={userColomns} queryData={deviceQuery} creatorId={id} />
+						</TabPane>
+						{/*{id && <TabPane tab="分润账单" key="device">*/}
+						{/*<DeviceFilter onChange={this.deviceQueryChange} />*/}
+						{/*<DeviceList notShow={['index']} columns={deviceColomns} queryData={deviceQuery} creatorId={id} />*/}
+						{/*</TabPane>}*/}
 
 
 						{/*{id && this.hasPermission(agentApi.agentChild) &&*/}
-							{/*<TabPane tab="下级代理商管理" key="subAgent">*/}
-								{/*<Table*/}
-									{/*columns={this.state.columns}*/}
-									{/*dataSource={subAgentList}*/}
-									{/*rowKey="id"*/}
-									{/*pagination={getPagination({*/}
-										{/*current: this.data.subAgentPagination.current,*/}
-										{/*onChange: this.pageChange,*/}
-										{/*onShowSizeChange: this.showSizeChange,*/}
-										{/*total: this.data.subAgentPagination.total,*/}
-										{/*pageSize: this.data.subAgentPagination.size*/}
-									{/*})}*/}
-								{/*/>*/}
-							{/*</TabPane>*/}
+						{/*<TabPane tab="下级代理商管理" key="subAgent">*/}
+						{/*<Table*/}
+						{/*columns={this.state.columns}*/}
+						{/*dataSource={subAgentList}*/}
+						{/*rowKey="id"*/}
+						{/*pagination={getPagination({*/}
+						{/*current: this.data.subAgentPagination.current,*/}
+						{/*onChange: this.pageChange,*/}
+						{/*onShowSizeChange: this.showSizeChange,*/}
+						{/*total: this.data.subAgentPagination.total,*/}
+						{/*pageSize: this.data.subAgentPagination.size*/}
+						{/*})}*/}
+						{/*/>*/}
+						{/*</TabPane>*/}
 						{/*}*/}
 						{/*{isRelease && id &&*/}
-							{/*< TabPane tab="下级运营商管理" key="subOper">*/}
-								{/*<SubOperator operatorId={id} notShow={['index']} />*/}
-							{/*</TabPane>}*/}
+						{/*< TabPane tab="下级运营商管理" key="subOper">*/}
+						{/*<SubOperator operatorId={id} notShow={['index']} />*/}
+						{/*</TabPane>}*/}
 					</Tabs>
 				</div>
 			</div >

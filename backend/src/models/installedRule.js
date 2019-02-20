@@ -14,7 +14,7 @@ export default basicModel({
     targets: [],
     linkRuleId: '',
     operator_pagination: {
-      size: 10,
+      size: 20,
       current: 1,
     }
   },

@@ -92,7 +92,11 @@ const arrayToTree = (array, id = 'id', pid = 'pid', children = 'children') => {
       !hashVP[children] && (hashVP[children] = []);
       hashVP[children].push(item);
     } else {
-      result.push(item);
+      if(item.name === "首页") {
+        result.unshift(item)
+      }else {
+        result.push(item);
+      }
     }
   });
   return result;

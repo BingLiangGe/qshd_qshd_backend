@@ -23,7 +23,7 @@ const statusDesc = {
 	3: '暂停运营'
 };
 
-@connect(({ app }) => ({ user: app.user, permissionList: app.user.permissions }))
+// @connect(({ app, accountDetails }) => ({ user: app.user, permissionList: app.user.permissions, accountDetails }))
 class DetailPage extends Component {
 	state = {
 		deviceQuery: {},
@@ -78,28 +78,41 @@ class DetailPage extends Component {
 		],
 		subAgent: {
 			current: 1,
-			size: 10
+			size: 20
 		}
 	}
 
-	async componentWillMount() {
-		const { params: { id } } = this.props;
-		const { deviceQuery, orderQuery } = this.state;
-		let paramsid ={
-      companyId: id
-    }
+	componentWillMount() {
+		this.getMsg()
+	}
+
+	async getMsg() {
+		const _this = this
+		const { params: { id }, dispatch } = _this.props;
+
+		const { deviceQuery, orderQuery } = _this.state;
+		let paramsid = {
+			companyId: id
+		}
+		dispatch({
+			type: 'accountDetails/querySuccess',
+			payload: {
+				changeIndexGetMsg: false
+			},
+		})
 		const res = await detail(paramsid);
 		if (isSuccess(res)) {
 			const { province, city, area } = res.data;
 			res.data.areaArr = [province, city, area];
 			const creatorId = res.data.account ? res.data.account.id : '';
-			this.setState({
+			_this.setState({
 				data: res.data,
 				agentList: res.data.records,
 				deviceQuery: { ...deviceQuery, creatorId },
 				creatorId,
 			});
-			creatorId && this.getChild(creatorId);
+			creatorId && _this.getChild(creatorId);
+
 		}
 	}
 
@@ -118,7 +131,7 @@ class DetailPage extends Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		if (prevProps.params.id !== this.props.params.id) this.componentWillMount();
+		if (prevProps.params.id !== this.props.params.id || this.props.accountDetails.changeIndexGetMsg) this.componentWillMount();
 	}
 
 	async getChild(creatorId = this.state.data.account.id) {
@@ -145,7 +158,8 @@ class DetailPage extends Component {
 	data = {
 		subAgentPagination: {
 			current: 1,
-			size: 10
+			size: 20
+
 		}
 	}
 
@@ -198,7 +212,6 @@ class DetailPage extends Component {
 		const { deviceQuery, activeKey, data, subAgentList, creatorId: id } = this.state;
 		// const { id } = data.account;
 
-
 		const isRelease = isReleaseVersion(permissions, api.subList);
 		return (
 			<div className="content-inner">
@@ -244,4 +257,7 @@ class DetailPage extends Component {
 	}
 }
 
-export default DetailPage;
+// export default DetailPage;
+export default connect(
+	({ accountDetails, app }) => ({ user: app.user, permissionList: app.user.permissions, accountDetails })
+  )(DetailPage);

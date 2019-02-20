@@ -43,7 +43,7 @@ class CardCoupons extends Component {
         dispatch({
           type: 'cardCoupons/query',
           payload: {
-            size: 10,
+            size: 20,
             current: 1,
             query: {},
           },

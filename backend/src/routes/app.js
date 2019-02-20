@@ -11,6 +11,7 @@ import './app.less';
 import Setting from './setting';
 import { isReleaseVersion } from '../components/permissionControl';
 import { api } from '../services/dashboard';
+import { browserHistory } from 'dva/router';
 
 const { prefix } = config;
 
@@ -99,6 +100,8 @@ class App extends Component {
 			secondBread,
 		};
 
+		const home = app.menu.find(m => m.router === '/dashboard') || app.menu[0];
+
 		if (config.openPages && config.openPages.indexOf(location.pathname) > -1) {
 			return <div>{children}</div>;
 		}
@@ -129,7 +132,7 @@ class App extends Component {
 						<Bread {...breadProps} location={location} />
 						<div className={styles.container}>
 							<div className={styles.content}>
-								{children}
+								{home && (children || browserHistory.replace(home.router))}
 							</div>
 						</div>
 						<Footer />

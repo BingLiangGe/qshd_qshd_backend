@@ -85,13 +85,13 @@ class RecordTable extends Component {
   )
 
   render() {
-    const { batteryStation: { list, pagination }, notShow = [],loading, ...props } = this.props;
+    const { batteryStation: { monthList, pagination }, notShow = [],loading, ...props } = this.props;
     const { current } = this.state;
     const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
     return (
       <div>
         <Table
-          dataSource={list}
+          dataSource={monthList}
           // columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
           columns={this.columns}
           pagination={getPagination({

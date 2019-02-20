@@ -1,7 +1,7 @@
 /**
  * 代理商
  */
-import { create, update, defaultData, querybase } from '../services/accountDetails';
+import { create, update, defaultData, querybase, addMoney } from '../services/accountDetails';
 import createModel from './base';
 import { message } from 'antd';
 import { isSuccess } from '../configs/error';
@@ -41,7 +41,7 @@ export default createModel({
             data: {
               ...payload,
               current: Number(resultData.current) || 1,
-              size: Number(resultData.size) || 10,
+              size: Number(resultData.size) || 20,
               total: resultData.total,
             },
           },
@@ -61,6 +61,20 @@ export default createModel({
         message.error(res.message);
       }
     },
+    *addMoney({ payload, resolve }, { call, put }) {
+      const res = yield call(addMoney, payload);
+      if (isSuccess(res) && res.data) {
+        message.success("添加" + (parseInt(payload.type) === 1 ? "余额" : "保证金") + "成功");
+        resolve(1)
+        yield put({
+          type: 'querySuccess',
+          payload: {
+            changeIndexGetMsg: true
+          },
+        });
+      }
+    },
+
   },
   reducers: {
     querySuccess(state, { payload }) {

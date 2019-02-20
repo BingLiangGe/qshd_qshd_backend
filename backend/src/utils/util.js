@@ -245,7 +245,9 @@ export function getfaultRecordType(type) {
     case 0:
       return '已启用';
     case 1:
-      return '已禁用';
+			return '已禁用';
+		case 4: 
+		  return '开空仓';
     default:
       return '';
   }

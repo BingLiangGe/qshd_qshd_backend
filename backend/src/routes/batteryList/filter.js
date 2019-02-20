@@ -123,7 +123,7 @@ class Filter extends Component {
 
 	render() {
 		const { key, onlineStatus, keyWord, importVisible,activateStatus } = this.state;
-		const { keys, exportTitle, batteryList: { tableDisplay } } = this.props;
+		const { keys, exportTitle, batteryList: { tableDisplay }, dispatch } = this.props;
 		return (
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
@@ -168,7 +168,7 @@ class Filter extends Component {
 					/>
           </div>
 				</div>
-				<ImportPage visible={importVisible} onCancel={this.onCancel} />
+				<ImportPage visible={importVisible} onCancel={this.onCancel} dispatch={dispatch} />
 			</div>
 		);
 	}

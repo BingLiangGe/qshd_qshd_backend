@@ -19,7 +19,7 @@ export default function basicModel(model, query, create, remove, update, detail)
       page: 1,
       creating: false,
       pagination: {
-        size: 10,
+        size: 20,
         current: 1,
       },
       queryParams: {},

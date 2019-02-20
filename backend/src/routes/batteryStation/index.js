@@ -33,7 +33,6 @@ class Device extends React.Component {
 		const { queryData } = this.state;
 		const { batteryStation, loading, dispatch } = this.props;
 		const { selectedRowKeys } = batteryStation;
-    console.dir(this.props)
 		return (
 			<div className="content-inner">
 				<Filter

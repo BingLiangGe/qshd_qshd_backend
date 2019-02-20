@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from 'axios'; 
 import { getVersion } from '../utils/request';
 import makeApi from './index';
 
@@ -8,11 +8,14 @@ export const api = {
 	update: '/device/battery/update',
 	downloadTem: '/device/battery/template',
 	importDevice: '/device/battery/upload',
+	getLocationByGps: '/device/device/getLocationByGps',
+	getLocationByLbs: '/device/device/getLocationByLbs',
+	getTrajectoryLocation: '/device/device/getTrajectoryLocation'
 };
 
 export const defaultData = {
 	query: {
-		size: 10,
+		size: 20,
 		current: 1,
 		asc: false,
 		orderByField: 'utime'

@@ -20,7 +20,7 @@ class ProductList extends React.Component {
         orderByField: 'utime',
         searchCount: true,
         current: 1,
-        size: 10,
+        size: 20,
         query: {}
       }
 		};

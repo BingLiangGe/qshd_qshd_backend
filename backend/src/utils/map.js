@@ -5,18 +5,26 @@ import { amapKey } from '../configs/config';
 import { randomStr } from './util';
 
 const key = randomStr();
-const mapApiUrl = `http://webapi.amap.com/maps?v=1.3&key=${amapKey}&callback=${key}`;
+const mapApiUrl = `http://webapi.amap.com/maps?v=1.4.11&key=${amapKey}&callback=${key}&plugin=AMap.Riding,AMap.GraspRoad,AMap.Autocomplete`;//v=1.3
+const mapUi = 'http://webapi.amap.com/ui/1.0/main-async.js'
 
 let scriptOnload = false;
 
 const onloadFun = [];
+
+const UIscript = document.createElement('script');
+UIscript.src = mapUi;
+UIscript.async = 'async';
+
 const script = document.createElement('script');
 script.src = mapApiUrl;
 script.async = 'async';
+
 window[key] = () => {
 	scriptOnload = true;
 	onloadFun.forEach(fun => fun());
 };
+document.body.appendChild(UIscript);
 document.body.appendChild(script);
 
 export default function mapOnLoad(callback) {

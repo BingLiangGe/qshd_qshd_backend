@@ -31,12 +31,12 @@ const otherItem = [
   {
     title: '下单时间',
     dataIndex: 'orderTime',
-    render: (text) => moment(text).format('YYYY-MM-DD hh:mm:ss')
+    render: (text) => moment(text).format('YYYY-MM-DD HH:mm:ss')
   },
   {
     title: '设备使用时长',
     dataIndex: 'orderTime',
-    render: (text) => moment(text).format('YYYY-MM-DD hh:mm:ss')
+    render: (text) => moment(text).format('YYYY-MM-DD HH:mm:ss')
   },
   {
     title: '收费名称',

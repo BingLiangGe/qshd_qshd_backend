@@ -19,12 +19,12 @@ export default modelExtend(pageModel, {
     oList: [],
     pagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
     operPagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
   },
@@ -56,7 +56,7 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },
@@ -89,7 +89,7 @@ export default modelExtend(pageModel, {
             oList: resultData.records,
             operPagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },

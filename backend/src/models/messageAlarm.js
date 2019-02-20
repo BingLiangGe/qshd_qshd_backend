@@ -20,7 +20,7 @@ export default modelExtend(pageModel, {
     selectedRowKeys: [],
     pagination: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0
     },
   },
@@ -55,7 +55,7 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             }
           },

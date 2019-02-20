@@ -29,7 +29,7 @@ export default modelExtend(pageModel, {
 
     *query({ payload = {} }, { call, put }) {
       if (JSON.stringify(payload) === '{}') {
-        payload = { pagesize: 10, currentPage: 1, begin: 1 };
+        payload = { pagesize: 20, currentPage: 1, begin: 1 };
       }
 
       const data = yield call(query, payload);
@@ -45,7 +45,7 @@ export default modelExtend(pageModel, {
             list: resultData.records,
             pagination: {
               current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
+              pageSize: Number(resultData.size) || 20,
               total: resultData.total,
             },
           },

@@ -61,7 +61,7 @@ export const options1 = [
 export const options2 = [
 	{ name: '订单类型', value: '' },
 	{ name: '押金代缴', value: 2 },
-	{ name: '租金代缴', value: 4 }
+	{ name: '租金代缴', value: 4 },
 ];
 
 class Filter extends Component {

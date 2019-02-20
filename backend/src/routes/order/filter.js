@@ -45,14 +45,15 @@ const styles = {
 	rd: {
 		marginTop: '2em'
 	},
-	p:{
-    align:'center'
-  }
+	p: {
+		align: 'center'
+	}
 };
 
 export const blwOptions = [
 	{ name: '订单号', value: 'orderNo' },
 	// { name: '电池条码', value: 'barCode' },
+	{ name: '用户ID', value: 'userId' },
 	{ name: '用户呢称', value: 'userName' },
   { name: '设备MAC', value: 'deviceMac' },
 	{ name: '租借地点', value: 'leaseLocation' },
@@ -61,11 +62,11 @@ export const blwOptions = [
 
 const sels = [
 	{ name: '全部', value: '' },
-	{ name: '支付完成', value: '2' },
+	// { name: '支付完成', value: '2' },
 	{ name: '租赁中', value: '4' },
 	{ name: '已完成', value: '5' },
 	// { name: '退款中', value: '6' },
-	{ name: '已退款', value: '7' }
+	// { name: '已退款', value: '7' }
 ];
 class Filter extends Component {
 	constructor(props, context) {

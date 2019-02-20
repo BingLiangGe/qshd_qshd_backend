@@ -46,11 +46,9 @@ class DeviceFilter extends Filter {
   }
   queryData(data) {
     // 调用请求
-    console.dir('tetee'+data)
-    console.dir(data)
     let queryDatas = {
       agent_id:this.getQueryString(),
-      currentPage:1,
+      current:1,
       pagesize:10,
     }
     return orderlist(queryDatas);
@@ -69,7 +67,6 @@ class DeviceFilter extends Filter {
       },
       version: getVersion(APIV1+'/agent/detail/unbindCabinetToAgent')
     }).then( (res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("解除绑定成功成功")
         this.setState({ modalVisible: false })
@@ -77,7 +74,7 @@ class DeviceFilter extends Filter {
           appKey,
           version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent'),
           agent_id:this.getQueryString(),
-          currentPage:1,
+          current:1,
           pagesize:10,
         })
       } else {
@@ -95,7 +92,6 @@ class DeviceFilter extends Filter {
       },
       version: getVersion(APIV1+'/agent/detail/bindCabinetToAgent')
     }).then( (res) => {
-      console.dir(res)
       if (res.data.code == 200) {
         message.success("绑定成功")
         this.setState({ modalVisible: false })
@@ -118,13 +114,17 @@ class DeviceFilter extends Filter {
   search = () => {
     let queryDatas = {
       agent_id:this.getQueryString(),
-      currentPage:1,
+      current:1,
       pagesize:10,
     }
     if (this.state.keyWord !== '') {
-      queryDatas[this.state.key] = this.state.keyWord
+      let query = {}
+      query[this.state.key] = this.state.keyWord
+      query["agent_id"] = this.getQueryString()
+      queryDatas["query"] = query
     }
-    orderlist(queryDatas);
+    this.props.onchanges(queryDatas)
+    // orderlist(queryDatas);
   }
   render() {
     const { user } = this.props;
@@ -163,7 +163,7 @@ class DeviceFilter extends Filter {
             icon="search"
             className="search"
           >搜索</Button>
-          <Button onClick={this.reset} icon="sync">重置</Button>
+          <Button onClick={() => {this.setState({ current: 1 }); this.reset()}} icon="sync">重置</Button>
         </div>
         <Modal
           title="绑定设备"

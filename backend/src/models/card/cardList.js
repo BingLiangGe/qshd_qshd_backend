@@ -58,7 +58,7 @@ export default createModel({
         ],
         pagination: { // 分页参数
             current: 1,
-            size: 10,
+            size: 20,
             total: 0
         },
         queryData: { // filter参数
@@ -84,7 +84,7 @@ export default createModel({
                         query: payload.query,
                         pagination: {
                             current: Number(resultData.current) || 1,
-                            size: Number(resultData.size) || 10,
+                            size: Number(resultData.size) || 20,
                             total: resultData.total
                         }
                     },

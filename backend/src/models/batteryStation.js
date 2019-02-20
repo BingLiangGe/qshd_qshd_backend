@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice,setCabinet,monthList,dayList,settlement } = batteryStation;
+const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, monthList, devicePassworldNotes,cabinetRebootList,  dayList, settlement } = batteryStation;
 
 export default modelExtend(pageModel, {
 	namespace: 'batteryStation',
@@ -14,13 +14,13 @@ export default modelExtend(pageModel, {
 		selectedRowKeys: [],
 		detailData: {},
 		doorList: [],
-    refundVisible:false,
+		refundVisible: false,
 		doorListPagination: {}
 	},
 
 	subscriptions: {
 		setup({ dispatch, history }) {
-			history.listen(location => {});
+			history.listen(location => { });
 		},
 	},
 
@@ -42,7 +42,7 @@ export default modelExtend(pageModel, {
 						list: records,
 						pagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
 						tableDisplay: display
@@ -79,7 +79,7 @@ export default modelExtend(pageModel, {
 				if (hasSuccess) {
 					yield put({
 						type: 'query',
-						payload: {},
+						payload: {...defaultData},
 					});
 					yield put({
 						type: 'updateState',
@@ -93,12 +93,10 @@ export default modelExtend(pageModel, {
 		*queryDoors({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(doorList, payload);
-			console.log(defaultData)
 			if (data) {
 				const { data: resultData } = data;
-				
+
 				const records = resultData.records || [];
-				console.log(records)
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
@@ -109,10 +107,10 @@ export default modelExtend(pageModel, {
 						doorList: records,
 						doorListPagination: {
 							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 10,
+							pageSize: Number(resultData.size) || 20,
 							total: resultData.total,
 						},
-            refundVisible:false,
+						refundVisible: false,
 					},
 				});
 			}
@@ -120,95 +118,162 @@ export default modelExtend(pageModel, {
 		*setCabinet({ payload }, { call, put }) {
 			const res = yield call(setCabinet, payload);
 			if (isSuccess(res)) {
-        yield put({
-          type: 'queryDoors',
-          payload: {
-            "pages": 1,
-            	"query": {
-            		  "sno": payload.sno,
-            		},
-            		"size": 10,
-            		"total": 0,
-          },
-        });
-				 message.success('操作成功');
+				if(res.data) {
+					yield put({
+						type: 'queryDoors',
+						payload: {
+							"pages": 1,
+							"query": {
+								"sno": payload.sno,
+							},
+							"size": 20,
+							"total": 0,
+						},
+					});
+					message.success('操作成功');
+				}else {
+					message.success('操作失败');
+				}
 			}
 		},
-    *monthList({ payload }, { call, put }) {
-      if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-      const data = yield call(monthList, payload);
-      console.log(defaultData)
-      if (data) {
-        const { data: resultData } = data;
-        const records = resultData.records || [];
-        console.log(records)
-        const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
-        records.forEach((item, index) => {
-          item.index = startIndex + index + 1;
-        });
-        yield put({
-          type: 'set',
-          payload: {
-            list: records,
-            pagination: {
-              current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
-              total: resultData.total,
-            },
-          },
-        });
-      }
-    },
-    *dayList({ payload }, { call, put }) {
-      if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-      const data = yield call(dayList, payload);
-      console.log(defaultData)
-      if (data) {
-        const { data: resultData } = data;
-        const records = resultData.records || [];
-        console.log(records)
-        const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
-        records.forEach((item, index) => {
-          item.index = startIndex + index + 1;
-        });
-        yield put({
-          type: 'set',
-          payload: {
-            list: records,
-            pagination: {
-              current: Number(resultData.current) || 1,
-              pageSize: Number(resultData.size) || 10,
-              total: resultData.total,
-            },
-          },
-        });
-      }
-    },
-    *settlement({ payload }, { call, put }) {
-      if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-      const data = yield call(settlement, payload);
-      // const data = yield call(monthList,settlement);
-      console.log(defaultData)
-      if (isSuccess(data)) {
-        const { data: resultData, display } = data;
-        const records = resultData || [];
-        // const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
-        // records.forEach((item, index) => {
-        //   item.index = startIndex + index + 1;
-        // });
-        yield put({
-          type: 'monthList',
-          payload: {
-            query: {sno: resultData.sno}
-            // pagination: {
-            //     current: Number(resultData.current) || 1,
-            //     pageSize: Number(resultData.size) || 10,
-            //     total: resultData.total,
-            // }
-          },
-        });
-      }
-    },
+		*openDoor({ payload }, { call, put }) {
+			console.log(payload)
+			const res = yield call(openDoor, payload);
+			if (isSuccess(res)) {
+				if(res.data) {
+					yield put({
+						type: 'queryDoors',
+						payload: {
+							"pages": 1,
+							"query": {
+								"sno": payload.sno,
+							},
+							"size": 20,
+							"total": 0,
+						},
+					});
+					message.success('开启空仓成功');
+				}else {
+					message.success('开启空仓失败');
+				}
+			}
+		},
+		*monthList({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			const data = yield call(monthList, payload);
+			if (data) {
+				const { data: resultData } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'set',
+					payload: {
+						monthList: records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+					},
+				});
+			}
+		},
+		*devicePassworldNotes({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
+			const data = yield call(devicePassworldNotes, payload);
+			if (data) {
+				const { data: resultData } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'set',
+					payload: {
+						devicePassworList: records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+					},
+				});
+			}
+		},
+		*cabinetRebootList({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
+			const data = yield call(cabinetRebootList, payload);
+			if (data) {
+				const { data: resultData } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'set',
+					payload: {
+						cabinetRebootList: records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+					},
+				});
+			}
+		},
+		*dayList({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			const data = yield call(dayList, payload);
+			if (data) {
+				const { data: resultData } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
+				yield put({
+					type: 'set',
+					payload: {
+						list: records,
+						pagination: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+					},
+				});
+			}
+		},
+		*settlement({ payload }, { call, put }) {
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			const data = yield call(settlement, payload);
+			// const data = yield call(monthList,settlement);
+			if (isSuccess(data)) {
+				const { data: resultData, display } = data;
+				const records = resultData || [];
+				// const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				// records.forEach((item, index) => {
+				//   item.index = startIndex + index + 1;
+				// });
+				yield put({
+					type: 'monthList',
+					payload: {
+						query: { sno: resultData.sno }
+						// pagination: {
+						//     current: Number(resultData.current) || 1,
+						//     pageSize: Number(resultData.size) || 20,
+						//     total: resultData.total,
+						// }
+					},
+				});
+			}
+		},
 	},
 
 	reducers: {

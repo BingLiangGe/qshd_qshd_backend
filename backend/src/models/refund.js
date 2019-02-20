@@ -22,7 +22,7 @@ export default modelExtend(pageModel, {
     statisticalData: {},
     queryParams: {
       current: 1,
-      size: 10,
+      size: 20,
       total: 0,
       query: {
         status: 1,
@@ -50,7 +50,7 @@ export default modelExtend(pageModel, {
               refundStatus: 1,
               queryParams: {
                 current: 1,
-                size: 10,
+                size: 20,
                 total: 0,
                 query: {
                   status: 1,

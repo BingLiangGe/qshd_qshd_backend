@@ -3,11 +3,48 @@
   <component name="ChangeListManager">
     <list default="true" id="747263df-8923-4848-be63-29851617d274" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/components/digitalBoard/historyTypes.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/components/digitalBoard/types.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/components/digitalBoard/types.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/router.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/routes/dashboard/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/routes/dashboard/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/services/analysis.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/services/analysis.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/.roadhogrc.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.roadhogrc.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/0.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/0.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/1.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/1.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/10.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/10.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/11.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/11.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/12.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/12.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/13.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/13.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/14.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/14.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/15.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/15.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/16.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/16.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/17.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/17.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/18.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/18.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/19.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/19.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/2.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/2.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/20.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/20.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/21.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/21.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/22.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/22.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/23.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/23.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/25.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/25.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/26.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/26.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/27.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/27.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/28.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/28.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/29.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/29.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/3.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/3.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/30.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/30.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/31.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/31.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/32.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/32.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/34.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/34.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/35.async.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/36.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/36.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/37.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/37.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/38.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/38.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/39.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/39.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/4.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/4.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/5.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/5.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/6.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/6.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/7.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/7.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/8.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/8.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/9.async.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/9.async.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/dist/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/dist/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/routes/wxList/filter.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/routes/wxList/filter.js" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -114,118 +151,84 @@
         </counts>
       </usages-collector>
     </session>
+    <session id="1487496558">
+      <usages-collector id="statistics.lifecycle.project">
+        <counts>
+          <entry key="project.closed" value="5" />
+          <entry key="project.open.time.0" value="2" />
+          <entry key="project.open.time.1" value="1" />
+          <entry key="project.open.time.13" value="1" />
+          <entry key="project.open.time.14" value="1" />
+          <entry key="project.open.time.15" value="2" />
+          <entry key="project.opened" value="7" />
+        </counts>
+      </usages-collector>
+      <usages-collector id="statistics.js.language.service.starts">
+        <counts>
+          <entry key="TypeScriptServerServiceImpl" value="6" />
+        </counts>
+      </usages-collector>
+      <usages-collector id="statistics.file.extensions.open">
+        <counts>
+          <entry key="js" value="8" />
+        </counts>
+      </usages-collector>
+      <usages-collector id="statistics.file.types.open">
+        <counts>
+          <entry key="JavaScript" value="8" />
+        </counts>
+      </usages-collector>
+      <usages-collector id="statistics.file.extensions.edit">
+        <counts>
+          <entry key="js" value="68" />
+          <entry key="txt" value="47" />
+        </counts>
+      </usages-collector>
+      <usages-collector id="statistics.file.types.edit">
+        <counts>
+          <entry key="JavaScript" value="68" />
+          <entry key="PLAIN_TEXT" value="47" />
+        </counts>
+      </usages-collector>
+    </session>
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/dashboard/index.js">
+        <entry file="file://$PROJECT_DIR$/backend/.roadhogrc.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="782">
-              <caret line="238" column="8" selection-start-line="238" selection-start-column="8" selection-end-line="238" selection-end-column="8" />
-              <folding>
-                <element signature="e#0#26#0" expanded="true" />
-                <element signature="e#6025#9892#0" />
-                <element signature="e#9901#13719#0" />
-                <element signature="e#13728#17546#0" />
-              </folding>
+            <state relative-caret-position="230">
+              <caret line="18" column="38" lean-forward="true" selection-start-line="18" selection-start-column="38" selection-end-line="18" selection-end-column="38" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/services/dashboard.js">
+        <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/baseForm.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="114">
-              <caret line="6" column="36" selection-start-line="6" selection-start-column="17" selection-end-line="6" selection-end-column="36" />
-            </state>
+            <state relative-caret-position="-1350" />
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/cabinetStatistics/index.js">
+        <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/bindDeviceTable.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="301">
-              <caret line="44" column="34" lean-forward="true" selection-end-line="95" />
-              <folding>
-                <element signature="e#18#44#0" expanded="true" />
-              </folding>
-            </state>
+            <state relative-caret-position="-2314" />
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/userStatistics/index.js">
+        <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/detail.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="407">
-              <caret line="78" column="11" lean-forward="true" selection-start-line="78" selection-start-column="11" selection-end-line="78" selection-end-column="11" />
-              <folding>
-                <element signature="e#18#44#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/router.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="350">
-              <caret line="1285" column="37" lean-forward="true" selection-start-line="1285" selection-start-column="37" selection-end-line="1285" selection-end-column="37" />
-              <folding>
-                <element signature="e#0#26#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/index.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-5">
-              <folding>
-                <element signature="e#16#42#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/types.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="517">
-              <caret line="435" column="17" selection-start-line="435" selection-start-column="17" selection-end-line="435" selection-end-column="17" />
-              <folding>
-                <element signature="e#21#276#0" expanded="true" />
-              </folding>
-            </state>
+            <state relative-caret-position="-864" />
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/backend/src/services/analysis.js">
+        <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/filter.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="133">
-              <caret line="8" column="40" selection-start-line="8" selection-start-column="22" selection-end-line="8" selection-end-column="40" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/userAnalysis/index.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="285">
-              <caret line="72" column="22" selection-start-line="72" selection-start-column="15" selection-end-line="72" selection-end-column="27" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/backend/src/routes/userAnalysis/charts/newTrendLine.js">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="190">
-              <caret line="10" column="19" lean-forward="true" selection-start-line="10" selection-start-column="11" selection-end-line="10" selection-end-column="27" />
-              <folding>
-                <element signature="e#19#63#0" expanded="true" />
-              </folding>
+            <state relative-caret-position="278">
+              <caret line="89" column="13" selection-start-line="89" selection-start-column="13" selection-end-line="89" selection-end-column="13" />
             </state>
           </provider>
         </entry>
@@ -234,7 +237,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>digitalBoard-img</find>
       <find>showInHeader</find>
       <find>if</find>
       <find>getUserPanel</find>
@@ -264,6 +266,7 @@
       <find>总租金用户</find>
       <find>getTotalRent</find>
       <find>newTrendAnalysis</find>
+      <find>密码</find>
     </findStrings>
     <replaceStrings>
       <replace />
@@ -275,12 +278,9 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/backend/src/routes/wxList/table.js" />
-        <option value="$PROJECT_DIR$/backend/src/routes/cabinetDoorFaultList/filter.js" />
         <option value="$PROJECT_DIR$/backend/src/models/batteryLose.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/batteryLose/table.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/accountMessageDetails/table.js" />
-        <option value="$PROJECT_DIR$/backend/src/routes/order/table.js" />
         <option value="$PROJECT_DIR$/backend/src/models/order.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/batteryStation/detailInfo.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/recordDay/table.js" />
@@ -299,7 +299,6 @@
         <option value="$PROJECT_DIR$/backend/src/routes/cabinetDoorFaultList/table.js" />
         <option value="$PROJECT_DIR$/backend/src/models/cabinetDoorFaultList.js" />
         <option value="$PROJECT_DIR$/backend/src/services/faultRecord.js" />
-        <option value="$PROJECT_DIR$/backend/.roadhogrc.js" />
         <option value="$PROJECT_DIR$/backend/src/utils/util.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/faultRecord/table.js" />
         <option value="$PROJECT_DIR$/backend/src/services/export.js" />
@@ -326,6 +325,10 @@
         <option value="$PROJECT_DIR$/backend/src/components/digitalBoard/types.js" />
         <option value="$PROJECT_DIR$/backend/src/router.js" />
         <option value="$PROJECT_DIR$/backend/src/routes/userStatistics/index.js" />
+        <option value="$PROJECT_DIR$/backend/src/routes/order/table.js" />
+        <option value="$PROJECT_DIR$/backend/src/routes/batteryStation/cabinetRebootList.js" />
+        <option value="$PROJECT_DIR$/backend/.roadhogrc.js" />
+        <option value="$PROJECT_DIR$/backend/src/routes/wxList/filter.js" />
       </list>
     </option>
   </component>
@@ -349,8 +352,8 @@
     </packageJsonPaths>
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="766" />
-    <option name="y" value="109" />
+    <option name="x" value="-8" />
+    <option name="y" value="-8" />
     <option name="width" value="1120" />
     <option name="height" value="624" />
   </component>
@@ -443,35 +446,7 @@
               <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
               <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
               <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="dist" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="components" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="components" type="462c0819:PsiDirectoryNode" />
-              <item name="digitalBoard" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="models" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
@@ -486,71 +461,7 @@
               <item name="backend" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="batteryLose" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="cabinetDoorFaultList" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="cabinetStatistics" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="dashboard" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="faultRecord" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="userAnalysis" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="userAnalysis" type="462c0819:PsiDirectoryNode" />
-              <item name="charts" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="routes" type="462c0819:PsiDirectoryNode" />
-              <item name="userStatistics" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="qshd_backend" type="b2602c69:ProjectViewProjectNode" />
-              <item name="qshd_backend" type="462c0819:PsiDirectoryNode" />
-              <item name="backend" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="services" type="462c0819:PsiDirectoryNode" />
+              <item name="wxList" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
@@ -563,10 +474,11 @@
   <component name="PropertiesComponent">
     <property name="SearchEverywhereHistoryKey" value="das&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/dashboard.js&#10;types&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/components/digitalBoard/types.js&#10;faultRecord&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/faultRecord.js&#10;batteryLose&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/batteryLose.js&#10;cabinetDoorFaultList&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/cabinetDoorFaultList.js&#10;operator&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/routes/operator&#10;deviceAnalysis&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/routes/deviceAnalysis&#10;alarmAnalysis&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/routes/alarmAnalysis&#10;recordDay&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/recordDay.js&#10;batteryStation&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/batteryStation.js&#10;order&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/order.js&#10;ba&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/batteryStation.js&#10;batteryS&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/batteryStation.js&#10;abnormalOrder&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/routes/abnormalOrder&#10;index.js&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/index.js&#10;re&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/recordDay.js&#10;ex&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/export.js&#10;battery&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/batteryStation.js&#10;rec&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/recordDay.js&#10;orderF&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/routes/operator/detail/orderFilter.js&#10;batteryList&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/batteryList.js&#10;device&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/device.js&#10;order.js&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/order.js&#10;wx&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/wxList.js&#10;batteryStation.js&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/services/batteryStation.js&#10;batterySta&#9;FILE&#9;file://E:/work2/qshd_backend/backend/src/models/batteryStation.js" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="D:/baoB/project/backend" />
     <property name="nodejs_package_manager_path" value="npm" />
+    <property name="restartRequiresConfirmation" value="false" />
     <property name="settings.editor.selected.configurable" value="project.propDebugger" />
-    <property name="ts.external.directory.path" value="C:\Program Files\JetBrains\WebStorm 2018.2.5\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
+    <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2018.2.5\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
@@ -652,6 +564,13 @@
       <workItem from="1542350663895" duration="23056000" />
       <workItem from="1542430622247" duration="2622000" />
       <workItem from="1543455875036" duration="19960000" />
+      <workItem from="1544943277914" duration="1915000" />
+      <workItem from="1545189775905" duration="22000" />
+      <workItem from="1545192472263" duration="1797000" />
+      <workItem from="1545372809321" duration="2794000" />
+      <workItem from="1545978293170" duration="4505000" />
+      <workItem from="1546485081445" duration="3955000" />
+      <workItem from="1546653321686" duration="1173000" />
     </task>
     <task id="LOCAL-00001" summary="丢失电池页面搜索调整">
       <created>1541145232330</created>
@@ -786,11 +705,25 @@
       <option name="project" value="LOCAL" />
       <updated>1543473119362</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="新增订单类型&#10;修改订单列表支付时间为下单时间">
+      <created>1544944345330</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1544944345330</updated>
+    </task>
+    <task id="LOCAL-00021" summary="增加重启记录列表执行结果列展示">
+      <created>1546491950055</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1546491950055</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="294995000" />
+    <option name="totallyTimeSpent" value="311156000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -803,8 +736,9 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
+    <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.2650158" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.10590095" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.24973656" />
       <window_info id="Image Layers" order="2" />
       <window_info id="Designer" order="3" />
@@ -814,15 +748,15 @@
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" weight="0.32899022" />
       <window_info anchor="bottom" id="Run" order="2" sideWeight="0.4993395" weight="0.24255319" />
-      <window_info anchor="bottom" id="Debug" order="3" sideWeight="0.49894625" visible="true" weight="0.17372422" />
+      <window_info active="true" anchor="bottom" id="Debug" order="3" sideWeight="0.49894625" visible="true" weight="0.36984816" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
       <window_info anchor="bottom" id="TODO" order="6" weight="0.320304" />
       <window_info anchor="bottom" id="Tail" order="7" />
-      <window_info anchor="bottom" id="Version Control" order="8" sideWeight="0.49926686" weight="0.3213898" />
+      <window_info anchor="bottom" id="Version Control" order="8" sideWeight="0.49926686" weight="0.29175705" />
       <window_info anchor="bottom" id="Database Changes" order="9" show_stripe_button="false" />
       <window_info anchor="bottom" id="TypeScript" order="10" weight="0.32899022" />
-      <window_info anchor="bottom" id="Terminal" order="11" sideWeight="0.4966975" weight="0.12595005" />
+      <window_info anchor="bottom" id="Terminal" order="11" sideWeight="0.4966975" weight="0.22559653" />
       <window_info anchor="bottom" id="Event Log" order="12" sideWeight="0.50105375" side_tool="true" weight="0.23235613" />
       <window_info anchor="bottom" id="Docker" order="13" show_stripe_button="false" />
       <window_info anchor="bottom" id="Messages" order="14" />
@@ -918,17 +852,6 @@
                   </UserGroup>
                 </collection>
               </option>
-              <option name="FILTERS">
-                <map>
-                  <entry key="user">
-                    <value>
-                      <list>
-                        <option value="me" />
-                      </list>
-                    </value>
-                  </entry>
-                </map>
-              </option>
               <option name="COLUMN_ORDER">
                 <list>
                   <option value="0" />
@@ -957,7 +880,9 @@
     <MESSAGE value="柜门管理列表只显示1条数据bug" />
     <MESSAGE value="首页dasdbord" />
     <MESSAGE value="故障仓列表查询bug修改&#10;电池丢失列表查询bug修改&#10;数据分析 添加电池运营数据&#10;订单运营数据&#10;充电柜运营数据 页面" />
-    <option name="LAST_COMMIT_MESSAGE" value="故障仓列表查询bug修改&#10;电池丢失列表查询bug修改&#10;数据分析 添加电池运营数据&#10;订单运营数据&#10;充电柜运营数据 页面" />
+    <MESSAGE value="新增订单类型&#10;修改订单列表支付时间为下单时间" />
+    <MESSAGE value="增加重启记录列表执行结果列展示" />
+    <option name="LAST_COMMIT_MESSAGE" value="增加重启记录列表执行结果列展示" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -972,48 +897,6 @@
     </breakpoint-manager>
   </component>
   <component name="editorHistoryManager">
-    <entry file="jar://$APPLICATION_HOME_DIR$/lib/webstorm.jar!/resources/html5-schema/html5/block.rnc">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="231">
-          <caret line="244" column="16" selection-start-line="244" selection-start-column="16" selection-end-line="244" selection-end-column="16" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/style.less">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="190">
-          <caret line="10" column="1" selection-start-line="10" selection-start-column="1" selection-end-line="10" selection-end-column="1" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/node_modules/classnames/index.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-3">
-          <caret line="12" column="11" selection-start-line="12" selection-start-column="11" selection-end-line="12" selection-end-column="11" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/routes/operator/detail/detail.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="335">
-          <caret line="62" column="29" lean-forward="true" selection-start-line="62" selection-start-column="29" selection-end-line="62" selection-end-column="29" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/node_modules/antd/lib/grid/col.d.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="485">
-          <caret line="36" column="15" selection-start-line="36" selection-start-column="12" selection-end-line="36" selection-end-column="15" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/node_modules/antd/lib/col/index.d.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="19">
-          <caret line="1" column="16" lean-forward="true" selection-start-line="1" selection-start-column="16" selection-end-line="1" selection-end-column="16" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/backend/node_modules/antd/lib/grid/row.d.ts">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="247">
@@ -1031,16 +914,10 @@
     <entry file="file://$PROJECT_DIR$/backend/node_modules/prop-types/index.js">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
-    <entry file="file://$PROJECT_DIR$/backend/.roadhogrc.js">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/models/dashboard.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="532">
           <caret line="28" column="4" lean-forward="true" selection-start-line="28" selection-start-column="4" selection-end-line="28" selection-end-column="4" />
-          <folding>
-            <element signature="e#16#87#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1069,9 +946,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="470">
           <caret line="68" column="14" selection-start-line="56" selection-start-column="8" selection-end-line="68" selection-end-column="14" />
-          <folding>
-            <element signature="e#17#43#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1100,9 +974,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="342">
           <caret line="48" column="50" lean-forward="true" selection-start-line="48" selection-start-column="4" selection-end-line="48" selection-end-column="50" />
-          <folding>
-            <element signature="e#55#81#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1110,9 +981,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="190">
           <caret line="10" column="6" selection-start-line="10" selection-start-column="6" selection-end-line="10" selection-end-column="6" />
-          <folding>
-            <element signature="e#20#46#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1127,9 +995,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="151">
           <caret line="8" column="30" lean-forward="true" selection-start-line="8" selection-start-column="30" selection-end-line="8" selection-end-column="30" />
-          <folding>
-            <element signature="e#60#86#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1137,9 +1002,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="304">
           <caret line="85" column="24" lean-forward="true" selection-start-line="85" selection-start-column="24" selection-end-line="85" selection-end-column="24" />
-          <folding>
-            <element signature="e#40#81#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1215,20 +1077,11 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/historyTypes.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="171">
-          <caret line="9" column="26" lean-forward="true" selection-start-line="9" selection-start-column="26" selection-end-line="9" selection-end-column="26" />
-        </state>
-      </provider>
-    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/historyTypes.js" />
     <entry file="file://$PROJECT_DIR$/backend/src/routes/cabinetDoorFaultList/table.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="78">
           <caret line="159" column="61" selection-start-line="159" selection-start-column="61" selection-end-line="159" selection-end-column="61" />
-          <folding>
-            <element signature="e#60#101#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1236,109 +1089,65 @@
       <provider selected="true" editor-type-id="text-editor">
         <state>
           <caret column="6487" selection-start-column="6487" selection-end-column="6487" />
-          <folding>
-            <element signature="e#11248#14107#2" expanded="true" />
-            <element signature="e#14224#16143#2" expanded="true" />
-            <element signature="e#16260#19119#2" expanded="true" />
-            <element signature="e#19236#21075#2" expanded="true" />
-            <element signature="e#21190#23977#2" expanded="true" />
-            <element signature="e#24096#26247#2" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/services/dashboard.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="114">
-          <caret line="6" column="36" selection-start-line="6" selection-start-column="17" selection-end-line="6" selection-end-column="36" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/routes/dashboard/index.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="782">
+        <state relative-caret-position="5575">
           <caret line="238" column="8" selection-start-line="238" selection-start-column="8" selection-end-line="238" selection-end-column="8" />
-          <folding>
-            <element signature="e#0#26#0" expanded="true" />
-            <element signature="e#6025#9892#0" />
-            <element signature="e#9901#13719#0" />
-            <element signature="e#13728#17546#0" />
-          </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/types.js">
+    <entry file="file://$PROJECT_DIR$/backend/src/services/dashboard.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="517">
-          <caret line="435" column="17" selection-start-line="435" selection-start-column="17" selection-end-line="435" selection-end-column="17" />
-          <folding>
-            <element signature="e#21#276#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/index.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-5">
-          <folding>
-            <element signature="e#16#42#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/filter.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-3235">
-          <folding>
-            <element signature="e#1#42#0" expanded="true" />
-          </folding>
+        <state relative-caret-position="150">
+          <caret line="6" column="36" selection-start-line="6" selection-start-column="17" selection-end-line="6" selection-end-column="36" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/routes/cabinetStatistics/index.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="301">
-          <caret line="44" column="34" lean-forward="true" selection-end-line="95" />
-          <folding>
-            <element signature="e#18#44#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/backend/src/router.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="350">
-          <caret line="1285" column="37" lean-forward="true" selection-start-line="1285" selection-start-column="37" selection-end-line="1285" selection-end-column="37" />
-          <folding>
-            <element signature="e#0#26#0" expanded="true" />
-          </folding>
+        <state relative-caret-position="875">
+          <caret line="44" column="34" selection-end-line="95" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/routes/userStatistics/index.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="407">
-          <caret line="78" column="11" lean-forward="true" selection-start-line="78" selection-start-column="11" selection-end-line="78" selection-end-column="11" />
-          <folding>
-            <element signature="e#18#44#0" expanded="true" />
-          </folding>
+        <state relative-caret-position="1725">
+          <caret line="78" column="11" selection-start-line="78" selection-start-column="11" selection-end-line="78" selection-end-column="11" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/router.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="32025">
+          <caret line="1285" column="37" selection-start-line="1285" selection-start-column="37" selection-end-line="1285" selection-end-column="37" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/index.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/components/digitalBoard/types.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="10575">
+          <caret line="435" column="17" selection-start-line="435" selection-start-column="17" selection-end-line="435" selection-end-column="17" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/routes/userAnalysis/index.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="285">
+        <state relative-caret-position="1500">
           <caret line="72" column="22" selection-start-line="72" selection-start-column="15" selection-end-line="72" selection-end-column="27" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/backend/src/routes/userAnalysis/charts/newTrendLine.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="190">
-          <caret line="10" column="19" lean-forward="true" selection-start-line="10" selection-start-column="11" selection-end-line="10" selection-end-column="27" />
-          <folding>
-            <element signature="e#19#63#0" expanded="true" />
-          </folding>
+        <state relative-caret-position="250">
+          <caret line="10" column="19" selection-start-line="10" selection-start-column="11" selection-end-line="10" selection-end-column="27" />
         </state>
       </provider>
     </entry>
@@ -1346,6 +1155,56 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="133">
           <caret line="8" column="40" selection-start-line="8" selection-start-column="22" selection-end-line="8" selection-end-column="40" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/baseForm.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1350" />
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/bindDeviceTable.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-2314" />
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/detail.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-864" />
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/.roadhogrc.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="230">
+          <caret line="18" column="38" lean-forward="true" selection-start-line="18" selection-start-column="38" selection-end-line="18" selection-end-column="38" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/batteryStation/cabinetRebootList.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="425">
+          <caret line="31" column="15" selection-start-line="31" selection-start-column="15" selection-end-line="31" selection-end-column="15" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/batteryStation/filter.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="160">
+          <caret line="292" column="104" selection-start-line="292" selection-start-column="104" selection-end-line="292" selection-end-column="104" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/order/table.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="478">
+          <caret line="73" column="14" selection-start-line="73" selection-start-column="14" selection-end-line="73" selection-end-column="14" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/backend/src/routes/wxList/filter.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="278">
+          <caret line="89" column="13" selection-start-line="89" selection-start-column="13" selection-end-line="89" selection-end-column="13" />
         </state>
       </provider>
     </entry>

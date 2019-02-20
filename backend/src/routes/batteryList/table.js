@@ -50,7 +50,8 @@ class DeviceTable extends Component {
 		super(props, context);
 		this.state = {
 			defaultQuery: { ...defaultData.query },
-			current: 1, size: 10,
+			current: 1, size: 20,
+
 		};
 		this.queryApi = 'batteryList/query';
 	}

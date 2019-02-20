@@ -10,7 +10,7 @@ export const defaultData = {
 		openSort: true,
 		isAsc: false,
 		orderByField: 'utime',
-		size: 1000
+		size: 20
 	}
 };
 

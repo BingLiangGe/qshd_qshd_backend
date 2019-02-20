@@ -17,11 +17,11 @@ class OrderList extends Table {
   }
   queryData(data) {
     // 调用请求
-    let queryDatas = {
+    let queryDatas = data.query ? data : {
       appKey:data.appKey,
       version: data.version,
       agent_id:this.getQueryString(),
-      currentPage:data.current,
+      current:data.current,
       pagesize:data.size,
     }
     return orderlist(queryDatas);

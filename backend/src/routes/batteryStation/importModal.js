@@ -27,7 +27,7 @@ class ImportPage extends Component {
 
 	unloadTemp = async () => {
 		// 上传
-		const { onCancel } = this.props;
+		const { onCancel, dispatch } = this.props;
 		const { file, fileName, ev } = this.state;
 		if (this.uploading || !file || !fileName) return;
 		this.uploading = true;

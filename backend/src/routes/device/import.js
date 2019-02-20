@@ -70,7 +70,7 @@ class ImportPage extends Component {
 	onFileChange = async (ev) => {
 		// 上传
 		// const { isRelease } = this.state;
-		const { user: { permissions = [] } } = this.props;
+		const { user: { permissions = [] }, dispatch } = this.props;
 		const isRelease = isReleaseVersion(permissions, apiPaths.query);
 		const file = this.file.files[0];
 		if (this.uploading) return;
@@ -85,6 +85,10 @@ class ImportPage extends Component {
 		this.uploading = false;
 		if (isSuccess(res)) {
 			message.success('上传成功');
+			dispatch({
+				type: "device/query",
+				payload: {}
+			})
 		}
 	}
 

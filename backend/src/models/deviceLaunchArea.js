@@ -1,9 +1,10 @@
 /**
  * 投放点
  */
-import { query, create, remove, update, getMaintainerList } from '../services/deviceLaunchArea';
+import { query, create, remove, update, getMaintainerList, defaultData } from '../services/deviceLaunchArea';
 import createModel from './base';
 import { isSuccess } from '../configs/error';
+import { message } from "antd";
 
 
 const model = createModel({
@@ -39,7 +40,33 @@ const model = createModel({
 			const { call, put } = obj;
 			yield call(model.effects.query, { payload: { query: { selfOperating: self === 'z' } } }, obj);
 			yield put({ type: 'setCurrentItem', id });
-		}
+		},
+		*create({ payload }, { call, put }) {
+			const res = yield call(create, payload);
+			if (isSuccess(res)) {
+				message.success('添加成功');
+				yield put({ type: "edit", })
+				yield put({ type: 'query', payload: { ...defaultData.query} });
+			}
+		},
+		*multiDelete({ ids }, { call, put, select }) {
+			const res = yield call(remove, ids);
+			if (isSuccess(res)) {
+				message[res.data.includes('成功') ? 'success' : 'error'](res.data);
+				yield put({
+					type: 'query',
+					payload: { ...defaultData.query},
+				});
+				yield put({
+					type: 'updateState',
+					payload: {
+						selectedRowKeys: [],
+					}
+				});
+			} else {
+				message.error(res.message);
+			}
+		},
 	},
 	reducers: {
 		updateOne(state, { payload }) {

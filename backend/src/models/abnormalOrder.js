@@ -13,7 +13,7 @@ export default modelExtend(pageModel, {
     refundItem: {},
     queryParams: {
       currentPage: 1,
-      pagesize: 10,
+      pagesize: 20,
       total: 1,
     },
     detailItem: {}
