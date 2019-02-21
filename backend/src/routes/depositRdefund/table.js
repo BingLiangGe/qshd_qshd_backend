@@ -40,7 +40,7 @@ export const columns = [
 		title: '状态',
 		key: 'code',
 		dataIndex: 'code',
-		render: (text, record) => text || "---",
+		render: (text, record) => text === "SUCCESS" ? "成功" : text === "FAIL" ? "失败" : "---",
 	},
 	{
 		title: '失败原因',
