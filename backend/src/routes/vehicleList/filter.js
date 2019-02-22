@@ -82,6 +82,7 @@ class Filter extends Component {
 			keyWord: '',
 			type: 1,//导入 1=车辆, 2=绑定信息
 			dateRange: [],
+			importVisible: false,
 		};
 	}
 
