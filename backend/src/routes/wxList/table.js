@@ -10,11 +10,11 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 
 export const columns = [
-	/*	{
-			title: '用户ID',
-			dataIndex: 'id',
-			key: 'id'
-		},*/
+/*	{
+		title: '用户ID',
+		dataIndex: 'id',
+		key: 'id'
+	},*/
 	{
 		title: '头像',
 		dataIndex: 'avatar',
@@ -33,11 +33,11 @@ export const columns = [
 		dataIndex: 'account',
 		key: 'account',
 	},
-	{
-		title: '用户ID',
-		dataIndex: 'id',
-		key: 'id'
-	},
+  {
+    title: '用户ID',
+    dataIndex: 'id',
+    key: 'id'
+  },
 	{
 		title: '呢称',
 		dataIndex: 'nickname',
@@ -72,12 +72,12 @@ export const columns = [
 		title: '是否绑定手机',
 		dataIndex: 'bindMobile',
 		key: 'bindMobile'
-	},
-	{
-		title: '是否绑定微信',
-		dataIndex: 'bindWechat',
-		key: 'bindWechat',
-	},
+  },
+  {
+    title: '是否绑定微信',
+    dataIndex: 'bindWechat',
+    key: 'bindWechat',
+  },
 	{
 		title: '授权时间',
 		dataIndex: 'authorizationTime',
@@ -99,19 +99,6 @@ export const columns = [
 		dataIndex: 'balance',
 		key: 'balance',
 		render: balance => `￥${balance || 0}`
-	},
-	{
-		title: '企业名称',
-		dataIndex: 'companyName',
-		key: 'companyName',
-		render: (text, record)=> text || "---"
-	},
-	{
-		title: '押金类型',
-		dataIndex: 'depositTypeDesc',
-		key: 'depositTypeDesc',
-		// render: text => text === 0 ? "无押金" : text === 1 ? "自费" : text === 2 ? "企业代缴" : text === 2 ? "企业代缴, 自费" : "---"
-		render: text => text || "---",
 	},
 	{
 		title: '操作',
@@ -173,42 +160,21 @@ class WxListTable extends Component {
 		const { queryData } = this.state;
 		const data = { ...queryData };
 		data.query = query;
-		const agentFlag = this.props.agentFlag
-		let time = 0
-		this.getMsg(agentFlag, dispatch, data)
-		if (!agentFlag) {
-			let timer = setInterval(() => {
-				const agentFlagNew = this.props.agentFlag
-				if (agentFlagNew != 10 && agentFlagNew) {
-					this.getMsg(agentFlagNew, dispatch, data)
-					clearInterval(timer)
-					timer = null
-				}
-				if (time >= 3000) {
-					clearInterval(timer)
-					timer = null
-				} else {
-					time += 500
-				}
-			}, 500)
-		}
-
-	}
-
-	getMsg = (agentFlag, dispatch, data) => {
-		if (agentFlag != 10) {
-			if (agentFlag) {
-				dispatch({
-					type: 'wxList/queryAgent',
-					payload: data
-				});
-			} else {
-				dispatch({
-					type: 'wxList/query',
-					payload: data
-				});
-			}
-		}
+    console.dir(this.props.agentFlag)
+    if ( this.props.agentFlag != 10){
+      if (this.props.agentFlag) {
+        console.dir('ssss')
+        dispatch({
+          type: 'wxList/queryAgent',
+          payload: data
+        });
+      } else{
+        dispatch({
+          type: 'wxList/query',
+          payload: data
+        });
+      }
+    }
 	}
 
 	pageChange = current => {

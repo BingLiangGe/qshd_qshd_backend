@@ -32,6 +32,18 @@ const columns = [
 		key: 'fee',
 	},
 	{
+		title: '优惠金额',
+		dataIndex: 'discountMoney',
+		render: text => `￥${text}`,
+		key: 'discountMoney',
+	},
+	{
+		title: '原价',
+		dataIndex: 'oiginalprice',
+		render: text => `￥${text}`,
+		key: 'oiginalprice',
+	},
+	{
 		title: '充值时间',
 		render: (text, record) => {
 			return text.payTime && moment(text.payTime).format('YYYY-MM-DD HH:mm:ss');

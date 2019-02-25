@@ -25,10 +25,6 @@ export const styles = {
 		borderLeft: '1px solid #ccc',
 		marginRight: '10px'
 	},
-	select3: {
-		width: '10em',
-		marginRight: '10px'
-	},
 	rp: {
 		display: 'inline-block',
 		width: '200px',
@@ -62,11 +58,10 @@ export const styles = {
 	}
 };
 
-
 export const options = [
-  { name: '用户ID', value: 'userId' },
-  { name: '用户昵称', value: 'nickname' },
-  { name: '手机号码', value: 'mobile' }
+  { name: '用户ID', value: 'userId' }
+ /* { name: '用户昵称', value: 'nickname' },
+  { name: '手机号码', value: 'mobile' }*/
 ];
 
 export const options1 = [
@@ -87,28 +82,25 @@ class Filter extends Component {
       key: 'userId',
 			key1: '',
 			key2: '',
-			key3: '',
 			keyWord: '',
 			dateRange: [],
-			agentFlag: true
+      agentFlag:true
 		};
 	}
 
-	componentDidMount() {
-		if (this.props.agentFlag != 10) {
-			this.setState({
-				agentFlag: this.props.agentFlag
-			})
-		}
-	}
-
+  componentDidMount() {
+    if (this.props.agentFlag != 10) {
+      this.setState({
+        agentFlag:this.props.agentFlag
+      })
+    }
+  }
 
   getQueryData = ()=> {
-		const { key,keyWord, key1, key2, key3, dateRange } = this.state;
+		const { key,keyWord, key1, key2, dateRange } = this.state;
 		return {
       [key]: keyWord || undefined,
 			gender: key1 || undefined,
-			[key3]: keyWord,
 			hasMobile: key2 === '' ? undefined : key2,
 			startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
 			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
@@ -219,9 +211,9 @@ class Filter extends Component {
 							ids={keys}
 						/>
 						<Pc url={api.movein}>
-							{
-								!this.state.agentFlag ? <Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button> : null
-							}
+              {
+                !this.state.agentFlag ?<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>:null
+              }
 						</Pc>
 					</div>
 				</div>
