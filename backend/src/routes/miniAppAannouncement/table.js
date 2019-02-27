@@ -125,6 +125,7 @@ class miniAppAannouncementTable extends Component {
 	};
 
 	onShowSizeChange = (current, size) => {
+		console.log(size);
 		const { queryData } = this.state;
 		this.setState({
 			queryData: { ...queryData, current: 1, size }
@@ -167,9 +168,10 @@ class miniAppAannouncementTable extends Component {
 
 	deleteNotice = record => {
 		const { dispatch } = this.props
+		const { queryData } = this.state
 		const { id } = record
 		new Promise((resolve, reject) => {
-			dispatch({ type: 'miniAppAannouncement/deleteNotice', payload: { id }, resolve });
+			dispatch({ type: 'miniAppAannouncement/deleteNotice', payload: { id }, resolve, queryData });
 		}).then(res => {
 
 		})
@@ -302,11 +304,12 @@ class miniAppAannouncementTable extends Component {
 
 	renderOpt = (text, record) => {
 		const { loading, dispatch } = this.props;
+		const { queryData } = this.state;
 		return (
 			<Row type="flex" justify="center">
 				<Col >
 					<Pc url={api.editNotice}>
-						<AddModal dispatch={dispatch} ctrlType={2} record={record} loading={loading} />
+						<AddModal dispatch={dispatch} ctrlType={2} record={record} loading={loading} queryTable={this.query} queryData={queryData} />
 					</Pc>
 				</Col>
 				<Col offset={1}>
