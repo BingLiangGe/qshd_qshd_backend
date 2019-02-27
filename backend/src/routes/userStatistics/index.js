@@ -12,6 +12,7 @@ import {Col, Row} from "antd";
 import DigitalBoard from "../../components/digitalBoard";
 import Pc from "../../components/permissionControl";
 import MyMapChart from "../deviceAnalysis/charts/mapChart";
+import UserStatisticsBarChart from "./userStatisticsBarChart";
 
 function show(pro, name) {
   const is = pro === '博力威电池';
@@ -62,10 +63,13 @@ class CabinetStatistics extends React.Component {
   }
 
   render() {
-    const { productId, productName } = this.props;
+    const { productId, productName, loading } = this.props;
     return (
       <div className="content-inner">
         <Row gutter={16} >
+          <Col>
+              <UserStatisticsBarChart queryData={[]} loading={loading}/>
+          </Col>
           {
             types.map(t => {
               if (show(productName, t.name)) {

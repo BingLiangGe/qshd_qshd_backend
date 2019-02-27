@@ -114,12 +114,9 @@ class Sample extends Component {
     }
 
     handleCancel = () => {
-        const { dispatch } = this.props
+        const { queryTable } = this.props
         this.setState({ visible: false });
-        dispatch({
-            type: "batteryList/query",
-            payload: {}
-        })
+        queryTable()
     }
 
     handleClear = () => {
@@ -129,9 +126,8 @@ class Sample extends Component {
     }
 
     handleSubmit = (e) => {
-
         e.preventDefault();
-        const { dispatch, ctrlType } = this.props
+        const { dispatch, ctrlType, queryData } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
             console.log(err)
             if (err) {
@@ -143,12 +139,10 @@ class Sample extends Component {
             const noticeContent = fieldsValue.noticeContent
             const startC = moment(startTime).valueOf()
             const endC = moment(endTime).valueOf()
-            console.log(startTime, endTime, noticeTitle, noticeContent)
             if (startC >= endC) {
                 message.warning("结束时间必须大于开始时间")
                 return
             }
-            console.log(ctrlType)
             new Promise((resolve, reject) => {
                 ctrlType === 1 ? dispatch({
                     type: "miniAppAannouncement/addNotice",
@@ -169,7 +163,8 @@ class Sample extends Component {
                             title: noticeTitle,
                             noticeDetail: noticeContent
                         },
-                        resolve
+                        resolve,
+                        queryData
                     })
             }).then(() => {
                 this.setState({ visible: false });

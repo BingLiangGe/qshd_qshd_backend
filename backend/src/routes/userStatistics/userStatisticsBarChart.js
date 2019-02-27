@@ -1,0 +1,145 @@
+/**
+ * 用户运营数据柱状图
+ */
+import React, { Component } from 'react';
+import _ from 'lodash';
+import moment from 'moment';
+import { Radio, Spin } from 'antd';
+import Echart from '../../components/charts/echart';
+import NoData from '../../components/charts/noData';
+import { getRentUser, api } from '../../services/userStatistics';
+import { isSuccess } from '../../configs/error';
+
+class FaultTypeBarChart extends Component {
+    state = {
+        data: {},
+        chartVal: 30,
+        isQuerying: false,
+    }
+
+    componentDidMount() {
+        this.query();
+    }
+
+    // componentDidUpdate(prevProps) {
+    //     if (!_.isEqual(prevProps.queryData, this.props.queryData)) {
+    //         this.query();
+    //     }
+    // }
+
+    async query() {
+        this.setState({ isQuerying: true })
+        const { chartVal } = this.state
+        const { queryData } = this.props;
+        const res = await getRentUser({
+            ...queryData,
+            fromDate: moment().subtract(chartVal, 'days').format('YYYY-MM-DD'),
+            toDate: moment().format('YYYY-MM-DD')
+        });
+        let xAxisData = []
+        let newSeries = []
+        let citysArr = []
+        if (isSuccess(res)) {
+            res.data.map(d => {
+                const cityMap = d.map
+                Object.keys(cityMap).forEach(val => {
+                    if (!newSeries.length || !newSeries.find(_ => {
+                        return _.name === val
+                    })) {
+                        citysArr.push(val)
+                        newSeries.push({
+                            name: val,
+                            type: 'bar',
+                            stack: '城市',
+                            data: []
+                        })
+                    }
+                })
+                xAxisData.push(d.timeStr)
+            })
+            citysArr.forEach((cityItem, cityIndex) => {
+                newSeries[cityIndex].data = new Array(xAxisData.length).fill(0)
+                res.data.map((d, idx) => {
+                    const cityMap = d.map
+                    Object.keys(cityMap).forEach(val => {
+                        if (cityItem === val) {
+                            newSeries[cityIndex].data[idx] = cityMap[val]
+                        }
+                    })
+
+                })
+            })
+            this.option.legend.data = citysArr
+            this.option.series = newSeries
+            this.option.xAxis[0].data = xAxisData
+            this.setState({ data: res.data });
+        }
+        this.setState({ isQuerying: false })
+    }
+
+    option = {
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {            // 坐标轴指示器，坐标轴触发有效
+                type: 'shadow'        // 默认为直线，可选为：'line' | 'shadow'
+            }
+        },
+        legend: {
+            data: []
+        },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                data: []
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value'
+            }
+        ],
+        series: [
+            // {
+            //     name: '直接访问',
+            //     type: 'bar',
+            //     stack: '城市',
+            //     data: [320, 332, 301, 334, 390, 330, 320]
+            // },
+        ]
+    };
+
+    changeChart = (e) => {
+        this.setState({ chartVal: e.target.value }, () => {
+            this.query()
+        })
+    }
+
+    render() {
+        const { data, chartVal, isQuerying } = this.state;
+        const { loading } = this.props;
+        const style = { height: '400px' };
+        return (
+            <div style={style}>
+                <Spin spinning={isQuerying}>
+                    <Radio.Group value={chartVal} onChange={this.changeChart} >
+                        <Radio.Button value={7}>7天</Radio.Button>
+                        <Radio.Button value={15}>15天</Radio.Button>
+                        <Radio.Button value={30}>30天</Radio.Button>
+                    </Radio.Group>
+
+                    {data.length ? <Echart option={this.option} style={style} /> : isQuerying ? null : <NoData />}
+                </Spin>
+            </div>
+
+        )
+    }
+}
+
+export default FaultTypeBarChart;
+

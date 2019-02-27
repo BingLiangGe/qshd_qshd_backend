@@ -49,6 +49,18 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
+		title: '实付金额',
+		key: 'fee',
+		dataIndex: 'fee',
+		render: text => text || "---",
+	},
+	{
+		title: '优惠金额',
+		key: 'couponPrice',
+		dataIndex: 'couponPrice',
+		render: text => text || "---",
+	},
+	{
 		title: '退款金额',
 		key: 'refundFee',
 		dataIndex: 'refundFee',
@@ -64,7 +76,7 @@ export const columns = [
 		title: '结果',
 		key: 'resultCode',
 		dataIndex: 'resultCode',
-		render: text => text === "SUCCESS" ? "成功" : text === "FAIL" ? "失败" : "---",
+		render: text => text === 7 ? "已退款" : text === 8 ? "退款失败" : "---",
 	},
 	// {
 	// 	title: '操作',

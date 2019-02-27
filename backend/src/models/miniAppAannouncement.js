@@ -88,12 +88,12 @@ export default modelExtend(pageModel, {
       }
 
     },
-    *editNotice({ payload, resolve }, { select, call, put }) {
+    *editNotice({ payload, resolve, queryData }, { select, call, put }) {
       const data = yield call(editNotice, payload);
       if (isSuccess(data)) {
         if (data.data) {
           message.success("编辑成功")
-          yield put({ type: "query", payload: { ...defaultData } })
+          yield put({ type: "query", payload: { ...queryData } })
           resolve()
         } else {
           message.error("编辑失败")
@@ -102,12 +102,12 @@ export default modelExtend(pageModel, {
       }
 
     },
-    *deleteNotice({ payload, resolve }, { select, call, put }) {
+    *deleteNotice({ payload, resolve, queryData }, { select, call, put }) {
       const data = yield call(deleteNotice, payload.id);
       if (isSuccess(data)) {
         if (data.data) {
           message.success("删除成功")
-          yield put({ type: "query", payload: { ...defaultData } })
+          yield put({ type: "query", payload: { ...queryData } })
           resolve()
         } else {
           message.error("删除失败")
