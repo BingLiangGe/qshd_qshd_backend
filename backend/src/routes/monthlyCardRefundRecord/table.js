@@ -61,6 +61,12 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
+		title: '原价',
+		key: 'originalPrice',
+		dataIndex: 'originalPrice',
+		render: text => text || "---",
+	},
+	{
 		title: '退款金额',
 		key: 'refundFee',
 		dataIndex: 'refundFee',
