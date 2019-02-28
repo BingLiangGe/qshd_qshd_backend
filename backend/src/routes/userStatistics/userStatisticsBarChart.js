@@ -140,6 +140,7 @@ class FaultTypeBarChart extends Component {
 
     changeChart = (e) => {
         this.setState({ chartVal: e.target.value }, () => {
+            this.option.title.text = `近${this.state.chartVal}天在租用户数` 
             this.query()
         })
     }
