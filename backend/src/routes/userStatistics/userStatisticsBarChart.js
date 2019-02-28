@@ -34,7 +34,7 @@ class FaultTypeBarChart extends Component {
         const res = await getRentUser({
             ...queryData,
             fromDate: moment().subtract(chartVal, 'days').format('YYYY-MM-DD'),
-            toDate: moment().format('YYYY-MM-DD')
+            toDate:  moment().subtract(1, 'days').format('YYYY-MM-DD'),
         });
         let xAxisData = []
         let newSeries = []
@@ -78,10 +78,34 @@ class FaultTypeBarChart extends Component {
     }
 
     option = {
+        title: {
+            text: '在租用户数',
+        },
         tooltip: {
             trigger: 'axis',
             axisPointer: {            // 坐标轴指示器，坐标轴触发有效
                 type: 'shadow'        // 默认为直线，可选为：'line' | 'shadow'
+            },
+            formatter: (params, ticket, callback) => {
+                const { data } = this.state
+                let itemStr = ""
+                let rentUserTotal = 0
+                for (let i = 0; i < data.length; i++) {
+                    if (data[i].timeStr === params[0].name) {
+                        rentUserTotal = data[i].rentUserTotal
+                        break
+                    }
+                }
+                itemStr += `<div>
+                        <div>${params[0].name}</div>
+                        <div>总数: ${rentUserTotal}</div>`
+                params.forEach((item, index) => {
+                    itemStr += `<div>
+                        ${item.marker}${item.seriesName}: ${item.value}
+                    </div>`
+                })
+                itemStr += `</div>`
+                return itemStr
             }
         },
         legend: {
@@ -127,7 +151,7 @@ class FaultTypeBarChart extends Component {
         return (
             <div style={{ ...style, ...{ marginBottom: "40px" } }}>
                 <Spin spinning={isQuerying}>
-                    <Radio.Group value={chartVal} onChange={this.changeChart} >
+                    <Radio.Group value={chartVal} onChange={this.changeChart} style={{ marginBottom: "20px" }}>
                         <Radio.Button value={7}>7天</Radio.Button>
                         <Radio.Button value={15}>15天</Radio.Button>
                         <Radio.Button value={30}>30天</Radio.Button>
