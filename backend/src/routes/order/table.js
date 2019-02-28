@@ -17,43 +17,44 @@ export const columns = [
 		title: '订单号',
 		dataIndex: 'orderBaseListDto.orderNo',
 		key: 'orderNo',
+		render: text => text || "---",
 	},
-  {
-    title: '用户ID',
-    dataIndex: 'orderBaseListDto.userId',
-    key: 'userId'
-  },
 	{
 		title: '用户ID',
 		dataIndex: 'orderBaseListDto.userId',
-		key: 'userId'
+		key: 'userId',
+		render: text => text || "---",
 	},
 	{
 		title: '用户昵称',
 		dataIndex: 'orderBaseListDto.userName',
-		key: 'userName'
+		key: 'userName',
+		render: text => text || "---",
 	},
 	{
 		title: '订单类型',
 		dataIndex: 'orderTypeName',
-		key: 'orderTypeName'
+		key: 'orderTypeName',
+		render: text => text || "---",
 	},
 
 	{
 		title: '租借地点',
 		dataIndex: 'leaseLocation',
-		key: 'leaseLocation'
+		key: 'leaseLocation',
+		render: text => text || "---",
 	},
 	{
 		title: '电池条码',
 		dataIndex: 'barCode',
-		key: 'barCode'
+		key: 'barCode',
+		render: text => text || "---",
 	},
 	{
 		title: '归还地点',
 		dataIndex: 'returnCabinetName',
 		key: 'returnCabinetName',
-		render: text=> text || "---"
+		render: text => text || "---"
 	},
 	// {
 	// 	title: '投放点',
@@ -79,12 +80,14 @@ export const columns = [
 	{
 		title: '下单时间',
 		dataIndex: 'orderBaseListDto.ctime',
-		key: 'ctime'
+		key: 'ctime',
+		render: text => text || "---",
 	},
 	{
 		title: '异常原因',
-		dataIndex: 'abnormalReasonDesc',
-		key: 'abnormalReasonDesc'
+		dataIndex: 'orderBaseListDto.remark',
+		key: 'orderBaseListDto.remark',
+		render: text => text || "---",
 	},
 	// {
 	// 	title: '收费名称',
@@ -94,7 +97,8 @@ export const columns = [
 	{
 		title: '订单状态',
 		dataIndex: 'orderStatus',
-		key: 'orderStatus'
+		key: 'orderStatus',
+		render: text => text || "---",
 	},
 	{
 		title: '操作',
@@ -187,7 +191,8 @@ class OrderTable extends Component {
 						<a style={{ marginRight: '10px' }}>丢失</a>
 					</Popconfirm>
 				)}
-				<br />
+				{(record.orderBaseListDto && record.orderBaseListDto.status === 4) && <br />}
+
 				<a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
 			</div>
 		);
