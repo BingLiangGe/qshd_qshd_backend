@@ -34,11 +34,12 @@ class FaultTypeBarChart extends Component {
         const res = await getRentUser({
             ...queryData,
             fromDate: moment().subtract(chartVal, 'days').format('YYYY-MM-DD'),
-            toDate:  moment().subtract(1, 'days').format('YYYY-MM-DD'),
+            toDate: moment().subtract(1, 'days').format('YYYY-MM-DD'),
         });
         let xAxisData = []
         let newSeries = []
         let citysArr = []
+        let SelectCitys = {}
         if (isSuccess(res)) {
             res.data.map(d => {
                 const cityMap = d.map
@@ -68,8 +69,14 @@ class FaultTypeBarChart extends Component {
                     })
 
                 })
+                if(cityItem === "深圳市" || cityItem === "广州市" || cityItem === "东莞市" || cityItem === "佛山市" ) {
+                    SelectCitys[cityItem] = true
+                }else {
+                    SelectCitys[cityItem] = false
+                }
             })
             this.option.legend.data = citysArr
+            this.option.legend.selected = SelectCitys
             this.option.series = newSeries
             this.option.xAxis[0].data = xAxisData
             this.setState({ data: res.data });
@@ -109,7 +116,8 @@ class FaultTypeBarChart extends Component {
             }
         },
         legend: {
-            data: []
+            data: [],
+            selected: {},
         },
         grid: {
             left: '3%',
@@ -140,7 +148,7 @@ class FaultTypeBarChart extends Component {
 
     changeChart = (e) => {
         this.setState({ chartVal: e.target.value }, () => {
-            this.option.title.text = `近${this.state.chartVal}天总租金用户数` 
+            this.option.title.text = `近${this.state.chartVal}天总租金用户数`
             this.query()
         })
     }
