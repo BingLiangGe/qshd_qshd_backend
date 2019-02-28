@@ -79,7 +79,7 @@ class FaultTypeBarChart extends Component {
 
     option = {
         title: {
-            text: '在租用户数',
+            text: `近${this.state.chartVal}天在租用户数`,
         },
         tooltip: {
             trigger: 'axis',
@@ -149,7 +149,7 @@ class FaultTypeBarChart extends Component {
         const { loading } = this.props;
         const style = { height: '400px' };
         return (
-            <div style={{ ...style, ...{ marginBottom: "40px" } }}>
+            <div style={{ ...style, ...{ marginBottom: "60px" } }}>
                 <Spin spinning={isQuerying}>
                     <Radio.Group value={chartVal} onChange={this.changeChart} style={{ marginBottom: "20px" }}>
                         <Radio.Button value={7}>7天</Radio.Button>
