@@ -8,45 +8,50 @@ import shouldComponentUpdate from '../decorator/shouldComponentUpdate';
 
 @shouldComponentUpdate
 class Echart extends Component {
-	state = {}
+  state = {}
 
-	componentDidMount() {
-		this.init();
-	}
+  componentDidMount() {
+    this.init();
+  }
 
-	componentDidUpdate(prevProps, prevState) {
-		this.myChart.setOption(this.props.option);
-		this.chartResize();
-	}
+  componentDidUpdate(prevProps, prevState) {
+    this.myChart.setOption(this.props.option);
+    this.chartResize();
+  }
 
-	init() {
-		this.myChart = echarts.init(this.chartDom, 'shine');
-		this.myChart.setOption(this.props.option);
-		window.addEventListener('resize', this.chartResize);
-	}
+  init() {
+    const { onEvents } = this.props
+    this.myChart = echarts.init(this.chartDom, 'shine');
+    this.myChart.setOption(this.props.option);
+    window.addEventListener('resize', this.chartResize);
+    for (let i in onEvents) {
+      this.myChart.on(i, onEvents[i]);
+    }
 
-	chartResize = () => {
-		this.myChart.resize();
-	}
+  }
 
-	refReady = d => {
-		if (d) {
-			this.setState({
-				width: d.offsetWidth,
-				height: d.offsetHeight
-			});
-			this.chartDom = d;
-		}
-	}
+  chartResize = () => {
+    this.myChart.resize();
+  }
 
-	render() {
-		const { width } = this.state;
-		const { option, style, ...props } = this.props;
-		const sty = { ...style, width: `${width}px` };
-		return (
-			<div ref={this.refReady} {...props} style={sty} />
-		);
-	}
+  refReady = d => {
+    if (d) {
+      this.setState({
+        width: d.offsetWidth,
+        height: d.offsetHeight
+      });
+      this.chartDom = d;
+    }
+  }
+
+  render() {
+    const { width } = this.state;
+    const { option, style, ...props } = this.props;
+    const sty = { ...style, width: `${width}px` };
+    return (
+      <div ref={this.refReady} {...props} style={sty} />
+    );
+  }
 }
 
 Echart.propTypes = {

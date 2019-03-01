@@ -69,9 +69,9 @@ class FaultTypeBarChart extends Component {
                     })
 
                 })
-                if(cityItem === "深圳市" || cityItem === "广州市" || cityItem === "东莞市" || cityItem === "佛山市" ) {
+                if (cityItem === "深圳市" || cityItem === "广州市" || cityItem === "东莞市" || cityItem === "佛山市") {
                     SelectCitys[cityItem] = true
-                }else {
+                } else {
                     SelectCitys[cityItem] = false
                 }
             })
@@ -99,9 +99,11 @@ class FaultTypeBarChart extends Component {
                 let rentUserTotal = 0
                 for (let i = 0; i < data.length; i++) {
                     if (data[i].timeStr === params[0].name) {
-                        rentUserTotal = data[i].rentUserTotal
+                        for (let r = 0; r < params.length; r++) {
+                            rentUserTotal += params[r].value
+                        }
                         break
-                    }
+                    }  
                 }
                 itemStr += `<div>
                         <div>${params[0].name}</div>
@@ -136,14 +138,7 @@ class FaultTypeBarChart extends Component {
                 type: 'value'
             }
         ],
-        series: [
-            // {
-            //     name: '直接访问',
-            //     type: 'bar',
-            //     stack: '城市',
-            //     data: [320, 332, 301, 334, 390, 330, 320]
-            // },
-        ]
+        series: []
     };
 
     changeChart = (e) => {
