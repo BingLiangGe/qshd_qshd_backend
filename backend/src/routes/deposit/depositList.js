@@ -56,12 +56,27 @@ export const columns = [
 		title: '支付方式',
 		dataIndex: 'payType',
 		key: 'payType',
-    },
-    {
+  },
+  {
 		title: '押金状态',
 		dataIndex: 'statusDesc',
 		key: 'statusDesc',
-	}
+  },
+  {
+    title: '失败原因',
+    dataIndex: 'remake',
+    key: 'remake',
+  },
+  {
+    title: '退款状态',
+    dataIndex: 'resultCode',
+    key: 'resultCode',
+  },
+  {
+    title: '退款原因',
+    dataIndex: 'reason',
+    key: 'reason',
+  }
 ];
 
 @onSetItemDecorator
