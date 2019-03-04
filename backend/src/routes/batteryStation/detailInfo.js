@@ -5,7 +5,7 @@ import React, { Component } from 'react';
 import {Input, Card, Row, Col, Form, Switch, Button} from 'antd';
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util';
 import MapLocation from './mapLocation';
-import AreaSelect from '../../components/areaSelect';
+import StreetSelect from '../../components/streetSelect';
 import {tableDecorator} from "../../components/tableDecorator";
 
 const styles = {
@@ -71,9 +71,9 @@ class DetailInfo extends Component {
 		const { detailData } = nextProps.batteryStation;
 		if (detailData !== this.props.batteryStation.detailData) {
 			this.setState({ detailData });
-			const { longitude, latitude, province, city, area } = detailData;
+			const { longitude, latitude, province, city, area, street } = detailData;
 			this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null;
-			this.area ? this.area.setValue([province, city, area]) : null;
+			this.area ? this.area.setValue([province, city, area, street], "street") : null;
 		}
 	}
 
@@ -187,10 +187,10 @@ class DetailInfo extends Component {
                           {this.renderItem('剩余电池数量', 'batterys')}
 
                           {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
-                          {this.renderComponentItem('所属行政区', <AreaSelect
+                          {this.renderComponentItem('所属行政区', <StreetSelect
                             ref={d => this.area = d}
                             placeholder="请选择所属行政区"
-                          />)}
+						  />)}
                           {this.renderInput('详细地址', address, 'address')}
 
                           {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}

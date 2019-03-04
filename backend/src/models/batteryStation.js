@@ -137,7 +137,6 @@ export default modelExtend(pageModel, {
 			}
 		},
 		*openDoor({ payload }, { call, put }) {
-			console.log(payload)
 			const res = yield call(openDoor, payload);
 			if (isSuccess(res)) {
 				if(res.data) {

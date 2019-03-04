@@ -49,9 +49,8 @@ class Detail extends Component {
 
 	save = (status) => {
 		const [detailData, lal, ssq] = this.detail.getValue();
-		console.log(detailData, lal);
 		const [longitude, latitude] = lal;
-		const [province, city, area] = ssq;
+		const [province, city, area, street] = ssq;
 		this.props.dispatch({
 			type: 'batteryStation/update',
 			payload: {
@@ -59,7 +58,7 @@ class Detail extends Component {
 				showInClient: detailData.showInClient,
 				name: detailData.name,
 				address: detailData.address,
-				province, city, area,
+				province, city, area, street,
 				longitude, latitude,
 				settlementDay: detailData.settlementDay,
 				activationSave: status
