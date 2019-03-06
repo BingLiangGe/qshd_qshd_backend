@@ -204,7 +204,7 @@ class Filter extends Component {
     this.setState({ dateRange });
   }
   change2 = e => {
-    this.setState({ keyWord: e.target.value });
+    this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
   }
   change = e => {
     this.setState({ keyWord1: e.target.value });

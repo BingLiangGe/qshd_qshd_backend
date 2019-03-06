@@ -122,7 +122,7 @@ class Filter extends Component {
 	}
 
 	cardNumChange = e => {
-		this.setState({ cardNum: e.target.value });
+		this.setState({ cardNum: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
 	}
 
 	cartStatusChange = status => {

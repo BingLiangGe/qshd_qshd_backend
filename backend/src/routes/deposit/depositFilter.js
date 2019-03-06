@@ -84,7 +84,7 @@ class Filter extends Component {
     }
 
     keyValueChange = e => {
-        this.setState({ keyValue: e.target.value });
+        this.setState({ keyValue: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
     }
 
     dateChange = dateRange => {

@@ -100,7 +100,7 @@ class IndexFilter extends Component {
 	}
 
 	change = e => {
-		this.setState({ keyWord: e.target.value });
+		this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
 	}
 
 	keyChange = key => {
@@ -146,7 +146,7 @@ class IndexFilter extends Component {
 								{workStatus1.map(o => <Option value={o.value}>{o.name}</Option>)}
 							</Select>
 					}
-					{/* <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} /> */}
+					{/* <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} /> */}
 
 					<div style={styles.dr}>
 						<Select style={styles.select} value={workStatus2Key} onChange={v => this.setState({ workStatus2Key: v })}>

@@ -123,7 +123,7 @@ class Filter extends Component {
 	}
 
 	change = e => {
-		this.setState({ keyWord: e.target.value });
+		this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
 	}
 	keyChange = key => {
 		this.setState({ key, keyWord: '' });

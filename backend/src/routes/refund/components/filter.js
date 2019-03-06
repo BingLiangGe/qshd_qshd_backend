@@ -55,12 +55,12 @@ export default class Filter extends Component {
 
   inputChange = e => {
     this.setState({
-      keyword: e.target.value,
+      keyword: e.target.value.replace(/(^\s*)|(\s*$)/g, ""),
     });
     this.props.dispatch({
       type: 'refund/updateState',
       payload: {
-        keyword: e.target.value,
+        keyword: e.target.value.replace(/(^\s*)|(\s*$)/g, ""),
       }
     });
   }

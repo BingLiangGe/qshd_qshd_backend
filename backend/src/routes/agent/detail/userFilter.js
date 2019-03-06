@@ -143,7 +143,7 @@ class DeviceFilter extends Filter {
         <Select style={styles.select} value={key} onChange={key => this.setState({ key })}>
           {(isRelease ? options2 : options2).map(o => <Option value={o.value}>{o.name}</Option>)}
         </Select>
-        <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
+        <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
         {/*<div style={styles.dr}>*/}
           {/*<Select style={styles.select} value={workStatusKey} onChange={workStatusKey => this.setState({ workStatusKey })}>*/}

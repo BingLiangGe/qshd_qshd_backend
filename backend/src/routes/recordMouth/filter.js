@@ -126,7 +126,7 @@ class IndexFilter extends Component {
 					<Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
 						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
 					</Select>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
+					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
 					<div style={styles.dr}>
 						{
