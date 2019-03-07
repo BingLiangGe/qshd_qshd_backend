@@ -80,7 +80,7 @@ class Filter extends Component {
 	}
 
     keyNameChange = keyName => {
-        this.setState({ keyName });
+        this.setState({ keyName, keyValue: "" });
     }
 
     keyValueChange = e => {

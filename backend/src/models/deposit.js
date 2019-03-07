@@ -28,7 +28,7 @@ export default createModel({
     effects: {
         *queryDepositList({ payload = {} }, { select, call, put }) {
             const state = yield select(({ deposit }) => deposit);
-            const data = { ...state.pagination, ...payload, query: { ...state.queryData, ...payload.query } };
+            const data = { ...state.pagination, ...payload, query: { ...payload.query } };
             const res = yield call(queryDepositList, data);
             if (isSuccess(res)) {
                 const resultData = res.data;
