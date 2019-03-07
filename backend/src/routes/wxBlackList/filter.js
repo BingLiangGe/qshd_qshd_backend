@@ -1,57 +1,57 @@
 
 import React, { Component } from 'react';
 import { Button, Input, Modal, Select, message } from 'antd';
-import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { columns } from './table';
-import /*WxFilter,*/ {styles, /*options1, options2*/} from '../wxList/filter';
-import {isReleaseVersion} from "../../components/permissionControl";
-import {api as apiPath} from "../../services/feedback";
+import /*WxFilter,*/ { styles, /*options1, options2*/ } from '../wxList/filter';
+import { isReleaseVersion } from "../../components/permissionControl";
+import { api as apiPath } from "../../services/feedback";
+import DateRange, { dayToMoment } from "../../components/dateRange";
 
 export const options = [
-  { name: '用户ID', value: 'userId' }
-/*  { name: '用户昵称', value: 'nickname' }*/
-   /*{ name: '手机号码', value: 'mobile' }*/
+	{ name: '用户ID', value: 'userId' },
+	{ name: '用户昵称', value: 'nickname' },
+	{ name: '手机号码', value: 'mobile' },
 ];
 
 export const options1 = [
-  { name: '性别', value: '' },
-  { name: '男', value: 1 },
-  { name: '女', value: 2 }
+	{ name: '性别', value: '' },
+	{ name: '男', value: 1 },
+	{ name: '女', value: 2 }
 ];
 export const options2 = [
-  { name: '是否绑定手机', value: '' },
-  { name: '是', value: 1 },
-  { name: '否', value: 0 }
+	{ name: '是否绑定手机', value: '' },
+	{ name: '是', value: 1 },
+	{ name: '否', value: 0 }
 ];
 
 class Filter extends Component {
 
-  constructor(props, context) {
-    super(props, context);
-    this.state = {
-      key: 'userId',
-      key1: '',
-      key2: '',
-      keyWord: '',
-      dateRange: [],
-      agentFlag:true
-    };
-  }
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			key: 'userId',
+			key1: '',
+			key2: '',
+			keyWord: '',
+			dateRange: dayToMoment(0),
+			agentFlag: true
+		};
+	}
 
-  componentDidMount() {
-    if (this.props.agentFlag != 10) {
-      this.setState({
-        agentFlag:this.props.agentFlag
-      })
-    }
-  }
+	componentDidMount() {
+		if (this.props.agentFlag != 10) {
+			this.setState({
+				agentFlag: this.props.agentFlag
+			})
+		}
+	}
 
 	getQueryData() {
-		const { key,keyWord, key1, key2, dateRange = [] } = this.state;
-    console.log(key)
+		const { key, keyWord, key1, key2, dateRange = [] } = this.state;
+		console.log(key)
 		return {
-      [key]: keyWord || undefined,
+			[key]: keyWord || undefined,
 			// nickname: keyWord || undefined,
 			gender: key1 || undefined,
 			hasMobile: key2 === '' ? undefined : key2,
@@ -78,43 +78,44 @@ class Filter extends Component {
 		}, this.search);
 	}*/
 
-  reset = () => {
-    const { keyWord, key1, key2, dateRange } = this.state;
-    // 清理参数，调用上层
-    this.setState({
-      key1: '',
-      key2: '',
-      keyWord: '',
-      dateRange: ['', '']
-    });
-    this.props.query({
-      nickname: '',
-      gender: '',
-      hasMobile: '',
-      begin: '',
-      end: '',
-    });
-  }
+	reset = () => {
+		const { keyWord, key1, key2, dateRange } = this.state;
+		// 清理参数，调用上层
+		this.setState({
+			key1: '',
+			key2: '',
+			keyWord: '',
+			dateRange: dayToMoment(0)
+		});
+		this.props.query({
+			nickname: '',
+			gender: '',
+			hasMobile: '',
+			begin: '',
+			end: '',
+			status: 2
+		});
+	}
 
-  search = () => {
-    // 收集参数，调用上层
-    this.props.query(this.getQueryData());
-  }
+	search = () => {
+		// 收集参数，调用上层
+		this.props.query(this.getQueryData());
+	}
 
-  change = e => {
-    this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-  }
+	change = e => {
+		this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+	}
 
-  keyChange = key => {
-    this.setState({ key, keyWord: '' });
-  }
+	keyChange = key => {
+		this.setState({ key, keyWord: '' });
+	}
 
-  keyChange1 = key => {
-    this.setState({ key1: key });
-  }
-  keyChange2 = key => {
-    this.setState({ key2: key });
-  }
+	keyChange1 = key => {
+		this.setState({ key1: key });
+	}
+	keyChange2 = key => {
+		this.setState({ key2: key });
+	}
 
 	delete = () => {
 		const { keys } = this.props;
@@ -122,22 +123,26 @@ class Filter extends Component {
 		this.props.delete(keys);
 	}
 
+	dateChange = dateRange => {
+		this.setState({ dateRange });
+	}
+
 	render() {
-		const { key,key1, key2, keyWord, dateRange, modalVisible } = this.state;
-    const { keys, exportTitle, tableDisplay } = this.props;
-    const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
+		const { key, key1, key2, keyWord, dateRange, modalVisible } = this.state;
+		const { keys, exportTitle, tableDisplay } = this.props;
+		const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
 		return (
 			<div style={styles.main}>
 				<div>
-          <Select style={styles.select1} value={key} onChange={this.keyChange}>
-            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-          </Select>
-          <Input
-            placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
-            style={styles.input}
-            value={keyWord}
-            onChange={this.change}
-          />
+					<Select style={styles.select1} value={key} onChange={this.keyChange}>
+						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
+					</Select>
+					<Input
+						placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
+						style={styles.input}
+						value={keyWord}
+						onChange={this.change}
+					/>
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
 					</Select>
