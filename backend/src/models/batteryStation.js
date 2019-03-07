@@ -93,10 +93,9 @@ export default modelExtend(pageModel, {
 		*queryDoors({ payload }, { call, put }) {
 			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
 			const data = yield call(doorList, payload);
-			if (data) {
+			if (isSuccess(data)) {
 				const { data: resultData } = data;
-
-				const records = resultData.records || [];
+				const records = resultData && resultData.records ? resultData.records : [];
 				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
 				records.forEach((item, index) => {
 					item.index = startIndex + index + 1;
