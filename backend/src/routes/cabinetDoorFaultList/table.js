@@ -46,6 +46,12 @@ export const columns = [
 		render: text => text ? moment(text).format('YYYY-MM-DD HH:mm:ss') : '',
 	},
 	{
+		title: '地址',
+		key: 'address',
+		dataIndex: 'address',
+		render: text => text || "---",
+	},
+	{
 		title: '操作',
 		key: 'doorEnable',
 		dataIndex: 'doorEnable',
