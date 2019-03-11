@@ -14,6 +14,7 @@ export const api = {
 	apply: '/refund/apply',
 	finish: '/order/orderBase/finish',
   lose:'/order/orderBase/lossBattery',
+  recovery:'/order/orderBase/restoreOrder',
 };
 
 const services = makeApi(api);
@@ -24,7 +25,8 @@ const {
 	detail,
 	finish,
 	listByOperator,
-  lose,
+	lose,
+	recovery,
 } = services;
 
 export {
@@ -34,5 +36,6 @@ export {
 	finish,
 	listByOperator,
   lose,
+  recovery,
 };
 export default services;

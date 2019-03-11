@@ -52,6 +52,7 @@ const styles = {
 
 export const blwOptions = [
 	{ name: '订单号', value: 'orderNo' },
+	{ name: '电池条码', value: 'barSn' },
 	// { name: '电池条码', value: 'barCode' },
 	{ name: '用户ID', value: 'userId' },
 	{ name: '用户呢称', value: 'userName' },
