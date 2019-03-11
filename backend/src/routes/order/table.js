@@ -179,8 +179,6 @@ class OrderTable extends Component {
           total: 1
         }
       });
-    } else {
-		message.success("订单恢复失败")
     }
     
   };
