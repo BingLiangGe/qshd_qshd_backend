@@ -85,6 +85,7 @@ class AreaSelect extends Component {
 			value: [],
 			labels: [],
 			options,
+			streetDefaultValue: null, //充电站详情所属行政区默认地址
 		};
 	}
 
@@ -112,6 +113,9 @@ class AreaSelect extends Component {
 	}
 
 	async setValue(value, key, callback) {
+		if (key === "street") {
+			this.setState({ streetDefaultValue: value })
+		}
 		if (!value.length) {
 			this.setState({ value: [], labels: [] }, callback);
 			return;
@@ -122,6 +126,23 @@ class AreaSelect extends Component {
 			this.setState({ labels: value });
 			const val = await getCodes(value.concat(), options);
 			this.setState({ value: val }, callback);
+		}
+	}
+	
+	onPopupVisibleChange = (value) => {
+		if (value) {
+			const { streetDefaultValue, options, labels } = this.state
+			streetDefaultValue && streetDefaultValue.forEach(item => {
+				labels.forEach(Citem => {
+					if (item === Citem) {
+						const idx = options.findIndex(_ => _.name === labels[0])
+						idx !== -1 && delete options[idx].children
+						this.setState({ options, streetDefaultValue: null })
+						return
+					}
+				})
+
+			})
 		}
 	}
 
@@ -149,6 +170,7 @@ class AreaSelect extends Component {
 				onChange={this.onChange}
 				loadData={this.loadData}
 				value={this.state.value}
+				onPopupVisibleChange={this.onPopupVisibleChange}
 				changeOnSelect
 			/>
 		);

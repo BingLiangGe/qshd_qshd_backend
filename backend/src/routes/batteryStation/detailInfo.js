@@ -5,7 +5,8 @@ import React, { Component } from 'react';
 import {Input, Card, Row, Col, Form, Switch, Button} from 'antd';
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util';
 import MapLocation from './mapLocation';
-import StreetSelect from '../../components/streetSelect';
+// import StreetSelect from '../../components/StreetSelect';
+import StreetSelect from '../../components/areaSelect';
 import {tableDecorator} from "../../components/tableDecorator";
 
 const styles = {
@@ -73,7 +74,8 @@ class DetailInfo extends Component {
 			this.setState({ detailData });
 			const { longitude, latitude, province, city, area, street } = detailData;
 			this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null;
-			this.area ? this.area.setValue([province, city, area, street], "street") : null;
+			// this.area ? this.area.setValue([province, city, area, street], "street") : null;
+			this.area ? this.area.setValue([province, city, area], "street") : null;
 		}
 	}
 
