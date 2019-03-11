@@ -1486,6 +1486,18 @@ const Routers = ({ history, app }) => {
 						}, 'monthlyCardRefundRecord');
 					},
 				},
+				{
+					path: 'DMSbatteryList',//DMS电池管理列表
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/DMSbatteryList'));
+							if (!pathChange) {
+								cb(null, require('./routes/DMSbatteryList'));
+							}
+						}, 'DMSbatteryList');
+					},
+				},
 				{}, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',

@@ -73,11 +73,11 @@ class Filter extends Component {
             status: '1',
             dateRange: []
         };
-	}
+    }
 
-	componentWillMount() {
-		this.search();
-	}
+    componentWillMount() {
+        this.search();
+    }
 
     keyNameChange = keyName => {
         this.setState({ keyName, keyValue: "" });
@@ -92,8 +92,8 @@ class Filter extends Component {
     }
 
     changeRadio = e => {
-		this.setState({ status: e.target.value }, this.search);
-	  }
+        this.setState({ status: e.target.value }, this.search);
+    }
 
     getQueryData = () => {
         const { keyName, keyValue, dateRange, status } = this.state;
@@ -115,8 +115,8 @@ class Filter extends Component {
         refund();
     }
     lose = () => {
-    const { lose } = this.props
-    lose();
+        const { lose } = this.props
+        lose();
     }
 
     reset = () => {
@@ -150,7 +150,7 @@ class Filter extends Component {
                             style={styles.but}
 
                             onClick={this.search}
-                         icon="search" className="search"
+                            icon="search" className="search"
                         >搜索</Button>
                         <Button onClick={this.reset} icon="sync">重置</Button>
                     </div>
@@ -173,8 +173,8 @@ class Filter extends Component {
                         </Pc>
                         <Button onClick={this.refund} icon="pay-circle-o" className="opt-but" >退款</Button>
                         {/*<Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>*/}
-					        </div>
-				          </div>
+                    </div>
+                </div>
             </div>
         );
     }
