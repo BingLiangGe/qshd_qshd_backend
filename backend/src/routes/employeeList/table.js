@@ -20,9 +20,9 @@ export const columns = [
 		title: '所在地',
 		dataIndex: 'province',
 		key: 'province',
-    render:(text, record) => {
-      return text + record.city
-    }
+		render: (text, record) => {
+			return text + record.city
+		}
 	},
 	// {
 	// 	title: '性别',
@@ -51,6 +51,12 @@ export const columns = [
 		render: text => text || "---"
 	},
 	{
+		title: '订单是否使用中',
+		key: 'useOrderType',
+		dataIndex: 'useOrderType',
+		render: text => text === 0 ? "没有" : text === 4 ? "有" : "---"
+	},
+	{
 		title: '操作',
 		key: 'opt'
 	}
@@ -63,7 +69,7 @@ class WxListTable extends Component {
 		this.state = {
 			queryData: { ...defaultData.query },
 			selectedRowKeys: [],
-      employeeList: {
+			employeeList: {
 				pagination: {
 					current: 1,
 					total: 0
@@ -74,7 +80,7 @@ class WxListTable extends Component {
 	}
 
 	componentDidMount() {
-    this.props.onRef(this)
+		this.props.onRef(this)
 		this.query();
 	}
 
@@ -123,19 +129,19 @@ class WxListTable extends Component {
 			queryData: { ...queryData, current }
 		});
 	}
-  goDetails =(res)=> {
-    window.sessionStorage.setItem('employeeList',JSON.stringify(res))
-    browserHistory.push('/employeeList/'+res.userID)
-  }
+	goDetails = (res) => {
+		window.sessionStorage.setItem('employeeList', JSON.stringify(res))
+		browserHistory.push('/employeeList/' + res.userID)
+	}
 	renderOpt = (text, record) => {
-    return <a  onClick={ ()=>{ this.goDetails(record)}} >详情</a>;
+		return <a onClick={() => { this.goDetails(record) }} >详情</a>;
 	}
 
-	deleteRows =()=> {
-	  this.setState({
-      selectedRowKeys:[]
-    })
-  }
+	deleteRows = () => {
+		this.setState({
+			selectedRowKeys: []
+		})
+	}
 
 	render() {
 		const { employeeList, selectedRowKeys } = this.state;
