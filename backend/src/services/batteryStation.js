@@ -21,6 +21,7 @@ export const api = {
 	dayList: '/device/cabinetEnergy/dayList',
 	settlement: '/device/electricalrecording/save',
 	openDoor: "/device/cabinet/openDoor",
+	queryReason: "/reason/reasonOption/getReasonOptionByType",
 };
 
 export const defaultData = {
