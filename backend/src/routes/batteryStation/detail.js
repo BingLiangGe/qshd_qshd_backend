@@ -57,6 +57,7 @@ class Detail extends Component {
 				sno: detailData.sno,
 				showInClient: detailData.showInClient,
 				name: detailData.name,
+				remarks: detailData.remarks,
 				address: detailData.address,
 				province, city, area, street,
 				longitude, latitude,
