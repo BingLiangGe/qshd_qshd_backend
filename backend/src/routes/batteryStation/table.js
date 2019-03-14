@@ -46,8 +46,8 @@ export const columns = [
 	},
 	{
 		title: '备注',
-		dataIndex: 'remark',
-		key: 'remark'
+		dataIndex: 'remarks',
+		key: 'remarks'
 	},
 /*  {
     title: '电费结算日',
@@ -131,7 +131,7 @@ class DeviceTable extends Component {
 	)
 
 	render() {
-		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = ["remark"], loading, ...props } = this.props;
+		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = ["remarks"], loading, ...props } = this.props;
 		const { current } = this.state;
 		const rowSelection = select ? {
 			onChange: this.onChange,
