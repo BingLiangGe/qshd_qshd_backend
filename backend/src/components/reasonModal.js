@@ -1,0 +1,165 @@
+
+/**
+ * 原因弹窗
+ */
+import React, { Component } from 'react';
+import { Table, Button, Form, Modal, Input, Spin, Popconfirm, Radio, Row, Col, message } from 'antd';
+
+const FormItem = Form.Item;
+const TextArea = Input.TextArea;
+const RadioGroup = Radio.Group;
+
+const sty = {
+    fullWidth: {
+        width: "100%",
+    },
+    textArea: {
+        resize: 'none',
+    },
+    radioStyle: {
+        display: 'block',
+        height: '30px',
+        lineHeight: '30px',
+    },
+    radioInput: {
+        display: "flex",
+        alignItems: "middle",
+    },
+}
+
+@Form.create()
+class ReasonModal extends Component {
+    constructor(props) {
+        super(props)
+        this.state = {
+            reasonContent: "",
+            stationSelectValue: "",
+            stationValue: "",
+        }
+    }
+
+    ok = () => {
+        const { dispatch, form: { validateFieldsAndScroll }, reasonMsg, modalHandleOk } = this.props;
+        const { stationSelectValue, stationValue, ctrlType } = this.state
+        if (stationSelectValue === "") {
+            message.warning(`未选择任何原因`)
+            return
+        }
+        if (stationSelectValue === reasonMsg.length + 1) {
+            if (!stationValue) {
+                message.warning("未输入任何内容")
+                return
+            } else {
+                validateFieldsAndScroll((err, values) => {
+                    if (err) {
+                        message.warning("最多只能输入200个字")
+                        return;
+                    }
+                    this.setState({ reasonContent: values.reason })
+
+                });
+            }
+        }
+        modalHandleOk(stationValue)
+
+    }
+
+    onChangeRefund = (e) => {
+        const { reasonMsg } = this.props
+        const tar = e.target.value
+        this.setState({
+            stationSelectValue: tar,
+            stationValue: reasonMsg[tar],
+        });
+    }
+
+    textAreaChange = (rule, value, callback) => {
+        const { form: { setFieldsValue, getFieldsValue, setFields } } = this.props;
+        value = value.replace(/(^\s*)|(\s*$)/g, "")
+        if (value.length > 200) {
+            value = value.substr(0, 200)
+            callback("最多只能输入200个字")
+        } else {
+            callback()
+        }
+        this.setState({
+            stationValue: value
+        })
+    }
+
+    render() {
+        const { reasonMsg, refundVisible, modalTitle, inputErrorMessage, loadingModal, form: { getFieldDecorator }, cancel } = this.props
+        const { stationSelectValue, reasonContent } = this.state
+        return (
+            <div>
+                {
+                    loadingModal
+                        ? <div style={{ position: "fixed", top: "0", left: "0", width: "100%", height: "100%", zIndex: "999999999999999" }}>
+                            <Spin tip="请求中..." style={{ position: "fixed", top: "50%", left: "50%", zIndex: "9999999999999999" }}
+                                spinning={loadingModal}
+                                size="large" className="map_loading_icon"></Spin>
+                        </div>
+                        : null
+                }
+                {
+                    refundVisible ?
+                        <Modal
+                            title={modalTitle}
+                            visible={refundVisible}
+                            onCancel={cancel}
+                            onOk={this.ok}
+                            footer={[
+                                <Button key="back" onClick={cancel}>取消</Button>,
+                                <Button key="submit" type="primary" onClick={this.ok} loading={loadingModal}>确定</Button>,
+                            ]}
+                        >
+                            <div style={sty.fullWidth}>
+                                <RadioGroup onChange={this.onChangeRefund} value={stationSelectValue} style={sty.fullWidth}>
+                                    {
+                                        reasonMsg.map((item, index) => {
+                                            return <Radio style={sty.radioStyle} value={index}>{item}</Radio>
+                                        })
+                                    }
+                                    <Radio style={sty.radioStyle} value={reasonMsg.length + 1} >
+                                        <span>其它: </span>
+                                        <Row>
+                                            {stationSelectValue === reasonMsg.length + 1 ?
+                                                <Col>
+                                                    <Form style={{ flex: '0 0 100%' }}>
+                                                        <FormItem label="">
+                                                            {getFieldDecorator('reason', {
+                                                                initialValue: reasonContent || "",
+                                                                rules: [
+                                                                    { required: true, message: inputErrorMessage, whitespace: true },
+                                                                    { validator: this.textAreaChange }
+
+                                                                ]
+                                                            })(
+                                                                <div>
+                                                                    <TextArea
+                                                                        style={sty.textArea}
+                                                                        rows={4}
+                                                                        max={5}
+                                                                    // onChange={this.textAreaChange}
+                                                                    />
+                                                                </div>
+                                                            )}
+                                                        </FormItem>
+                                                    </Form>
+                                                </Col>
+                                                : null}
+                                        </Row>
+
+                                    </Radio>
+                                </RadioGroup>
+                            </div>
+                        </Modal>
+                        : null
+                }
+            </div>
+        )
+    }
+
+}
+
+export default ReasonModal;

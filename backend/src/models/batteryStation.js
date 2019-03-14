@@ -119,7 +119,7 @@ export default modelExtend(pageModel, {
             }
         },
         *queryReason({ payload }, { call, put }) {
-            const data = yield call(queryReason, [0,1]);
+            const data = yield call(queryReason, 0);
             if (isSuccess(data)) {
                 yield put({
                     type: 'set',
