@@ -44,6 +44,11 @@ export const columns = [
 		dataIndex: 'batterys',
 		key: 'batterys'
 	},
+	{
+		title: '备注',
+		dataIndex: 'remark',
+		key: 'remark'
+	},
 /*  {
     title: '电费结算日',
     dataIndex: 'settlementDay',
@@ -126,13 +131,13 @@ class DeviceTable extends Component {
 	)
 
 	render() {
-		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = [], loading, ...props } = this.props;
+		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = ["remark"], loading, ...props } = this.props;
 		const { current } = this.state;
 		const rowSelection = select ? {
 			onChange: this.onChange,
 			selectedRowKeys
 		} : null;
-		const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+        const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
 		return (
 			<div>
 				<Table
