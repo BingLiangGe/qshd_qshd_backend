@@ -14,13 +14,14 @@ export const columns = [
 	{
 		title: '结算月份',
 		dataIndex: 'month',
-		key: 'month',
-		render: t => {
-			let date = new Date(parseInt(t))
-			const Y = date.getFullYear() + '-';
-			const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
-			return Y + M
-		}
+        key: 'month',
+        render: text => text ? moment(text).format('YYYY-MM-DD') : '',
+		// render: t => {
+		// 	let date = new Date(parseInt(t))
+		// 	const Y = date.getFullYear() + '-';
+		// 	const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
+		// 	return Y + M
+		// }
 	},
 	{
 		title: '车辆总数',
