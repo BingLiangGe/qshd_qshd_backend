@@ -68,7 +68,7 @@ class Filter extends Component {
         this.state = {
             key: 'barCode',
             keyWord: '',
-            activateStatus: [],
+            activateStatus: true,
             dateRange: dayToMoment(0),
             refundValue: "",
             refundSelectValue: "",
@@ -95,7 +95,7 @@ class Filter extends Component {
     }
 
     initRadio = () => {
-        this.setState({ activateStatus: [] });
+        this.setState({ activateStatus: true });
     }
 
     search = (reload) => {
@@ -113,7 +113,7 @@ class Filter extends Component {
         this.setState({
             key: 'barCode',
             keyWord: '',
-            activateStatus: [],
+            activateStatus: true,
             dateRange: dayToMoment(0),
         }, this.search);
     }
@@ -154,7 +154,6 @@ class Filter extends Component {
     }
 
     onChangeRefund = (e) => {
-        console.log('radio checked', e.target.value);
         const tar = e.target.value
         this.setState({
             refundSelectValue: tar,
@@ -163,7 +162,6 @@ class Filter extends Component {
     }
 
     changeRefundValue = e => {
-        console.log(e.target.value)
         this.setState({
             refundValue: e.target.value
         })
