@@ -41,6 +41,12 @@ export const columns = [
     title: '设置原因',
     dataIndex: 'reason',
     key: 'reason',
+    width: 350,
+    render: text => {
+        return (
+            <div>{text || "---"}</div>
+        )
+    }
   },
 ];
 
