@@ -24,8 +24,8 @@ export const columns = [
   },
   {
     title: '电池条码',
-    dataIndex: 'barCode',
-    key: 'barCode'
+    dataIndex: 'sno',
+    key: 'sno'
   },
   {
     title: '用户昵称',
