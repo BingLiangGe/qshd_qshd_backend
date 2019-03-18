@@ -54,7 +54,7 @@ export const columns = [
 		title: '订单是否使用中',
 		key: 'useOrderType',
 		dataIndex: 'useOrderType',
-		render: text => text === 0 ? "没有" : text === 4 ? "有" : "---"
+		render: text => text === 4 ? "是" : "否"
 	},
 	{
 		title: '操作',
