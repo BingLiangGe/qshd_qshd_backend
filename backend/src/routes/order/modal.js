@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'dva/router';
 import PropTypes from 'prop-types';
 import { Form, Modal, Row, Col } from 'antd';
 import moment from 'moment';
@@ -12,123 +13,123 @@ require('./modal.less');
 const FormItem = Form.Item;
 
 class MyModal extends React.Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {};
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {};
+    }
 
-	render() {
-		const { data = {}, handleCancel, isShowModal, permissions } = this.props;
-		const time = data ? timeToDes(data.deviceUseTime) : [0, 0, 0];
-		// const isBoliwei = isBoliweiVersion(permissions, apiPaths.query);
-		const isBoliwei = true;
-		return (
-			<Modal
-				wrapClassName="orderDetailModel"
-				width={900}
-				title={'订单详情'}
-				visible={isShowModal}
-				onCancel={handleCancel}
-				cancelText={'关闭'}
+    render() {
+        const { data = {}, handleCancel, isShowModal, permissions } = this.props;
+        const time = data ? timeToDes(data.deviceUseTime) : [0, 0, 0];
+        // const isBoliwei = isBoliweiVersion(permissions, apiPaths.query);
+        const isBoliwei = true;
+        return (
+            <Modal
+                wrapClassName="orderDetailModel"
+                width={900}
+                title={'订单详情'}
+                visible={isShowModal}
+                onCancel={handleCancel}
+                cancelText={'关闭'}
 
-			>
-				<Row gutter={16}>
-					<Col span={4} offset={1}>
-						<FormItem label="订单号" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.orderNo || '---'}</span>
-						</FormItem>
-					</Col>
-					<Col span={4} offset={1}>
-						<FormItem label="用户昵称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.userName || '---'}</span>
-						</FormItem>
-					</Col>
-					<Col span={5} offset={1}>
-						<FormItem label="下单时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-							<span>{data.orderTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
-						</FormItem>
-					</Col>
-          <Col span={4} offset={1}>
-            <FormItem label="订单状态" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-              <span>{data.orderStatus || '---'}</span>
-            </FormItem>
-          </Col>
-				</Row>
-				<Row gutter={16}>
-          <Col span={5} offset={1}>
-            <FormItem label="租借时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-              <span>{data.rentalTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
-            </FormItem>
-          </Col>
-						<Col span={4} offset={1}>
-							<FormItem label="租借地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.leaseLocation || '---'}</span>
-							</FormItem>
-						</Col>
-          <Col span={4} offset={1}>
-            <FormItem label="电池条码" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-              <span>{data.barCode || '---'}</span>
-            </FormItem>
-          </Col>
-				</Row>
-				<Row gutter={16}>
-					{isBoliwei ? [
+            >
+                <Row gutter={16}>
+                    <Col span={4} offset={1}>
+                        <FormItem label="订单号" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.orderNo || '---'}</span>
+                        </FormItem>
+                    </Col>
+                    <Col span={4} offset={1}>
+                        <FormItem label="用户昵称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <Link to={`/wxList/${data.id}`}><span title="点击跳转到用户详情">{data.userName || '---'}</span></Link>
+                        </FormItem>
+                    </Col>
+                    <Col span={5} offset={1}>
+                        <FormItem label="下单时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.orderTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
+                        </FormItem>
+                    </Col>
+                    <Col span={4} offset={1}>
+                        <FormItem label="订单状态" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.orderStatus || '---'}</span>
+                        </FormItem>
+                    </Col>
+                </Row>
+                <Row gutter={16}>
+                    <Col span={5} offset={1}>
+                        <FormItem label="租借时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.rentalTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
+                        </FormItem>
+                    </Col>
+                    <Col span={4} offset={1}>
+                        <FormItem label="租借地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <Link to={`/batteryStation/${data.sno}`}><span title="点击跳转到充电站详情">{data.leaseLocation || '---'}</span></Link>
+                        </FormItem>
+                    </Col>
+                    <Col span={4} offset={1}>
+                        <FormItem label="电池条码" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.barCode || '---'}</span>
+                        </FormItem>
+                    </Col>
+                </Row>
+                <Row gutter={16}>
+                    {isBoliwei ? [
 
-						<Col span={4} offset={1}>
-							<FormItem label="归还地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.returnPlace || '---'}</span>
-							</FormItem>
-						</Col>,
-						<Col span={5} offset={1}>
-							<FormItem label="归还时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.returnTime || '---'}</span>
-							</FormItem>
-						</Col>
-					] : [
-						<Col span={4} offset={1}>
-							<FormItem label="设备MAC" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.deviceMac || '---'}</span>
-							</FormItem>
-						</Col>,
-						<Col span={4} offset={1}>
-							<FormItem label="投放点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.deviceLaunchArea || '---'}</span>
-							</FormItem>
-						</Col>,
-						<Col span={4} offset={1}>
-							<FormItem label="收费名称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.serviceMode || '---'}</span>
-							</FormItem>
-						</Col>,
-						<Col span={4} offset={1}>
-							<FormItem label="收费详情" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-								<span>{data.servicetype || '---'}</span>
-							</FormItem>
-						</Col>
-					]}
-				</Row>
+                        <Col span={4} offset={1}>
+                            <FormItem label="归还地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                <span>{data.returnPlace || '---'}</span>
+                            </FormItem>
+                        </Col>,
+                        <Col span={5} offset={1}>
+                            <FormItem label="归还时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                <span>{data.returnTime || '---'}</span>
+                            </FormItem>
+                        </Col>
+                    ] : [
+                            <Col span={4} offset={1}>
+                                <FormItem label="设备MAC" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                    <span>{data.deviceMac || '---'}</span>
+                                </FormItem>
+                            </Col>,
+                            <Col span={4} offset={1}>
+                                <FormItem label="投放点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                    <span>{data.deviceLaunchArea || '---'}</span>
+                                </FormItem>
+                            </Col>,
+                            <Col span={4} offset={1}>
+                                <FormItem label="收费名称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                    <span>{data.serviceMode || '---'}</span>
+                                </FormItem>
+                            </Col>,
+                            <Col span={4} offset={1}>
+                                <FormItem label="收费详情" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                                    <span>{data.servicetype || '---'}</span>
+                                </FormItem>
+                            </Col>
+                        ]}
+                </Row>
 
-        <Row gutter={16}>
+                <Row gutter={16}>
 
-            <Col span={24} offset={1}>
-              <FormItem label="操作流程" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-                <span>{data.flowProcess || '---'}</span>
-              </FormItem>
-            </Col>
+                    <Col span={24} offset={1}>
+                        <FormItem label="操作流程" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+                            <span>{data.flowProcess || '---'}</span>
+                        </FormItem>
+                    </Col>
 
-        </Row>
+                </Row>
 
 
 
-			</Modal>
-		);
-	}
+            </Modal>
+        );
+    }
 }
 
 MyModal.propTypes = {
-	data: PropTypes.object,
-	onOk: PropTypes.func,
-	handleCancel: PropTypes.func,
+    data: PropTypes.object,
+    onOk: PropTypes.func,
+    handleCancel: PropTypes.func,
 };
 
 export default MyModal;
