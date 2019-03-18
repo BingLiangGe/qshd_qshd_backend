@@ -4,10 +4,11 @@
  */
 
 import React, { Component } from 'react';
-import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, message } from 'antd';
+import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, message, Radio } from 'antd';
 // import message from '../routes/message';
 const FormItem = Form.Item;
 const { TextArea } = Input;
+const RadioGroup = Radio.Group;
 import moment from 'moment';
 
 const styles = {
@@ -105,6 +106,8 @@ class Sample extends Component {
                 endTime: moment(record.endTime),
                 noticeTitle: record.title,
                 noticeContent: record.noticeDetail,
+                expiredType: record.expiredType,
+                displayType: record.displayType,
             })
             this.setState({ inputCounts: record.noticeDetail.length })
         }
@@ -114,9 +117,7 @@ class Sample extends Component {
     }
 
     handleCancel = () => {
-        const { queryTable } = this.props
         this.setState({ visible: false });
-        queryTable()
     }
 
     handleClear = () => {
@@ -137,6 +138,8 @@ class Sample extends Component {
             const endTime = fieldsValue.endTime.format('YYYY-MM-DD HH:mm:ss')
             const noticeTitle = fieldsValue.noticeTitle
             const noticeContent = fieldsValue.noticeContent
+            const expiredType = fieldsValue.expiredType
+            const displayType = fieldsValue.displayType
             const startC = moment(startTime).valueOf()
             const endC = moment(endTime).valueOf()
             if (startC >= endC) {
@@ -150,7 +153,9 @@ class Sample extends Component {
                         releaseTime: startTime,
                         endTime,
                         title: noticeTitle,
-                        noticeDetail: noticeContent
+                        noticeDetail: noticeContent,
+                        expiredType,
+                        displayType,
                     },
                     resolve
                 }) :
@@ -161,7 +166,9 @@ class Sample extends Component {
                             releaseTime: startTime,
                             endTime,
                             title: noticeTitle,
-                            noticeDetail: noticeContent
+                            noticeDetail: noticeContent,
+                            expiredType,
+                            displayType,
                         },
                         resolve,
                         queryData
@@ -257,22 +264,32 @@ class Sample extends Component {
                                     <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
                                 )}
                             </Form.Item>
-                            {/* <Form.Item
+                            <Form.Item
                                 {...formItemLayout}
-                                label="公告权限"
+                                label="过期类型"
                             >
-                                {getFieldDecorator('jurisdiction', {
-                                    rules: [{ required: true, message: '请选择权限!' }],
+                                {getFieldDecorator('expiredType', {
+                                    rules: [{ required: true, message: '请选择过期类型!' }],
                                 })(
-                                    <Select
-                                        placeholder="请选择权限"
-                                    // onChange={this.handleSelectChange}
-                                    >
-                                        <Option value="male">仅发消息</Option>
-                                        <Option value="female">首页显示</Option>
-                                    </Select>
+                                    <RadioGroup >
+                                        <Radio value={0}>过期后在小程序展示</Radio>
+                                        <Radio value={1}>过期后不在小程序展示</Radio>
+                                    </RadioGroup>
                                 )}
-                            </Form.Item> */}
+                            </Form.Item>
+                            <Form.Item
+                                {...formItemLayout}
+                                label="是否首页显示"
+                            >
+                                {getFieldDecorator('displayType', {
+                                    rules: [{ required: true, message: '请选择是否首页显示!' }],
+                                })(
+                                    <RadioGroup >
+                                        <Radio value={0}>是</Radio>
+                                        <Radio value={1}>否</Radio>
+                                    </RadioGroup>
+                                )}
+                            </Form.Item>
                             <Form.Item
                                 {...formItemLayout}
                                 label="公告标题"

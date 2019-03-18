@@ -59,6 +59,18 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
+		title: '过期是否显示',
+		dataIndex: 'expiredType',
+		key: 'expiredType',
+		render: text => text === 0 ? "显示" : text === 1 ? "不显示" : "---",
+	},
+	{
+		title: '是否首页显示',
+		dataIndex: 'displayType',
+		key: 'displayType',
+		render: text => text === 0 ? "显示" : text === 1 ? "不显示" : "---",
+	},
+	{
 		title: '状态',
 		dataIndex: 'stat',
 		key: 'stat',
@@ -309,7 +321,7 @@ class miniAppAannouncementTable extends Component {
 			<Row type="flex" justify="center">
 				<Col >
 					<Pc url={api.editNotice}>
-						<AddModal dispatch={dispatch} ctrlType={2} record={record} loading={loading} queryTable={this.query} queryData={queryData} />
+						<AddModal dispatch={dispatch} ctrlType={2} record={record} loading={loading} queryData={queryData} />
 					</Pc>
 				</Col>
 				<Col offset={1}>
