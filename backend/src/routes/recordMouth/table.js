@@ -47,6 +47,12 @@ export const columnsQuery = [
 	}
 ];
 export const columnsDetail = [
+    {
+		title: '用户ID',
+		dataIndex: 'userId',
+		key: 'userId',
+		render: t => t || '---'
+	},
 	{
 		title: '车架号',
 		dataIndex: 'frameNumber',
