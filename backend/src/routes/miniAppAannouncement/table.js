@@ -74,7 +74,7 @@ export const columns = [
 		title: '状态',
 		dataIndex: 'stat',
 		key: 'stat',
-		render: (text, record) => text === 3 ? "待发布" : text === 1 ? "发布中" : text === 2 ? "已失效" : "---",//状态 0 待发布 1 发布中 2 已失效
+		render: (text, record) => text === 5 ? "已下架" : text === 4 ? "已过期" : text === 3 ? "待发布" : text === 1 ? "发布中" : text === 2 ? "已失效" : "---",//状态 0 待发布 1 发布中 2 已失效
 	},
 	{
 		title: '创建人',
@@ -349,7 +349,8 @@ class miniAppAannouncementTable extends Component {
 				this.setState({ selectedRowKeys });
 				this.props.select(selectedRowKeys);
 			},
-		};
+        };
+        console.log(miniAppAannouncement)
 		return (
 			<div>
 				<Table
