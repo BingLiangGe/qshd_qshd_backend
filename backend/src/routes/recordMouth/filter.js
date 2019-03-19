@@ -46,7 +46,8 @@ export const optionsIndex = [
 	{ name: '所属商名称', value: 'affiliatedEnterprises' },
 ];
 export const optionsDetail = [
-	{ name: '车牌号', value: 'licensePlateNumber' },
+    { name: '车牌号', value: 'licensePlateNumber' },
+    { name: '用户ID', value: 'userId' },
 	{ name: '用户昵称', value: 'userName' },
 	{ name: '电话号码', value: 'mobile' },
 	{ name: '车架号', value: 'frameNumber' },
