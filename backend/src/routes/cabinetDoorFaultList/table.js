@@ -32,7 +32,10 @@ export const columns = [
         title: '设置原因',
         key: 'reason',
         dataIndex: 'reason',
-        render: (text, record) => text || "---"
+        width: "40%",
+        render: (text, record) => text ? <div>
+            {text}
+        </div> : "---"
     },
     {
         title: '操作人',

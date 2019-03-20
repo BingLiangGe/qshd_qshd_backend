@@ -55,12 +55,14 @@ class ReasonModal extends Component {
                         message.warning("最多只能输入200个字")
                         return;
                     }
+                    modalHandleOk(stationValue)
                     this.setState({ reasonContent: values.reason })
-
                 });
             }
+        } else {
+            modalHandleOk(stationValue)
         }
-        modalHandleOk(stationValue)
+
 
     }
 
