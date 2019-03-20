@@ -59,16 +59,16 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
-		title: '过期是否显示',
+		title: '过期删除',
 		dataIndex: 'expiredType',
 		key: 'expiredType',
-		render: text => text === 0 ? "显示" : text === 1 ? "不显示" : "---",
+		render: text => text === 0 ? "是" : text === 1 ? "否" : "---",
 	},
 	{
-		title: '是否首页显示',
+		title: '首页显示',
 		dataIndex: 'displayType',
 		key: 'displayType',
-		render: text => text === 0 ? "显示" : text === 1 ? "不显示" : "---",
+		render: text => text === 0 ? "是" : text === 1 ? "否" : "---",
 	},
 	{
 		title: '状态',
