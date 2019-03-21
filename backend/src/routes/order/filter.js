@@ -65,7 +65,7 @@ export const blwOptions = [
 
 export const timeTypeOptions = [
     { name: '订单时长', value: '' },
-    { name: '0-1分钟', value: '0-1' },
+    { name: '小于1分钟', value: '0-1' },
     { name: '1-5分钟', value: '1-5' },
     { name: '5-10分钟', value: '5-10' },
     { name: '10-15分钟', value: '10-15' },
