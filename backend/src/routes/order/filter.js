@@ -144,13 +144,15 @@ class Filter extends Component {
 
     reset = () => {
         // 清理参数，调用上层
-        this.setState({
-            key: 'orderNo',
-            timeTypeKey: '',
-            keyWord: '',
-            status: '',
-            dateRange: dayToMoment(1)
-        }, this.search);
+        this.area.setValue([], "", ()=> {
+            this.setState({
+                key: 'orderNo',
+                timeTypeKey: '',
+                keyWord: '',
+                status: '',
+                dateRange: dayToMoment(1)
+            }, this.search);
+        })
     }
 
     render() {
