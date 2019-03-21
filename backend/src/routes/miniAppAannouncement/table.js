@@ -59,10 +59,10 @@ export const columns = [
 		render: text => text || "---",
 	},
 	{
-		title: '过期删除',
+		title: '过期后是否在小程序展示',
 		dataIndex: 'expiredType',
 		key: 'expiredType',
-		render: text => text === 0 ? "是" : text === 1 ? "否" : "---",
+		render: text => text === 0 ? "展示" : text === 1 ? "不展示" : "---",
 	},
 	{
 		title: '首页显示',
