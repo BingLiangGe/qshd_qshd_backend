@@ -60,8 +60,8 @@ export const columns = [
     },
     {
         title: 'openID',
-        dataIndex: 'openid',
-        key: 'openid',
+        dataIndex: 'openId',
+        key: 'openId',
         render: t => t || "---"
     },
     {

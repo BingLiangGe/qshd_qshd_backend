@@ -87,6 +87,7 @@ export default modelExtend(pageModel, {
     *detail({ payload }, { select, call, put }) {
       const data = yield call(detail, payload);
       if (isSuccess(data)) {
+          data.data.bindMobile = data.data.mobile ? "是" : "否"
         yield put({
           type: 'querySuccess',
           payload: {
