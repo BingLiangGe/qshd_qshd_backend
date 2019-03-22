@@ -24,8 +24,14 @@ const formItemLayout = {
 
 @Form.create()
 class MyModal extends React.Component {
-
-    state = { name: '', error: '' }
+    constructor(props) {
+        super(props)
+        this.state = {
+            name: '',
+            error: '',
+            fileList: null
+        }
+    }
 
     change = e => {
         const { list, data } = this.props;
@@ -59,6 +65,43 @@ class MyModal extends React.Component {
         return e && e.fileList;
     }
 
+    changeFile = file => {
+        const { setFieldsValue } = this.props.form
+        console.log(file)
+        this.setState({
+            fileList: file
+        })
+        setFieldsValue({ file })
+    }
+
+    clearFile = () => {
+        const { setFieldsValue } = this.props.form
+        this.setState({
+            fileList: null
+        })
+        setFieldsValue({ file: undefined })
+    }
+
+    requestMsg = () => {
+        axios.post(APIV1 + '/company/company/detail', {
+            appKey,
+            data: {
+            },
+            version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+        }).then((res) => {
+            console.dir(res)
+            if (res.data.code == 200) {
+                this.setState({
+                    moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
+                    balance: res.data.data.balance,
+                    moneyfrozen: res.data.data.moneyfrozen,
+                })
+            } else {
+                message.error(res.data.message)
+            }
+        })
+    }
+
     render() {
         const { name, error } = this.state;
         const { data, handleCancel, form: { getFieldDecorator } } = this.props;
@@ -84,17 +127,11 @@ class MyModal extends React.Component {
                     >
                         <div className="dropbox">
                             {getFieldDecorator('file', {
+                                rules: [{ required: true, message: '请选择固件文件' }],
                                 valuePropName: 'fileList',
                                 getValueFromEvent: this.normFile,
                             })(
-                                <AutoUpload/>
-                                // <Upload.Dragger name="files" action="/upload.do">
-                                //     <p className="ant-upload-drag-icon">
-                                //         <Icon type="inbox" />
-                                //     </p>
-                                //     <p className="ant-upload-text">单击或拖动文件到此区域进行上传</p>
-                                //     {/* <p className="ant-upload-hint">Support for a single or bulk upload.</p> */}
-                                // </Upload.Dragger>
+                                <AutoUpload changeFile={this.changeFile} clearFile={this.clearFile} />
                             )}
                         </div>
                     </Form.Item>

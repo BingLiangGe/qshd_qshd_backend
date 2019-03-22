@@ -3,10 +3,14 @@ import { Upload, Button, Icon, message, } from 'antd';
 // import reqwest from 'reqwest';
 
 class AutoUpload extends Component {
-    state = {
-        fileList: [],
-        uploading: false,
+    constructor(props) {
+        super(props)
+        this.state = {
+            fileList: [],
+            uploading: false,
+        }
     }
+
 
     handleUpload = () => {
         const { fileList } = this.state;
@@ -45,19 +49,23 @@ class AutoUpload extends Component {
         const { uploading, fileList } = this.state;
         const props = {
             onRemove: (file) => {
-                this.setState((state) => {
-                    const index = state.fileList.indexOf(file);
-                    const newFileList = state.fileList.slice();
-                    newFileList.splice(index, 1);
-                    return {
-                        fileList: newFileList,
-                    };
+                const index = this.state.fileList.indexOf(file);
+                const newFileList = this.state.fileList.slice();
+                newFileList.splice(index, 1);
+                this.props.clearFile(index)
+                this.setState({
+                    fileList: newFileList,
                 });
             },
             beforeUpload: (file) => {
-                this.setState(state => ({
-                    fileList: [...state.fileList, file],
-                }));
+                const { fileList } = this.state
+                if (!this.props.isMultiple && fileList.length) {
+                    return false
+                }
+                this.setState({
+                    fileList: [...fileList, file],
+                })
+                this.props.changeFile(file)
                 return false;
             },
             fileList,
@@ -65,11 +73,12 @@ class AutoUpload extends Component {
 
         return (
             <div>
-                <Upload {...props}>
-                    <Button>
-                        <Icon type="upload" /> Select File
-            </Button>
-                </Upload>
+                <Upload.Dragger {...props}>
+                    <p className="ant-upload-drag-icon">
+                        <Icon type="inbox" />
+                    </p>
+                    <p className="ant-upload-text">单击或拖动文件到此区域进行上传</p>
+                </Upload.Dragger>
                 <Button
                     type="primary"
                     onClick={this.handleUpload}
@@ -77,7 +86,7 @@ class AutoUpload extends Component {
                     loading={uploading}
                     style={{ marginTop: 16 }}
                 >
-                    {uploading ? 'Uploading' : 'Start Upload'}
+                    {uploading ? '上传中...' : '开始上传'}
                 </Button>
             </div>
         );
