@@ -3,6 +3,12 @@ import PropTypes from 'prop-types';
 import { Form, Input, Modal, Tooltip, Icon, Select, Upload, Button, message, } from 'antd';
 import { connect } from 'dva';
 import AutoUpload from "../../components/autoUpload";
+import { api } from '../../services/firmwareUpdate';
+const { create } = api
+import axios from 'axios'
+import { config } from '../../configs';
+const { appKey } = config;
+import { getVersion } from '../../utils/request';
 
 const FormItem = Form.Item;
 
@@ -49,11 +55,11 @@ class MyModal extends React.Component {
         validateFields((err, values) => {
             console.log(values);
             if (err) { return; }
-
-            dispatch({
-                type: 'firmwareUpdate/create',
-                payload: { ...values }
-            });
+            this.requestMsg(...values)
+            // dispatch({
+            //     type: 'firmwareUpdate/create',
+            //     payload: { ...values }
+            // });
         });
     }
 
@@ -82,24 +88,19 @@ class MyModal extends React.Component {
         setFieldsValue({ file: undefined })
     }
 
-    requestMsg = () => {
-        axios.post(APIV1 + '/company/company/detail', {
-            appKey,
-            data: {
-            },
-            version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-        }).then((res) => {
-            console.dir(res)
-            if (res.data.code == 200) {
-                this.setState({
-                    moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
-                    balance: res.data.data.balance,
-                    moneyfrozen: res.data.data.moneyfrozen,
-                })
-            } else {
-                message.error(res.data.message)
-            }
-        })
+    requestMsg = (values) => {
+        console.log(values);
+
+        axios.post(create, {headers: {'Content-Type': 'application/x-www-form-urlencoded'}},{
+                appKey,
+                data: {
+                    values
+                },
+
+                version: getVersion(create)
+            }).then((res) => {
+                console.log(res)
+            })
     }
 
     render() {
