@@ -143,7 +143,6 @@ class Filter extends Component {
 
 
     reset = () => {
-        //test
         // 清理参数，调用上层
         this.area.setValue([], "", ()=> {
             this.setState({
