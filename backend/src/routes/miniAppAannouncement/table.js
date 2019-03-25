@@ -330,7 +330,7 @@ class miniAppAannouncementTable extends Component {
                             <Pc url={api.deleteNotice}>
                                 <Popconfirm title="确定要注销?"
                                     onConfirm={() => this.deleteNotice(record)} okText="确定" cancelText="取消">
-                                    <a>{stat === 3 ? "取消" : "下架"}</a>
+                                    <a>{record.stat === 3 ? "取消" : "下架"}</a>
                                 </Popconfirm>
                             </Pc>
                         </Col>
