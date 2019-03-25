@@ -100,20 +100,22 @@ class Sample extends Component {
 
     showModal = () => {
         const { ctrlType, record } = this.props
-        if (ctrlType === 2) {
-            this.props.form.setFieldsValue({
-                startTime: moment(record.releaseTime),
-                endTime: moment(record.endTime),
-                noticeTitle: record.title,
-                noticeContent: record.noticeDetail,
-                expiredType: record.expiredType,
-                displayType: record.displayType,
-            })
-            this.setState({ inputCounts: record.noticeDetail.length })
-        }
         this.setState({
             visible: true,
+        }, () => {
+            if (ctrlType === 2) {
+                this.props.form.setFieldsValue({
+                    startTime: (record.stat === 1 || record.stat === 3) ? moment(record.releaseTime) : "",
+                    endTime: (record.stat === 1 || record.stat === 3) ? moment(record.endTime) : "",
+                    noticeTitle: record.title,
+                    noticeContent: record.noticeDetail,
+                    expiredType: record.expiredType,
+                    displayType: record.displayType,
+                })
+                this.setState({ inputCounts: record.noticeDetail.length })
+            }
         });
+
     }
 
     handleCancel = () => {
@@ -208,7 +210,7 @@ class Sample extends Component {
 
     render() {
         let { inputCounts, visible } = this.state
-        const { ctrlType, loading } = this.props
+        const { ctrlType, loading, record } = this.props
         const { getFieldDecorator } = this.props.form;
         const titleName = ctrlType === 2 ? "编辑公告" : "添加公告"
         const config = {
@@ -231,94 +233,96 @@ class Sample extends Component {
                         <Button type="primary" onClick={this.showModal}>{titleName}</Button> :
                         <a onClick={this.showModal}>编辑</a>
                 }
+                {
 
-                <Modal
-                    width="600"
-                    maskClosable={true}
-                    keyboard={false}
-                    visible={visible}
-                    title={`${titleName}`}
-                    onOk={this.handleSubmit}
-                    onCancel={this.handleCancel}
-                    footer={[
-                        <Button type="primary" onClick={this.handleSubmit} loading={loading.effects['miniAppAannouncement/addNotice']}>提交</Button>
-                        // <Button key="submit" type="primary" loading={loading} onClick={this.handleOk}>提交</Button>
-                    ]}
-                >
-                    <div>
-                        <Form onSubmit={this.handleSubmit}>
+                    visible ?
+                        <Modal
+                            width="600"
+                            maskClosable={true}
+                            keyboard={false}
+                            visible={visible}
+                            title={`${titleName}`}
+                            onOk={this.handleSubmit}
+                            onCancel={this.handleCancel}
+                            footer={[
+                                <Button type="primary" onClick={this.handleSubmit} loading={loading.effects['miniAppAannouncement/addNotice']}>提交</Button>
+                                // <Button key="submit" type="primary" loading={loading} onClick={this.handleOk}>提交</Button>
+                            ]}
+                        >
+                            <div>
+                                <Form onSubmit={this.handleSubmit}>
 
-                            <Form.Item
-                                {...formItemLayout}
-                                label="开始时间"
-                            >
-                                {getFieldDecorator('startTime', config)(
-                                    <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
-                                )}
-                            </Form.Item>
-                            <Form.Item
-                                {...formItemLayout}
-                                label="结束时间"
-                            >
-                                {getFieldDecorator('endTime', config)(
-                                    <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
-                                )}
-                            </Form.Item>
-                            <Form.Item
-                                {...formItemLayout}
-                                label="过期类型"
-                            >
-                                {getFieldDecorator('expiredType', {
-                                    rules: [{ required: true, message: '请选择过期类型!' }],
-                                })(
-                                    <RadioGroup >
-                                        <Radio value={0}>过期后在小程序展示</Radio>
-                                        <Radio value={1}>过期后不在小程序展示</Radio>
-                                    </RadioGroup>
-                                )}
-                            </Form.Item>
-                            <Form.Item
-                                {...formItemLayout}
-                                label="是否首页显示"
-                            >
-                                {getFieldDecorator('displayType', {
-                                    rules: [{ required: true, message: '请选择是否首页显示!' }],
-                                })(
-                                    <RadioGroup >
-                                        <Radio value={0}>是</Radio>
-                                        <Radio value={1}>否</Radio>
-                                    </RadioGroup>
-                                )}
-                            </Form.Item>
-                            <Form.Item
-                                {...formItemLayout}
-                                label="公告标题"
-                            >
-                                {getFieldDecorator('noticeTitle', {
-                                    rules: [
-                                        { required: true, message: '请输入公告标题!', whitespace: true },
-                                        { validator: this.handleConfirmNoticeTitle }
-                                    ],
-                                })(
-                                    <Input placeholder="请输入公告标题" />
-                                )}
-                            </Form.Item>
-                            <Form.Item
-                                {...formItemLayout}
-                                label="公告内容"
-                            >
-                                {getFieldDecorator('noticeContent', {
-                                    rules: [
-                                        { required: true, message: '请输入公告标题!', whitespace: true },
-                                        { validator: this.handleConfirmNoticeContent }
-                                    ],
-                                })(
-                                    <TextArea autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />
-                                )}
-                                <span style={styles.countsSpan}>{inputCounts}/200</span>
-                            </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="开始时间"
+                                    >
+                                        {getFieldDecorator('startTime', config)(
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={record && record.stat === 1}/>
+                                        )}
+                                    </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="结束时间"
+                                    >
+                                        {getFieldDecorator('endTime', config)(
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
+                                        )}
+                                    </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="过期类型"
+                                    >
+                                        {getFieldDecorator('expiredType', {
+                                            rules: [{ required: true, message: '请选择过期类型!' }],
+                                        })(
+                                            <RadioGroup >
+                                                <Radio value={0}>过期后在小程序展示</Radio>
+                                                <Radio value={1}>过期后不在小程序展示</Radio>
+                                            </RadioGroup>
+                                        )}
+                                    </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="是否首页显示"
+                                    >
+                                        {getFieldDecorator('displayType', {
+                                            rules: [{ required: true, message: '请选择是否首页显示!' }],
+                                        })(
+                                            <RadioGroup >
+                                                <Radio value={0}>是</Radio>
+                                                <Radio value={1}>否</Radio>
+                                            </RadioGroup>
+                                        )}
+                                    </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="公告标题"
+                                    >
+                                        {getFieldDecorator('noticeTitle', {
+                                            rules: [
+                                                { required: true, message: '请输入公告标题!', whitespace: true },
+                                                { validator: this.handleConfirmNoticeTitle }
+                                            ],
+                                        })(
+                                            <Input placeholder="请输入公告标题" />
+                                        )}
+                                    </Form.Item>
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="公告内容"
+                                    >
+                                        {getFieldDecorator('noticeContent', {
+                                            rules: [
+                                                { required: true, message: '请输入公告标题!', whitespace: true },
+                                                { validator: this.handleConfirmNoticeContent }
+                                            ],
+                                        })(
+                                            <TextArea autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />
+                                        )}
+                                        <span style={styles.countsSpan}>{inputCounts}/200</span>
+                                    </Form.Item>
 
-                            {/* <Form.Item
+                                    {/* <Form.Item
                                 wrapperCol={{
                                     xs: { span: 24, offset: 0 },
                                     sm: { span: 16, offset: 8 },
@@ -326,9 +330,11 @@ class Sample extends Component {
                             >
                                 <Button type="primary" htmlType="submit">Submit</Button>
                             </Form.Item> */}
-                        </Form>
-                    </div>
-                </Modal >
+                                </Form>
+                            </div>
+                        </Modal >
+                        : null
+                }
             </div>
 
         )
