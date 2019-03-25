@@ -11,6 +11,7 @@ export const api = {
 	remove: '/device/cabinet/ota/package/delete',
 };
 
+
 export const defaultData = {
 	query: {
 		size: 20,
@@ -21,5 +22,17 @@ export const defaultData = {
 };
 
 const services = makeApi(api);
+
+const {
+    query,
+    create,
+    remove,
+} = api
+
+export {
+    query,
+    create,
+    remove,
+}
 
 export default services;

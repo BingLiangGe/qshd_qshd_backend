@@ -26,22 +26,35 @@ export const columns = [
 	},
 	{
 		title: '版本号',
-		key: 'appVersion',
-		dataIndex: 'appVersion',
+		key: 'version',
+		dataIndex: 'version',
 		render: t => t || "---"
+	},
+	{
+		title: '固件类型',
+		key: 'type',
+		dataIndex: 'type',
+		render: t => t === 0 ? "柜子固件" : t === 1 ? "单元仓固件" : "---"
 	},
 	{
 		title: '内容',
 		key: 'content',
         dataIndex: 'content',
-        width: "10%",
+        width: "8%",
 		render: t => t || "---"
 	},
 	{
 		title: '路径',
 		key: 'path',
         dataIndex: 'path',
-        width: "20%",
+        width: "13%",
+		render: t => t || "---"
+	},
+	{
+		title: '下载地址',
+		key: 'downLoadUrl',
+        dataIndex: 'downLoadUrl',
+        width: "13%",
 		render: t => t || "---"
 	},
 	{

@@ -47,8 +47,10 @@ class AutoUpload extends Component {
 
     render() {
         const { uploading, fileList } = this.state;
+        const { loadingShow } = this.props;
         const props = {
             onRemove: (file) => {
+                if(loadingShow) return
                 const index = this.state.fileList.indexOf(file);
                 const newFileList = this.state.fileList.slice();
                 newFileList.splice(index, 1);
@@ -69,6 +71,7 @@ class AutoUpload extends Component {
                 return false;
             },
             fileList,
+            disabled: loadingShow
         };
 
         return (
@@ -79,7 +82,7 @@ class AutoUpload extends Component {
                     </p>
                     <p className="ant-upload-text">单击或拖动文件到此区域进行上传</p>
                 </Upload.Dragger>
-                <Button
+                {/* <Button
                     type="primary"
                     onClick={this.handleUpload}
                     disabled={fileList.length === 0}
@@ -87,7 +90,7 @@ class AutoUpload extends Component {
                     style={{ marginTop: 16 }}
                 >
                     {uploading ? '上传中...' : '开始上传'}
-                </Button>
+                </Button> */}
             </div>
         );
     }

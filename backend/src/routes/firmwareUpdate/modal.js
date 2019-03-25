@@ -3,12 +3,8 @@ import PropTypes from 'prop-types';
 import { Form, Input, Modal, Tooltip, Icon, Select, Upload, Button, message, } from 'antd';
 import { connect } from 'dva';
 import AutoUpload from "../../components/autoUpload";
-import { api } from '../../services/firmwareUpdate';
-const { create } = api
-import axios from 'axios'
-import { config } from '../../configs';
-const { appKey } = config;
-import { getVersion } from '../../utils/request';
+
+
 
 const FormItem = Form.Item;
 
@@ -53,9 +49,8 @@ class MyModal extends React.Component {
     handleSubmit = e => {
         const { form: { validateFields }, dispatch } = this.props;
         validateFields((err, values) => {
-            console.log(values);
             if (err) { return; }
-            this.requestMsg(...values)
+            this.requestMsg(values)
             // dispatch({
             //     type: 'firmwareUpdate/create',
             //     payload: { ...values }
@@ -64,7 +59,6 @@ class MyModal extends React.Component {
     }
 
     normFile = (e) => {
-        console.log('Upload event:', e);
         if (Array.isArray(e)) {
             return e;
         }
@@ -73,7 +67,6 @@ class MyModal extends React.Component {
 
     changeFile = file => {
         const { setFieldsValue } = this.props.form
-        console.log(file)
         this.setState({
             fileList: file
         })
@@ -89,42 +82,38 @@ class MyModal extends React.Component {
     }
 
     requestMsg = (values) => {
-        console.log(values);
-
-        axios.post(create, {headers: {'Content-Type': 'application/x-www-form-urlencoded'}},{
-                appKey,
-                data: {
-                    values
-                },
-
-                version: getVersion(create)
-            }).then((res) => {
-                console.log(res)
-            })
+        const {dispatch} = this.props
+        dispatch({
+            type: "firmwareUpdate/create",
+            payload: values
+        })
     }
 
     render() {
         const { name, error } = this.state;
-        const { data, handleCancel, form: { getFieldDecorator } } = this.props;
+        const { data, handleCancel, form: { getFieldDecorator }, loading } = this.props;
         const visible = data && !data.id;
-
+        const loadingShow = loading.effects["firmwareUpdate/create"]
         return (
             <Modal
                 title={'新增固件'}
                 visible={visible}
                 onOk={this.handleSubmit}
+                // confirmLoading={loadingShow}
                 onCancel={() => { this.setState({ name: '', error: '' }); handleCancel(); }}
+                footer={[
+                    <Button key="back" disabled={loadingShow} onClick={() => { this.setState({ name: '', error: '' }); handleCancel(); }}>取消</Button>,
+                    <Button key="submit" type="primary" loading={loadingShow} onClick={this.handleSubmit}>
+                      {loadingShow ? "提交中" : "提交"}
+                    </Button>,
+                  ]}
             >
-                {/* <Form layout="horizontal">
-					<FormItem label="产品品类" hasFeedback {...formItemLayout} required help={error} validateStatus={error ? 'error' : null}>
-						<Input style={styles.input} onChange={this.change} value={name} />
-					</FormItem>
-                </Form> */}
                 <Form {...formItemLayout} layout="horizontal">
                     <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
                         label="固件文件"
+                        disabled={true}
                     >
                         <div className="dropbox">
                             {getFieldDecorator('file', {
@@ -132,7 +121,7 @@ class MyModal extends React.Component {
                                 valuePropName: 'fileList',
                                 getValueFromEvent: this.normFile,
                             })(
-                                <AutoUpload changeFile={this.changeFile} clearFile={this.clearFile} />
+                                <AutoUpload changeFile={this.changeFile} clearFile={this.clearFile} loadingShow={loadingShow}/>
                             )}
                         </div>
                     </Form.Item>
@@ -151,7 +140,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('name', {
                             rules: [{ required: true, message: '请输入版本名称', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit} />
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow}/>
                         )}
                     </Form.Item>
                     <Form.Item
@@ -169,7 +158,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('version', {
                             rules: [{ required: true, message: '请输入版本号', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit} />
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow}/>
                         )}
                     </Form.Item>
                     <Form.Item
@@ -187,7 +176,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('hwVersion', {
                             rules: [{ required: true, message: '请输入硬件版本号', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit} />
+                            <Input onPressEnter={this.handleSubmit}  disabled={loadingShow}/>
                         )}
                     </Form.Item>
                     <Form.Item
@@ -205,7 +194,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('comment', {
                             rules: [{ required: true, message: '请输入本次的备注信息', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit} />
+                            <Input onPressEnter={this.handleSubmit}  disabled={loadingShow}/>
                         )}
                     </Form.Item>
                     <Form.Item
@@ -213,7 +202,7 @@ class MyModal extends React.Component {
                         wrapperCol={{ span: 19 }}
                         label={(
                             <span>
-                                版本类型&nbsp;
+                                固件类型&nbsp;
                                 {/* <Tooltip title="What do you want others to call you?">
                                     <Icon type="question-circle-o" />
                                 </Tooltip> */}
@@ -221,9 +210,9 @@ class MyModal extends React.Component {
                         )}
                     >
                         {getFieldDecorator('type', {
-                            rules: [{ required: true, message: '请选择版本类型', whitespace: true }],
+                            rules: [{ required: true, message: '请选择固件类型', whitespace: true }],
                         })(
-                            <Select>
+                            <Select disabled={loadingShow}>
                                 <Option value="0">柜子固件</Option>
                                 <Option value="1">单元仓固件</Option>
                             </Select>

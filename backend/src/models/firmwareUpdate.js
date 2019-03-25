@@ -5,10 +5,12 @@
 
 import modelExtend from 'dva-model-extend';
 import { message } from 'antd';
-import firmwareUpdate, { defaultData } from '../services/firmwareUpdate';
+import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, create, remove } = firmwareUpdate;
+const { query, detail, remove } = firmwareUpdate;
+import { getVersion } from '../utils/request';
+import axios from 'axios'
 
 export default modelExtend(pageModel, {
     namespace: 'firmwareUpdate',
@@ -71,17 +73,53 @@ export default modelExtend(pageModel, {
             }
         },
         *create({ payload }, { put, call }) {
-            const res = yield call(create, payload);
+            let formData = new FormData();
+            for (let i in payload) {
+                formData.append([i], payload[i]);
+            }
+
+            const Authorization = localStorage.getItem('access_token');
+            const res = yield axios({
+                method: 'post',
+                url: create,
+                data: formData,
+                //data:{appkey: "njssdjtkj",sign:sign,sign_method:"MD5",timestamp:time,mobile:"15951971791",engine_no:"070939",plate_type:"02",plate_no:"苏EXW365"},
+                headers: {
+                    Authorization,
+                    version: getVersion(create),
+                    'Content-Type': 'multipart/form-data'
+                }
+            })
+
+            if (isSuccess(res.data)) {
+                if (res.data.data) {
+                    message.success('添加成功!');
+                    yield put({
+                        type: 'edit',
+                        payload: null,
+                    });
+                    yield put({
+                        type: 'query',
+                        payload: {}
+                    });
+                } else {
+                    message.error('添加失败: ' + res.message);
+                }
+            }
+        },
+        *remove({ payload, callback }, { put, call }) {
+            const res = yield call(remove, { packageIdList: payload })
             if (isSuccess(res)) {
-                message.success('添加成功!');
-                yield put({
-                    type: 'edit',
-                    payload: null,
-                });
-                yield put({
-                    type: 'query',
-                    payload: {}
-                });
+                if (res.data) {
+                    message.success('删除成功!');
+                    callback && callback()
+                    yield put({
+                        type: 'query',
+                        payload: {}
+                    });
+                } else {
+                    message.error('删除失败: ' + res.message);
+                }
             }
         },
 

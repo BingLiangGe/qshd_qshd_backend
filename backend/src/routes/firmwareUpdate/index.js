@@ -32,7 +32,9 @@ class Index extends React.Component {
     }
 
     edit = t => {
+        const { loading } = this.props
         if (t && !t.id) return;
+        if (!t && loading.effects["firmwareUpdate/create"]) return;
         const { dispatch, history } = this.props;
         dispatch({
             type: 'firmwareUpdate/edit',
@@ -74,6 +76,7 @@ class Index extends React.Component {
         return (
             <div className="content-inner">
                 <Filter
+                    loading={loading}
                     new={this.add}
                     keys={selectedRowKeys}
                     firmwareUpdate={firmwareUpdate}
@@ -94,6 +97,7 @@ class Index extends React.Component {
                     currentItem ?
                         <Modal
                             dispatch={dispatch}
+                            loading={loading}
                             data={currentItem}
                             list={list}
                             onOk={this.handleOk}

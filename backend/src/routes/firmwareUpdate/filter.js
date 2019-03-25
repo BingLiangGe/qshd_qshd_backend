@@ -7,6 +7,7 @@ import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
+import DateRange, { dayToMoment } from '../../components/dateRange';
 
 const styles = {
     main: {
@@ -45,14 +46,13 @@ const styles = {
 export const options = [
     { name: '固件ID', value: 'id' },
     { name: '版本名称', value: 'name' },
-    { name: '版本号', value: 'appVersion' },
+    { name: '版本号', value: 'version' },
 ];
 
 export const workStatus = [
-    { name: '设备状态', value: '' },
-    { name: '正常', value: 8 },
-    { name: '故障', value: 6 },
-    { name: '告警', value: 9 },
+    { name: '固件类型', value: '' },
+    { name: '柜子固件', value: 0 },
+    { name: '单元仓固件', value: 1 },
 ];
 
 class IndexFilter extends Component {
@@ -61,15 +61,21 @@ class IndexFilter extends Component {
         this.state = {
             key: 'id',
             workStatusKey: '',
+            dateRange: dayToMoment(0),
         };
     }
+    
+	dateChange = dateRange => {
+		this.setState({ dateRange });
+	}
 
     getQueryData(reload) {
-        const { key, keyWord, workStatusKey } = this.state;
+        const { key, keyWord, workStatusKey, dateRange } = this.state;
         return {
             [key]: keyWord,
-            status: workStatusKey,
-            random: reload === 1 ? Math.random() : undefined,
+            type: workStatusKey,
+            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
         };
     }
 
@@ -83,9 +89,15 @@ class IndexFilter extends Component {
     }
 
     delete = () => {
-        const { keys } = this.props;
-        // this.setState({ modalVisible: false });
-        // this.props.delete(keys);
+        const { keys, dispatch } = this.props;
+        console.log(keys)
+        dispatch({
+            type: "firmwareUpdate/remove",
+            payload: keys,
+            callback: () => {
+                this.setState({ modalVisible: false });
+            }
+        })
     }
 
     search = (reload) => {
@@ -100,12 +112,13 @@ class IndexFilter extends Component {
             key: 'id',
             keyWord: undefined,
             workStatusKey: '',
+            dateRange: dayToMoment(0),
         }, this.search);
     }
 
     render() {
-        const { key, workStatusKey, keyWord, modalVisible } = this.state;
-        const { keys, exportTitle, firmwareUpdate: { tableDisplay } } = this.props;
+        const { key, workStatusKey, keyWord, modalVisible, dateRange } = this.state;
+        const { keys, exportTitle, firmwareUpdate: { tableDisplay }, loading } = this.props;
         return (
             <div style={styles.main}>
                 <div style={styles.searchBox}>
@@ -113,6 +126,13 @@ class IndexFilter extends Component {
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
                     <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+
+                    <DateRange
+						defaultRange={[1, 7, 30, 0]}
+						value={dateRange}
+						style={styles.dr}
+						onChange={this.dateChange}
+					/>
 
                     <div style={styles.dr}>
                         <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
@@ -140,14 +160,14 @@ class IndexFilter extends Component {
                         ids={keys}
                     /> */}
                     <PermissionControl url="/device/cabinet/ota/package/create">
-                        <Button onClick={this.props.new} icon="plus" className="opt-but">添加</Button>
+                        <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加</Button>
                     </PermissionControl>
                     <PermissionControl url="/device/cabinet/ota/package/delete">
                         <Button
                             onClick={this.openModal}
                             icon="delete"
-                            style={styles.but}
                             className="opt-but"
+                            loading={loading.effects["firmwareUpdate/remove"]}
                         >
                             删除
 						</Button>
@@ -156,11 +176,23 @@ class IndexFilter extends Component {
                 <Modal
                     title="删除选项"
                     visible={modalVisible}
+                    confirmLoading={loading.effects["firmwareUpdate/remove"]}
                     onOk={this.delete}
                     onCancel={() => this.setState({ modalVisible: false })}
+                    centered={true}
                 >
-                    确定要删除所选的选项吗？
-				</Modal>
+                    <div style={{textAlign: "center"}}>
+                        确定要删除所选的固件ID为:<br/> {
+                            keys.map((item, idx) => {
+                                return (
+                                    <span>
+                                        <span style={{ color: "red" }}>{item}</span><span>{idx !== keys.length - 1 ? " , " : ""}</span>
+                                    </span>
+                                )
+                            })
+                        } <br/>吗？
+                    </div>
+                </Modal>
             </div>
         );
     }
