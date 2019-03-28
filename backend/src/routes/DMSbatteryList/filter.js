@@ -68,7 +68,6 @@ class Filter extends Component {
         this.state = {
             key: 'barCode',
             keyWord: '',
-            activateStatus: true,
             dateRange: dayToMoment(0),
             refundValue: "",
             refundSelectValue: "",
@@ -76,7 +75,8 @@ class Filter extends Component {
     }
 
     getQueryData(reload) {
-        const { key, keyWord, activateStatus } = this.state;
+        const { key, keyWord } = this.state;
+        const { DMSbatteryList: { activateStatus } } = this.props
         return {
             [key]: keyWord || undefined,
         };
@@ -91,24 +91,48 @@ class Filter extends Component {
     }
 
     changeRadio = e => {
+        this.props.dispatch({
+            type: "DMSbatteryList/set",
+            payload: {
+                activateStatus: e.target.value
+            }
+        })
         this.setState({ activateStatus: e.target.value }, this.search);
     }
 
     initRadio = () => {
+        this.props.dispatch({
+            type: "DMSbatteryList/set",
+            payload: {
+                activateStatus: true
+            }
+        })
         this.setState({ activateStatus: true });
     }
 
     search = (reload) => {
         // 收集参数，调用上层
         const data = this.getQueryData(reload);
-        const { dateRange, activateStatus } = this.state;
+        const { dateRange } = this.state;
+        const { DMSbatteryList: { activateStatus } } = this.props
         data.isCancellation = activateStatus;
+        if (!activateStatus) {
+            data.showcancelTime = true
+        } else {
+            data.showcancelTime = false
+        }
         data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
             data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
             this.props.query(data);
     }
 
     reset = () => {
+        this.props.dispatch({
+            type: "DMSbatteryList/set",
+            payload: {
+                activateStatus: true
+            }
+        })
         // 清理参数，调用上层
         this.setState({
             key: 'barCode',
@@ -169,8 +193,8 @@ class Filter extends Component {
 
 
     render() {
-        const { key, keyWord, importVisible, activateStatus, dateRange, refundValue, refundSelectValue } = this.state;
-        const { keys, exportTitle, dispatch, isAdmin, terminal, loading, DMSbatteryList: { modalVisible } } = this.props;
+        const { key, keyWord, importVisible, dateRange, refundValue, refundSelectValue } = this.state;
+        const { keys, exportTitle, dispatch, isAdmin, terminal, loading, DMSbatteryList: { modalVisible, activateStatus } } = this.props;
 
         return (
             <div style={styles.main}>
