@@ -100,22 +100,20 @@ class Sample extends Component {
 
     showModal = () => {
         const { ctrlType, record } = this.props
+        if (ctrlType === 2) {
+            this.props.form.setFieldsValue({
+                startTime: moment(record.releaseTime),
+                endTime: moment(record.endTime),
+                noticeTitle: record.title,
+                noticeContent: record.noticeDetail,
+                expiredType: record.expiredType,
+                displayType: record.displayType,
+            })
+            this.setState({ inputCounts: record.noticeDetail.length })
+        }
         this.setState({
             visible: true,
-        }, () => {
-            if (ctrlType === 2) {
-                this.props.form.setFieldsValue({
-                    startTime: (record.stat === 1 || record.stat === 3) ? moment(record.releaseTime) : "",
-                    endTime: (record.stat === 1 || record.stat === 3) ? moment(record.endTime) : "",
-                    noticeTitle: record.title,
-                    noticeContent: record.noticeDetail,
-                    expiredType: record.expiredType,
-                    displayType: record.displayType,
-                })
-                this.setState({ inputCounts: record.noticeDetail.length })
-            }
         });
-
     }
 
     handleCancel = () => {
@@ -210,7 +208,7 @@ class Sample extends Component {
 
     render() {
         let { inputCounts, visible } = this.state
-        const { ctrlType, loading, record } = this.props
+        const { ctrlType, loading } = this.props
         const { getFieldDecorator } = this.props.form;
         const titleName = ctrlType === 2 ? "编辑公告" : "添加公告"
         const config = {
@@ -257,7 +255,7 @@ class Sample extends Component {
                                         label="开始时间"
                                     >
                                         {getFieldDecorator('startTime', config)(
-                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={record && record.stat === 1}/>
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
                                         )}
                                     </Form.Item>
                                     <Form.Item
