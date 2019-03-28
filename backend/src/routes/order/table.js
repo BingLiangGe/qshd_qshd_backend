@@ -91,6 +91,12 @@ export const columns = [
         render: text => text || "---"
     },
     {
+        title: "订单时长(分钟)",
+        dataIndex: "orderBaseListDto.rentalDuration",
+        key: "orderBaseListDto.rentalDuration",
+        render: text => text || "---"
+    },
+    {
         width: "100px",
         title: "异常原因",
         dataIndex: "orderBaseListDto.remark",
