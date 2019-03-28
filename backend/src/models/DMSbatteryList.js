@@ -17,7 +17,8 @@ export default modelExtend(pageModel, {
 		mapDataLbs: {},
 		mapDataTrajectory: [],
 		modalVisible: false,
-		selectedRowKeys: []
+		selectedRowKeys: [],
+		activateStatus: true,
 	},
 
 	subscriptions: {
