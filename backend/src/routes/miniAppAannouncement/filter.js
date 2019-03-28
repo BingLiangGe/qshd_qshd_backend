@@ -84,6 +84,8 @@ export const workStatus = [
 	{ name: '待发布', value: 3 },
 	{ name: '发布中', value: 1 },
 	{ name: '已失效', value: 2 },
+	{ name: '已过期', value: 4 },
+	{ name: '已下架', value: 5 },
 ];
 
 class Filter extends Component {
