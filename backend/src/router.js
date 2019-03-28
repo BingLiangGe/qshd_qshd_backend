@@ -1498,6 +1498,30 @@ const Routers = ({ history, app }) => {
 						}, 'DMSbatteryList');
 					},
 				},
+				{
+					path: 'protocol',//协议管理
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/protocol'));
+							if (!pathChange) {
+								cb(null, require('./routes/protocol'));
+							}
+						}, 'protocol');
+					},
+				},
+				{
+					path: 'firmwareUpdate',//OTA固件升级
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/firmwareUpdate'));
+							if (!pathChange) {
+								cb(null, require('./routes/firmwareUpdate'));
+							}
+						}, 'firmwareUpdate');
+					},
+				},
 				{}, // 作为脚本替换路由识别的字符，不可删
 				{
 					path: '*',
