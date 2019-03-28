@@ -91,6 +91,7 @@ export const columns = [
         render: text => text || "---"
     },
     {
+        width: "100px",
         title: "异常原因",
         dataIndex: "orderBaseListDto.remark",
         key: "orderBaseListDto.remark",
