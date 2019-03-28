@@ -64,14 +64,14 @@ export const blwOptions = [
 
 export const timeTypeOptions = [
     { name: '订单时长', value: '' },
-    { name: '0-1分钟', value: '0-1' },
-    { name: '1-5分钟', value: '1-5' },
-    { name: '5-10分钟', value: '5-10' },
-    { name: '10-15分钟', value: '10-15' },
-    { name: '15-20分钟', value: '15-20' },
-    { name: '20-25分钟', value: '20-25' },
-    { name: '25-30分钟', value: '25-30' },
-    { name: '大于30分钟', value: '30-0' },
+    { name: '1分钟', value: '0-1' },
+    { name: '5分钟', value: '0-5' },
+    { name: '10分钟', value: '0-10' },
+    { name: '15分钟', value: '0-15' },
+    { name: '20分钟', value: '0-20' },
+    { name: '25分钟', value: '0-25' },
+    { name: '30分钟', value: '0-30' },
+    { name: '30分钟以上', value: '30-0' },
 ];
 
 const sels = [
