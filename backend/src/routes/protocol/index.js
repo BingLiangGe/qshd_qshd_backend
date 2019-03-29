@@ -46,6 +46,11 @@ class Index extends React.Component {
         // if (t) history.push(`/protocol/${t.id}`);
     }
 
+    componentWillUnmount = () => {
+        this.edit(null)
+    }
+    
+
     render() {
         const { queryData } = this.state;
         const { protocol, loading, dispatch } = this.props;
