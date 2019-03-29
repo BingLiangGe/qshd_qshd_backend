@@ -36,14 +36,14 @@ class ProtocolModal extends React.Component {
     }
 
     componentDidMount = () => {
-        const {data: {protocolName, protocolNumber, protocolType}, form: {setFieldsValue}} = this.props
+        const { data: { protocolName, protocolNumber, protocolType }, form: { setFieldsValue } } = this.props
         setFieldsValue({
             protocolName,
             protocolNumber,
             protocolType: protocolType === "普通协议" ? "1" : "1",
         })
     }
-    
+
 
     change = e => {
         const { list, data } = this.props;
@@ -94,7 +94,7 @@ class ProtocolModal extends React.Component {
     requestMsg = (values) => {
         const { dispatch, data } = this.props
         dispatch({
-            type: `protocol/${!data ? "create" : "editor"}`,
+            type: `protocol/${!data.id ? "create" : "editor"}`,
             payload: {
                 ...values, id: data.id
             }
@@ -110,7 +110,7 @@ class ProtocolModal extends React.Component {
         const { name, error } = this.state;
         const { data, handleCancel, form: { getFieldDecorator }, loading } = this.props;
         const visible = data;
-        const protocolInfo = data && data.protocolInfo ? data.protocolInfo : null 
+        const protocolInfo = data && data.protocolInfo ? data.protocolInfo : null
         const loadingShow = loading.effects[`protocol/${!data ? "create" : "editor"}`]
         return (
             <Modal
@@ -200,7 +200,7 @@ class ProtocolModal extends React.Component {
                         {getFieldDecorator('protocolInfo', {
                             rules: [{ required: true, message: '请输入协议内容', whitespace: true }],
                         })(
-                            <RichText changeInfo={this.changeInfo} protocolInfo={protocolInfo}/>
+                            <RichText changeInfo={this.changeInfo} protocolInfo={protocolInfo} />
                         )}
                     </Form.Item>
                 </Form>
