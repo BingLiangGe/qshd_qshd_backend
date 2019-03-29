@@ -118,7 +118,9 @@ class ProtocolModal extends React.Component {
                 visible={visible}
                 onOk={this.handleSubmit}
                 maskClosable={false}
-                width={"80%"}
+                width="80%"
+                style={{ top: "10%", height: "80%", borderRadius: "4px" }}
+                // bodyStyle={{ height: "500px" }}
                 // confirmLoading={loadingShow}
                 onCancel={() => { this.setState({ name: '', error: '' }); handleCancel(); }}
                 footer={[
@@ -128,7 +130,7 @@ class ProtocolModal extends React.Component {
                     </Button>,
                 ]}
             >
-                <Form {...formItemLayout} layout="horizontal">
+                <Form {...formItemLayout} layout="horizontal" style={{height: "500px", overflowY: "hidden", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
                     <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
