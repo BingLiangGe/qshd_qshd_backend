@@ -121,18 +121,22 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="id"
                 />
-                <Modal
-                    title={'查看协议'}
-                    visible={showInfoDetail}
-                    maskClosable={false}
-                    width={"80%"}
-                    onCancel={() => this.setState({ showInfoDetail: false, protocolInfo: null })}
-                    footer={[
-                        <Button key="back" onClick={() => this.setState({ showInfoDetail: false, protocolInfo: null })}>取消</Button>,
-                    ]}
-                >
-                    <RichText protocolInfo={protocolInfo} />
-                </Modal>
+                {
+                    showInfoDetail ?
+                        <Modal
+                            title={'查看协议'}
+                            visible={showInfoDetail}
+                            maskClosable={false}
+                            width={"80%"}
+                            onCancel={() => this.setState({ showInfoDetail: false, protocolInfo: null })}
+                            footer={[
+                                <Button key="back" onClick={() => this.setState({ showInfoDetail: false, protocolInfo: null })}>取消</Button>,
+                            ]}
+                        >
+                            <RichText protocolInfo={protocolInfo} />
+                        </Modal>
+                        : null
+                }
             </div>
         );
     }
