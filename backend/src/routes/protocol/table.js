@@ -48,7 +48,7 @@ export const columns = [
         title: '更新时间',
         key: 'utime',
         dataIndex: 'utime',
-        render: t => t ? t.moment.format("YYYY-MM-DD HH:mm:ss") : "---"
+        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     {
         title: '操作',
