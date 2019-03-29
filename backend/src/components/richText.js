@@ -4,8 +4,18 @@ import BraftEditor from 'braft-editor'
 import 'braft-editor/dist/index.css'
 
 
-const excludeControls = [
+const excludeControlsEditor = [
     "emoji"
+]
+const excludeControlsReadOnly = [
+    'undo', 'redo', 'separator',
+    'font-size', 'line-height', 'letter-spacing', 'separator',
+    'text-color', 'bold', 'italic', 'underline', 'strike-through', 'separator',
+    'superscript', 'subscript', 'remove-styles', 'emoji',  'separator', 'text-indent', 'text-align', 'separator',
+    'headings', 'list-ul', 'list-ol', 'blockquote', 'code', 'separator',
+    'link', 'separator', 'hr', 'separator',
+    'media', 'separator',
+    'clear', 'fullscreen'
 ]
 
 class componentName extends Component {
@@ -50,8 +60,7 @@ class componentName extends Component {
                     readOnly={!changeInfo}
                     onChange={this.handleEditorChange}
                     onSave={this.submitContent}
-                    contentStyle={{ height: 'auto', minHeight: 50 }}
-                    excludeControls={excludeControls}
+                    excludeControls={changeInfo ? excludeControlsEditor : excludeControlsReadOnly}
                 />
             </div>
         )

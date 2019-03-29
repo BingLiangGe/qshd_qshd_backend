@@ -13,6 +13,12 @@ import moment from "moment";
 import RichText from "../../components/richText";
 import classess from "./index.less"
 
+const styles = {
+    marginR: {
+        marginRight: "10px",
+    }
+}
+
 export const columns = [
     {
         title: '协议ID',
@@ -38,12 +44,12 @@ export const columns = [
         dataIndex: 'protocolType',
         render: t => t || "---"
     },
-    {
-        title: '协议内容',
-        width: "40%",
-        key: 'protocolInfo',
-        dataIndex: 'protocolInfo',
-    },
+    // {
+    //     title: '协议内容',
+    //     width: "40%",
+    //     key: 'protocolInfo',
+    //     dataIndex: 'protocolInfo',
+    // },
     {
         title: '更新时间',
         key: 'utime',
@@ -51,7 +57,6 @@ export const columns = [
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     {
-        width: 40,
         title: '操作',
         key: 'opt',
     }
@@ -90,6 +95,7 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
+            <a onClick={() => { this.showInfoModal(record.protocolInfo) }} style={styles.marginR}>预览</a>
             <a onClick={e => this.props.edit(record)}>编辑</a>
         </div>
     )
@@ -127,7 +133,9 @@ class IndexTable extends Component {
                             title={'查看协议'}
                             visible={showInfoDetail}
                             maskClosable={false}
-                            width={"80%"}
+                            width="80%"
+                            style={{top: "10%", height: "80%"}}
+                            bodyStyle={{height: "100%"}}
                             onCancel={() => this.setState({ showInfoDetail: false, protocolInfo: null })}
                             footer={[
                                 <Button key="back" onClick={() => this.setState({ showInfoDetail: false, protocolInfo: null })}>取消</Button>,
