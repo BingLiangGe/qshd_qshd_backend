@@ -104,7 +104,7 @@ class Filter extends Component {
             city,
             area,
             [key]: keyWord,
-            rentalTimeMin: timeTypeKey.split("-")[0] || "",
+            rentalTimeMin: Number(timeTypeKey.split("-")[0]) || "",
             entalTimeMax: Number(timeTypeKey.split("-")[1]) || "",
             status,
             random: reload === 1 ? Math.random() : undefined,
