@@ -57,12 +57,12 @@ export const columns = [
         width: "13%",
 		render: t => t || "---"
 	},
-	{
-		title: '是否删除',
-		key: 'isDeleted',
-		dataIndex: 'isDeleted',
-		render: t => t === 0 ? "否" : t === 1 ? "是" : "---"
-	},
+	// {
+	// 	title: '是否删除',
+	// 	key: 'isDeleted',
+	// 	dataIndex: 'isDeleted',
+	// 	render: t => t === 0 ? "否" : t === 1 ? "是" : "---"
+	// },
 	{
 		title: '创建时间',
 		key: 'ctime',
@@ -75,10 +75,10 @@ export const columns = [
 		dataIndex: 'utime',
 		render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
 	},
-	// {
-	// 	title: '操作',
-	// 	key: 'opt',
-	// }
+	{
+		title: '操作',
+		key: 'opt',
+	}
 ];
 
 @tableDecorator
@@ -100,7 +100,7 @@ class IndexTable extends Component {
 
 	renderOpt = (text, record) => (
 		<div>
-			<Link to={`/firmwareUpdate/${record.sno}`}>详情</Link>
+			<Link to={`/firmwareUpdate/${record.id}`}>详情</Link>
 		</div>
 	)
 

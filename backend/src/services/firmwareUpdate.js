@@ -9,6 +9,11 @@ export const api = {
 	query: '/device/cabinet/ota/list',
 	create: '/device/cabinet/ota/package/create',
 	remove: '/device/cabinet/ota/package/delete',
+	ruleList: '/device/cabinet/otarule/list',
+	addRule: '/device/cabinet/otarule/create',
+	macList: '/device/cabinet/list/android',
+	deleteRule: '/device/cabinet/otarule/deleted',
+	startRule: '/device/cabinet/otarule/start',
 };
 
 
@@ -27,12 +32,22 @@ const {
     query,
     create,
     remove,
+    ruleList,
+    addRule,
+    macList,
+    deleteRule,
+    startRule,
 } = api
 
 export {
     query,
     create,
     remove,
+    ruleList,
+    addRule,
+    macList,
+    deleteRule,
+    startRule,
 }
 
 export default services;

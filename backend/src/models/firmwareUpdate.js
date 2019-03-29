@@ -8,7 +8,7 @@ import { message } from 'antd';
 import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, remove } = firmwareUpdate;
+const { query, remove, ruleList, addRule, deleteRule, startRule } = firmwareUpdate;
 import { getVersion } from '../utils/request';
 import axios from 'axios'
 
@@ -24,8 +24,17 @@ export default modelExtend(pageModel, {
             size: 20,
             total: 0
         },
-        detail: {},
         tableDisplay: [],
+        detailData: {},
+        ruleCurrentItem: null,//规则
+        ruleSelectedRowKeys: [],//规则选择keys
+        ruleList: [],//规则列表
+        rulePagination: {//规则分页
+            current: 1,
+            size: 20,
+            total: 0
+        },
+        ruleTableDisplay: {},//规则权限
     },
 
     subscriptions: {
@@ -37,6 +46,7 @@ export default modelExtend(pageModel, {
     effects: {
 
         *query({ payload }, { call, put }) {
+            yield put({ type: "set", payload: { detailData: {} } })
             if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
             const data = yield call(query, payload);
             if (isSuccess(data)) {
@@ -61,9 +71,9 @@ export default modelExtend(pageModel, {
             }
         },
         *detail({ payload }, { call, put }) {
-            const res = yield call(detail, payload);
+            const res = yield call(query, { ...defaultData.query, query: { id: payload } });
             if (isSuccess(res)) {
-                const resultData = res.data;
+                const resultData = res.data.records[0];
                 yield put({
                     type: 'set',
                     payload: {
@@ -107,6 +117,24 @@ export default modelExtend(pageModel, {
                 }
             }
         },
+        *addRule({ payload }, { put, call }) {
+            const res = yield call(addRule, payload)
+            if (isSuccess(res)) {
+                if (res.data) {
+                    message.success('添加成功!');
+                    yield put({
+                        type: 'editRule',
+                        payload: null,
+                    });
+                    yield put({
+                        type: 'ruleList',
+                        payload: {}
+                    });
+                } else {
+                    message.error('添加失败: ' + res.message);
+                }
+            }
+        },
         *remove({ payload, callback }, { put, call }) {
             const res = yield call(remove, { packageIdList: payload })
             if (isSuccess(res)) {
@@ -122,6 +150,33 @@ export default modelExtend(pageModel, {
                 }
             }
         },
+        *ruleList({ payload }, { call, put, select }) {
+            console.log(payload)
+            const paramsId = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
+            if (JSON.stringify(payload) === '{}') { payload = { query: {}, ...defaultData.query }; }
+            payload.query.packageId = paramsId
+            const data = yield call(ruleList, payload);
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data;
+                const records = resultData.records || [];
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1;
+                });
+                yield put({
+                    type: 'set',
+                    payload: {
+                        ruleList: records,
+                        rulePagination: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total,
+                        },
+                        ruleTableDisplay: display
+                    },
+                });
+            }
+        },
 
 
     },
@@ -132,6 +187,9 @@ export default modelExtend(pageModel, {
         },
         edit(state, { payload }) {
             return { ...state, currentItem: payload };
+        },
+        editRule(state, { payload }) {
+            return { ...state, ruleCurrentItem: payload };
         },
     },
 });
