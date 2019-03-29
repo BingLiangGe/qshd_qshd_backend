@@ -51,6 +51,7 @@ export const columns = [
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     {
+        width: 40,
         title: '操作',
         key: 'opt',
     }
