@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Form, Input, Modal, Tooltip, Icon, Select, Upload, Button, message, } from 'antd';
 import { connect } from 'dva';
-import AutoUpload from "../../components/autoUpload";
 import RichText from "../../components/richText";
 
 
