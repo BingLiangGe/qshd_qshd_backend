@@ -36,11 +36,12 @@ class ProtocolModal extends React.Component {
     }
 
     componentDidMount = () => {
-        const { data: { protocolName, protocolNumber, protocolType }, form: { setFieldsValue } } = this.props
+        const { data: { protocolName, protocolNumber, protocolType, protocolInfo }, form: { setFieldsValue } } = this.props
         setFieldsValue({
             protocolName,
             protocolNumber,
-            protocolType: protocolType === "普通协议" ? "1" : "1",
+            protocolType: protocolType === "普通协议" ? "1" :  "2",
+            protocolInfo,
         })
     }
 
@@ -59,6 +60,7 @@ class ProtocolModal extends React.Component {
     handleSubmit = e => {
         const { form: { validateFields }, dispatch } = this.props;
         validateFields((err, values) => {
+            console.log(values)
             if (err) { return; }
             this.requestMsg(values)
             // dispatch({
@@ -130,7 +132,7 @@ class ProtocolModal extends React.Component {
                     </Button>,
                 ]}
             >
-                <Form {...formItemLayout} layout="horizontal" style={{height: "500px", overflowY: "hidden", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
+                <Form {...formItemLayout} layout="horizontal" style={{ boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
                     <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
@@ -184,6 +186,7 @@ class ProtocolModal extends React.Component {
                         })(
                             <Select disabled={loadingShow}>
                                 <Option value="1">普通协议</Option>
+                                <Option value="2">主用户协议</Option>
                             </Select>
                         )}
                     </Form.Item>
