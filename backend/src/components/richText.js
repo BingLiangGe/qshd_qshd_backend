@@ -76,6 +76,7 @@ class componentName extends Component {
                     readOnly={!changeInfo}
                     onChange={this.handleEditorChange}
                     onSave={this.submitContent}
+                    // style={{marginBottom: "30px"}}
                     excludeControls={changeInfo ? excludeControlsEditor : excludeControlsReadOnly}
                 />
             </div>

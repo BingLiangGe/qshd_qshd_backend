@@ -28,12 +28,14 @@ export const columns = [
     },
     {
         title: '协议名称',
+        width: "30%",
         key: 'protocolName',
         dataIndex: 'protocolName',
         render: t => t || "---"
     },
     {
         title: '协议编号',
+        width: "20%",
         key: 'protocolNumber',
         dataIndex: 'protocolNumber',
         render: t => t || "---"
