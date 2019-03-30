@@ -14,6 +14,7 @@ export const api = {
 	macList: '/device/cabinet/list/android',
 	deleteRule: '/device/cabinet/otarule/deleted',
 	startRule: '/device/cabinet/otarule/start',
+	verificationStart: '/device/cabinet/ota/package/verify',
 };
 
 

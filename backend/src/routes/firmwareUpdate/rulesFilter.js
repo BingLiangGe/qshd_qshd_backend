@@ -91,7 +91,7 @@ class RulesFilter extends Component {
         const { keys, dispatch } = this.props;
         console.log(keys)
         dispatch({
-            type: "firmwareUpdate/remove",
+            type: "firmwareUpdate/deleteRule",
             payload: keys,
             callback: () => {
                 this.setState({ modalVisible: false });
@@ -167,7 +167,7 @@ class RulesFilter extends Component {
                             onClick={this.openModal}
                             icon="delete"
                             className="opt-but"
-                            loading={loading.effects["firmwareUpdate/remove"]}
+                            loading={loading.effects["firmwareUpdate/deleteRule"]}
                         >
                             删除规则
 						</Button>
@@ -176,13 +176,13 @@ class RulesFilter extends Component {
                 <Modal
                     title="删除选项"
                     visible={modalVisible}
-                    confirmLoading={loading.effects["firmwareUpdate/remove"]}
+                    confirmLoading={loading.effects["firmwareUpdate/deleteRule"]}
                     onOk={this.delete}
                     onCancel={() => this.setState({ modalVisible: false })}
                     centered={true}
                 >
                     <div style={{textAlign: "center"}}>
-                        确定要删除所选的固件ID为:<br/> {
+                        确定要删除所选的规则SNO为:<br/> {
                             keys.map((item, idx) => {
                                 return (
                                     <span>

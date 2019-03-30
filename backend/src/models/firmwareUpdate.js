@@ -8,7 +8,7 @@ import { message } from 'antd';
 import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, remove, ruleList, addRule, deleteRule, startRule } = firmwareUpdate;
+const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart } = firmwareUpdate;
 import { getVersion } from '../utils/request';
 import axios from 'axios'
 
@@ -35,6 +35,7 @@ export default modelExtend(pageModel, {
             total: 0
         },
         ruleTableDisplay: {},//规则权限
+        verificationVisible: false,//验证弹窗显示/隐藏
     },
 
     subscriptions: {
@@ -150,8 +151,45 @@ export default modelExtend(pageModel, {
                 }
             }
         },
+        *verificationStart({ payload, callback }, { put, call }) {
+            console.log(payload);
+            return
+            const res = yield call(verificationStart, { otaPackageId: payload })
+            if (isSuccess(res)) {
+                if (res.data) {
+                    message.success('验证成功!');
+                    callback && callback()
+                    yield put({
+                        type: "set",
+                        payload: {
+                            verificationVisible: false
+                        }
+                    })
+                    yield put({
+                        type: 'query',
+                        payload: {}
+                    });
+                } else {
+                    message.error('验证失败: ' + res.message);
+                }
+            }
+        },
+        *deleteRule({ payload, callback }, { put, call }) {
+            const res = yield call(deleteRule, payload)
+            if (isSuccess(res)) {
+                if (res.data) {
+                    message.success('删除成功!');
+                    callback && callback()
+                    yield put({
+                        type: 'ruleList',
+                        payload: {}
+                    });
+                } else {
+                    message.error('删除失败: ' + res.message);
+                }
+            }
+        },
         *ruleList({ payload }, { call, put, select }) {
-            console.log(payload)
             const paramsId = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
             if (JSON.stringify(payload) === '{}') { payload = { query: {}, ...defaultData.query }; }
             payload.query.packageId = paramsId

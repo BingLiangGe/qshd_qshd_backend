@@ -51,8 +51,9 @@ export const options = [
 
 export const workStatus = [
     { name: '固件类型', value: '' },
-    { name: '柜子固件', value: 0 },
+    { name: '柜子apk', value: 0 },
     { name: '单元仓固件', value: 1 },
+    { name: '柜子固件', value: 2 },
 ];
 
 class IndexFilter extends Component {

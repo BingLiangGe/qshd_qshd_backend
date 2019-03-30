@@ -94,7 +94,7 @@ class RulesTable extends Component {
 					rowSelection={rowSelection}
 					loading={loading.effects[this.queryApi]}
 					{...props}
-					rowKey="otaPackageId"
+					rowKey="otaRuleSno"
 				/>
 			</div>
 		);

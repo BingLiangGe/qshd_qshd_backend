@@ -213,8 +213,9 @@ class MyModal extends React.Component {
                             rules: [{ required: true, message: '请选择固件类型', whitespace: true }],
                         })(
                             <Select disabled={loadingShow}>
-                                <Option value="0">柜子固件</Option>
+                                <Option value="0">柜子apk</Option>
                                 <Option value="1">单元仓固件</Option>
+                                <Option value="2">柜子固件</Option>
                             </Select>
                         )}
                     </Form.Item>

@@ -9,7 +9,7 @@ import RulesFilter from "./rulesFilter"
 const styles = {
     container: {
         width: '100%',
-        minHeight: '300px',
+        minHeight: '400px',
         padding: '1px',
         overflow: 'hidden'
     },
