@@ -36,14 +36,15 @@ class ProtocolModal extends React.Component {
     }
 
     componentDidMount = () => {
-        const {data: {protocolName, protocolNumber, protocolType}, form: {setFieldsValue}} = this.props
+        const { data: { protocolName, protocolNumber, protocolType, protocolInfo }, form: { setFieldsValue } } = this.props
         setFieldsValue({
             protocolName,
             protocolNumber,
-            protocolType: protocolType === "普通协议" ? "1" : "1",
+            protocolType: protocolType === "普通协议" ? "1" :  "2",
+            protocolInfo,
         })
     }
-    
+
 
     change = e => {
         const { list, data } = this.props;
@@ -59,6 +60,7 @@ class ProtocolModal extends React.Component {
     handleSubmit = e => {
         const { form: { validateFields }, dispatch } = this.props;
         validateFields((err, values) => {
+            console.log(values)
             if (err) { return; }
             this.requestMsg(values)
             // dispatch({
@@ -94,7 +96,7 @@ class ProtocolModal extends React.Component {
     requestMsg = (values) => {
         const { dispatch, data } = this.props
         dispatch({
-            type: `protocol/${!data ? "create" : "editor"}`,
+            type: `protocol/${!data.id ? "create" : "editor"}`,
             payload: {
                 ...values, id: data.id
             }
@@ -110,7 +112,7 @@ class ProtocolModal extends React.Component {
         const { name, error } = this.state;
         const { data, handleCancel, form: { getFieldDecorator }, loading } = this.props;
         const visible = data;
-        const protocolInfo = data && data.protocolInfo ? data.protocolInfo : null 
+        const protocolInfo = data && data.protocolInfo ? data.protocolInfo : null
         const loadingShow = loading.effects[`protocol/${!data ? "create" : "editor"}`]
         return (
             <Modal
@@ -130,7 +132,7 @@ class ProtocolModal extends React.Component {
                     </Button>,
                 ]}
             >
-                <Form {...formItemLayout} layout="horizontal" style={{height: "500px", overflowY: "hidden", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
+                <Form {...formItemLayout} layout="horizontal" style={{ boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between"}}>
                     <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
@@ -184,6 +186,7 @@ class ProtocolModal extends React.Component {
                         })(
                             <Select disabled={loadingShow}>
                                 <Option value="1">普通协议</Option>
+                                <Option value="2">主用户协议</Option>
                             </Select>
                         )}
                     </Form.Item>
@@ -202,7 +205,7 @@ class ProtocolModal extends React.Component {
                         {getFieldDecorator('protocolInfo', {
                             rules: [{ required: true, message: '请输入协议内容', whitespace: true }],
                         })(
-                            <RichText changeInfo={this.changeInfo} protocolInfo={protocolInfo}/>
+                            <RichText changeInfo={this.changeInfo} protocolInfo={protocolInfo} />
                         )}
                     </Form.Item>
                 </Form>
