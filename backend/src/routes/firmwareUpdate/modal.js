@@ -82,7 +82,7 @@ class MyModal extends React.Component {
     }
 
     requestMsg = (values) => {
-        const {dispatch} = this.props
+        const { dispatch } = this.props
         dispatch({
             type: "firmwareUpdate/create",
             payload: values
@@ -98,15 +98,16 @@ class MyModal extends React.Component {
             <Modal
                 title={'新增固件'}
                 visible={visible}
+                maskClosable={false}
                 onOk={this.handleSubmit}
                 // confirmLoading={loadingShow}
                 onCancel={() => { this.setState({ name: '', error: '' }); handleCancel(); }}
                 footer={[
                     <Button key="back" disabled={loadingShow} onClick={() => { this.setState({ name: '', error: '' }); handleCancel(); }}>取消</Button>,
                     <Button key="submit" type="primary" loading={loadingShow} onClick={this.handleSubmit}>
-                      {loadingShow ? "提交中" : "提交"}
+                        {loadingShow ? "提交中" : "提交"}
                     </Button>,
-                  ]}
+                ]}
             >
                 <Form {...formItemLayout} layout="horizontal">
                     <Form.Item
@@ -121,7 +122,7 @@ class MyModal extends React.Component {
                                 valuePropName: 'fileList',
                                 getValueFromEvent: this.normFile,
                             })(
-                                <AutoUpload changeFile={this.changeFile} clearFile={this.clearFile} loadingShow={loadingShow}/>
+                                <AutoUpload changeFile={this.changeFile} clearFile={this.clearFile} loadingShow={loadingShow} />
                             )}
                         </div>
                     </Form.Item>
@@ -140,7 +141,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('name', {
                             rules: [{ required: true, message: '请输入版本名称', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow}/>
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                         )}
                     </Form.Item>
                     <Form.Item
@@ -156,29 +157,40 @@ class MyModal extends React.Component {
                         )}
                     >
                         {getFieldDecorator('version', {
-                            rules: [{ required: true, message: '请输入版本号', whitespace: true }],
+                            rules: [
+                                { required: true, message: '请输入版本号', whitespace: true },
+                                {
+                                    validator: (rule, value, callback) => {
+                                        const { getFieldValue } = this.props.form
+                                        if (value >= 2147483647) {
+                                            callback("版本号不能大于2147483647")
+                                        }
+                                        callback()
+                                    }
+                                }
+                            ],
                         })(
-                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow}/>
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                         )}
                     </Form.Item>
-                    <Form.Item
+                    {/* <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
                         label={(
                             <span>
-                                硬件版本号&nbsp;
+                                硬件版本号&nbsp; */}
                                 {/* <Tooltip title="What do you want others to call you?">
                                     <Icon type="question-circle-o" />
                                 </Tooltip> */}
-                            </span>
+                            {/* </span>
                         )}
                     >
                         {getFieldDecorator('hwVersion', {
                             rules: [{ required: true, message: '请输入硬件版本号', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit}  disabled={loadingShow}/>
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                         )}
-                    </Form.Item>
+                    </Form.Item> */}
                     <Form.Item
                         labelCol={{ span: 5 }}
                         wrapperCol={{ span: 19 }}
@@ -194,7 +206,7 @@ class MyModal extends React.Component {
                         {getFieldDecorator('comment', {
                             rules: [{ required: true, message: '请输入本次的备注信息', whitespace: true }],
                         })(
-                            <Input onPressEnter={this.handleSubmit}  disabled={loadingShow}/>
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                         )}
                     </Form.Item>
                     <Form.Item
@@ -215,7 +227,8 @@ class MyModal extends React.Component {
                             <Select disabled={loadingShow}>
                                 <Option value="0">柜子apk</Option>
                                 <Option value="1">单元仓固件</Option>
-                                <Option value="2">柜子固件</Option>
+                                <Option value="2">消防固件</Option>
+                                <Option value="3">系统固件</Option>
                             </Select>
                         )}
                     </Form.Item>

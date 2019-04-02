@@ -24,16 +24,16 @@ class componentName extends Component {
         }
 
     }
+    
 
     handleSubmit = e => {
         const { form: { validateFields }, dispatch, verificationVisible } = this.props;
         validateFields((err, values) => {
-            console.log({...values, otaPackageId: verificationVisible.id});
             if (err) { return; }
-            // dispatch({
-            //     type: "firmwareUpdate/verificationStart",
-            //     payload: values
-            // })
+            dispatch({
+                type: "firmwareUpdate/verificationStart",
+                payload: {...values, otaPackageId: verificationVisible.id}
+            })
         });
     }
 
@@ -50,7 +50,6 @@ class componentName extends Component {
     render() {
         const { verificationVisible, loading, form: { getFieldDecorator } } = this.props
         const loadingShow = loading.effects["firmwareUpdate/verificationStart"]
-
         return (
             <div>
                 <Modal

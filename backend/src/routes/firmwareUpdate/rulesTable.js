@@ -3,13 +3,26 @@
  */
 
 import React, { Component } from 'react';
-import { Table } from 'antd';
+import { Table, Popconfirm } from 'antd';
 import { Link } from 'dva/router';
 import { defaultData } from '../../services/firmwareUpdate';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
+import PermissionControl from '../../components/permissionControl';
+
+const renderArr = (t) => {
+    if (t && t instanceof Array) {
+        let itemDom = ""
+        t.forEach((item, index) => {
+            itemDom += `${item}${index !== (t.length - 1) ? ", " : ""}`
+        })
+        return itemDom
+    } else {
+        return "---"
+    }
+}
 
 const columns = [
     {
@@ -28,13 +41,15 @@ const columns = [
         title: 'MAC列表',
         key: 'cabinetMacList',
         dataIndex: 'cabinetMacList',
-        render: t => t || "---"
+        width: "15%",
+        render: renderArr,
     },
     {
         title: '城市列表',
         key: 'cityList',
+        width: "15%",
         dataIndex: 'cityList',
-        render: t => t || "---"
+        render: renderArr,
     },
     {
         title: '开始时间',
@@ -48,57 +63,76 @@ const columns = [
         dataIndex: 'endTime',
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
+    {
+        title: '操作',
+        key: 'opt',
+    }
 ];
 
 @tableDecorator
 @onSetItemDecorator
 class RulesTable extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			defaultQuery: { ...defaultData.query },
-			current: 1, size: 20,
-		};
-		this.queryApi = 'firmwareUpdate/ruleList';
-		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20,
+        };
+        this.queryApi = 'firmwareUpdate/ruleList';
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+    }
 
-	onChange = selectedRowKeys => {
-		this.props.select(selectedRowKeys);
-	};
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys);
+    };
 
-	// renderOpt = (text, record) => (
-	// 	<div>
-	// 		<Link to={`/firmwareUpdate/${record.id}`}>详情</Link>
-	// 	</div>
-	// )
+    startRule = (otaRuleSno) => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "firmwareUpdate/startRule",
+            payload: {
+                otaRuleSno
+            }
+        })
+    }
 
-	render() {
-		const { select, selectedRowKeys, firmwareUpdate: { ruleList, rulePagination }, notShow = [], loading, ...props } = this.props;
-		const { current } = this.state;
-		const rowSelection = select ? {
-			onChange: this.onChange,
-			selectedRowKeys
-		} : null;
-		return (
-			<div>
-				<Table
-					dataSource={ruleList}
-					columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
-					pagination={getPagination({
-						current,
-						onChange: this.pageChange,
-						total: rulePagination.total,
-						onShowSizeChange: this.pagesizgeChange
-					})}
-					rowSelection={rowSelection}
-					loading={loading.effects[this.queryApi]}
-					{...props}
-					rowKey="otaRuleSno"
-				/>
-			</div>
-		);
-	}
+    renderOpt = (text, record) => (
+        <div>
+            <PermissionControl url="/device/cabinet/otarule/start">
+                <Popconfirm title="确定要开始执行升级规则?"
+                    onConfirm={() => this.startRule(record.otaRuleSno)} okText="确定" cancelText="取消">
+                    <a>执行</a>
+                </Popconfirm>
+            </PermissionControl>
+        </div>
+    )
+
+    render() {
+        const { select, selectedRowKeys, firmwareUpdate: { ruleList, rulePagination }, notShow = [], loading, ...props } = this.props;
+        const { current } = this.state;
+        const rowSelection = select ? {
+            onChange: this.onChange,
+            selectedRowKeys
+        } : null;
+        return (
+            <div>
+                <Table
+                    dataSource={ruleList}
+                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: rulePagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="otaRuleSno"
+                />
+            </div>
+        );
+    }
 }
 
 export default RulesTable;

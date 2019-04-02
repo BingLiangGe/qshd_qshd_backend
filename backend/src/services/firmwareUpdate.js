@@ -38,6 +38,7 @@ const {
     macList,
     deleteRule,
     startRule,
+    verificationStart,
 } = api
 
 export {
@@ -49,6 +50,7 @@ export {
     macList,
     deleteRule,
     startRule,
+    verificationStart,
 }
 
 export default services;

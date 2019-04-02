@@ -8,6 +8,7 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table';
 import Filter from './filter';
 import Modal from "./modal";
+import VerificationModal from "./verificationModal"
 
 @shouldComponentUpdate
 class Index extends React.Component {
@@ -71,7 +72,7 @@ class Index extends React.Component {
     render() {
         const { queryData } = this.state;
         const { firmwareUpdate, loading, dispatch } = this.props;
-        const { selectedRowKeys, list, currentItem, } = firmwareUpdate;
+        const { selectedRowKeys, list, currentItem, verificationVisible } = firmwareUpdate;
 
         return (
             <div className="content-inner">
@@ -104,6 +105,9 @@ class Index extends React.Component {
                             handleCancel={() => this.edit(null)}
                         />
                         : null
+                }
+                {
+                    verificationVisible ? <VerificationModal loading={loading} dispatch={dispatch} verificationVisible={verificationVisible} /> : null
                 }
             </div>
         );

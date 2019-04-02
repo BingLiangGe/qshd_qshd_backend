@@ -10,7 +10,8 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
-import VerificationModal from "./verificationModal"
+import PermissionControl from '../../components/permissionControl';
+
 
 export const columns = [
     {
@@ -35,10 +36,10 @@ export const columns = [
         title: '固件类型',
         key: 'type',
         dataIndex: 'type',
-        render: t => t === 0 ? "柜子apk" : t === 1 ? "单元仓固件" : t === 2 ? "柜子固件" : "---" //0:柜子apk 1:单元仓固件 2:柜子固件
+        render: t => t === 0 ? "柜子apk" : t === 1 ? "单元仓固件" : t === 2 ? "消防固件" : t === 3 ? "系统固件" : "---" //0.柜子apk  1.单元仓固件2.消防固件3.系统固件
     },
     {
-        title: '内容',
+        title: '备注',
         key: 'content',
         dataIndex: 'content',
         width: "8%",
@@ -106,7 +107,7 @@ class IndexTable extends Component {
     };
 
     showVerificationModal = (id) => {
-        const {dispatch} = this.props
+        const { dispatch } = this.props
         dispatch({
             type: "firmwareUpdate/set",
             payload: {
@@ -119,13 +120,15 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <a onClick={this.showVerificationModal(record.id)} style={{marginRight: "10px"}}>验证</a>
+            <PermissionControl url="/device/cabinet/ota/package/verify">
+                <a onClick={() => this.showVerificationModal(record.id)} style={{ marginRight: "10px" }}>验证</a>
+            </PermissionControl>
             <Link to={`/firmwareUpdate/${record.id}`}>详情</Link>
         </div>
     )
 
     render() {
-        const { select, selectedRowKeys, firmwareUpdate: { list, pagination, verificationVisible }, notShow = [], loading, dispatch, ...props } = this.props;
+        const { select, selectedRowKeys, firmwareUpdate: { list, pagination }, notShow = [], loading, dispatch, ...props } = this.props;
         const { current } = this.state;
         const rowSelection = select ? {
             onChange: this.onChange,
@@ -147,7 +150,6 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="id"
                 />
-                {/* <VerificationModal loading={loading} dispatch={dispatch} verificationVisible={verificationVisible}/> */}
             </div>
         );
     }

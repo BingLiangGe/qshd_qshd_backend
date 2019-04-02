@@ -3,11 +3,14 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
+import { Button, Input, Select, Modal, message, Radio } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
 import DateRange, { dayToMoment } from '../../components/dateRange';
+
+const RadioGroup = Radio.Group;
+const RadioButton = Radio.Button;
 
 const styles = {
     main: {
@@ -50,10 +53,11 @@ export const options = [
 ];
 
 export const workStatus = [
-    { name: '固件类型', value: '' },
+    { name: '全部', value: '' },
     { name: '柜子apk', value: 0 },
     { name: '单元仓固件', value: 1 },
-    { name: '柜子固件', value: 2 },
+    { name: '消防固件', value: 2 },
+    { name: '系统固件', value: 3 },
 ];
 
 class IndexFilter extends Component {
@@ -65,10 +69,10 @@ class IndexFilter extends Component {
             dateRange: dayToMoment(0),
         };
     }
-    
-	dateChange = dateRange => {
-		this.setState({ dateRange });
-	}
+
+    dateChange = dateRange => {
+        this.setState({ dateRange });
+    }
 
     getQueryData(reload) {
         const { key, keyWord, workStatusKey, dateRange } = this.state;
@@ -76,7 +80,7 @@ class IndexFilter extends Component {
             [key]: keyWord,
             type: workStatusKey,
             beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
+            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
         };
     }
 
@@ -129,17 +133,17 @@ class IndexFilter extends Component {
                     <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
                     <DateRange
-						defaultRange={[1, 7, 30, 0]}
-						value={dateRange}
-						style={styles.dr}
-						onChange={this.dateChange}
-					/>
+                        defaultRange={[1, 7, 30, 0]}
+                        value={dateRange}
+                        style={styles.dr}
+                        onChange={this.dateChange}
+                    />
 
-                    <div style={styles.dr}>
+                    {/* <div style={styles.dr}>
                         <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
                             {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
-                    </div>
+                    </div> */}
 
                     <div style={styles.s}>
                         <Button
@@ -152,7 +156,7 @@ class IndexFilter extends Component {
                         <Button onClick={this.reset} icon="sync">重置</Button>
                     </div>
                 </div>
-                <div style={styles.rd}>
+                <div style={{ ...styles.rd, width: "100%" }}>
                     {/* <Export
                         columns={columns}
                         title={exportTitle}
@@ -160,19 +164,27 @@ class IndexFilter extends Component {
                         tableDisplay={tableDisplay}
                         ids={keys}
                     /> */}
-                    <PermissionControl url="/device/cabinet/ota/package/create">
-                        <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加</Button>
-                    </PermissionControl>
-                    <PermissionControl url="/device/cabinet/ota/package/delete">
-                        <Button
-                            onClick={this.openModal}
-                            icon="delete"
-                            className="opt-but"
-                            loading={loading.effects["firmwareUpdate/remove"]}
-                        >
-                            删除
+
+                    <div style={{ float: "left" }}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, ()=> { this.search()})}>
+                            {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
+                        </RadioGroup>
+                    </div>
+                    <div style={styles.s}>
+                        <PermissionControl url="/device/cabinet/ota/package/create">
+                            <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加</Button>
+                        </PermissionControl>
+                        <PermissionControl url="/device/cabinet/ota/package/delete">
+                            <Button
+                                onClick={this.openModal}
+                                icon="delete"
+                                className="opt-but"
+                                loading={loading.effects["firmwareUpdate/remove"]}
+                            >
+                                删除
 						</Button>
-                    </PermissionControl>
+                        </PermissionControl>
+                    </div>
                 </div>
                 <Modal
                     title="删除选项"
@@ -182,8 +194,8 @@ class IndexFilter extends Component {
                     onCancel={() => this.setState({ modalVisible: false })}
                     centered={true}
                 >
-                    <div style={{textAlign: "center"}}>
-                        确定要删除所选的固件ID为:<br/> {
+                    <div style={{ textAlign: "center" }}>
+                        确定要删除所选的固件ID为:<br /> {
                             keys.map((item, idx) => {
                                 return (
                                     <span>
@@ -191,7 +203,7 @@ class IndexFilter extends Component {
                                     </span>
                                 )
                             })
-                        } <br/>吗？
+                        } <br />吗？
                     </div>
                 </Modal>
             </div>

@@ -50,8 +50,9 @@ export const options = [
 
 export const workStatus = [
     { name: '规则类型', value: '' },
-    { name: '按照城市', value: "0" },
-    { name: '按照规则mac', value: "1" },
+    { name: '所有', value: "0" },
+    { name: '按照城市', value: "1" },
+    { name: '按照规则mac', value: "2" },
 ];
 
 class RulesFilter extends Component {

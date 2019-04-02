@@ -8,9 +8,10 @@ import { message } from 'antd';
 import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart } = firmwareUpdate;
+const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart, macList } = firmwareUpdate;
 import { getVersion } from '../utils/request';
 import axios from 'axios'
+import { Set } from 'immutable';
 
 export default modelExtend(pageModel, {
     namespace: 'firmwareUpdate',
@@ -72,13 +73,33 @@ export default modelExtend(pageModel, {
             }
         },
         *detail({ payload }, { call, put }) {
-            const res = yield call(query, { ...defaultData.query, query: { id: payload } });
+            const res = yield call(query, { ...defaultData.query, query: { id: payload, isDetail: true} });
             if (isSuccess(res)) {
                 const resultData = res.data.records[0];
                 yield put({
                     type: 'set',
                     payload: {
                         detailData: resultData,
+                    }
+                });
+            }
+        },
+        *macList({ payload }, { call, put }) {
+            const res = yield call(macList, { ...defaultData.query, query: {}, size: 99999999 }); //接口有分页, 这里未做
+            if (isSuccess(res)) {
+                const resultData = res.data.records;
+                const macList = []
+                let cityList = []
+                resultData.forEach(item => {
+                    macList.push(item.mac)
+                    cityList.push(item.city)
+                })
+                cityList = Array.from(new Set(cityList))
+                yield put({
+                    type: 'set',
+                    payload: {
+                        macList,
+                        cityList,
                     }
                 });
             }
@@ -152,12 +173,10 @@ export default modelExtend(pageModel, {
             }
         },
         *verificationStart({ payload, callback }, { put, call }) {
-            console.log(payload);
-            return
-            const res = yield call(verificationStart, { otaPackageId: payload })
+            const res = yield call(verificationStart, payload)
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('验证成功!');
+                    message.success('提交验证中...');
                     callback && callback()
                     yield put({
                         type: "set",
@@ -170,7 +189,22 @@ export default modelExtend(pageModel, {
                         payload: {}
                     });
                 } else {
-                    message.error('验证失败: ' + res.message);
+                    message.error('提交验证失败: ' + res.message);
+                }
+            }
+        },
+        *startRule({ payload, callback }, { put, call }) {
+            const res = yield call(startRule, payload)
+            if (isSuccess(res)) {
+                if (res.data) {
+                    message.success('开始执行升级规则中...');
+                    callback && callback()
+                    yield put({
+                        type: 'ruleList',
+                        payload: {}
+                    });
+                } else {
+                    message.error('执行升级规则失败: ' + res.message);
                 }
             }
         },

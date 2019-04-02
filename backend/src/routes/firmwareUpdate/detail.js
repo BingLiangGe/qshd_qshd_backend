@@ -54,13 +54,17 @@ class Detail extends Component {
             type: 'firmwareUpdate/detail',
             payload: record,
         });
+        dispatch({
+            type: 'firmwareUpdate/macList',
+            payload: {},
+        });
     }
 
     renderCol(label, value) {
         return (
             <Col span={8} style={styles.col}>
                 <p style={styles.label}>{label}：</p>
-                <p style={styles.p}>{value}</p>
+                <p style={styles.p}>{value || "---"}</p>
             </Col>
         );
     }
@@ -113,7 +117,7 @@ class Detail extends Component {
 
     render() {
         const { firmwareUpdate, loading, dispatch, params } = this.props
-        const { detailData, selectedRowKeys, ruleList, ruleCurrentItem } = firmwareUpdate
+        const { detailData, selectedRowKeys, ruleList, ruleCurrentItem, macList, cityList } = firmwareUpdate
         const { queryData } = this.state
         const detailRightButton = (
             <div style={styles.bv}>
@@ -128,6 +132,7 @@ class Detail extends Component {
                     title="固件详细信息"
                     bodyStyle={styles.container}
                     extra={detailRightButton}
+                    loading={loading.effects["firmwareUpdate/detail"]}
                 >
                     <div style={styles.tabs}>
                         <Row gutter={16}>
@@ -136,6 +141,11 @@ class Detail extends Component {
                                     return item.key !== "opt" ? this.renderCol(item.title, detailData[item.key]) : null
                                 })
                             }
+                        </Row>
+                        <Row>
+                            {this.renderCol("柜子总数", detailData["cabinetCount"])}
+                            {this.renderCol("升级成功", detailData["failCabinetCount"])}
+                            {this.renderCol("升级失败", detailData["updateSuccessCabinetCount"])}
                         </Row>
                     </div>
                 </Card>
@@ -172,6 +182,8 @@ class Detail extends Component {
                                     loading={loading}
                                     data={ruleCurrentItem}
                                     list={ruleList}
+                                    macList={macList}
+                                    cityList={cityList}
                                     onOk={this.handleOk}
                                     handleCancel={() => this.edit(null)}
                                 />

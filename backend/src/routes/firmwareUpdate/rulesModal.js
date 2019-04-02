@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input, Modal, DatePicker, Button, Tabs, } from 'antd';
+import { Form, Input, Modal, DatePicker, Button, Tabs, message, Select } from 'antd';
 import { connect } from 'dva';
 import CitySelect from '../../components/citySelect';
 const TabPane = Tabs.TabPane;
@@ -53,12 +53,31 @@ class RulesModal extends React.Component {
     handleSubmit = e => {
         const { form: { validateFields }, dispatch, params: { record } } = this.props;
         const { tabsKey } = this.state
+
         validateFields((err, values) => {
             console.log(values)
             if (err) { return; }
             const beginTime = values ? values[`time${tabsKey}`][0].format('YYYY-MM-DD HH:mm:ss') : undefined
             const endTime = values ? values[`time${tabsKey}`][1].format('YYYY-MM-DD HH:mm:ss') : undefined
-            this.requestMsg({ otaPackageId: record, otaRuleType: tabsKey, beginTime, endTime })
+            const city = values.cityList
+            const mac = values.macList
+            const obj = { otaPackageId: record, otaRuleType: tabsKey, beginTime, endTime }
+            if (parseInt(tabsKey) === 1) {
+                if (city.length) {
+                    Object.assign(obj, { cityList: city })
+                } else {
+                    message.warning("请选择城市")
+                    return
+                }
+            } else if (parseInt(tabsKey) === 2) {
+                if (mac.length) {
+                    Object.assign(obj, { cabinetMacList: mac })
+                } else {
+                    message.warning("请选择mac")
+                    return
+                }
+            }
+            this.requestMsg(obj)
             // dispatch({
             //     type: 'firmwareUpdate/addRule',
             //     payload: { ...values }
@@ -129,7 +148,7 @@ class RulesModal extends React.Component {
     }
 
     renderCity = () => {
-        const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props
+        const { form: { getFieldDecorator, setFieldsValue }, cityList, loading, } = this.props
         const loadingShow = loading.effects["firmwareUpdate/addRule"]
 
         return (
@@ -147,7 +166,21 @@ class RulesModal extends React.Component {
                     {getFieldDecorator('cityList', {
                         rules: [{ required: true, message: '请选择规则的城市' }],
                     })(
-                        <CitySelect ref={d => this.area = d} onChange={cityList => setFieldsValue({ cityList })} placeholder="请选择所属省市区" />
+                        <div style={{ maxHeight: "200px", overflowY: "auto" }}>
+                            <Select
+                                mode="multiple"
+                                style={{ width: '100%' }}
+                                placeholder="请输入或选择城市"
+                                onChange={cityList => setFieldsValue({ cityList })}
+                                disabled={loadingShow}
+                            >
+                                {
+                                    cityList.map(item => {
+                                        return <Option key={item}>{item}</Option>
+                                    })
+                                }
+                            </Select>
+                        </div>
                     )}
                 </Form.Item>
             </Form>
@@ -155,7 +188,7 @@ class RulesModal extends React.Component {
     }
 
     renderMac = () => {
-        const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props
+        const { form: { getFieldDecorator, setFieldsValue }, macList, loading, } = this.props
         const loadingShow = loading.effects["firmwareUpdate/addRule"]
 
         return (
@@ -164,16 +197,31 @@ class RulesModal extends React.Component {
                 <Form.Item
                     labelCol={{ span: 5 }}
                     wrapperCol={{ span: 19 }}
+
                     label={(
                         <span>
-                            规则的城市&nbsp;
+                            规则的mac&nbsp;
                             </span>
                     )}
                 >
-                    {getFieldDecorator('cityList', {
-                        rules: [{ required: true, message: '请选择规则的城市' }],
+                    {getFieldDecorator('macList', {
+                        rules: [{ required: true, message: '请选择规则的mac地址' }],
                     })(
-                        <CitySelect ref={d => this.area = d} onChange={cityList => setFieldsValue({ cityList })} placeholder="请选择所属省市区" />
+                        <div style={{ maxHeight: "200px", overflowY: "auto" }}>
+                            <Select
+                                mode="multiple"
+                                style={{ width: '100%' }}
+                                placeholder="请输入或选择mac地址"
+                                onChange={macList => setFieldsValue({ macList })}
+                                disabled={loadingShow}
+                            >
+                                {
+                                    macList.map(item => {
+                                        return <Option key={item}>{item}</Option>
+                                    })
+                                }
+                            </Select>
+                        </div>
                     )}
                 </Form.Item>
             </Form>
@@ -181,19 +229,19 @@ class RulesModal extends React.Component {
     }
 
     render() {
-        var testMsg = {
-            "beginTime": "2019-03-26T09:55:50.982Z", //规则开始的时间
-            "endTime": "2019-03-26T09:55:50.982Z", //规则结束时间
-            "cabinetMacList": [//规则type 是1 的时候填写这个
-                "string"
-            ],
-            "cityList": [//规则type 是0 的时候填写这个
-                "string"
-            ],
-            "otaPackageId": 0, //ota 升级包的id
-            // "otaRuleSno": "string", //升级的规则编号，这个不用填写，
-            "otaRuleType": 0     // 0 代表所有 1 代表按照城市 2 代表按照规则mac
-        }
+        // var testMsg = {
+        //     "beginTime": "2019-03-26T09:55:50.982Z", //规则开始的时间
+        //     "endTime": "2019-03-26T09:55:50.982Z", //规则结束时间
+        //     "cabinetMacList": [//规则type 是1 的时候填写这个
+        //         "string"
+        //     ],
+        //     "cityList": [//规则type 是0 的时候填写这个
+        //         "string"
+        //     ],
+        //     "otaPackageId": 0, //ota 升级包的id
+        //     // "otaRuleSno": "string", //升级的规则编号，这个不用填写，
+        //     "otaRuleType": 0     // 0 代表所有 1 代表按照城市 2 代表按照规则mac
+        // }
         const { data, handleCancel, loading } = this.props;
         const { tabsKey } = this.state;
         const visible = data && !data.id;
