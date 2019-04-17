@@ -1436,6 +1436,54 @@ const Routers = ({ history, app }) => {
 							}
 						}, 'miniAppAannouncement');
 					},
+                },
+                {
+					path: 'couponList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/couponList'));
+							if (!pathChange) {
+								cb(null, require('./routes/couponList'));
+							}
+						}, 'couponList');
+					},
+				},
+				{
+					path: 'couponList/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/couponList'));
+							if (!pathChange) {
+								cb(null, require('./routes/couponList/detail'));
+							}
+						}, 'couponList');
+					},
+                },
+                {
+					path: 'approvalList',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/approvalList'));
+							if (!pathChange) {
+								cb(null, require('./routes/approvalList'));
+							}
+						}, 'approvalList');
+					},
+				},
+                {
+					path: 'approvalList/:id',
+					getComponent(nextState, cb) {
+						pathChange = false;
+						require.ensure([], require => {
+							registerModel(app, require('./models/approvalList'));
+							if (!pathChange) {
+								cb(null, require('./routes/approvalList/detail'));
+							}
+						}, 'approvalList');
+					},
 				},
 				{
 					path: 'depositRdefund',

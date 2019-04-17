@@ -121,9 +121,9 @@ class Filter extends Component {
         } else {
             data.showcancelTime = false
         }
-        data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-            data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-            this.props.query(data);
+        data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : ''
+        data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
+        this.props.query(data);
     }
 
     reset = () => {

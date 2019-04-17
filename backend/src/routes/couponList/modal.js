@@ -1,0 +1,598 @@
+/**
+ * create time: 15/4/2019
+ * author: Peng
+ */
+
+import React, { Component } from 'react';
+import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, InputNumber, message, Radio, Row, Col } from 'antd';
+// import message from '../routes/message';
+const FormItem = Form.Item;
+const { TextArea } = Input;
+const RadioGroup = Radio.Group;
+import moment from 'moment';
+import "./index.less";
+const { RangePicker } = DatePicker;
+
+const styles = {
+    marginBottom: {
+        height: "70px",
+        overflow: "hidden",
+        margin: 0,
+    },
+    input: {
+        marginBottom: '10px',
+    },
+    fl: {
+        float: "left",
+    },
+    countsSpan: {
+        position: "absolute",
+        bottom: "0",
+        transform: "translateX(20%)",
+        color: "#999",
+    },
+}
+const formItemLayout = {
+    style: styles.input
+};
+
+
+let workStatus = [
+    { name: '不限', value: '' },
+];
+
+let code = '';
+let lastTime,
+    nextTime,
+    lastCode,
+    nextCode;
+
+class Sample extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            keyWord: [
+            ],//输入数据
+            inputCounts: 0,//使用说明内容输入个数
+            couponTitleCounts: 0,//优惠券标题输入个数
+            couponTitleTotalCounts: 15,//优惠券标题输入总数
+            couponNumberCounts: 0,//优惠券数量输入个数
+            couponNumberTotalCounts: 1000000,//优惠券数量输入总数
+            couponTypeStatus: 1,//优惠券种类 1 = 天数券, 2 = 现金券
+            giveDuration: "",//赠送多少时长
+            satisfy: "",//满足多少钱
+            subtract: "",//减去多少钱
+            validDay: "",//领取后有效时长
+            validDayRadioVal: 0,//使用有效期单选框值
+            fixedDate: "",//固定日期
+            limitNumber: "",//限制领取数量
+        }
+    }
+
+    componentWillReceiveProps(nextProps) {
+        const { barCode } = nextProps
+        const { keyWord } = this.state
+        if (keyWord.length && barCode && JSON.stringify(barCode) !== "{}") {
+            const index = keyWord.findIndex(_ => {
+                return _.value === barCode.value
+            })
+            keyWord[index].status = barCode.status
+            keyWord[index].failDesc = barCode.failDesc
+            this.setState({ keyWord });
+        }
+    }
+
+    componentDidUpdate(prevProps, prevState) {
+        if (this.state.keyWord.length !== prevState.keyWord.length) {
+            var timer = setTimeout(() => {
+                this._barCodeBox.scrollTop = this._barCodeBox.scrollHeight
+            }, 1)
+        }
+    }
+
+    enterPress = ({ keyWord, index, cb }) => {
+        if (!code && !keyWord[index].value.replace(/(^\s*)|(\s*$)/g, "")) {
+            message.warning("未输入任何信息")
+            return
+        }
+        if (keyWord.find((_, idx) => {
+            if ((_.value === code) && code) {
+                return true
+            }
+            if (!code) {
+                return idx !== parseInt(index) && _.value === keyWord[index].value
+            }
+        })) {
+            message.warning("当前输入框已存在相同条码的电池", 5)
+            return
+        }
+        let manualInput = false
+        if (!code && keyWord[index] && keyWord[index].value) {
+            code = keyWord[index].value
+            manualInput = true
+        }
+
+        code && cb({ code, manualInput });
+        code = '';
+    }
+
+    handleClear = () => {
+        this.setState({
+            keyWord: []
+        })
+    }
+
+    handleSubmit = (e) => {
+        e.preventDefault();
+        const { dispatch, ctrlType, queryData, form: { setFields } } = this.props
+        this.props.form.validateFields((err, fieldsValue) => {
+            console.log(fieldsValue)
+            const { fixedDate, validDay, subtract, giveDuration, satisfy, couponTypeStatus } = this.state
+            const startTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[0] ? fixedDate[0].format('YYYY-MM-DD HH:mm') : "") : ""
+            const endTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[1] ? fixedDate[1].format('YYYY-MM-DD HH:mm') : "") : ""
+            const grantStartTime = fieldsValue.paymentTime && fieldsValue.paymentTime[0] ? fieldsValue.paymentTime[0].format('YYYY-MM-DD HH:mm:ss') : ""
+            const grantEndTime = fieldsValue.paymentTime && fieldsValue.paymentTime[1] ? fieldsValue.paymentTime[1].format('YYYY-MM-DD HH:mm:ss') : ""
+            let errorFlag = false
+            if (fieldsValue.validDay === 0 && (!startTime || !endTime)) {
+                setFields({
+                    validDay: {
+                        errors: [new Error('请选择固定日期')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (fieldsValue.validDay === 1 && !validDay) {
+                setFields({
+                    validDay: {
+                        errors: [new Error('请选择有效时长')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (couponTypeStatus === 1 && !giveDuration) {
+                setFields({
+                    type: {
+                        errors: [new Error('请填写正确信息')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (couponTypeStatus === 2 && (!subtract || !satisfy)) {
+                setFields({
+                    type: {
+                        errors: [new Error('请填写正确信息')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (couponTypeStatus === 2 && (satisfy <= subtract)) {
+                setFields({
+                    type: {
+                        errors: [new Error('现金券满足金额必须大于抵扣金额')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (err) {
+                errorFlag = true
+            }
+            if (errorFlag) {
+                return
+            }
+
+            const data = {
+                name: fieldsValue.name,
+                grantCondition: fieldsValue.grantCondition,
+                type: couponTypeStatus,
+                num: fieldsValue.type,
+                freeFlag: satisfy,
+                couponNumber: fieldsValue.couponNumber,
+                validDay: fieldsValue.validDay === -1 ? -1 : "",
+                startTime,
+                endTime,
+                validDay,
+                grantStartTime,
+                grantEndTime,
+                remarks: fieldsValue.remarks,
+                peopleLimitNumber: fieldsValue.peopleLimitNumber,
+                city: fieldsValue.city,
+            }
+            console.log(data);
+            // const startC = moment(startTime).valueOf()
+            // const endC = moment(endTime).valueOf()
+            // if (startC >= endC) {
+            //     message.warning("结束时间必须大于开始时间")
+            //     return
+            // }
+            dispatch({
+                type: "couponList/addCoupon",
+                payload: data
+            })
+        });
+    }
+
+    handleConfirmCouponTitle = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        const { couponTitleTotalCounts } = this.state
+        const val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (val.length > (couponTitleTotalCounts - 1)) {
+            this.props.form.setFieldsValue({ couponTitle: val.substr(0, couponTitleTotalCounts - 1) })
+        }
+        this.setState({ couponTitleCounts: val.length })
+        callback()
+    }
+
+    handleConfirmCouponNumber = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        const { couponNumberTotalCounts } = this.state
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        val = val.replace(/^[^1-9]|[^0-9]*/g, "");
+        const isMax = Number(val) >= couponNumberTotalCounts
+        this.setState({ couponNumberCounts: isMax ? couponNumberTotalCounts : val })
+        this.props.form.setFieldsValue({ couponNumber: isMax ? couponNumberTotalCounts : val })
+        callback()
+    }
+
+    handleConfirmremarks = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (val.length > 200) {
+            val = val.substr(0, 200)
+        }
+        this.props.form.setFieldsValue({ "remarks": val })
+        this.setState({ inputCounts: val.length })
+        callback()
+    }
+
+    couponTypeChange = status => {
+        this.setState({
+            couponTypeStatus: status
+        })
+        this.props.form.setFieldsValue({
+            giveDuration: "",
+            satisfy: "",
+            subtract: "",
+        })
+    }
+
+    disabledDate = (current) => {
+        // Can not select days before today and yesterday
+        return current && current < moment(new Date()).add(-1, 'days');
+    }
+
+    validDayRadioChange = (e) => {
+        const tar = e.target.value
+        this.setState({
+            validDayRadioVal: tar,
+            fixedDate: "",
+            validDay: "",
+        })
+    }
+
+    handleSelectChange = (value, name) => {
+        this.props.form.setFieldsValue({
+            [name]: value
+        });
+    }
+
+    clearValidDayError = () => {
+        this.props.form.setFields({
+            validDay: {
+                errors: null
+            }
+        })
+    }
+
+    render() {
+        let {
+            inputCounts,
+            couponTitleCounts,
+            couponTitleTotalCounts,
+            couponNumberCounts,
+            couponNumberTotalCounts,
+            couponTypeStatus,
+            giveDuration,
+            satisfy,
+            subtract,
+            validDay,
+            validDayRadioVal,
+            limitNumber,
+        } = this.state
+        const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
+        const { getFieldDecorator } = this.props.form;
+        const ctrlType = currentItem && currentItem.id ? 2 : 1
+        const titleName = ctrlType === 2 ? "编辑优惠券" : "添加优惠券"
+        const config = {
+            rules: [{ type: 'object', required: true, message: '请选择时间!' }],
+        };
+        const disabledFlag = loading.effects['couponList/addCoupon']
+        const formItemLayout = {
+            labelCol: {
+                xs: { span: 24 },
+                sm: { span: 8 },
+            },
+            wrapperCol: {
+                xs: { span: 26 },
+                sm: { span: 12 },
+            },
+        };
+
+        if (cityMsg && cityMsg.length) {
+            workStatus = [...workStatus, ...cityMsg];
+        }
+
+        return (
+            <div>
+                {
+
+                    currentItem ?
+                        <Modal
+                            width="70%"
+                            maskClosable={false}
+                            keyboard={false}
+                            visible={currentItem}
+                            title={`${titleName}`}
+                            onOk={this.handleSubmit}
+                            onCancel={handleCancel}
+                            footer={[
+                                <Button onClick={handleCancel}>取消</Button>,
+                                <Button type="primary" onClick={this.handleSubmit} loading={disabledFlag}>提交</Button>
+                            ]}
+                        >
+                            <div>
+                                <Form onSubmit={this.handleSubmit}>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="优惠券名称"
+                                    >
+                                        {getFieldDecorator('name', {
+                                            rules: [
+                                                { required: true, message: '请输入优惠券名称!', whitespace: true },
+                                                { validator: this.handleConfirmCouponTitle }
+                                            ],
+                                        })(
+                                            <Input placeholder="请输入优惠券名称" disabled={disabledFlag} className="couponTitleCss" style={{ width: "100%" }} addonAfter={
+                                                <div style={{ backgroundColor: "transparent" }}>
+                                                    <span className="currentCountsCss">{couponTitleCounts}</span>
+                                                    <span className="totalCountsCss">/{couponTitleTotalCounts}</span>
+                                                </div>
+                                            } />
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="发放条件"
+                                    >
+                                        {getFieldDecorator('grantCondition', {
+                                            rules: [
+                                                { required: true, message: '请选择发放条件!' },
+                                            ]
+                                        })(
+                                            <Select disabled={disabledFlag} placeholder="请选择发放条件" onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
+                                                <Option value={1}>老带新</Option>
+                                                <Option value={2}>客服奖励</Option>
+                                            </Select>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="券种类"
+                                    >
+                                        {getFieldDecorator('type', {
+                                            initialValue: 1,
+                                            rules: [
+                                                { required: true, message: '请选择券种类!' },
+                                            ]
+                                        })(
+                                            <Row>
+                                                <Col span={6}>
+                                                    <Select disabled={disabledFlag} value={couponTypeStatus} onChange={this.couponTypeChange}>
+                                                        <Option value={1}>天数券</Option>
+                                                        <Option value={2}>现金券</Option>
+                                                    </Select>
+                                                </Col>
+                                                <Col span={16} offset={2}>
+                                                    <Row type="flex">
+                                                        {
+                                                            couponTypeStatus === 1 ?
+                                                                <Col>
+                                                                    <span style={{ color: "#f04134" }}>*</span>
+                                                                    <span> 赠送时长: </span>
+                                                                    <InputNumber
+                                                                        disabled={disabledFlag}
+                                                                        min={1}
+                                                                        value={giveDuration}
+                                                                        onChange={val => this.setState({ giveDuration: String(val).replace(/^[^1-9]|[^0-9]*/g, "") })}
+                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                    />
+                                                                    <span> 天</span>
+                                                                </Col> :
+                                                                <Col>
+                                                                    <span style={{ color: "#f04134" }}>*</span>
+                                                                    <span> 订单满: </span>
+                                                                    <InputNumber
+                                                                        disabled={disabledFlag}
+                                                                        min={0.01}
+                                                                        value={satisfy}
+                                                                        onChange={val => this.setState({ satisfy: val })}
+                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                    />
+                                                                    <span> 元, </span>
+                                                                    <span> 抵扣 </span>
+                                                                    <InputNumber
+                                                                        disabled={disabledFlag}
+                                                                        min={0.01}
+                                                                        value={subtract}
+                                                                        onChange={val => this.setState({ subtract: val })}
+                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                    />
+                                                                    <span> 元</span>
+                                                                </Col>
+                                                        }
+                                                    </Row>
+                                                </Col>
+                                            </Row>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="优惠券数量"
+                                    >
+                                        {getFieldDecorator('couponNumber', {
+                                            rules: [
+                                                { required: true, message: '请输入优惠券数量!', whitespace: true },
+                                                { validator: this.handleConfirmCouponNumber }
+                                            ],
+                                        })(
+                                            <Input
+                                                disabled={disabledFlag}
+                                                placeholder="请输入优惠券数量"
+                                                className="couponTitleCss"
+                                                style={{ width: "100%" }}
+                                                addonAfter={
+                                                    <div style={{ backgroundColor: "transparent" }}>
+                                                        <span className="currentCountsCss">{couponNumberCounts}</span>
+                                                        <span className="totalCountsCss">/{couponNumberTotalCounts}</span>
+                                                    </div>
+                                                } />
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="使用有效期"
+                                    >
+                                        {getFieldDecorator('validDay', {
+                                            initialValue: validDayRadioVal,
+                                            rules: [{ required: true, message: '请正确选择使用有效期!' }],
+                                        })(
+                                            <RadioGroup disabled={disabledFlag} onChange={this.validDayRadioChange}>
+                                                <Radio value={0}>
+                                                    <span>固定日期: </span>
+                                                    <RangePicker
+                                                        disabled={validDayRadioVal !== 0}
+                                                        disabledDate={this.disabledDate}
+                                                        onChange={date => { this.setState({ fixedDate: date }); this.clearValidDayError(); }}
+                                                        showTime={{
+                                                            hideDisabledOptions: true,
+                                                            defaultValue: [moment('00:00:00', 'HH:mm'), moment('11:59:59', 'HH:mm')],
+                                                        }}
+                                                        format="YYYY-MM-DD HH:mm"
+                                                    />
+                                                </Radio><br />
+                                                <Radio value={1}>
+                                                    <span>领取后, 有效时长: </span>
+                                                    <InputNumber
+                                                        disabled={validDayRadioVal !== 1}
+                                                        min={1}
+                                                        value={validDay}
+                                                        onChange={val => {
+                                                            this.setState({ validDay: String(val).replace(/^[^1-9]|[^0-9]*/g, "") });
+                                                            this.clearValidDayError();
+                                                        }}
+                                                        style={{ display: "inline-block", width: "100px" }}
+                                                    />
+                                                    <span> 天</span>
+                                                </Radio><br />
+                                                <Radio value={-1}>永久</Radio>
+                                            </RadioGroup>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="发放时间"
+                                    >
+                                        {getFieldDecorator('paymentTime', {
+                                            rules: [{ required: true, message: '请选择发放开始结束时间!' }],
+                                        })(
+                                            <RangePicker
+                                                disabled={disabledFlag}
+                                                disabledDate={this.disabledDate}
+                                                showTime={{
+                                                    hideDisabledOptions: true,
+                                                    defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')],
+                                                }}
+                                                format="YYYY-MM-DD HH:mm:ss"
+                                            />
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="使用说明"
+                                    >
+                                        {getFieldDecorator('remarks', {
+                                            rules: [
+                                                { required: true, message: '请输入优惠券使用说明内容!', whitespace: true },
+                                                { validator: this.handleConfirmremarks }
+                                            ],
+                                        })(
+                                            <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                        )}
+                                        <span style={styles.countsSpan}>{inputCounts}/200</span>
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="每人限领"
+                                    >
+                                        {getFieldDecorator('peopleLimitNumber', {
+                                            rules: [
+                                                { required: true, message: '请输入限领张数!', whitespace: true },
+                                            ],
+                                        })(
+                                            <div>
+                                                <InputNumber
+                                                    disabled={disabledFlag}
+                                                    min={0}
+                                                    value={limitNumber}
+                                                    onChange={val => this.setState({ limitNumber: String(val).replace(/[^0-9]*/g, "") })}
+                                                    style={{ display: "inline-block", width: "100px" }}
+                                                />
+                                                <span> 张</span>
+                                            </div>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="地区范围"
+                                    >
+                                        {getFieldDecorator('city', {
+                                            initialValue: "",
+                                            rules: [
+                                                { message: '请选择地区范围!' },
+                                            ]
+                                        })(
+                                            <Select disabled={disabledFlag} placeholder="请选择地区范围" onChange={(val) => this.handleSelectChange(val, "city")}>
+                                                {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                            </Select>
+                                        )}
+                                    </Form.Item>
+
+                                </Form>
+                            </div>
+                        </Modal >
+                        : null
+                }
+            </div>
+
+        )
+    }
+}
+
+export default Form.create()(Sample);
