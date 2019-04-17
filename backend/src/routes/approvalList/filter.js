@@ -146,40 +146,6 @@ class IndexFilter extends Component {
                         <Button onClick={this.reset} icon="sync">重置</Button>
                     </div>
                 </div>
-                <div style={styles.rd}>
-                    <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        tableDisplay={tableDisplay}
-                        ids={keys}
-                    />
-                    <Button
-                        type="primary"
-                        style={styles.but}
-                        onClick={this.props.add}
-                        icon="plus"
-                        className="opt-but"
-                    >
-                        添加
-					</Button>
-                    <Button
-                        icon="close"
-                        type="primary"
-                        className="opt-but"
-                        onClick={this.openModal}
-                    >
-                        删除
-					</Button>
-                </div>
-                <Modal
-                    title="删除选项"
-                    visible={modalVisible}
-                    onOk={this.delete}
-                    onCancel={() => this.setState({ modalVisible: false })}
-                >
-                    确定要删除所选的选项吗？
-				</Modal>
             </div>
         );
     }

@@ -3,14 +3,14 @@
  */
 
 import React, { Component } from 'react';
-import { Table, Popconfirm, message, Modal, Button, Input } from 'antd';
+import { Table, Popconfirm, message } from 'antd';
 import { Link } from 'dva/router';
 import { defaultData, api } from '../../services/approvalList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
+import { updateBase } from './updateBase';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
-import { styles } from "../couponList/table"
 
 export const columns = [
     {
@@ -79,6 +79,7 @@ export const columns = [
     }
 ];
 
+@updateBase
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
@@ -92,39 +93,15 @@ class IndexTable extends Component {
         };
         this.queryApi = 'approvalList/query';
         this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+        this.approvalCancel = this.approvalCancel.bind(this)
+        this.update = this.update.bind(this)
+        this.renderModal = this.renderModal.bind(this)
+        this.textAreaChange = this.textAreaChange.bind(this)
     }
 
     onChange = selectedRowKeys => {
         this.props.select(selectedRowKeys);
     };
-
-    update = (couponId, titleStatus) => {
-        const { textAreaValue } = this.state
-        if (titleStatus === 2 && !textAreaValue.length) {
-            message.warning("请填写拒绝原因-_-")
-            return
-        }
-        new Promise((resolve, reject) => {
-            this.props.dispatch({
-                type: "approvalList/update",
-                payload: {
-                    couponId: couponId,
-                    action: titleStatus,
-                    remarks: textAreaValue || ""
-                },
-                resolve,
-            })
-        }).then(res => {
-            if (res) {
-                if(titleStatus === 2) {
-                    this.approvalCancel()
-                }
-                message.success(`${titleStatus === 1 ? "操作审批(同意)" : "操作审批(拒绝)"}成功`)
-            } else {
-                message.error(`${titleStatus === 1 ? "操作审批(同意)" : "操作审批(拒绝)"}失败`)
-            }
-        })
-    }
 
     renderOpt = (text, record) => (
         <div>
@@ -152,29 +129,15 @@ class IndexTable extends Component {
         </div>
     )
 
-    textAreaChange = e => {
-        let tar = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
-        if (tar.length > 200) {
-            tar = tar.substr(0, 200)
-        }
-        this.setState({ textAreaValue: tar })
-    }
-
-    approvalCancel = () => {
-        if (this.props.loading.effects["approvalList/update"]) {
-            return
-        }
-        this.setState({ approvalVisible: false, textAreaValue: "" })
-    }
 
     render() {
         const { select, selectedRowKeys, approvalList: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current, textAreaValue, approvalVisible } = this.state;
+        const { current } = this.state;
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
-        const approvalLoading = loading.effects["approvalList/update"]
+        
         return (
             <div>
                 <Table
@@ -191,33 +154,7 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="id"
                 />
-                {
-                    approvalVisible ?
-                        <Modal
-                            maskClosable={false}
-                            title="拒绝发放"
-                            visible={approvalVisible}
-                            onOk={() => this.update(approvalVisible, 2)}
-                            onCancel={this.approvalCancel}
-                            footer={[
-                                <Button key="back" onClick={this.approvalCancel}>取消</Button>,
-                                <Button key="submit" type="primary" loading={approvalLoading} onClick={() => this.update(approvalVisible, 2)}>拒绝</Button>,
-                            ]}
-                        >
-                            <div>
-                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>请填写拒绝原因</div>
-                                <Input.TextArea
-                                    placeholder="请填写拒绝原因"
-                                    disabled={approvalLoading}
-                                    value={textAreaValue}
-                                    autosize={{ minRows: 4, maxRows: 6 }}
-                                    onChange={this.textAreaChange}
-                                />
-                            </div>
-
-                        </Modal>
-                        : null
-                }
+                {this.renderModal()}
             </div>
         );
     }

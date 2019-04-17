@@ -87,14 +87,18 @@ class Index extends React.Component {
                     dispatch={dispatch}
                     exportTitle={'couponListExport'}
                 />
-                <Modal
-                    loading={loading}
-                    couponList={couponList}
-                    data={currentItem}
-                    onOk={this.handleOk}
-                    handleCancel={() => this.edit(null)}
-                    dispatch={dispatch}
-                />
+                {
+                    currentItem && (
+                        <Modal
+                            loading={loading}
+                            couponList={couponList}
+                            data={currentItem}
+                            onOk={this.handleOk}
+                            handleCancel={() => this.edit(null)}
+                            dispatch={dispatch}
+                        />
+                    )
+                }
             </div>
         );
     }

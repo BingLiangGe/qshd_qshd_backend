@@ -68,20 +68,28 @@ export default modelExtend(pageModel, {
                 });
             }
         },
-        *update({ payload, resolve }, { call, put, select }) {
+        *update({ payload, resolve, callQuery }, { call, put, select }) {
             const res = yield call(update, payload);
             if (isSuccess(res)) {
                 const resultData = res.data;
                 const pagination = yield select(_ => _.approvalList.pagination)
                 if (resultData) {
-                    yield put({
-                        type: "query",
-                        payload: {
-                            ...defaultData.query,
-                            current: pagination.current,
-                            size: pagination.pageSize,
-                        }
-                    })
+                    if(!callQuery) {
+                        yield put({
+                            type: "query",
+                            payload: {
+                                ...defaultData.query,
+                                current: pagination.current,
+                                size: pagination.pageSize,
+                            }
+                        })
+                    }else {
+                        yield put({
+                            type: "detail",
+                            payload: callQuery
+                        })
+                    }
+                    
                 }
                 resolve(resultData)
             }

@@ -10,54 +10,55 @@ import Filter from './filter';
 
 @shouldComponentUpdate
 class Index extends React.Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			queryData: {},
-		};
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            queryData: {},
+        };
+    }
 
-	queryChange = queryData => {
-		this.setState({ queryData });
-	}
+    queryChange = queryData => {
+        this.setState({ queryData });
+    }
 
-	select = selectedRowKeys => {
-		this.props.dispatch({
-			type: 'approvalList/set',
-			payload: {
-				selectedRowKeys
-			}
-		});
-	}
+    select = selectedRowKeys => {
+        this.props.dispatch({
+            type: 'approvalList/set',
+            payload: {
+                selectedRowKeys
+            }
+        });
+    }
 
-	render() {
-		const { queryData } = this.state;
-		const { approvalList, loading, dispatch } = this.props;
-		const { selectedRowKeys } = approvalList;
+    render() {
+        const { queryData } = this.state;
+        const { approvalList, loading, dispatch, location } = this.props;
+        const { selectedRowKeys } = approvalList;
 
-		return (
-			<div className="content-inner">
-				<Filter
-					keys={selectedRowKeys}
-					approvalList={approvalList}
-					query={this.queryChange}
-					dispatch={dispatch}
-					exportTitle={'approvalListExport'}
-				/>
-				<Table
-					select={this.select}
-					approvalList={approvalList}
-					selectedRowKeys={selectedRowKeys}
-					queryData={queryData}
-					loading={loading}
-					dispatch={dispatch}
-					exportTitle={'approvalListExport'}
-				/>
-			</div>
-		);
-	}
+        return (
+            <div className="content-inner">
+                <Filter
+                    keys={selectedRowKeys}
+                    approvalList={approvalList}
+                    query={this.queryChange}
+                    dispatch={dispatch}
+                    exportTitle={'approvalListExport'}
+                />
+                <Table
+                    location={location}
+                    select={this.select}
+                    approvalList={approvalList}
+                    selectedRowKeys={selectedRowKeys}
+                    queryData={queryData}
+                    loading={loading}
+                    dispatch={dispatch}
+                    exportTitle={'approvalListExport'}
+                />
+            </div>
+        );
+    }
 }
 
 export default connect(
-	({ approvalList, app, loading }) => ({ approvalList, productId: app.productId, loading })
+    ({ approvalList, app, loading }) => ({ approvalList, productId: app.productId, loading })
 )(Index);
