@@ -53,6 +53,7 @@ export const options = [
 	{ name: '站点名称', value: 'name' },
 	{ name: '柜门数量', value: 'doors' },
 	{ name: 'MAC', value: 'mac' },
+	{ name: '版本号', value: 'version' },
 ];
 
 export const onlineStatus = [
