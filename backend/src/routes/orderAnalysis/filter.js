@@ -71,7 +71,7 @@ class Filter extends Component {
 		const { dateRange, sno } = this.state;
 		return (
 			<div>
-				<Input style={styles.in} placeholder="设备序列号" value={sno} onChange={e => this.setState({ sno: e.target.value })} />
+				<Input onPressEnter={this.onButtonClick} style={styles.in} placeholder="设备序列号" value={sno} onChange={e => this.setState({ sno: e.target.value })} />
 				<DateRange
 					defaultRange={[7, 30, 0]}
 					value={dateRange}

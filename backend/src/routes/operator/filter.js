@@ -139,7 +139,7 @@ class Filter extends Component {
 					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
 						{options1.map(o => <Option value={o.value}>{o.name}</Option>)}
 					</Select>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+					<Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
 					<div style={styles.div}>
 						<AreaSelect placeholder="请选择所属省市区" ref={d => this.area = d} />
 					</div>

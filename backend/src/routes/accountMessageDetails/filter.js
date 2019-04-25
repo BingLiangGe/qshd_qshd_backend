@@ -9,206 +9,207 @@ import { columns } from './table';
 
 
 export const styles = {
-	main: {
-		margin: '1em 0'
-	},
-	bv: {
-		float: 'right',
-		paddingTop: '20px'
-	},
-	select: {
-		width: '10em',
-		paddingLeft: '1em',
-		marginRight: '10px'
-	},
-	rp: {
-		display: 'inline-block',
-		width: '200px',
-		borderLeft: '1px solid #ccc',
-		paddingLeft: '10px',
-	},
-	input: {
-		width: '10em',
-		margin: '0 1em'
-	},
-	dr: {
-		display: 'inline-block',
-		paddingLeft: '1em',
-		borderLeft: '1px solid #ccc'
-	},
-	but: {
-		marginRight: '1em'
-	},
-	s: {
-		float: 'right'
-	},
-	rd: {
-		marginTop: '2em'
-	},
-	tie: {
-		fontSize: '18px',
-		paddingLeft: '15px',
-		paddingBottom: '10px',
-		paddingTop: '20px',
-		display: 'inline-block'
-	}
+    main: {
+        margin: '1em 0'
+    },
+    bv: {
+        float: 'right',
+        paddingTop: '20px'
+    },
+    select: {
+        width: '10em',
+        paddingLeft: '1em',
+        marginRight: '10px'
+    },
+    rp: {
+        display: 'inline-block',
+        width: '200px',
+        borderLeft: '1px solid #ccc',
+        paddingLeft: '10px',
+    },
+    input: {
+        width: '10em',
+        margin: '0 1em'
+    },
+    dr: {
+        display: 'inline-block',
+        paddingLeft: '1em',
+        borderLeft: '1px solid #ccc'
+    },
+    but: {
+        marginRight: '1em'
+    },
+    s: {
+        float: 'right'
+    },
+    rd: {
+        marginTop: '2em'
+    },
+    tie: {
+        fontSize: '18px',
+        paddingLeft: '15px',
+        paddingBottom: '10px',
+        paddingTop: '20px',
+        display: 'inline-block'
+    }
 };
 
 export const options1 = [
-	{ name: '订单号', value: 'chargeOrderNo' },
-	{ name: '用户昵称', value: 'nickName' }
+    { name: '订单号', value: 'chargeOrderNo' },
+    { name: '用户昵称', value: 'nickName' }
 ];
 export const options2 = [
-	{ name: '订单类型', value: '' },
-	{ name: '押金代缴', value: 2 },
-	{ name: '租金代缴', value: 4 },
+    { name: '订单类型', value: '' },
+    { name: '押金代缴', value: 2 },
+    { name: '租金代缴', value: 4 },
 ];
 
 class Filter extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			key1: 'nickName',
-			key2: '',
-			keyWord: '',
-			dateRange: []
-		};
-	}
-
-	getQueryData() {
-		const { keyWord, key1, key2, dateRange } = this.state;
-		let queryData = {
-      begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-      end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
-    };
-		if (this.state.keyWord && this.state.keyWord != '') {
-      queryData[this.state.key1] = this.state.keyWord
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            key1: 'nickName',
+            key2: '',
+            keyWord: '',
+            dateRange: []
+        };
     }
-    if (key2 != '') {
-      queryData.payType = key2
+
+    getQueryData() {
+        const { keyWord, key1, key2, dateRange } = this.state;
+        let queryData = {
+            begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+            end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
+        };
+        if (this.state.keyWord && this.state.keyWord != '') {
+            queryData[this.state.key1] = this.state.keyWord
+        }
+        if (key2 != '') {
+            queryData.payType = key2
+        }
+        return queryData
     }
-		return queryData
-	}
 
-	delete = () => {
-		const { keys } = this.props;
-		this.setState({ modalVisible: false });
-		this.props.delete(keys);
-	}
-
-	openModal = () => {
-		const { keys } = this.props;
-		if (keys && keys.length) this.setState({ modalVisible: true });
-		else message.warning('请选择要移入黑名单的用户');
-	}
-
-	dateChange = dateRange => {
-		this.setState({ dateRange });
-	}
-
-	change = e => {
-		this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-	}
-	keyChange1 = key => {
-		this.setState({ key1: key });
-	}
-	keyChange2 = key => {
-		this.setState({ key2: key });
-	}
-
-	search = () => {
-		// 收集参数，调用上层
-    let queryData = this.getQueryData()
-    if (queryData.chargeOrderNo) {
-      let regnum = /^[0-9]+.?[0-9]*$/
-      if (!regnum.test(queryData.chargeOrderNo)) {
-        message.warning('订单号检索只允许输入数字')
-        return
-      }
+    delete = () => {
+        const { keys } = this.props;
+        this.setState({ modalVisible: false });
+        this.props.delete(keys);
     }
-		this.props.query(this.getQueryData());
-	}
+
+    openModal = () => {
+        const { keys } = this.props;
+        if (keys && keys.length) this.setState({ modalVisible: true });
+        else message.warning('请选择要移入黑名单的用户');
+    }
+
+    dateChange = dateRange => {
+        this.setState({ dateRange });
+    }
+
+    change = e => {
+        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+    }
+    keyChange1 = key => {
+        this.setState({ key1: key });
+    }
+    keyChange2 = key => {
+        this.setState({ key2: key });
+    }
+
+    search = () => {
+        // 收集参数，调用上层
+        let queryData = this.getQueryData()
+        if (queryData.chargeOrderNo) {
+            let regnum = /^[0-9]+.?[0-9]*$/
+            if (!regnum.test(queryData.chargeOrderNo)) {
+                message.warning('订单号检索只允许输入数字')
+                return
+            }
+        }
+        this.props.query(this.getQueryData());
+    }
 
 
-	reset = () => {
-		const { keyWord, key1, key2, dateRange } = this.state;
-		// 清理参数，调用上层
-		this.setState({
-			key1: '',
-			key2: '',
-			keyWord: '',
-			dateRange: ['', '']
-		});
-		this.props.query({
-			nickname: '',
-			gender: '',
-			hasMobile: '',
-			begin: '',
-			end: '',
-		});
-	}
+    reset = () => {
+        const { keyWord, key1, key2, dateRange } = this.state;
+        // 清理参数，调用上层
+        this.setState({
+            key1: '',
+            key2: '',
+            keyWord: '',
+            dateRange: ['', '']
+        });
+        this.props.query({
+            nickname: '',
+            gender: '',
+            hasMobile: '',
+            begin: '',
+            end: '',
+        });
+    }
 
-	render() {
-		const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-		const { keys, exportTitle, tableDisplay } = this.props;
-		return (
-			<div style={styles.main}>
-				<div>
-					<Select style={styles.select} value={key1} onChange={this.keyChange1}>
-						{options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-					</Select>
-          <Input
-            placeholder={'输入关键字'}
-            style={styles.input}
-            value={keyWord}
-            onChange={this.change}
-          />
-					<Select style={styles.select} value={key2} onChange={this.keyChange2}>
-						{options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-					</Select>
-					<DateRange
-						defaultRange={[7, 30, 0]}
-						defaultValue={dateRange}
-						style={styles.dr}
-						onChange={this.dateChange}
-					/>
-					<div style={styles.s}>
-						<Button
-							type="primary"
-							style={styles.but}
-							onClick={this.search}
-							icon="search"
-							className="search"
-						>搜索</Button>
-						<Button onClick={this.reset} icon="sync">重置</Button>
-					</div>
-				</div>
-				<div>
-					<h3 style={styles.tie}>账号流水记录</h3>
-					<div style={styles.bv}>
-						{/*<Export*/}
-							{/*tableDisplay={tableDisplay}*/}
-							{/*columns={columns}*/}
-							{/*title={exportTitle}*/}
-							{/*queryData={this.getQueryData()}*/}
-							{/*ids={keys}*/}
-						{/*/>*/}
-						{/*<Pc url={api.movein}>*/}
-							{/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
-						{/*</Pc>*/}
-					</div>
-				</div>
-				<Modal
-					title="移入黑名单"
-					visible={modalVisible}
-					onOk={this.delete}
-					onCancel={() => this.setState({ modalVisible: false })}
-				>
-					确定要将选中的用户移入黑名单？
+    render() {
+        const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
+        const { keys, exportTitle, tableDisplay } = this.props;
+        return (
+            <div style={styles.main}>
+                <div>
+                    <Select style={styles.select} value={key1} onChange={this.keyChange1}>
+                        {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+                    </Select>
+                    <Input
+                        onPressEnter={this.search}
+                        placeholder={'输入关键字'}
+                        style={styles.input}
+                        value={keyWord}
+                        onChange={this.change}
+                    />
+                    <Select style={styles.select} value={key2} onChange={this.keyChange2}>
+                        {options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+                    </Select>
+                    <DateRange
+                        defaultRange={[7, 30, 0]}
+                        defaultValue={dateRange}
+                        style={styles.dr}
+                        onChange={this.dateChange}
+                    />
+                    <div style={styles.s}>
+                        <Button
+                            type="primary"
+                            style={styles.but}
+                            onClick={this.search}
+                            icon="search"
+                            className="search"
+                        >搜索</Button>
+                        <Button onClick={this.reset} icon="sync">重置</Button>
+                    </div>
+                </div>
+                <div>
+                    <h3 style={styles.tie}>账号流水记录</h3>
+                    <div style={styles.bv}>
+                        {/*<Export*/}
+                        {/*tableDisplay={tableDisplay}*/}
+                        {/*columns={columns}*/}
+                        {/*title={exportTitle}*/}
+                        {/*queryData={this.getQueryData()}*/}
+                        {/*ids={keys}*/}
+                        {/*/>*/}
+                        {/*<Pc url={api.movein}>*/}
+                        {/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
+                        {/*</Pc>*/}
+                    </div>
+                </div>
+                <Modal
+                    title="移入黑名单"
+                    visible={modalVisible}
+                    onOk={this.delete}
+                    onCancel={() => this.setState({ modalVisible: false })}
+                >
+                    确定要将选中的用户移入黑名单？
 				</Modal>
-			</div>
-		);
-	}
+            </div>
+        );
+    }
 }
 
 Filter.propTypes = {

@@ -142,7 +142,7 @@ class Filter extends Component {
           <Select style={styles.select} value={key} onChange={(key) => this.setState({ key })}>
             {keyOption.map(o => <Option value={o.key}>{o.value}</Option>)}
           </Select>
-          <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+          <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
           <div style={styles.s}>
             <Button
               type="primary"

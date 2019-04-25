@@ -17,8 +17,8 @@ export const nameExp = {
 };
 
 export const numberExp = {
-	exp: /^[0-9]+([.]\d{1,2})?$/,
-	des: '请输入合法的正数,最多两位小数'
+	exp: /^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/,
+	des: '请输入合法的大于0的正数,最多两位小数'
 };
 
 export const macExp = {
