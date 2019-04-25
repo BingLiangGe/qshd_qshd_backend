@@ -189,7 +189,9 @@ class Sample extends Component {
             callback()
             return
         }
+        const { form: { getFieldValue } } = this.props
         const { couponNumberTotalCounts } = this.state
+        const peopleLimitNumber = Number(getFieldValue("peopleLimitNumber"))
         let val = String(value).replace(/(^\s*)|(\s*$)/g, "");
         val = val.replace(/^[^1-9]|[^0-9]*/g, "");
         let newVal = val
@@ -200,6 +202,14 @@ class Sample extends Component {
         if (!Number(newVal)) {
             newVal = 0
         }
+        if (peopleLimitNumber > newVal) {
+            this.props.form.setFields({
+                peopleLimitNumber: {
+                    errors: [new Error("每人限领张数不能大于优惠券数量")]
+                }
+            })
+        }
+
         this.setState({ couponNumberCounts: newVal })
         this.props.form.setFieldsValue({ couponNumber: newVal || "" })
         callback()
@@ -231,7 +241,11 @@ class Sample extends Component {
         if (Number(val) > couponNumber) {
             val = couponNumber
         }
-        this.props.form.setFieldsValue({ peopleLimitNumber: Number(val) })
+        this.props.form.setFields({
+            peopleLimitNumber: {
+                value: Number(val),
+            }
+        })
         callback()
     }
 
@@ -243,6 +257,11 @@ class Sample extends Component {
             giveDuration: "",
             satisfy: "",
             subtract: "",
+        })
+        this.props.form.setFields({
+            city: {
+                errors: null
+            }
         })
     }
 
@@ -588,7 +607,7 @@ class Sample extends Component {
                                         {getFieldDecorator('city', {
                                             initialValue: "",
                                             rules: [
-                                                { message: '请选择地区范围!' },
+                                                { required: couponTypeStatus === 1, message: '请选择地区范围!', },
                                             ]
                                         })(
                                             <Select disabled={disabledFlag} placeholder="请选择地区范围" onChange={(val) => this.handleSelectChange(val, "city")}>
