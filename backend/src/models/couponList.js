@@ -87,7 +87,8 @@ export default modelExtend(pageModel, {
         *detailListQuery({ payload }, { call, put, select }) {
             if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
             const couponId = yield select(_ => _.couponList.detailParams)
-            const data = yield call(detailListQuery, { ...payload, couponId });
+            payload.query.couponId = couponId
+            const data = yield call(detailListQuery, payload);
             if (isSuccess(data)) {
                 const { data: resultData, display } = data;
                 const records = resultData.records || [];
@@ -152,14 +153,14 @@ export default modelExtend(pageModel, {
             const res = yield call(update, payload);
             if (isSuccess(res)) {
                 const resultData = res.data;
-                const couponUsedPagination = yield select(_ => _.couponList.couponUsedPagination)
+                const pagination = yield select(_ => _.couponList.pagination)
                 if (resultData) {
                     yield put({
                         type: "query",
                         payload: {
                             ...defaultData.query,
-                            current: couponUsedPagination.current,
-                            size: couponUsedPagination.pageSize,
+                            current: pagination.current,
+                            size: pagination.pageSize,
                         }
                     })
                 }
@@ -170,13 +171,13 @@ export default modelExtend(pageModel, {
             const res = yield call(grant, payload);
             if (isSuccess(res)) {
                 const resultData = res.data;
-                const couponUsedPagination = yield select(_ => _.couponList.couponUsedPagination)
+                const pagination = yield select(_ => _.couponList.pagination)
                 yield put({
                     type: "query",
                     payload: {
                         ...defaultData.query,
-                        current: couponUsedPagination.current,
-                        size: couponUsedPagination.pageSize,
+                        current: pagination.current,
+                        size: pagination.pageSize,
                     }
                 })
                 resolve(resultData)

@@ -6,12 +6,13 @@
 import React, { Component } from 'react';
 import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, InputNumber, message, Radio, Row, Col } from 'antd';
 // import message from '../routes/message';
-const FormItem = Form.Item;
-const { TextArea } = Input;
-const RadioGroup = Radio.Group;
+import { numberExp } from "@/utils/regExp"
 import moment from 'moment';
 import "./index.less";
 const { RangePicker } = DatePicker;
+const FormItem = Form.Item;
+const { TextArea } = Input;
+const RadioGroup = Radio.Group;
 
 const styles = {
     marginBottom: {
@@ -65,68 +66,13 @@ class Sample extends Component {
             validDay: "",//领取后有效时长
             validDayRadioVal: 0,//使用有效期单选框值
             fixedDate: "",//固定日期
-            limitNumber: "",//限制领取数量
         }
-    }
-
-    componentWillReceiveProps(nextProps) {
-        const { barCode } = nextProps
-        const { keyWord } = this.state
-        if (keyWord.length && barCode && JSON.stringify(barCode) !== "{}") {
-            const index = keyWord.findIndex(_ => {
-                return _.value === barCode.value
-            })
-            keyWord[index].status = barCode.status
-            keyWord[index].failDesc = barCode.failDesc
-            this.setState({ keyWord });
-        }
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        if (this.state.keyWord.length !== prevState.keyWord.length) {
-            var timer = setTimeout(() => {
-                this._barCodeBox.scrollTop = this._barCodeBox.scrollHeight
-            }, 1)
-        }
-    }
-
-    enterPress = ({ keyWord, index, cb }) => {
-        if (!code && !keyWord[index].value.replace(/(^\s*)|(\s*$)/g, "")) {
-            message.warning("未输入任何信息")
-            return
-        }
-        if (keyWord.find((_, idx) => {
-            if ((_.value === code) && code) {
-                return true
-            }
-            if (!code) {
-                return idx !== parseInt(index) && _.value === keyWord[index].value
-            }
-        })) {
-            message.warning("当前输入框已存在相同条码的电池", 5)
-            return
-        }
-        let manualInput = false
-        if (!code && keyWord[index] && keyWord[index].value) {
-            code = keyWord[index].value
-            manualInput = true
-        }
-
-        code && cb({ code, manualInput });
-        code = '';
-    }
-
-    handleClear = () => {
-        this.setState({
-            keyWord: []
-        })
     }
 
     handleSubmit = (e) => {
         e.preventDefault();
         const { dispatch, ctrlType, queryData, form: { setFields } } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
-            console.log(fieldsValue)
             const { fixedDate, validDay, subtract, giveDuration, satisfy, couponTypeStatus } = this.state
             const startTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[0] ? fixedDate[0].format('YYYY-MM-DD HH:mm') : "") : ""
             const endTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[1] ? fixedDate[1].format('YYYY-MM-DD HH:mm') : "") : ""
@@ -157,10 +103,14 @@ class Sample extends Component {
                 })
                 errorFlag = true
             }
-            if (couponTypeStatus === 2 && (!subtract || !satisfy)) {
+            if (
+                couponTypeStatus === 2 && ((!subtract || !satisfy) ||
+                    (!this.regExpPrice(subtract)) || (!this.regExpPrice(satisfy))) ||
+                (subtract > 10000 || satisfy > 10000)
+            ) {
                 setFields({
                     type: {
-                        errors: [new Error('请填写正确信息')]
+                        errors: [new Error('请输入合法的大于0小于10000的正数,最多两位小数')]
                     }
                 })
                 errorFlag = true
@@ -169,6 +119,14 @@ class Sample extends Component {
                 setFields({
                     type: {
                         errors: [new Error('现金券满足金额必须大于抵扣金额')]
+                    }
+                })
+                errorFlag = true
+            }
+            if (fieldsValue.peopleLimitNumber > fieldsValue.couponNumber) {
+                setFields({
+                    peopleLimitNumber: {
+                        errors: [new Error('每人限领张数不能大于优惠券数量')]
                     }
                 })
                 errorFlag = true
@@ -197,7 +155,6 @@ class Sample extends Component {
                 peopleLimitNumber: fieldsValue.peopleLimitNumber,
                 city: fieldsValue.city,
             }
-            console.log(data);
             // const startC = moment(startTime).valueOf()
             // const endC = moment(endTime).valueOf()
             // if (startC >= endC) {
@@ -217,25 +174,35 @@ class Sample extends Component {
             return
         }
         const { couponTitleTotalCounts } = this.state
-        const val = value.replace(/(^\s*)|(\s*$)/g, "");
-        if (val.length > (couponTitleTotalCounts - 1)) {
-            this.props.form.setFieldsValue({ couponTitle: val.substr(0, couponTitleTotalCounts - 1) })
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (Number(val.length) > (couponTitleTotalCounts)) {
+            val = val.substr(0, couponTitleTotalCounts)
+            callback("长度不能大于" + couponTitleTotalCounts)
         }
+        this.props.form.setFieldsValue({ name: val })
         this.setState({ couponTitleCounts: val.length })
         callback()
     }
 
     handleConfirmCouponNumber = (rule, value, callback) => {
         if (!value) {
+            this.setState({ couponNumberCounts: 0 })
             callback()
             return
         }
         const { couponNumberTotalCounts } = this.state
-        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        let val = String(value).replace(/(^\s*)|(\s*$)/g, "");
         val = val.replace(/^[^1-9]|[^0-9]*/g, "");
-        const isMax = Number(val) >= couponNumberTotalCounts
-        this.setState({ couponNumberCounts: isMax ? couponNumberTotalCounts : val })
-        this.props.form.setFieldsValue({ couponNumber: isMax ? couponNumberTotalCounts : val })
+        let newVal = val
+        if (Number(val) >= couponNumberTotalCounts) {
+            newVal = couponNumberTotalCounts
+        }
+
+        if (!Number(newVal)) {
+            newVal = 0
+        }
+        this.setState({ couponNumberCounts: newVal })
+        this.props.form.setFieldsValue({ couponNumber: newVal || "" })
         callback()
     }
 
@@ -250,6 +217,22 @@ class Sample extends Component {
         }
         this.props.form.setFieldsValue({ "remarks": val })
         this.setState({ inputCounts: val.length })
+        callback()
+    }
+
+    handleConfirmPeopleLimitNumber = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        const { form: { getFieldValue } } = this.props
+        const couponNumber = Number(getFieldValue("couponNumber"))
+        let val = String(value).replace(/(^\s*)|(\s*$)/g, "");
+        val = val.replace(/[^0-9]*/g, "")
+        if (Number(val) > couponNumber) {
+            val = couponNumber
+        }
+        this.props.form.setFieldsValue({ peopleLimitNumber: Number(val) })
         callback()
     }
 
@@ -292,6 +275,16 @@ class Sample extends Component {
         })
     }
 
+    regExpPrice = (val) => {
+        return numberExp.exp.test(String(val))
+    }
+
+    substrDay = (val) => {
+        let newVal = String(val).replace(/^[^1-9]|[^0-9]*/g, "")
+        newVal = newVal.substr(0, 3)
+        return newVal
+    }
+
     render() {
         let {
             inputCounts,
@@ -305,10 +298,9 @@ class Sample extends Component {
             subtract,
             validDay,
             validDayRadioVal,
-            limitNumber,
         } = this.state
         const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
-        const { getFieldDecorator } = this.props.form;
+        const { getFieldDecorator, setFields } = this.props.form;
         const ctrlType = currentItem && currentItem.id ? 2 : 1
         const titleName = ctrlType === 2 ? "编辑优惠券" : "添加优惠券"
         const config = {
@@ -414,7 +406,15 @@ class Sample extends Component {
                                                                         disabled={disabledFlag}
                                                                         min={1}
                                                                         value={giveDuration}
-                                                                        onChange={val => this.setState({ giveDuration: String(val).replace(/^[^1-9]|[^0-9]*/g, "") })}
+                                                                        onChange={val => {
+                                                                            const newVal = this.substrDay(val)
+                                                                            this.setState({ giveDuration: newVal })
+                                                                            setFields({
+                                                                                type: {
+                                                                                    value: newVal
+                                                                                }
+                                                                            })
+                                                                        }}
                                                                         style={{ display: "inline-block", width: "100px" }}
                                                                     />
                                                                     <span> 天</span>
@@ -426,7 +426,14 @@ class Sample extends Component {
                                                                         disabled={disabledFlag}
                                                                         min={0.01}
                                                                         value={satisfy}
-                                                                        onChange={val => this.setState({ satisfy: val })}
+                                                                        onChange={val => {
+                                                                            this.setState({ satisfy: val })
+                                                                            setFields({
+                                                                                type: {
+                                                                                    value: subtract
+                                                                                }
+                                                                            })
+                                                                        }}
                                                                         style={{ display: "inline-block", width: "100px" }}
                                                                     />
                                                                     <span> 元, </span>
@@ -435,7 +442,14 @@ class Sample extends Component {
                                                                         disabled={disabledFlag}
                                                                         min={0.01}
                                                                         value={subtract}
-                                                                        onChange={val => this.setState({ subtract: val })}
+                                                                        onChange={val => {
+                                                                            this.setState({ subtract: val })
+                                                                            setFields({
+                                                                                type: {
+                                                                                    value: val
+                                                                                }
+                                                                            })
+                                                                        }}
                                                                         style={{ display: "inline-block", width: "100px" }}
                                                                     />
                                                                     <span> 元</span>
@@ -453,7 +467,7 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('couponNumber', {
                                             rules: [
-                                                { required: true, message: '请输入优惠券数量!', whitespace: true },
+                                                { required: true, message: '请输入优惠券数量!' },
                                                 { validator: this.handleConfirmCouponNumber }
                                             ],
                                         })(
@@ -500,7 +514,7 @@ class Sample extends Component {
                                                         min={1}
                                                         value={validDay}
                                                         onChange={val => {
-                                                            this.setState({ validDay: String(val).replace(/^[^1-9]|[^0-9]*/g, "") });
+                                                            this.setState({ validDay: this.substrDay(val) });
                                                             this.clearValidDayError();
                                                         }}
                                                         style={{ display: "inline-block", width: "100px" }}
@@ -552,19 +566,15 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('peopleLimitNumber', {
                                             rules: [
-                                                { required: true, message: '请输入限领张数!', whitespace: true },
+                                                { required: true, message: '请输入限领张数!' },
+                                                { validator: this.handleConfirmPeopleLimitNumber }
                                             ],
                                         })(
-                                            <div>
-                                                <InputNumber
-                                                    disabled={disabledFlag}
-                                                    min={0}
-                                                    value={limitNumber}
-                                                    onChange={val => this.setState({ limitNumber: String(val).replace(/[^0-9]*/g, "") })}
-                                                    style={{ display: "inline-block", width: "100px" }}
-                                                />
-                                                <span> 张</span>
-                                            </div>
+                                            <InputNumber
+                                                disabled={disabledFlag}
+                                                min={0}
+                                                style={{ display: "inline-block", width: "100px" }}
+                                            />
                                         )}
                                     </Form.Item>
 

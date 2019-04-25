@@ -106,7 +106,7 @@ class IndexFilter extends Component {
 			<div style={styles.main}>
 				<div style={styles.searchBox}>
 
-					<Input placeholder="输入收费名称关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
+					<Input onPressEnter={this.search} placeholder="输入收费名称关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
 
 					<div style={styles.s}>
 						<Button

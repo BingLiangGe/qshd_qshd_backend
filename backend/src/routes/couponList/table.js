@@ -103,7 +103,6 @@ class IndexTable extends Component {
     };
 
     grantCoupon = (couponId) => {
-        console.log(couponId);
         const { tagsValue, textAreaValue } = this.state
         if (!tagsValue.length) {
             message.warning("请填写发放用户ID")

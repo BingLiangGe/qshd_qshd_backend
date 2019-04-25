@@ -115,7 +115,7 @@ class Filter extends Component {
 					<Select style={styles.select} value={key} onChange={this.keyChange}>
 						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
 					</Select>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+					<Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
 					<RangePicker
 						style={styles.rp}
 						onChange={this.dateChange}
