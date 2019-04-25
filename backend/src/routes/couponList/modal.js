@@ -145,10 +145,9 @@ class Sample extends Component {
                 num: fieldsValue.type,
                 freeFlag: satisfy,
                 couponNumber: fieldsValue.couponNumber,
-                validDay: fieldsValue.validDay === -1 ? -1 : "",
+                validDay: fieldsValue.validDay !== -1 ? validDay : "-1",
                 startTime,
                 endTime,
-                validDay,
                 grantStartTime,
                 grantEndTime,
                 remarks: fieldsValue.remarks,
@@ -254,11 +253,15 @@ class Sample extends Component {
 
     validDayRadioChange = (e) => {
         const tar = e.target.value
+        const { form: { setFieldsValue } } = this.props
         this.setState({
             validDayRadioVal: tar,
             fixedDate: "",
             validDay: "",
         })
+        if (tar === -1) {
+            setFieldsValue({ validDay: tar })
+        }
     }
 
     handleSelectChange = (value, name) => {
