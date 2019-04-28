@@ -4,7 +4,7 @@
  */
 
 import React, { Component } from 'react';
-import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, InputNumber, message, Radio, Row, Col } from 'antd';
+import { Modal, Form, DatePicker, Tooltip, Button, Select, Input, InputNumber, Icon, Radio, Row, Col } from 'antd';
 // import message from '../routes/message';
 import { numberExp } from "@/utils/regExp"
 import moment from 'moment';
@@ -584,7 +584,14 @@ class Sample extends Component {
 
                                     <Form.Item
                                         {...formItemLayout}
-                                        label="每人限领"
+                                        label={(
+                                            <span>
+                                                每人限领&nbsp;
+                                                <Tooltip title={<div><span style={{color: "#f04134"}}> 0 </span>为不限制领取张数</div>}>
+                                                    <Icon type="question-circle-o" />
+                                                </Tooltip>
+                                            </span>
+                                        )}
                                     >
                                         {getFieldDecorator('peopleLimitNumber', {
                                             rules: [
