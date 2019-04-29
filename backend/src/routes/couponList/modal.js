@@ -106,11 +106,11 @@ class Sample extends Component {
             if (
                 couponTypeStatus === 2 && ((!subtract || !satisfy) ||
                     (!this.regExpPrice(subtract)) || (!this.regExpPrice(satisfy))) ||
-                (subtract > 10000 || satisfy > 10000)
+                (subtract > 1000000 || satisfy > 1000000)
             ) {
                 setFields({
                     type: {
-                        errors: [new Error('请输入合法的大于0小于10000的正数,最多两位小数')]
+                        errors: [new Error('请输入合法的大于0小于1000000的正数,最多两位小数')]
                     }
                 })
                 errorFlag = true
