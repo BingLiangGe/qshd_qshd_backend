@@ -177,7 +177,7 @@ class DetailInfo extends Component {
 
     render() {
         const { detailData } = this.state;
-        const { name, address, remarks, sno, showInClient, settlementDay } = detailData;
+        const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus } = detailData;
 
         return (
             <Card title="基本信息" style={styles.detail}>
@@ -200,6 +200,7 @@ class DetailInfo extends Component {
                             {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
                             {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
                             {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
+                            {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
                         </Row>
                         {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                         {this.renderFeeStandard()}

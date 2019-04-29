@@ -9,340 +9,393 @@ import { isSuccess } from '../../configs/error';
 import "./detailGrid.less";
 
 const styles = {
-	main: {
-		margin: '1em 0',
-	},
-	select: {
-		width: '10em'
-	},
-	input: {
-		width: '10em',
-		margin: '0 1em'
-	},
-	dr: {
-		display: 'inline-block',
-		paddingLeft: '1em',
-		paddingRight: '1em',
-		borderLeft: '1px solid #ccc'
-	},
-	but: {
-		marginRight: '1em'
-	},
-	s: {
-		float: 'right'
-	},
-	rd: {
-		float: 'right',
-		paddingTop: '10px',
-		paddingRight: '1em',
-	},
-	ld: {
-		float: 'right',
-		padding: '10px',
-	},
-	searchBox: {
-		padding: '10px',
-		borderRadius: '6px'
-	},
-	marginLeft: {
-		marginLeft: "10px"
-	}
+    main: {
+        margin: '1em 0',
+    },
+    select: {
+        width: '10em'
+    },
+    input: {
+        width: '10em',
+        margin: '0 1em'
+    },
+    dr: {
+        display: 'inline-block',
+        paddingLeft: '1em',
+        paddingRight: '1em',
+        borderLeft: '1px solid #ccc'
+    },
+    but: {
+        marginRight: '1em'
+    },
+    s: {
+        float: 'right'
+    },
+    rd: {
+        float: 'right',
+        paddingTop: '10px',
+        paddingRight: '1em',
+    },
+    ld: {
+        float: 'right',
+        padding: '10px',
+    },
+    searchBox: {
+        padding: '10px',
+        borderRadius: '6px'
+    },
+    rightBorder: {
+        display: "inline-block",
+        marginRight: "20px",
+        padding: "0 10px",
+        borderRight: "1px solid #ccc",
+    },
+    marginLeft: {
+        marginLeft: "10px"
+    },
 };
 
 export const options = [
-	{ name: '站点名称', value: 'name' },
-	{ name: '柜门数量', value: 'doors' },
-	{ name: 'MAC', value: 'mac' },
-	{ name: '版本号', value: 'version' },
+    { name: '站点名称', value: 'name' },
+    { name: '柜门数量', value: 'doors' },
+    { name: 'MAC', value: 'mac' },
+    { name: '版本号', value: 'version' },
 ];
 
 export const onlineStatus = [
-	{ name: '在线状态', value: '' },
-	{ name: '在线', value: 1 },
-	{ name: '离线', value: 2 }
+    { name: '在线状态', value: '' },
+    { name: '在线', value: 1 },
+    { name: '离线', value: 2 }
 ];
 
 export const deviceStatus = [
-	{ name: '重启类型', value: '' },
-	{ name: '重启程序', value: 1 },
-	{ name: '重启系统', value: 2 }
+    { name: '重启类型', value: '' },
+    { name: '重启程序', value: 1 },
+    { name: '重启系统', value: 2 }
 ];
 
 class Filter extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			key: 'name',
-			onlineStatusKey: '',
-			deviceStatusKey: '',
-			keyWord: '',
-			agentFlag: true
-		};
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            key: 'name',
+            onlineStatusKey: '',
+            deviceStatusKey: '',
+            keyWord: '',
+            agentFlag: true,
+            searchIccidLoading: false, //查询iccid按钮loading
+        };
+    }
 
-	componentDidMount() {
-		if (this.props.agentFlag != 10) {
-			this.setState({
-				agentFlag: this.props.agentFlag
-			})
-		}
+    componentDidMount() {
+        if (this.props.agentFlag != 10) {
+            this.setState({
+                agentFlag: this.props.agentFlag
+            })
+        }
 
-	}
+    }
 
-	getQueryData(reload) {
-		const { key, keyWord, onlineStatusKey } = this.state;
-		const labels = this.area ? this.area.getValue() : [];
-		const [province, city, area] = labels;
-		return {
-			search: key,
-			keyword: keyWord,
-			status: onlineStatusKey,
-			random: reload === 1 ? Math.random() : undefined,
-			province, city, area
-		};
-	}
+    getQueryData(reload) {
+        const { key, keyWord, onlineStatusKey } = this.state;
+        const labels = this.area ? this.area.getValue() : [];
+        const [province, city, area] = labels;
+        return {
+            search: key,
+            keyword: keyWord,
+            status: onlineStatusKey,
+            random: reload === 1 ? Math.random() : undefined,
+            province, city, area
+        };
+    }
 
-	change = e => {
-		this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-	}
+    change = e => {
+        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+    }
 
-	//柜子密码输入
-	changePassword = e => {
-		this.setState({ pwdkeyWord: e.target.value });
-	}
+    //柜子密码输入
+    changePassword = e => {
+        this.setState({ pwdkeyWord: e.target.value });
+    }
 
-	keyChange = key => {
-		this.setState({ key, keyWord: '' });
-	}
+    keyChange = key => {
+        this.setState({ key, keyWord: '' });
+    }
 
-	onlineStatusKeyChange = key => {
-		this.setState({ onlineStatusKey: key });
-	}
+    onlineStatusKeyChange = key => {
+        this.setState({ onlineStatusKey: key });
+    }
 
-	deviceStatusKeyChange = key => {
-		this.setState({ deviceStatusKey: key });
-	}
+    deviceStatusKeyChange = key => {
+        this.setState({ deviceStatusKey: key });
+    }
 
-	search = (reload) => {
-		// 收集参数，调用上层
-		this.props.query(this.getQueryData(reload));
-	}
+    search = (reload) => {
+        // 收集参数，调用上层
+        this.props.query(this.getQueryData(reload));
+    }
 
-	showDelete = () => {
-		const keys = this.props.keys;
-		if (!keys || !keys.length) {
-			message.warning('请选择要删除的设备');
-			return;
-		}
-		this.setState({ modalVisible: true });
-	}
+    showDelete = () => {
+        const keys = this.props.keys;
+        if (!keys || !keys.length) {
+            message.warning('请选择要删除的设备');
+            return;
+        }
+        this.setState({ modalVisible: true });
+    }
 
-	delete = () => {
-		this.setState({ modalVisible: false });
-		this.props.dispatch({
-			type: 'batteryStation/delete',
-			payload: this.props.keys
-		});
-	}
+    delete = () => {
+        this.setState({ modalVisible: false });
+        this.props.dispatch({
+            type: 'batteryStation/delete',
+            payload: this.props.keys
+        });
+    }
 
-	//2018-8-29 fzr 下发柜子密码
-	sendPwdAll = async () => {
-		const pwds = this.state.pwdkeyWord;
-		if (!pwds || !pwds.length) {
-			message.warning('请输入要设置的柜子密码');
-			return;
-		}
-		if (pwds.length > 20) {
-			message.warning('请设置20位长度内的密码');
-			return;
-		}
-		const res = await services.sendPassword({ all: true, password: pwds });
-		if (isSuccess(res)) {
-			message.success('全部下发柜子密码成功');
-		}
-	}
+    //2018-8-29 fzr 下发柜子密码
+    sendPwdAll = async () => {
+        const pwds = this.state.pwdkeyWord;
+        if (!pwds || !pwds.length) {
+            message.warning('请输入要设置的柜子密码');
+            return;
+        }
+        if (pwds.length > 20) {
+            message.warning('请设置20位长度内的密码');
+            return;
+        }
+        const res = await services.sendPassword({ all: true, password: pwds });
+        if (isSuccess(res)) {
+            message.success('全部下发柜子密码成功');
+        }
+    }
 
-	sendPwd = async () => {
-		const keys = this.props.keys;
-		const pwds = this.state.pwdkeyWord;
-		if (!keys || !keys.length) {
-			message.warning('请选择要下发柜子密码的站点');
-			return;
-		}
-		if (!pwds || !pwds.length) {
-			message.warning('请输入要设置的柜子密码');
-			return;
-		}
-		if (pwds.length > 20) {
-			message.warning('请设置20位长度内的密码');
-			return;
-		}
-		const res = await services.sendPassword({
-			all: false, snos: keys, password: pwds
-		});
-		if (isSuccess(res)) {
-			message.success('下发柜子密码成功');
-			this.props.dispatch({
-				type: 'batteryStation/set',
-				payload: { selectedRowKeys: [] }
-			});
-		}
-	}
+    sendPwd = async () => {
+        const keys = this.props.keys;
+        const pwds = this.state.pwdkeyWord;
+        if (!keys || !keys.length) {
+            message.warning('请选择要下发柜子密码的站点');
+            return;
+        }
+        if (!pwds || !pwds.length) {
+            message.warning('请输入要设置的柜子密码');
+            return;
+        }
+        if (pwds.length > 20) {
+            message.warning('请设置20位长度内的密码');
+            return;
+        }
+        const res = await services.sendPassword({
+            all: false, snos: keys, password: pwds
+        });
+        if (isSuccess(res)) {
+            message.success('下发柜子密码成功');
+            this.props.dispatch({
+                type: 'batteryStation/set',
+                payload: { selectedRowKeys: [] }
+            });
+        }
+    }
 
-	sendAll = async () => {
-		const res = await services.sendQrcode({ all: true });
-		if (isSuccess(res)) {
-			message.success('全部下发二维码成功');
-		}
-	}
+    sendAll = async () => {
+        const res = await services.sendQrcode({ all: true });
+        if (isSuccess(res)) {
+            message.success('全部下发二维码成功');
+        }
+    }
 
-	sendCode = async () => {
-		const keys = this.props.keys;
-		if (!keys || !keys.length) {
-			message.warning('请选择要下发二维码的站点');
-			return;
-		}
-		const res = await services.sendQrcode({
-			all: false, snos: keys
-		});
-		if (isSuccess(res)) {
-			message.success('下发二维码成功');
-			this.props.dispatch({
-				type: 'batteryStation/set',
-				payload: { selectedRowKeys: [] }
-			});
-		}
-	}
+    sendCode = async () => {
+        const keys = this.props.keys;
+        if (!keys || !keys.length) {
+            message.warning('请选择要下发二维码的站点');
+            return;
+        }
+        const res = await services.sendQrcode({
+            all: false, snos: keys
+        });
+        if (isSuccess(res)) {
+            message.success('下发二维码成功');
+            this.props.dispatch({
+                type: 'batteryStation/set',
+                payload: { selectedRowKeys: [] }
+            });
+        }
+    }
 
-	rebootDevice = async () => {
-		const keys = this.props.keys;
-		const deviceStatusKey = this.state.deviceStatusKey;
-		if (!keys || !keys.length) {
-			message.warning('请选择要重启的柜子');
-			return;
-		}
-		if (!deviceStatusKey) {
-			message.warning('请选择要重启的类型');
-			return;
-		}
-		const res = await services.rebootDevice({
-			all: false, snos: keys, level: deviceStatusKey
-		});
-		if (isSuccess(res)) {
-			message.success('柜子重启成功');
-			this.props.dispatch({
-				type: 'batteryStation/set',
-				payload: { selectedRowKeys: [] }
-			});
-			this.props.dispatch({
-				type: 'batteryStation/query',
-				payload: {}
-			});
-		}
-	}
+    rebootDevice = async () => {
+        const keys = this.props.keys;
+        const deviceStatusKey = this.state.deviceStatusKey;
+        if (!keys || !keys.length) {
+            message.warning('请选择要重启的柜子');
+            return;
+        }
+        if (!deviceStatusKey) {
+            message.warning('请选择要重启的类型');
+            return;
+        }
+        const res = await services.rebootDevice({
+            all: false, snos: keys, level: deviceStatusKey
+        });
+        if (isSuccess(res)) {
+            message.success('柜子重启成功');
+            this.props.dispatch({
+                type: 'batteryStation/set',
+                payload: { selectedRowKeys: [] }
+            });
+            this.props.dispatch({
+                type: 'batteryStation/query',
+                payload: {}
+            });
+        }
+    }
 
-	reset = () => {
-		// 清理参数，调用上层
-		this.area.setValue([], '', () => {
-			this.setState({
-				key: 'name',
-				keyWord: '',
-				onlineStatusKey: '',
-			}, this.search);
-		});
-	}
+    searchIccid = async () => {
+        const {keys, batteryStation: {list}} = this.props
+        this.setState({searchIccidLoading: true})
+        if (!keys || !keys.length) {
+            message.warning('请选择需要查询ICCid的柜子');
+            return;
+        }
+        let cabinetMac = []
+        let onlineStatusFlag = false
+        list.forEach(RItem=> {
+            keys.forEach(CItem=> {
+                if(RItem.sno === CItem) {
+                    cabinetMac.push(RItem.mac)
+                    if(RItem.onlineStatus !== 1) {
+                        onlineStatusFlag = true
+                        return false
+                    }
+                }
+            })
+            
+        })
+        if(onlineStatusFlag) {
+            message.warning("只能查询在线状态下的柜子, 请不要勾选非在线状态的柜子!")
+            this.setState({searchIccidLoading: false})
+            return
+        }
+        const res = await services.searchIccid({
+            cabinetMac
+        });
+        if (isSuccess(res)) {
+            message.success('Iccid查询成功');
+            this.props.dispatch({
+                type: 'batteryStation/set',
+                payload: { selectedRowKeys: [] }
+            });
+            this.props.dispatch({
+                type: 'batteryStation/query',
+                payload: {}
+            });
+        }
+        this.setState({searchIccidLoading: false})
+    }
 
-	onCancel = (e) => {
-		this.setState({ importVisible: false });
-		if (e) this.search();
-	}
+    reset = () => {
+        // 清理参数，调用上层
+        this.area.setValue([], '', () => {
+            this.setState({
+                key: 'name',
+                keyWord: '',
+                onlineStatusKey: '',
+            }, this.search);
+        });
+    }
 
-	render() {
-		const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord } = this.state;
-		const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch } = this.props;
-		return (
-			<div style={styles.main}>
-				<div style={styles.searchBox}>
-					<Select style={styles.select} value={key} onChange={this.keyChange}>
-						{options.map(o => <Option value={o.value}>{o.name}</Option>)}
-					</Select>
-					<Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+    onCancel = (e) => {
+        this.setState({ importVisible: false });
+        if (e) this.search();
+    }
 
-					<div style={styles.dr} >
-						<Select style={styles.select} value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
-							{onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-						</Select>
-					</div>
+    render() {
+        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading } = this.state;
+        const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch } = this.props;
+        return (
+            <div style={styles.main}>
+                <div style={styles.searchBox}>
+                    <Select style={styles.select} value={key} onChange={this.keyChange}>
+                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+                    </Select>
+                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
 
-					<div style={styles.dr}>
-						<AreaSelect ref={d => this.area = d} placeholder="选择地区" />
-					</div>
+                    <div style={styles.dr} >
+                        <Select style={styles.select} value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
+                            {onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        </Select>
+                    </div>
 
-					<div style={styles.s}>
-						<Button
-							type="primary"
-							style={styles.but}
-							onClick={this.search}
-							icon="search"
-							className="search"
-						>搜索</Button>
-						<Button onClick={this.reset} icon="sync">重置</Button>
-					</div>
-				</div>
-				<div style={styles.rd}>
-					{
-						!this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} /> : null
-					}
-					{
-						!this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button> : null
-					}
-					{
-						!this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button> : null
-					}
-					{
-						!this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button> : null
-					}
-					{
-						!this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button> : null
-					}
-					{
-						!this.state.agentFlag ? <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button> : null
-					}
+                    <div style={styles.dr}>
+                        <AreaSelect ref={d => this.area = d} placeholder="选择地区" />
+                    </div>
 
-					<Export
-						columns={columns}
-						title={exportTitle}
-						queryData={this.getQueryData()}
-						tableDisplay={tableDisplay}
-						ids={keys}
-					/>
-					{
-						!this.state.agentFlag ? <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button> : null
-					}
+                    <div style={styles.s}>
+                        <Button
+                            type="primary"
+                            style={styles.but}
+                            onClick={this.search}
+                            icon="search"
+                            className="search"
+                        >搜索</Button>
+                        <Button onClick={this.reset} icon="sync">重置</Button>
+                    </div>
+                </div>
+                <div style={styles.rd}>
+                    {
+                        !this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} /> : null
+                    }
+                    {
+                        !this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendPwdAll}>全部下发柜子密码</Button> : null
+                    }
+                    {
+                        !this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button> : null
+                    }
+                    {
+                        !this.state.agentFlag ? <Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button> : null
+                    }
+                    {
+                        !this.state.agentFlag ? <Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button> : null
+                    }
+                    {
+                        !this.state.agentFlag ? <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true })}>导入</Button> : null
+                    }
 
-				</div>
-				<div className="clear"></div>
-				<div style={styles.ld}>
-					<Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}>
-						{deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-					</Select>
-					{
-						!this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
-					}
-				</div>
-				<div className="clear"></div>
-				<Modal
-					title="删除选中设备"
-					visible={modalVisible}
-					onOk={this.delete}
-					onCancel={() => this.setState({ modalVisible: false })}
-				>
-					确定要删除选择中的设备吗？
+                    <Export
+                        columns={columns}
+                        title={exportTitle}
+                        queryData={this.getQueryData()}
+                        tableDisplay={tableDisplay}
+                        ids={keys}
+                    />
+                    {
+                        !this.state.agentFlag ? <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button> : null
+                    }
+
+                </div>
+                <div className="clear"></div>
+                <div style={styles.ld}>
+                    <div style={styles.rightBorder}>
+                        <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
+                    </div>
+                    <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}>
+                        {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                    </Select>
+                    {
+                        !this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
+                    }
+                </div>
+                <div className="clear"></div>
+                <Modal
+                    title="删除选中设备"
+                    visible={modalVisible}
+                    onOk={this.delete}
+                    onCancel={() => this.setState({ modalVisible: false })}
+                >
+                    确定要删除选择中的设备吗？
 				</Modal>
-				<ImportPage visible={importVisible} onCancel={this.onCancel} dispatch={dispatch} />
-			</div>
-		);
-	}
+                <ImportPage visible={importVisible} onCancel={this.onCancel} dispatch={dispatch} />
+            </div>
+        );
+    }
 }
 
 export default Filter;
