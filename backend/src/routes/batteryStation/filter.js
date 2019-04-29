@@ -250,11 +250,11 @@ class Filter extends Component {
 
     searchIccid = async () => {
         const {keys, batteryStation: {list}} = this.props
+        this.setState({searchIccidLoading: true})
         if (!keys || !keys.length) {
             message.warning('请选择需要查询ICCid的柜子');
             return;
         }
-        this.setState({searchIccidLoading: true})
         let cabinetMac = []
         let onlineStatusFlag = false
         list.forEach(RItem=> {
