@@ -129,7 +129,6 @@ class IndexTable extends Component {
                 const args = {
                     message: '优惠券发放结果',
                     description: res,
-                    duration: 0,
                 };
                 notification.open(args);
             }
