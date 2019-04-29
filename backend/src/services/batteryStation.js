@@ -22,6 +22,7 @@ export const api = {
 	settlement: '/device/electricalrecording/save',
 	openDoor: "/device/cabinet/openDoor",
 	queryReason: "/reason/reasonOption/getReasonOptionByType",
+	searchIccid: "/device/cabinet/querySimInfo",
 };
 
 export const defaultData = {
