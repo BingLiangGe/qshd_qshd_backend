@@ -4,8 +4,9 @@ import Export from '../../components/export';
 import ImportPage from './importModal';
 import { columns } from './table';
 import AreaSelect from '../../components/areaSelect';
-import services from '../../services/batteryStation';
+import services, { api } from '../../services/batteryStation';
 import { isSuccess } from '../../configs/error';
+import Pc from "../../components/permissionControl";
 import "./detailGrid.less";
 
 const styles = {
@@ -249,29 +250,29 @@ class Filter extends Component {
     }
 
     searchIccid = async () => {
-        const {keys, batteryStation: {list}} = this.props
+        const { keys, batteryStation: { list } } = this.props
         if (!keys || !keys.length) {
             message.warning('请选择需要查询ICCid的柜子');
             return;
         }
-        this.setState({searchIccidLoading: true})
+        this.setState({ searchIccidLoading: true })
         let cabinetMac = []
         let onlineStatusFlag = false
-        list.forEach(RItem=> {
-            keys.forEach(CItem=> {
-                if(RItem.sno === CItem) {
+        list.forEach(RItem => {
+            keys.forEach(CItem => {
+                if (RItem.sno === CItem) {
                     cabinetMac.push(RItem.mac)
-                    if(RItem.onlineStatus !== 1) {
+                    if (RItem.onlineStatus !== 1) {
                         onlineStatusFlag = true
                         return false
                     }
                 }
             })
-            
+
         })
-        if(onlineStatusFlag) {
+        if (onlineStatusFlag) {
             message.warning("只能查询在线状态下的柜子, 请不要勾选非在线状态的柜子!")
-            this.setState({searchIccidLoading: false})
+            this.setState({ searchIccidLoading: false })
             return
         }
         const res = await services.searchIccid({
@@ -288,7 +289,7 @@ class Filter extends Component {
                 payload: {}
             });
         }
-        this.setState({searchIccidLoading: false})
+        this.setState({ searchIccidLoading: false })
     }
 
     reset = () => {
@@ -374,7 +375,9 @@ class Filter extends Component {
                 <div className="clear"></div>
                 <div style={styles.ld}>
                     <div style={styles.rightBorder}>
-                        <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
+                        <Pc url={api.searchIccid}>
+                            <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
+                        </Pc>
                     </div>
                     <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}>
                         {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
