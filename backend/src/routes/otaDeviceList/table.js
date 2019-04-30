@@ -9,13 +9,38 @@ import { defaultData } from '../../services/otaDeviceList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
+import moment from "moment";
 
 export const columns = [
+	{
+		title: '站点名称',
+		key: 'name',
+		dataIndex: 'name',
+		render: t => t || "---"
+	},
 	{
 		title: '设备MAC',
 		key: 'mac',
 		dataIndex: 'mac',
 		render: t => t || "---"
+	},
+	{
+		title: '创建时间',
+		key: 'ctime',
+		dataIndex: 'ctime',
+		render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+	},
+	{
+		title: '城市',
+		key: 'city',
+		dataIndex: 'city',
+		render: t => t || "---"
+	},
+	{
+		title: '在线情况',
+		key: 'onlineStatus',
+		dataIndex: 'onlineStatus',
+		render: t => t === 1 ? "在线" : t === 2 ? "离线" : "---"
 	},
 	{
 		title: '操作',
@@ -42,7 +67,7 @@ class IndexTable extends Component {
 
 	renderOpt = (text, record) => (
 		<div>
-			<Link to={`/otaDeviceList/${record.sno}`}>详情</Link>
+			<Link to={`/otaDeviceList/${record.mac}`}>详情</Link>
 		</div>
 	)
 
@@ -67,7 +92,7 @@ class IndexTable extends Component {
 					rowSelection={rowSelection}
 					loading={loading.effects[this.queryApi]}
 					{...props}
-					rowKey="id"
+					rowKey="mac"
 				/>
 			</div>
 		);

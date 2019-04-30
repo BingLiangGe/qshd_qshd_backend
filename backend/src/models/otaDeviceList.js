@@ -9,6 +9,7 @@ import otaDeviceList, { defaultData } from '../services/otaDeviceList';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
 const { query, detail } = otaDeviceList;
+import pathToRegexp from 'path-to-regexp';
 
 export default modelExtend(pageModel, {
 	namespace: 'otaDeviceList',
@@ -16,25 +17,42 @@ export default modelExtend(pageModel, {
 	state: {
         list: [],
         selectedRowKeys: [],
+        selectedRowKeysDetail: [],
 		pagination: {
 			current: 1,
 			size: 20,
 			total: 0
         },
-        detail: {},
+		paginationDetail: {
+			current: 1,
+			size: 20,
+			total: 0
+        },
+        detail: [],
+        cabinet_mac: "",//mac地址
 		tableDisplay: [],
+		tableDisplayDetail: [],
 	},
 
 	subscriptions: {
 		setup({ dispatch, history }) {
-			history.listen(location => {});
+			history.listen(location => {
+                if(pathToRegexp("/otaDeviceList/:id").exec(location.pathname)) {
+                    dispatch({
+                        type: "set",
+                        payload: {
+                            cabinet_mac: location.pathname.split("/")[2] || ""
+                        }
+                    })
+                }
+            });
 		},
 	},
 
 	effects: {
 
 		*query({ payload }, { call, put }) {
-			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData.query, query: {} }; }
 			const data = yield call(query, payload);
 			if (isSuccess(data)) {
 				const { data: resultData, display } = data;
@@ -44,7 +62,7 @@ export default modelExtend(pageModel, {
 					item.index = startIndex + index + 1;
 				});
 				yield put({
-					type: 'querySuccess',
+					type: 'set',
 					payload: {
 						list: records,
 						pagination: {
@@ -56,16 +74,30 @@ export default modelExtend(pageModel, {
 					},
 				});
 			}
-		},
-		*detail({ payload }, { call, put }) {
-			const res = yield call(detail, payload);
-			if (isSuccess(res)) {
-				const resultData = res.data;
+        },
+        *detail({ payload }, { call, put, select }) {
+            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData.query, query: {} }; }
+            const cabinet_mac = yield select(_=>_.otaDeviceList.cabinet_mac)
+            payload.query.cabinet_mac = cabinet_mac
+			const data = yield call(detail, payload);
+			if (isSuccess(data)) {
+				const { data: resultData, display } = data;
+				const records = resultData.records || [];
+				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+				records.forEach((item, index) => {
+					item.index = startIndex + index + 1;
+				});
 				yield put({
 					type: 'set',
 					payload: {
-						detailData: resultData,
-					}
+						detail: records,
+						paginationDetail: {
+							current: Number(resultData.current) || 1,
+							pageSize: Number(resultData.size) || 20,
+							total: resultData.total,
+						},
+						tableDisplayDetail: display
+					},
 				});
 			}
 		},

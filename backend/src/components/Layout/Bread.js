@@ -25,9 +25,14 @@ const Bread = ({ menu, secondBread }) => {
 	let exception = null;
 	if (location.pathname === '/setting') {
 		exception = (<span>账号设置</span>);
-	} else if (location.pathname === '/shareBenefitInfo') {
+    } 
+    else if (pathToRegexp('/otaDeviceList/:id').exec(location.pathname)) {
+		exception = (<span>日志列表</span>);
+    } 
+    else if (location.pathname === '/shareBenefitInfo') {
 		exception = (<span>分润信息</span>);
-	} else if (pathToRegexp('/recordList/:mouth').exec(location.pathname.split("?")[0])) {
+    } 
+    else if (pathToRegexp('/recordList/:mouth').exec(location.pathname.split("?")[0])) {
 		let pathArr = location.pathname.split("/")
 		let date = new Date(parseInt(pathArr[pathArr.length - 1]))
 		const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
