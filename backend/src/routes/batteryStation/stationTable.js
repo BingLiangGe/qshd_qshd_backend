@@ -32,7 +32,8 @@ export const columns = [
     {
         title: '电池条码',
         dataIndex: 'barCode',
-        key: 'barCode'
+        key: 'barCode',
+        render: t => t === "---" ? "未读到电池条码电池" : t
     },
     {
         title: '电池容量',
