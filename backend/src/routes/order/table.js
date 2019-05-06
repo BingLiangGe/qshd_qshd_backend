@@ -302,6 +302,7 @@ class OrderTable extends Component {
                     })}
                     rowSelection={rowSelection}
                     {...props}
+                    loading={loading.effects[this.queryApi]}
                     rowKey={["orderBaseListDto.orderNo"]}
                 />
                 <Modal
