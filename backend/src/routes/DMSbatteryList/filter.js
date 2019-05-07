@@ -121,9 +121,9 @@ class Filter extends Component {
         } else {
             data.showcancelTime = false
         }
-        data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-            data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-            this.props.query(data);
+        data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : ''
+        data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
+        this.props.query(data);
     }
 
     reset = () => {
@@ -202,7 +202,7 @@ class Filter extends Component {
                     <Select style={styles.select} value={key} onChange={this.keyChange}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input placeholder={key === 'location' ? '输入经纬度：latitude,longitude' : '输入关键字'} style={styles.input} value={keyWord} onChange={this.change} />
+                    <Input onPressEnter={this.search} placeholder={key === 'location' ? '输入经纬度：latitude,longitude' : '输入关键字'} style={styles.input} value={keyWord} onChange={this.change} />
 
                     <div style={styles.dr}>
                         <DateRange

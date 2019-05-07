@@ -2,6 +2,7 @@ import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import BraftEditor from 'braft-editor'
 import 'braft-editor/dist/index.css'
+import _ from 'lodash';
 
 
 const excludeControlsEditor = [
@@ -26,6 +27,16 @@ class componentName extends Component {
         }
     }
 
+    // componentWillReceiveProps(nextProps) {
+    //     if (!this.state.editorState || !_.isEqual(nextProps.protocolInfo, this.state.editorState.toHTML())) {
+    //         const editorState = BraftEditor.createEditorState(nextProps.protocolInfo)
+    // 		this.setState({
+    //             editorState
+    //         })
+    // 	}
+
+    // }
+
     componentWillMount() {
         const { protocolInfo } = this.props
         if (protocolInfo) {
@@ -37,8 +48,14 @@ class componentName extends Component {
     }
 
     handleEditorChange = (value) => {
-        const { changeInfo } = this.props
-        changeInfo && changeInfo(value.toHTML())
+        if (!_.isEqual(this.props.protocolInfo, value.toHTML())) {
+            const { changeInfo } = this.props
+            this.setState({
+                editorState: value
+            })
+            changeInfo && changeInfo(value.toHTML())
+        }
+
     }
 
     submitContent = async () => {
@@ -51,7 +68,6 @@ class componentName extends Component {
     render() {
         const { editorState } = this.state
         const { changeInfo } = this.props
-
         return (
             <div>
                 <BraftEditor

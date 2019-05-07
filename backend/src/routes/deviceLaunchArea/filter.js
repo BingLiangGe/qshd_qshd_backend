@@ -96,7 +96,7 @@ class Filter extends Component {
 		return (
 			<div style={styles.main}>
 				<div>
-					<Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+					<Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
 					<div style={styles.s}>
 						<Button
 							type="primary"

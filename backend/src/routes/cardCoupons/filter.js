@@ -90,7 +90,7 @@ class Filter extends Component {
     return (
       <div style={styles.main}>
         <div>
-          <Input placeholder="输入关键字" style={styles.input} value={title} onChange={(e) => this.setState({ title: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+          <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={title} onChange={(e) => this.setState({ title: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
           <Select style={styles.select} value={cardType} onChange={(cardType) => this.setState({ cardType })}>
             {statusOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
           </Select>

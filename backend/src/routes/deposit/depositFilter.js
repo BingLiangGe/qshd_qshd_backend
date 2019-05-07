@@ -137,7 +137,7 @@ class Filter extends Component {
                     <Select style={styles.select} value={keyName} onChange={this.keyNameChange}>
                         {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyValue} onChange={this.keyValueChange} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyValue} onChange={this.keyValueChange} />
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
                         value={dateRange}

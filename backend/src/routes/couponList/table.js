@@ -1,0 +1,271 @@
+/**
+ * Created by C:\Users\admin on 2019/04/15.
+ */
+
+import React, { Component } from 'react';
+import { Table, Popconfirm, message, Modal, Button, Input, notification } from 'antd';
+import { Link } from 'dva/router';
+import { api, defaultData } from '../../services/couponList';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import "./index.less"
+import InputEnterTags from "../../components/InputEnterTags"
+import feedback from '../../models/feedback';
+
+export const styles = {
+    divTitle: {
+        fontWeight: "bold",
+        marginBottom: "10px",
+    },
+    colorRed: {
+        color: "red",
+        marginRight: "2px",
+    }
+}
+
+export const columns = [
+    {
+        title: '优惠券ID',
+        key: 'couponId',
+        dataIndex: 'couponId',
+        render: t => t || "---"
+    },
+    {
+        title: '优惠券名称',
+        key: 'name',
+        dataIndex: 'name',
+        render: t => t || "---"
+    },
+    {
+        title: '面额',
+        key: 'denomination',
+        dataIndex: 'denomination',
+        render: t => t || "---"
+    },
+    {
+        title: '类型',
+        key: 'type',
+        dataIndex: 'type',
+        render: t => t === 1 ? "天数卷" : t === 2 ? "现金券" : "---"
+    },
+    {
+        title: '已发/剩余/总量',
+        key: 'couponNumber',
+        dataIndex: 'couponNumber',
+        render: (t, record) => {
+            return (record.grantNumber || 0) + "/" + (record.surplusMumber || 0) + "/" + (t || 0)
+        }
+    },
+    {
+        title: '创建时间',
+        key: 'ctime',
+        dataIndex: 'ctime',
+        render: t => t || "---"
+    },
+    {
+        title: '开始时间',
+        key: 'startTime',
+        dataIndex: 'startTime',
+        render: t => t || "---"
+    },
+    {
+        title: '结束时间',
+        key: 'endTime',
+        dataIndex: 'endTime',
+        render: t => t || "---"
+    },
+    {
+        title: '状态',
+        key: 'status',
+        dataIndex: 'status',
+        render: t => t === 0 ? "发布中" : t === 1 ? "待审核" : t === 2 ? "已结束" : t === 3 ? "已拒绝" : t === 4 ? "待发布" : t === 5 ? "已下架" : t === 6 ? "已取消" : "---"
+    },
+    {
+        title: '操作',
+        key: 'opt',
+    }
+];
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20,
+            grantVisible: false,
+            tagsValue: [],//发放ID List
+            textAreaValue: "",//发放原因
+        };
+        this.queryApi = 'couponList/query';
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+    }
+
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys);
+    };
+
+    grantCoupon = (couponId) => {
+        const { tagsValue, textAreaValue } = this.state
+        if (!tagsValue.length) {
+            message.warning("请填写发放用户ID")
+            return
+        }
+        if (!textAreaValue.length) {
+            message.warning("请填写发放原因")
+            return
+        }
+        new Promise((resolve, reject) => {
+            this.props.dispatch({
+                type: "couponList/grant",
+                payload: {
+                    couponId,
+                    remarks: textAreaValue,
+                    userIds: tagsValue
+                },
+                resolve,
+            })
+        }).then(res => {
+            if (!res) {
+                message.success("发放成功")
+            } else {
+                const args = {
+                    message: '优惠券发放结果',
+                    description: res,
+                };
+                notification.open(args);
+            }
+            this.setState({ grantVisible: false })
+        })
+    }
+
+    renderOpt = (text, record) => {
+        const title = record.status === 4 ? "取消发布" : record.status === 0 ? "下架" : ""
+        return (
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+                {
+                    record.status === 0 && record.grantCondition === 2 ?
+                        <Pc url={api.grant}>
+                            <a onClick={() => this.setState({ grantVisible: record.couponId })}>发放</a>
+                        </Pc>
+                        : null
+                }
+                <Link to={`/couponList/${record.couponId}`} style={{ margin: "0 10px" }}>详情</Link>
+                {
+                    record.status === 4 || record.status === 0 ?
+                        <Pc url={api.update}>
+                            <Popconfirm title={`确定要${title}?`}
+                                onConfirm={() =>
+                                    new Promise((resolve, reject) => {
+                                        this.props.dispatch({
+                                            type: "couponList/update",
+                                            payload: {
+                                                couponId: record.couponId,
+                                                status: record.status === 4 ? 6 : 5,
+                                            },
+                                            resolve,
+                                        })
+                                    }).then(res => {
+                                        if (res) {
+                                            message.success(`${title}成功`)
+                                        } else {
+                                            message.error(`${title}失败`)
+                                        }
+                                    })
+
+                                } okText="确定" cancelText="取消">
+                                <a>{title}</a>
+                            </Popconfirm>
+                        </Pc>
+                        : null
+                }
+            </div>
+        )
+    }
+
+    textAreaChange = e => {
+        let tar = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
+        if (tar.length > 200) {
+            tar = tar.substr(0, 200)
+        }
+        this.setState({ textAreaValue: tar })
+    }
+
+    regNumber = val => {
+        return val.replace(/[^0-9]/g, "")
+    }
+
+    grantCancel = () => {
+        if (this.props.loading.effects["couponList/grant"]) {
+            return
+        }
+        this.setState({ grantVisible: false, textAreaValue: "", tagsValue: "" })
+    }
+
+    render() {
+        const { select, selectedRowKeys, couponList: { list, pagination }, notShow = [], loading, ...props } = this.props;
+        const { current, grantVisible, textAreaValue } = this.state;
+        const rowSelection = select ? {
+            onChange: this.onChange,
+            selectedRowKeys
+        } : null;
+        const grantLoading = loading.effects["couponList/grant"]
+        return (
+            <div>
+                <Table
+                    dataSource={list}
+                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: pagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="couponId"
+                />
+                {
+                    grantVisible ?
+                        <Modal
+                            title="发放优惠券"
+                            visible={grantVisible}
+                            onOk={() => this.grantCoupon(grantVisible)}
+                            onCancel={this.grantCancel}
+                            footer={[
+                                <Button key="back" onClick={this.grantCancel}>取消</Button>,
+                                <Button key="submit" loading={grantLoading} type="primary" onClick={() => this.grantCoupon(grantVisible)}>确认发放</Button>,
+                            ]}
+                        >
+                            <div>
+                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>请填写用户ID</div>
+                                <InputEnterTags
+                                    setTagsValue={(val) => this.setState({ tagsValue: val })}
+                                    regRules={this.regNumber}
+                                    requestLoading={grantLoading}
+                                />
+                                <br />
+                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>请填写原因</div>
+                                <Input.TextArea
+                                    placeholder="请填写原因"
+                                    disabled={grantLoading}
+                                    value={textAreaValue}
+                                    autosize={true}
+                                    onChange={this.textAreaChange}
+                                />
+                            </div>
+
+                        </Modal>
+                        : null
+                }
+            </div>
+        );
+    }
+}
+
+export default IndexTable;
+
