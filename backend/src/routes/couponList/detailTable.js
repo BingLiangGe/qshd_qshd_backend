@@ -42,6 +42,12 @@ export const columns = [
         render: t => t || "---"
     },
     {
+        title: '面额',
+        key: 'denomination',
+        dataIndex: 'denomination',
+        render: t => t || "---"
+    },
+    {
         title: '使用状态',//1：已领取  2:已使用 7 失效
         key: 'used',
         dataIndex: 'used',

@@ -39,10 +39,16 @@ export const columns = [
         render: t => t || "---"
     },
     {
+        title: '面额',
+        key: 'denomination',
+        dataIndex: 'denomination',
+        render: t => t || "---"
+    },
+    {
         title: '类型',
         key: 'type',
         dataIndex: 'type',
-        render: t => t === 0 ? "返点优惠卷" : t === 1 ? "即时优惠卷" : t === 2 ? "满减卷" : "---"
+        render: t => t === 1 ? "天数卷" : t === 2 ? "现金券" : "---"
     },
     {
         title: '已发/剩余/总量',
