@@ -173,7 +173,7 @@ class Filter extends Component {
                     </div>
 
                     <DateRange
-                        defaultRange={[1, 7, 30, 0]}
+                        defaultRange={[1, 7, 30]}
                         value={dateRange}
                         style={{ ...styles.dr, ...styles.but }}
                         onChange={this.dateChange}
