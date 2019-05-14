@@ -15,7 +15,7 @@ export const columns = [
 		title: '结算月份',
 		dataIndex: 'month',
         key: 'month',
-        render: text => text ? moment(text).format('YYYY-MM-DD') : '',
+        render: text => text ? moment(text).format('YYYY-MM') : '',
 		// render: t => {
 		// 	let date = new Date(parseInt(t))
 		// 	const Y = date.getFullYear() + '-';
