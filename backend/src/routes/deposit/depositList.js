@@ -80,7 +80,7 @@ export const columns = [
         title: '退款时间',
         dataIndex: 'refundTime',
         key: 'refundTime',
-        render: t => t ? moment(t).formart("YYYY-MM-DD HH:mm:ss") : "---"
+        render: t => t || "---"
     },
     {
         title: '退款状态',
