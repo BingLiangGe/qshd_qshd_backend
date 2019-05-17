@@ -104,15 +104,18 @@ class DepositList extends Component {
             modalVisible: false,
             modalVisible2: false,
             modalVisible3: false,
+            queryData: {}
         };
     }
     onShowSizeChange = (current, size) => {
         const { dispatch } = this.props;
+        const { queryData } = this.state
         dispatch({
             type: 'deposit/queryDepositList',
             payload: {
                 current,
-                size
+                size,
+                query: { ...queryData }
             }
         });
     }
@@ -123,12 +126,15 @@ class DepositList extends Component {
 
     columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
 
-    pageChange = current => {
+    pageChange = (current, size) => {
         const { dispatch } = this.props;
+        const { queryData } = this.state
         dispatch({
             type: 'deposit/queryDepositList',
             payload: {
-                current
+                current,
+                size,
+                query: { ...queryData }
             }
         });
     }
@@ -150,6 +156,9 @@ class DepositList extends Component {
             <div>
                 <Filter
                     query={queryData => {
+                        this.setState({
+                            queryData
+                        })
                         dispatch({
                             type: 'deposit/queryDepositList',
                             payload: { current: 1, query: { ...queryData } }
