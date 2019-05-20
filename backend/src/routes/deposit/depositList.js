@@ -86,7 +86,7 @@ export const columns = [
         title: '退款状态',
         dataIndex: 'resultCode',
         key: 'resultCode',
-        render: t => t || "---",
+        render: t => t === "SUCCESS" ? "成功" : t === "FAIL" ? "失败" : "---",
     },
     {
         title: '退款原因',
