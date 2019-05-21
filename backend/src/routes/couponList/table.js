@@ -129,15 +129,11 @@ class IndexTable extends Component {
                 resolve,
             })
         }).then(res => {
-            if (!res) {
-                message.success("发放成功")
-            } else {
-                const args = {
-                    message: '优惠券发放结果',
-                    description: res,
-                };
-                notification.open(args);
-            }
+            const args = {
+                message: '优惠券发放结果',
+                description: <div style={{ whiteSpace: "pre" }}>{res || "发放成功"}</div>,
+            };
+            notification.open(args);
             this.setState({ grantVisible: false })
         })
     }
@@ -233,6 +229,7 @@ class IndexTable extends Component {
                     grantVisible ?
                         <Modal
                             title="发放优惠券"
+                            maskClosable={false}
                             visible={grantVisible}
                             onOk={() => this.grantCoupon(grantVisible)}
                             onCancel={this.grantCancel}
