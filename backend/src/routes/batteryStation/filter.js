@@ -74,7 +74,9 @@ export const onlineStatus = [
 export const deviceStatus = [
     { name: '重启类型', value: '' },
     { name: '重启程序', value: 1 },
-    { name: '重启系统', value: 2 }
+    { name: '重启系统', value: 2 },
+    { name: '断电重启', value: 3 },
+    { name: '断电', value: 4 },
 ];
 
 @Form.create()
@@ -88,6 +90,7 @@ class Filter extends Component {
             keyWord: '',
             agentFlag: true,
             searchIccidLoading: false, //查询iccid按钮loading
+            sendSyncUtcLoading: false, //同步时间按钮loading
             cabinetBorrowValueFlag: false, //下发电池电量阈值弹窗开关
             borrowRange: "75-95", //电量阈值范围
         };
@@ -302,10 +305,7 @@ class Filter extends Component {
                 type: 'batteryStation/set',
                 payload: { selectedRowKeys: [] }
             });
-            this.props.dispatch({
-                type: 'batteryStation/query',
-                payload: {}
-            });
+            this.search(1)
         }
     }
 
@@ -344,12 +344,49 @@ class Filter extends Component {
                 type: 'batteryStation/set',
                 payload: { selectedRowKeys: [] }
             });
-            this.props.dispatch({
-                type: 'batteryStation/query',
-                payload: {}
-            });
+            this.search(1)
         }
         this.setState({ searchIccidLoading: false })
+    }
+
+    sendSyncUtc = async () => {
+        const { keys, batteryStation: { list } } = this.props
+        if (!keys || !keys.length) {
+            message.warning('请选择需要同步时间的柜子');
+            return;
+        }
+        this.setState({ sendSyncUtcLoading: true })
+        let cabinetSnoList = []
+        let onlineStatusFlag = false
+        list.forEach(RItem => {
+            keys.forEach(CItem => {
+                if (RItem.sno === CItem) {
+                    cabinetSnoList.push(RItem.sno)
+                    if (RItem.onlineStatus !== 1) {
+                        onlineStatusFlag = true
+                        return false
+                    }
+                }
+            })
+
+        })
+        if (onlineStatusFlag) {
+            message.warning("只能查询在线状态下的柜子, 请不要勾选非在线状态的柜子!")
+            this.setState({ sendSyncUtcLoading: false })
+            return
+        }
+        const res = await services.sendSyncUtc({
+            cabinetSnoList
+        });
+        if (isSuccess(res)) {
+            message.success('同步时间成功');
+            this.props.dispatch({
+                type: 'batteryStation/set',
+                payload: { selectedRowKeys: [] }
+            });
+            this.search(1)
+        }
+        this.setState({ sendSyncUtcLoading: false })
     }
 
     reset = () => {
@@ -395,7 +432,7 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading, cabinetBorrowValueFlag } = this.state;
+        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading, sendSyncUtcLoading, cabinetBorrowValueFlag } = this.state;
         const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch, loading, form: { getFieldDecorator } } = this.props;
         return (
             <div style={styles.main}>
@@ -460,6 +497,11 @@ class Filter extends Component {
                 </div>
                 <div className="clear"></div>
                 <div style={styles.ld}>
+                    <div style={{ ...styles.rightBorder, marginRight: 0 }}>
+                        <Pc url={api.sendSyncUtc}>
+                            <Button icon="sync" className="opt-but" loading={sendSyncUtcLoading} onClick={this.sendSyncUtc}>同步时间</Button>
+                        </Pc>
+                    </div>
                     <div style={{ ...styles.rightBorder, marginRight: "0" }}>
                         <Pc url={api.cabinetBorrowValue}>
                             <Button icon="switcher" className="opt-but" onClick={() => this.showBorrow(1)}>下发全部电池电量阈值</Button>
@@ -475,7 +517,7 @@ class Filter extends Component {
                             <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
                         </Pc>
                     </div>
-                    <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}>
+                    <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange} style={{ width: "100px" }}>
                         {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
                     {
