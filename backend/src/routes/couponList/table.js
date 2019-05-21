@@ -129,9 +129,18 @@ class IndexTable extends Component {
                 resolve,
             })
         }).then(res => {
+            const NodeItem =
+                res ? res.split(";").map(item => {
+                    return item && (
+                        <div>
+                            {item};
+                        </div>
+                    )
+                })
+                    : <div>发放成功</div>
             const args = {
                 message: '优惠券发放结果',
-                description: <div style={{ whiteSpace: "pre" }}>{res || "发放成功"}</div>,
+                description: NodeItem,
             };
             notification.open(args);
             this.setState({ grantVisible: false })
