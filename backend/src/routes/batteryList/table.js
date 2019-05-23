@@ -28,6 +28,12 @@ export const columns = [
 		key: 'power'
 	},
 	{
+		title: '城市',
+		dataIndex: 'city',
+		render: t => t || '---',
+		key: 'city'
+	},
+	{
 		title: '在线状态',
 		dataIndex: 'onlineStatus',
 		render: v => v === 1 ? '在线' : '离线'
