@@ -22,7 +22,7 @@ const formItemLayout = {
     },
 };
 
-export const columns = [
+export let columns = [
     {
         title: '押金单号',
         dataIndex: 'chargeOrderNo',
@@ -90,6 +90,7 @@ export const columns = [
     },
     {
         title: '退款原因',
+        width: '15%',
         dataIndex: 'reason',
         key: 'reason',
         render: t => t || "---",
@@ -106,6 +107,7 @@ class DepositList extends Component {
             modalVisible3: false,
             queryData: {}
         };
+        columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
     onShowSizeChange = (current, size) => {
         const { dispatch } = this.props;
@@ -124,8 +126,6 @@ class DepositList extends Component {
         <Link to={`/depositList/${record.chargeOrderNo}`}>详情</Link>
     )
 
-    columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
-
     pageChange = (current, size) => {
         const { dispatch } = this.props;
         const { queryData } = this.state
@@ -142,6 +142,20 @@ class DepositList extends Component {
     render() {
         const { list, pagination, selectedRowKeys, item, modalVisible, modalVisible2, modalVisible3 } = this.props.deposit;
         const { dispatch, loading, user } = this.props;
+        const { queryData } = this.state
+        const { status } = queryData
+        if (status === "1") {
+            let arr = []
+            columns.forEach(c => {
+                if (!(c.key === 'remake' || c.key === 'refundTime' || c.key === 'resultCode' || c.key === 'reason')) {
+                    arr.push(c)
+                }
+            })
+            this.columns = arr
+        } else {
+            this.columns = columns
+        }
+
         const rowSelection = {
             type: 'radio',
             selectedRowKeys,
@@ -179,7 +193,7 @@ class DepositList extends Component {
                 />
                 <Table
                     rowSelection={rowSelection}
-                    columns={columns}
+                    columns={this.columns}
                     dataSource={list}
                     pagination={getPagination({
                         current: pagination.current,
