@@ -101,12 +101,10 @@ class DetailInfo extends Component {
 							{this.renderItem('当前位置', 'address')}
 							{this.renderItem('信息更新时间', 'utime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
 
-                            {this.renderItem('位置更新时间', 'locationUtime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
-                            {this.renderItem('城市', 'city')}
-
+							{this.renderItem('位置更新时间', 'locationUtime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
 							{this.renderItem('入库时间', 'entryTime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
-                            {this.renderItem('激活时间', 'activatedTime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
-                            
+
+							{this.renderItem('激活时间', 'activatedTime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
 							{this.renderItem('丢失时间', 'loseTime', time => time ? moment(time).format('YYYY-MM-DD HH:mm:ss') : '---')}
                         </Row>
                     </Form>
