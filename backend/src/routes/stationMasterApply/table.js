@@ -116,7 +116,7 @@ class IndexTable extends Component {
                 <span style={{ marginRight: "10px" }}>
                     <Pc url={api.approval}>
                         <Popconfirm
-                            title="你确定要同意该活动?"
+                            title="你确定要同意该站长申请?"
                             onConfirm={() => this.confirmApproval(record.mobile, 1)}
                             okText="通过"
                             cancelText="取消"
@@ -127,7 +127,7 @@ class IndexTable extends Component {
                 </span>
                 <Pc url={api.approval}>
                     <Popconfirm
-                        title="你确定要拒绝该活动?"
+                        title="你确定要拒绝该站长申请?"
                         onConfirm={() => this.confirmApproval(record.mobile, 2)}
                         okText="拒绝"
                         cancelText="取消"

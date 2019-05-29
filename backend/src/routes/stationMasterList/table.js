@@ -10,6 +10,7 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import ViewImages from '../../components/ViewImages';
+import moment from "moment"
 
 export const columns = [
     {
@@ -40,7 +41,7 @@ export const columns = [
         title: '审核时间',
         key: 'auditTime',
         dataIndex: 'auditTime',
-        render: t => t || "---",
+        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
     },
     {
         title: '返利金额',
