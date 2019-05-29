@@ -81,7 +81,7 @@ class MyModal extends React.Component {
         if (type === 'start') {
             const nowHours = moment().hours()
             const time = getFieldValue("time")
-            if (time && moment(time[0].format("YYYY-MM-DD")).valueOf() <= moment(moment().format("YYYY-MM-DD")).valueOf()) {
+            if (time && time[0] && moment(time[0].format("YYYY-MM-DD")).valueOf() <= moment(moment().format("YYYY-MM-DD")).valueOf()) {
                 return {
                     disabledHours: () => this.range(0, nowHours),
                 };
@@ -101,7 +101,7 @@ class MyModal extends React.Component {
         const { form: { getFieldValue, setFields } } = this.props
         const time = getFieldValue("time")
         if (!status) {
-            if (time && (moment(time[0]).valueOf() + 10000) < moment().valueOf()) {
+            if (time && time[0] && (moment(time[0]).valueOf() + 120000) < moment().valueOf()) {
                 setFields({
                     time: {
                         value: null,
@@ -109,6 +109,8 @@ class MyModal extends React.Component {
                     }
                 })
             }
+        } else {
+            this.setState({ nowTime: moment().valueOf })
         }
     }
 
