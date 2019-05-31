@@ -9,7 +9,6 @@ import { defaultData } from '../../services/stationMasterList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
-import ViewImages from '../../components/ViewImages';
 
 export const columns = [
     {
@@ -68,24 +67,11 @@ class IndexTable extends Component {
             current: 1, size: 20,
         };
         this.queryApi = 'stationMasterList/detail';
-        this.columns = columns.map(c =>
-            c.key === 'opt' ? { ...c, render: this.renderOpt } :
-                c.key === 'avatar' ? { ...c, render: this.renderAvatar } :
-                    c
-        );
     }
 
     onChange = selectedRowKeys => {
         this.props.select(selectedRowKeys);
     };
-
-    renderOpt = (text, record) => (
-        <div>
-            <Link to={`/stationMasterList/${record.sno}`}>详情</Link>
-        </div>
-    )
-
-    renderAvatar = (text, record) => <ViewImages btnName="查看" imgMsg={text} btnTitle="查看照片" />
 
     render() {
         const { select, selectedRowKeysDetail, stationMasterList: { detail, paginationDetail }, notShow = [], queryData, loading, ...props } = this.props;
@@ -96,6 +82,8 @@ class IndexTable extends Component {
         } : null;
         if (queryData.type === 4) {
             this.columns = [...columns, ...invalidItme]
+        } else {
+            this.columns = columns
         }
         return (
             <div>
