@@ -15,30 +15,39 @@ class InputEnterTags extends Component {
     }
 
     handleClose = (removedTag) => {
-        const { requestLoading } = this.props;
+        const { requestLoading, setTagsValue } = this.props;
         const tags = this.state.tags.filter(tag => tag !== removedTag);
         if (requestLoading) return
         this.setState({ tags });
-        this.props.setTagsValue(tags)
+        setTagsValue && setTagsValue(tags)
     }
 
     handleInputChange = (e) => {
         const { regRules } = this.props
         const tar = e.target.value
-        this.setState({ inputValue: regRules ? regRules(tar) : tar });
+        this.setState({ inputValue: regRules ? regRules(tar) : tar }, () => {
+            if (tar && tar.indexOf(";") !== -1) {
+                this.handleInputConfirm()
+            }
+        });
     }
 
     handleInputConfirm = () => {
         const { inputValue } = this.state;
+        const { setTagsValue } = this.props
         let { tags } = this.state;
         if (inputValue && tags.indexOf(inputValue) === -1) {
-            tags = [...tags, inputValue];
+            const newVal = inputValue && inputValue.split(";")[0]
+            if (newVal) {
+                tags = [...tags, newVal];
+            }
+
         }
         this.setState({
             tags,
             inputValue: '',
         });
-        this.props.setTagsValue(tags)
+        setTagsValue && setTagsValue(tags)
     }
 
     saveInputRef = input => this.input = input
@@ -64,7 +73,7 @@ class InputEnterTags extends Component {
 
     render() {
         const { tags, inputValue } = this.state;
-        const { requestLoading } = this.props;
+        const { requestLoading, placeholder } = this.props;
         const tagChild = tags.map(this.forMap);
         return (
             <div>
@@ -85,7 +94,7 @@ class InputEnterTags extends Component {
 
                 <Input
                     disabled={requestLoading}
-                    placeholder="请输入信息"
+                    placeholder={placeholder || "请输入信息"}
                     ref={this.saveInputRef}
                     type="text"
                     style={{ width: "100%" }}
@@ -102,6 +111,7 @@ class InputEnterTags extends Component {
 InputEnterTags.propTypes = {
     regRules: PropTypes.func,
     requestLoading: PropTypes.bool,
+    placeholder: PropTypes.string,
 }
 
 export default InputEnterTags
