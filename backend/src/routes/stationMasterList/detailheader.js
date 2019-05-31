@@ -48,19 +48,19 @@ class Detailheader extends Component {
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>返利额度</div>
-                    <div>{detailMsg.rebate || "---"}</div>
+                    <div>{detailMsg.rebate || "0"}</div>
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>总邀请人数</div>
-                    <div>{detailMsg.totalInvitation || "---"}</div>
+                    <div>{detailMsg.totalInvitation || "0"}</div>
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>失效人数</div>
-                    <div>{detailMsg.invalidNumber || "---"}</div>
+                    <div>{detailMsg.invalidNumber || "0"}</div>
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>返利人数</div>
-                    <div>{detailMsg.rebateNumber || "---"}</div>
+                    <div>{detailMsg.rebateNumber || "0"}</div>
                 </Col>
             </Row>
         )
