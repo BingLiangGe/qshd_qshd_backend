@@ -7,7 +7,7 @@ export const pwdExp = {
 	des: '6-18个字符（只能包含英文字母、数字、特殊符号，不能包含空格）'
 };
 export const mobileExp = {
-	exp: /^1[34578]\d{9}$/,
+	exp: /^1[345789]\d{9}$/,
 	des: '请输入正确的手机号'
 };
 

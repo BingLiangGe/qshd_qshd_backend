@@ -1522,6 +1522,30 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: 'earlyWarningSetUp',
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/earlyWarningSetUp'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/earlyWarningSetUp'));
+                            }
+                        }, 'earlyWarningSetUp');
+                    },
+                },
+                {
+                    path: 'earlyWarningRecord',
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/earlyWarningRecord'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/earlyWarningRecord'));
+                            }
+                        }, 'earlyWarningRecord');
+                    },
+                },
+                {
                     path: 'approvalList',
                     getComponent(nextState, cb) {
                         pathChange = false;
