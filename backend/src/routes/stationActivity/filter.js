@@ -46,7 +46,7 @@ const styles = {
 
 export const options = [
     { name: '活动名称', value: 'name' },
-    { name: '活动地区', value: 'city' },
+    // { name: '活动地区', value: 'city' },
 ];
 
 export const workStatus = [// 1 待审核  2 待上线 3 已上线 4 已结束 5 已拒绝
