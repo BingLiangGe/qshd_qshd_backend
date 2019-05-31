@@ -42,6 +42,9 @@ export const columns = [
         dataIndex: 'payTime',
         render: t => t || "---",
     },
+];
+
+const invalidItme = [
     {
         title: '失效时间',
         key: 'invalidTime',
@@ -53,11 +56,7 @@ export const columns = [
         key: 'invalidReason',
         dataIndex: 'invalidReason',
     },
-    {
-        title: '操作',
-        key: 'opt',
-    }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
@@ -89,12 +88,15 @@ class IndexTable extends Component {
     renderAvatar = (text, record) => <ViewImages btnName="查看" imgMsg={text} btnTitle="查看照片" />
 
     render() {
-        const { select, selectedRowKeysDetail, stationMasterList: { detail, paginationDetail }, notShow = [], loading, ...props } = this.props;
+        const { select, selectedRowKeysDetail, stationMasterList: { detail, paginationDetail }, notShow = [], queryData, loading, ...props } = this.props;
         const { current } = this.state;
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys: selectedRowKeysDetail
         } : null;
+        if (queryData.type === 4) {
+            this.columns = [...columns, ...invalidItme]
+        }
         return (
             <div>
                 <Table
