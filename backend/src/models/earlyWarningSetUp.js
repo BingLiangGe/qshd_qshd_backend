@@ -63,6 +63,18 @@ export default modelExtend(pageModel, {
                 resolve && resolve(res.data)
             }
         },
+        *modify({ payload, resolve }, { call, put, select }) {
+            const res = yield call(modify, payload);
+            if (isSuccess(res)) {
+                resolve && resolve(res.data)
+            }
+        },
+        *remove({ payload, resolve }, { call, put, select }) {
+            const res = yield call(remove, payload);
+            if (isSuccess(res)) {
+                resolve && resolve(res.data)
+            }
+        },
 
 
     },

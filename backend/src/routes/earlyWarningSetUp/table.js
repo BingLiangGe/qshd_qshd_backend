@@ -64,19 +64,19 @@ export const columns = [
         title: '预警次数',
         key: 'msgCount',
         dataIndex: 'msgCount',
-        render: t => t !== null ? t : "---",
+        render: t => t !== null ? <div style={{ color: "#0033FF" }}>{t}</div> : "---",
     },
     {
         title: '已处理',
         key: 'msgIsComplet',
         dataIndex: 'msgIsComplet',
-        render: t => t !== null ? t : "---",
+        render: t => t !== null ? <div style={{ color: "#08AF08" }}>{t}</div> : "---",
     },
     {
         title: '未处理',
         key: 'msgUntreated',
         dataIndex: 'msgUntreated',
-        render: t => t !== null ? t : "---",
+        render: t => t !== null ? <div style={{ color: "#E81239" }}>{t}</div> : "---",
     },
     {
         title: '操作',
@@ -105,20 +105,13 @@ class IndexTable extends Component {
         <div>
             <span style={{ marginRight: "10px" }}>
                 <Pc url={api.modify}>
-                    <Popconfirm
-                        title="你确定要同意该活动?"
-                        onConfirm={() => this.removeWarning(record.id, 1)}
-                        okText="通过"
-                        cancelText="取消"
-                    >
-                        <a>编辑</a>
-                    </Popconfirm>
+                    <a onClick={() => this.props.toggleModal({ id: record })}>编辑</a>
                 </Pc>
             </span>
             <Pc url={api.remove}>
                 <Popconfirm
                     title="你确定要删除该预警?"
-                    onConfirm={() => this.removeWarning(record.id)}
+                    onConfirm={() => this.props.removeWarning(record.id)}
                     okText="确定"
                     cancelText="取消"
                 >
@@ -127,16 +120,6 @@ class IndexTable extends Component {
             </Pc>
         </div>
     )
-
-    removeWarning = (id) => {
-        const { dispatch } = this.props
-        dispatch({
-            type: "earlyWarningSetUp/remove",
-            payload: {
-                id
-            }
-        })
-    }
 
     render() {
         const { select, selectedRowKeys, earlyWarningSetUp: { list, pagination }, notShow = [], loading, ...props } = this.props;

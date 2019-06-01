@@ -6,8 +6,7 @@
 import makeApi from './index';
 
 export const api = {
-	query: '/list',
-	detail: '/detail',
+	query: '/warning/warningEarlyInfo/warninglist',
 };
 
 export const defaultData = {
