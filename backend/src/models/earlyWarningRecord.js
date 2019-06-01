@@ -6,76 +6,85 @@
 import modelExtend from 'dva-model-extend';
 import { message } from 'antd';
 import earlyWarningRecord, { defaultData } from '../services/earlyWarningRecord';
+import monthlyFreezing from '../services/monthlyFreezing';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail } = earlyWarningRecord;
+const { query } = earlyWarningRecord;
+const { getCity } = monthlyFreezing;
 
 export default modelExtend(pageModel, {
-	namespace: 'earlyWarningRecord',
+    namespace: 'earlyWarningRecord',
 
-	state: {
+    state: {
         list: [],
         selectedRowKeys: [],
-		pagination: {
-			current: 1,
-			size: 20,
-			total: 0
+        pagination: {
+            current: 1,
+            size: 20,
+            total: 0
         },
         detail: {},
-		tableDisplay: [],
-	},
+        tableDisplay: [],
+        cityMsg: [],
+    },
 
-	subscriptions: {
-		setup({ dispatch, history }) {
-			history.listen(location => {});
-		},
-	},
+    subscriptions: {
+        setup({ dispatch, history }) {
+            history.listen(location => { });
+        },
+    },
 
-	effects: {
+    effects: {
 
-		*query({ payload }, { call, put }) {
-			if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-			const data = yield call(query, payload);
-			if (isSuccess(data)) {
-				const { data: resultData, display } = data;
-				const records = resultData.records || [];
-				const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
-				records.forEach((item, index) => {
-					item.index = startIndex + index + 1;
-				});
-				yield put({
-					type: 'querySuccess',
-					payload: {
-						list: records,
-						pagination: {
-							current: Number(resultData.current) || 1,
-							pageSize: Number(resultData.size) || 20,
-							total: resultData.total,
-						},
-						tableDisplay: display
-					},
-				});
-			}
-		},
-		*detail({ payload }, { call, put }) {
-			const res = yield call(detail, payload);
-			if (isSuccess(res)) {
-				const resultData = res.data;
-				yield put({
-					type: 'set',
-					payload: {
-						detailData: resultData,
-					}
-				});
-			}
-		},
+        *query({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+            const data = yield call(query, payload);
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data;
+                const records = resultData.records || [];
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1;
+                });
+                yield put({
+                    type: 'querySuccess',
+                    payload: {
+                        list: records,
+                        pagination: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total,
+                        },
+                        tableDisplay: display
+                    },
+                });
+            }
+            yield put({ type: "getCity" })
+        },
+        *getCity({ payload }, { call, put, select }) {
+            const cityMsg = yield select(_ => _.earlyWarningRecord.cityMsg)
+            if (cityMsg.length) return
+            const res = yield call(getCity, payload);
+            if (isSuccess(res)) {
+                const citys = [{ name: "选择地区", value: "" }]
+                res.data && res.data.forEach(item => {
+                    citys.push({ name: item, value: item })
+                })
+                yield put({
+                    type: "set",
+                    payload: {
+                        cityMsg: citys
+                    }
+                })
+            }
+        },
 
 
-	},
+    },
 
-	reducers: {
-		set(state, { payload }) {
-			return { ...state, ...payload };
-		},
-	},
+    reducers: {
+        set(state, { payload }) {
+            return { ...state, ...payload };
+        },
+    },
 });

@@ -52,16 +52,37 @@ class MyModal extends React.Component {
         }
     }
 
-    FloatValidator = (rule, value, callback) => {
-        const { currentItem, form: { getFieldValue, setFields } } = this.props
+    componentDidMount() {
+        const { form: { setFieldsValue }, data } = this.props
+        const msg = data.id
+        if (msg) {
+            setFieldsValue({
+                warningName: msg.warningName,
+                type: msg.type,
+                level: msg.level,
+                number: String(msg.number),
+                informUser: msg.informUser,
+                informUserMobile: msg.informUserMobile,
+                msgForm: msg.msgForm,
+            })
+            const informUserMobileTags = msg.informUserMobile ? msg.informUserMobile.split(",") : []
+            this.setState({ informUserMobileTags })
+            if (this.InputTags) {
+                this.InputTags.setState({ tags: informUserMobileTags })
+            }
+        }
 
+    }
+
+    FloatValidator = (rule, value, callback) => {
+        const { data, form: { getFieldValue, setFieldsValue, setFields } } = this.props
         if (value) value = String(value).replace(/[^0-9.]/g, "")
         if (value && Number(value) > 100) {
             value = "100"
         }
         if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(value)) {
             callback("格式要求: 只能输入大于0的正整数或者两位小数")
-            this.props.form.setFields({
+            setFields({
                 totalPrice: {
                     value: "",
                     errors: [new Error("请填写单人返利金额")]
@@ -70,16 +91,14 @@ class MyModal extends React.Component {
             return
         }
         let params = { [rule.field]: value }
-        this.props.form.setFieldsValue(params)
+        setFieldsValue(params)
         callback()
     }
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem } = this.props;
+        const { onOk, form: { validateFields }, data } = this.props;
         const { informUserMobileTags } = this.state
-        this.props.form.validateFields((err, values) => {
-            console.log(values)
-            console.log(informUserMobileTags);
+        validateFields((err, values) => {
             if (err) {
                 return
             }
@@ -88,7 +107,7 @@ class MyModal extends React.Component {
                 mobileStr += (index !== (informUserMobileTags.length - 1) ? item : `,${item}`)
             })
             values.informUserMobile = mobileStr
-            console.log(values)
+            if (data.id) values.id = data.id.id
             onOk(values)
         })
     }
@@ -135,25 +154,26 @@ class MyModal extends React.Component {
             this.setState({ nowTime: moment().valueOf })
         }
     }
-
     mobileTagsReg = (tar) => {
+        return tar.replace(/(^\s*)|(\s*$)|(^\;)/ig, "")
+    }
+    submitValidor = (newVal) => {
         const { form: { setFields } } = this.props
-        let newVal = tar.replace(/(^\s*)|(\s*$)|(^\;)/ig, "")
-        if (!mobileExp.exp.test(newVal) && newVal.indexOf(";") !== -1) {
-            setFields({
-                informUserMobile: {
-                    value: "",
-                    errors: [new Error("手机号码格式不正确")]
-                }
-            })
-            return ""
+        if (!mobileExp.exp.test(String(newVal))) {
+            // setFields({
+            //     informUserMobile: {
+            //         value: null,
+            //         errors: [new Error("手机号码格式不正确")]
+            //     }
+            // })
+            return false
         } else {
-            setFields({
-                informUserMobile: {
-                    value: newVal,
-                    errors: null
-                }
-            })
+            // setFields({
+            //     informUserMobile: {
+            //         value: newVal,
+            //         errors: null
+            //     }
+            // })
             return newVal
         }
 
@@ -161,10 +181,9 @@ class MyModal extends React.Component {
 
     render() {
         const { functionOpenTime, functionEndTime, title } = this.state;
-        const { data, handleCancel, loading, earlyWarningSetUp, form: { getFieldDecorator } } = this.props;
-        const { currentItem } = earlyWarningSetUp
-        const loadingFlag = loading.effects[`earlyWarningSetUp/${currentItem.id ? "modify" : "create"}`]
-        const modalTitle = currentItem.id ? "编辑预警" : "创建预警"
+        const { data, handleCancel, loading, earlyWarningSetUp, form: { getFieldDecorator, setFields } } = this.props;
+        const loadingFlag = loading.effects[`earlyWarningSetUp/${data.id ? "modify" : "create"}`]
+        const modalTitle = data.id ? "编辑预警" : "创建预警"
         return (
             <Modal
                 title={modalTitle}
@@ -266,9 +285,19 @@ class MyModal extends React.Component {
                                 ]
                             })(
                                 <InputEnterTags
-                                    setTagsValue={(val) => this.setState({ informUserMobileTags: val })}
+                                    ref={ref => this.InputTags = ref}
+                                    setTagsValue={(val) => {
+                                        setFields({
+                                            informUserMobile: {
+                                                value: val.length ? val : null,
+                                                errors: val.length ? null : [new Error("手机号码格式不正确")]
+                                            }
+                                        })
+                                        this.setState({ informUserMobileTags: val })
+                                    }}
                                     placeholder="请输入抄送人手机号码, 可回车或者按 ';' 隔开多个"
                                     regRules={this.mobileTagsReg}
+                                    submitValidor={this.submitValidor}
                                     requestLoading={loadingFlag}
                                 />
                             )

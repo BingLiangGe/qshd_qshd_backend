@@ -24,20 +24,24 @@ class InputEnterTags extends Component {
 
     handleInputChange = (e) => {
         const { regRules } = this.props
+        const { inputValue } = this.state
         const tar = e.target.value
         this.setState({ inputValue: regRules ? regRules(tar) : tar }, () => {
             if (tar && tar.indexOf(";") !== -1) {
-                this.handleInputConfirm()
+                this.setState({ inputValue: inputValue.split(",")[0] }, () => this.handleInputConfirm())
             }
         });
     }
 
     handleInputConfirm = () => {
         const { inputValue } = this.state;
-        const { setTagsValue } = this.props
+        const { setTagsValue, submitValidor } = this.props
         let { tags } = this.state;
         if (inputValue && tags.indexOf(inputValue) === -1) {
-            const newVal = inputValue && inputValue.split(";")[0]
+            let newVal = inputValue
+            if (submitValidor) {
+                newVal = submitValidor(newVal)
+            }
             if (newVal) {
                 tags = [...tags, newVal];
             }
@@ -110,6 +114,7 @@ class InputEnterTags extends Component {
 
 InputEnterTags.propTypes = {
     regRules: PropTypes.func,
+    submitValidor: PropTypes.func,
     requestLoading: PropTypes.bool,
     placeholder: PropTypes.string,
 }

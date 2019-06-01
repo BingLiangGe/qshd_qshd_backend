@@ -42,22 +42,45 @@ class Index extends React.Component {
 
     handleOk = (msg) => {
         // 保存更改
-        const { dispatch } = this.props;
+        const { dispatch, earlyWarningSetUp: { currentItem } } = this.props;
+        const messageText = currentItem.id ? "修改" : "创建"
         new Promise((resolve, reject) => {
             dispatch({
-                type: 'earlyWarningSetUp/create',
+                type: `earlyWarningSetUp/${currentItem.id ? "modify" : "create"}`,
                 payload: msg,
                 resolve
             });
         }).then(res => {
-            if (res) {
-                message.success("创建预警成功")
+            if (res === "添加成功" || res === "修改成功") {
+                message.success(`${messageText}预警成功`)
                 let { queryData } = this.state
                 queryData = { ...queryData, random: Math.random() }
                 this.queryChange(queryData)
                 this.toggleModal(null)
             } else {
-                message.error("创建预警失败")
+                message.error(`${messageText}预警失败`)
+            }
+        })
+    }
+
+    removeWarning = (id) => {
+        const { dispatch } = this.props
+        new Promise((resolve, reject) => {
+            dispatch({
+                type: 'earlyWarningSetUp/remove',
+                payload: {
+                    id
+                },
+                resolve
+            });
+        }).then(res => {
+            if (res === "删除成功") {
+                message.success("删除预警成功")
+                let { queryData } = this.state
+                queryData = { ...queryData, random: Math.random() }
+                this.queryChange(queryData)
+            } else {
+                message.error("删除预警失败")
             }
         })
     }
@@ -78,6 +101,8 @@ class Index extends React.Component {
                     exportTitle={'earlyWarningSetUpExport'}
                 />
                 <Table
+                    toggleModal={this.toggleModal}
+                    removeWarning={this.removeWarning}
                     select={this.select}
                     earlyWarningSetUp={earlyWarningSetUp}
                     selectedRowKeys={selectedRowKeys}
