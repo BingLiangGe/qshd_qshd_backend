@@ -8,9 +8,15 @@ const styles = {
         textAlign: 'center',
         color: "#999",
     },
+    rowContent: {
+        marginBottom: '10px',
+    },
     colContent: {
         textAlign: 'left',
         color: "#333",
+    },
+    titleContent: {
+        textAlign: 'right',
     }
 }
 
@@ -100,9 +106,9 @@ class Detail extends Component {
                     <div style={styles.detailBox}>
                         {
                             detailRender(detailMsg).map(item => (
-                                <Row>
-                                    <Col span={6}>{item.name}:</Col>
-                                    <Col style={styles.colContent}>{item.value}</Col>
+                                <Row style={styles.rowContent}>
+                                    <Col span={6} style={styles.titleContent}>{item.name}:</Col>
+                                    <Col offset={1} span={17} style={styles.colContent}>{item.value}</Col>
                                 </Row>
                             ))
                         }
