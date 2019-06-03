@@ -14,6 +14,7 @@ import moment from 'moment'
 export const columns = [
     {
         title: '预警名称',
+        width: '10%',
         key: 'warningName',
         dataIndex: 'warningName',
         render: t => t !== null ? t : "---"

@@ -104,7 +104,7 @@ class MyModal extends React.Component {
             }
             let mobileStr = ""
             informUserMobileTags.forEach((item, index) => {
-                mobileStr += (index !== (informUserMobileTags.length - 1) ? item : `,${item}`)
+                mobileStr += (index !== (informUserMobileTags.length - 1) || index === 0 ? item : `,${item}`)
             })
             values.informUserMobile = mobileStr
             if (data.id) values.id = data.id.id
