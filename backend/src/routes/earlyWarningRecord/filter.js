@@ -81,8 +81,8 @@ class IndexFilter extends Component {
         const { key, keyWord, workStatusKey, workTypeKey, cityMsgKey, dateRange } = this.state;
         return {
             [key]: keyWord,
-            warningType: workStatusKey,
-            type: workTypeKey,
+            msgStatus: workStatusKey,
+            warningType: workTypeKey,
             city: cityMsgKey,
             random: reload === 1 ? Math.random() : undefined,
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',

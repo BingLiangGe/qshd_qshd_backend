@@ -31,11 +31,20 @@ class Index extends React.Component {
         });
     }
 
+    toggleModal = (arg) => {
+        const { dispatch } = this.props;
+        dispatch({
+            type: "earlyWarningRecord/set",
+            payload: {
+                detail: arg
+            }
+        })
+    }
+
     render() {
         const { queryData } = this.state;
         const { earlyWarningRecord, loading, dispatch } = this.props;
         const { selectedRowKeys, detail } = earlyWarningRecord;
-
         return (
             <div className="content-inner">
                 <Filter
@@ -46,6 +55,7 @@ class Index extends React.Component {
                     exportTitle={'earlyWarningRecordExport'}
                 />
                 <Table
+                    toggleModal={this.toggleModal}
                     select={this.select}
                     earlyWarningRecord={earlyWarningRecord}
                     selectedRowKeys={selectedRowKeys}
@@ -55,7 +65,7 @@ class Index extends React.Component {
                     exportTitle={'earlyWarningRecordExport'}
                 />
                 {
-                    JSON.stringify(detail) !== "{}" && <Detail detail={detail} />
+                    JSON.stringify(detail) !== "{}" && <Detail detailMsg={detail} toggleModal={this.toggleModal}/>
                 }
             </div>
         );

@@ -67,7 +67,7 @@ class IndexFilter extends Component {
         const { key, keyWord, workStatusKey } = this.state;
         return {
             [key]: keyWord,
-            status: workStatusKey,
+            // status: workStatusKey,
             random: reload === 1 ? Math.random() : undefined,
         };
     }

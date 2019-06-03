@@ -86,5 +86,8 @@ export default modelExtend(pageModel, {
         set(state, { payload }) {
             return { ...state, ...payload };
         },
+        edit(state, { payload }) {
+            return { ...state, currentItem: payload };
+        },
     },
 });
