@@ -20,6 +20,10 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
+        title: '参数',
+        render: ()=> "电池温度"
+    },
+    {
         title: '预警设备',
         key: 'name',
         dataIndex: 'name',
@@ -41,7 +45,7 @@ export const columns = [
         title: '级别',
         key: 'level',
         dataIndex: 'level',
-        render: t => t === 1 ? "紧急" : t === 2 ? "常规" : "---",
+        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
     },
     {
         title: '城市',
@@ -57,15 +61,15 @@ export const columns = [
     },
     {
         title: '处理人',
-        key: 'informUser',
-        dataIndex: 'informUser',
-        render: t => t !== null ? t : "---"
+        key: 'cabinetResponsible',
+        dataIndex: 'cabinetResponsible',
+        render: (t, r) => t !== null && r.informUser !== null ? t + ", " + r.informUser : t !== null ? t : "---"
     },
     {
         title: '提醒方式',
         key: 'msgForm',
         dataIndex: 'msgForm',
-        render: t => t === 0 ? "全部" : t === 1 ? "短信" : t === 2 ? "钉钉" : "---",
+        render: (t, r) => t === 0 ? `短信(${r.msgResult}), 钉钉群` : t === 1 ? `短信(${r.msgResult})` : t === 2 ? "钉钉群" : "---",
     },
     {
         title: '预警状态',
@@ -147,7 +151,7 @@ class IndexTable extends Component {
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
                     })}
-                    rowSelection={rowSelection}
+                    // rowSelection={rowSelection}
                     loading={loading.effects[this.queryApi]}
                     {...props}
                     rowKey="id"

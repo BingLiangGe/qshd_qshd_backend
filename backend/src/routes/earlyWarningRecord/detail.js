@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Modal, Row, Col } from 'antd'
+import { Modal, Row, Col, Button, Popconfirm, Form, Input } from 'antd'
 import moment from 'moment'
+import { defaultData, api } from '../../services/earlyWarningRecord';
+import Pc from "../../components/permissionControl";
+const { TextArea } = Input;
 
 const styles = {
     detailBox: {
@@ -17,8 +20,25 @@ const styles = {
     },
     titleContent: {
         textAlign: 'right',
-    }
+    },
+    countsSpan: {
+        position: "absolute",
+        bottom: "0",
+        transform: "translateX(20%)",
+        color: "#999",
+    },
 }
+
+const formItemLayout = {
+    labelCol: {
+        xs: { span: 24 },
+        sm: { span: 8 },
+    },
+    wrapperCol: {
+        xs: { span: 26 },
+        sm: { span: 12 },
+    },
+};
 
 const detailRender = (record) =>
     [
@@ -32,10 +52,14 @@ const detailRender = (record) =>
         },
         {
             name: "级别",
-            value: record.level === 1 ? "紧急" : record.level === 2 ? "常规" : "---",
+            value: record.level === 1 ? "常规" : record.level === 2 ? "低风险" : record.level === 3 ? "高风险" : record.level === 4 ? "事故" : "---",
         },
         {
             name: "处理人",
+            value: record.cabinetResponsible !== null ? record.cabinetResponsible : "---",
+        },
+        {
+            name: "第二处理人",
             value: record.informUser !== null ? record.informUser : "---",
         },
         {
@@ -91,10 +115,47 @@ const detailRender = (record) =>
 class Detail extends Component {
     constructor(props) {
         super(props);
+        this.state = {
+            inputCounts: 0,//使用说明内容输入个数
+        }
+    }
+
+    handleConfirmremarks = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (val.length > 300) {
+            val = val.substr(0, 300)
+        }
+        const field = rule.field
+        this.props.form.setFieldsValue({ field: val })
+        this.setState({ inputCounts: val.length })
+        callback()
+    }
+
+    submitFinish = (e) => {
+        e.preventDefault();
+        const { submitWarning, detailMsg, form: { setFields } } = this.props
+        this.props.form.validateFields((err, values) => {
+            if (err) {
+                return
+            }
+            let data = {
+                id: detailMsg.id,
+                causes: values.causes,
+                result: values.result,
+                proposal: values.proposal,
+            }
+            submitWarning(data, 2)
+        });
     }
 
     render() {
-        const { detailMsg, toggleModal } = this.props;
+        const { detailMsg, toggleModal, form: { getFieldDecorator }, loading, finishWarnVisible } = this.props;
+        const { inputCounts } = this.state
+        const disabledFlag = loading.effects['earlyWarningRecord/completeWarninghandle']
         return (
             <div>
                 <Modal
@@ -112,8 +173,90 @@ class Detail extends Component {
                                 </Row>
                             ))
                         }
+                        {
+                            detailMsg.msgStatus === 0 &&
+                            <Pc url={api.acceptWarninghandle}>
+                                <Popconfirm
+                                    title="你确定要接受该预警?"
+                                    onConfirm={() => this.props.submitWarning({ id: detailMsg.id }, 1)}
+                                    okText="确定"
+                                    cancelText="取消"
+                                >
+                                    <div style={{ margin: "20px 0 10px" }}>
+                                        <Button type="primary">接受预警</Button>
+                                    </div>
+                                </Popconfirm>
+                            </Pc>
+                        }
+                        {
+                            detailMsg.msgStatus === 1 &&
+                            <Pc url={api.completeWarninghandle}>
+                                <div style={{ margin: "20px 0 10px" }} onClick={() => this.props.toggleFinish(true)}>
+                                    <Button type="primary">处理完成</Button>
+                                </div>
+                            </Pc>
+                        }
                     </div>
                 </Modal>
+                {
+                    finishWarnVisible &&
+                    <Modal
+                        title="预警处理完成"
+                        visible={finishWarnVisible}
+                        confirmLoading={disabledFlag}
+                        onCancel={() => () => this.props.toggleFinish(false)}
+                        onOk={this.submitFinish}
+                    >
+                        <Form horizontal onSubmit={this.okHandler}>
+                            <Form.Item
+                                {...formItemLayout}
+                                label="原因"
+                            >
+                                {getFieldDecorator('causes', {
+                                    rules: [
+                                        { required: true, message: '请输入原因!', whitespace: true },
+                                        { validator: this.handleConfirmremarks }
+                                    ],
+                                })(
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                )}
+                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                            </Form.Item>
+                        </Form>
+                        <Form horizontal onSubmit={this.okHandler}>
+                            <Form.Item
+                                {...formItemLayout}
+                                label="处理结果"
+                            >
+                                {getFieldDecorator('result', {
+                                    rules: [
+                                        { required: true, message: '请输入处理结果!', whitespace: true },
+                                        { validator: this.handleConfirmremarks }
+                                    ],
+                                })(
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                )}
+                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                            </Form.Item>
+                        </Form>
+                        <Form horizontal onSubmit={this.okHandler}>
+                            <Form.Item
+                                {...formItemLayout}
+                                label="改善意见"
+                            >
+                                {getFieldDecorator('proposal', {
+                                    rules: [
+                                        { required: true, message: '请输入改善意见!', whitespace: true },
+                                        { validator: this.handleConfirmremarks }
+                                    ],
+                                })(
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                )}
+                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                            </Form.Item>
+                        </Form>
+                    </Modal>
+                }
             </div>
         );
     }
@@ -123,4 +266,4 @@ Detail.propTypes = {
 
 };
 
-export default Detail;
+export default Form.create()(Detail);

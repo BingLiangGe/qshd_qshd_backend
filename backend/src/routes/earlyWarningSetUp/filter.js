@@ -48,10 +48,9 @@ export const options = [
 ];
 
 export const workStatus = [
-    { name: '设备状态', value: '' },
-    { name: '正常', value: 8 },
-    { name: '故障', value: 6 },
-    { name: '告警', value: 9 },
+    { name: '类型', value: '' },
+    { name: '硬件故障', value: 1 },
+    { name: '软件故障', value: 2 },
 ];
 
 class IndexFilter extends Component {
@@ -67,7 +66,7 @@ class IndexFilter extends Component {
         const { key, keyWord, workStatusKey } = this.state;
         return {
             [key]: keyWord,
-            status: workStatusKey,
+            type: workStatusKey,
             random: reload === 1 ? Math.random() : undefined,
         };
     }
@@ -113,11 +112,11 @@ class IndexFilter extends Component {
                     </Select>
                     <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
-                    {/* <div style={styles.dr}>
+                    <div style={styles.dr}>
                         <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
                             {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
-                    </div> */}
+                    </div>
 
                     <div style={styles.s}>
                         <Button
