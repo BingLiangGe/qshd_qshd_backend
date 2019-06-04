@@ -7,6 +7,9 @@ import makeApi from './index';
 
 export const api = {
 	query: '/warning/warningEarlyInfo/warninglist',
+	acceptWarninghandle: '/warning/warningEarlyInfo/acceptWarninghandle',
+	completeWarninghandle: '/warning/warningEarlyInfo/completeWarninghandle',
+	warningLevelNum: '/warning/warningEarlyInfo/warningLevelNum',
 };
 
 export const defaultData = {

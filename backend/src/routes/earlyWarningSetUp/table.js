@@ -28,19 +28,19 @@ export const columns = [
         title: '级别',
         key: 'level',
         dataIndex: 'level',
-        render: t => t === 1 ? "紧急" : t === 2 ? "常规" : "---",
+        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
     },
-    // {
-    // 	title: '参数条件',
-    // 	key: 'warningName',
-    // 	dataIndex: 'warningName',
-    // 	render: t => t || "---",
-    // },
+    {
+        title: '参数条件',
+        key: 'number',
+        dataIndex: 'number',
+        render: t => t !== null ? <div>电池温度大于<b>{t}</b></div> : "---",
+    },
     {
         title: '提醒方式',
         key: 'msgForm',
         dataIndex: 'msgForm',
-        render: t => t === 0 ? "全部" : t === 1 ? "短信" : t === 2 ? "钉钉" : "---",
+        render: t => t === 0 ? "短信, 钉钉" : t === 1 ? "短信" : t === 2 ? "钉钉" : "---",
     },
     // {
     //     title: '频次',
@@ -52,7 +52,7 @@ export const columns = [
         title: '处理人',
         key: 'informUser',
         dataIndex: 'informUser',
-        render: t => t || "---",
+        render: t => t ? "设备负责人, " + t : "设备负责人",
     },
     {
         title: '电话',
@@ -139,7 +139,7 @@ class IndexTable extends Component {
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
                     })}
-                    rowSelection={rowSelection}
+                    // rowSelection={rowSelection}
                     loading={loading.effects[this.queryApi]}
                     {...props}
                     rowKey="id"

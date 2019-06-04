@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input, Modal, Select, Button } from 'antd';
+import { Form, Input, Modal, Select, Button, Checkbox, Row, Col } from 'antd';
 import moment from 'moment';
 import InputEnterTags from '../../components/InputEnterTags'
 import 'moment/locale/zh-cn';
@@ -12,23 +12,32 @@ const FormItem = Form.Item;
 const styles = {
     input: {
         marginBottom: '10px',
+    },
+    checkboxShow: {
+        lineHeight: "15px",
+        marginTop: "5px",
+        color: "#999"
     }
 };
 
 const typeOptions = [
+    { name: "选择类型", value: '' },
     { name: "硬件故障", value: 1 },
     { name: "软件故障", value: 2 },
 ]
 
 const levelOptions = [
-    { name: "紧急", value: 1 },
-    { name: "常规", value: 2 },
+    { name: "选择级别", value: '' },
+    { name: "常规", value: 1 },
+    { name: "低风险", value: 2 },
+    { name: "高风险", value: 3 },
+    { name: "事故", value: 4 },
 ]
 
 const msgFormOptions = [
     { name: "全部", value: 0 },
     { name: "短信", value: 1 },
-    { name: "钉钉", value: 2 },
+    { name: "钉钉群", value: 2 },
 ]
 
 const dateFormat = 'YYYY-MM-DD HH:mm:ss';
@@ -63,7 +72,7 @@ class MyModal extends React.Component {
                 number: String(msg.number),
                 informUser: msg.informUser,
                 informUserMobile: msg.informUserMobile,
-                msgForm: msg.msgForm,
+                msgForm: msg.msgForm === 0 ? [1, 2] : [2],
             })
             const informUserMobileTags = msg.informUserMobile ? msg.informUserMobile.split(",") : []
             this.setState({ informUserMobileTags })
@@ -108,6 +117,11 @@ class MyModal extends React.Component {
             })
             values.informUserMobile = mobileStr
             if (data.id) values.id = data.id.id
+            if (values.msgForm.length > 1) { // 后台只接受number, 因为钉钉群:2 一定要勾选, 目前只有短信和钉钉群, 以后增加的话这里要改
+                values.msgForm = 0
+            } else {
+                values.msgForm = 2
+            }
             onOk(values)
         })
     }
@@ -217,7 +231,7 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('type', {
-                                initialValue: 1,
+                                initialValue: '',
                                 rules: [
                                     { required: true, message: "请选择类型" }
                                 ]
@@ -234,13 +248,47 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('level', {
-                                initialValue: 1,
+                                initialValue: '',
                                 rules: [
                                     { required: true, message: "请选择级别" }
                                 ]
                             })(
                                 <Select style={styles.select} disabled={loadingFlag}>
                                     {levelOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                </Select>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="参数"
+                    >
+                        {
+                            getFieldDecorator('parameter', {
+                                initialValue: 1,
+                                rules: [
+                                    { required: true, message: "请选择参数" }
+                                ]
+                            })(
+                                <Select style={styles.select} disabled={true}>
+                                    <Option value={1}>电池温度</Option>
+                                </Select>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="条件"
+                    >
+                        {
+                            getFieldDecorator('term', {
+                                initialValue: 1,
+                                rules: [
+                                    { required: true, message: "请选择条件" }
+                                ]
+                            })(
+                                <Select style={styles.select} disabled={true}>
+                                    <Option value={1}>大于</Option>
                                 </Select>
                             )
                         }
@@ -264,14 +312,36 @@ class MyModal extends React.Component {
                     </FormItem>
                     <FormItem
                         {...formItemLayout}
-                        label="额外处理人"
+                        label="处理人"
                     >
                         {
                             getFieldDecorator('informUser', {
                                 rules: [
-                                    { required: true, message: "请填写额外处理人, 位数最多10位", whitespace: true, max: 10 },
+                                    { required: true, message: "请勾选处理人" },
                                 ]
-                            })(<Input placeholder="请填写额外处理人" disabled={loadingFlag} />)
+                            })(
+                                <div>
+                                    <Checkbox
+                                        checked={true}
+                                        disabled={true}
+                                    >
+                                        设备负责人
+                                </Checkbox>
+                                    <div style={styles.checkboxShow}>说明：设备负责人，设备流转环节中的负责人。如：站长、仓管或BD运营等。勾选该项，预警短息发送给设备负责人。</div>
+                                </div>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="第二处理人"
+                    >
+                        {
+                            getFieldDecorator('informUser', {
+                                rules: [
+                                    { message: "请填写第二处理人, 位数最多10位", whitespace: true, max: 10 },
+                                ]
+                            })(<Input placeholder="请填写第二处理人" disabled={loadingFlag} />)
                         }
                     </FormItem>
                     <FormItem
@@ -279,11 +349,7 @@ class MyModal extends React.Component {
                         label="短信抄送"
                     >
                         {
-                            getFieldDecorator('informUserMobile', {
-                                rules: [
-                                    { required: true, message: "请填写短信抄送" },
-                                ]
-                            })(
+                            getFieldDecorator('informUserMobile')(
                                 <InputEnterTags
                                     ref={ref => this.InputTags = ref}
                                     setTagsValue={(val) => {
@@ -295,7 +361,7 @@ class MyModal extends React.Component {
                                         })
                                         this.setState({ informUserMobileTags: val })
                                     }}
-                                    placeholder="请输入抄送人手机号码, 可回车或者按 ';' 隔开多个"
+                                    placeholder="第二处理人手机号, 多个可回车或者按分号( ; )隔开"
                                     regRules={this.mobileTagsReg}
                                     submitValidor={this.submitValidor}
                                     requestLoading={loadingFlag}
@@ -309,14 +375,41 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('msgForm', {
-                                initialValue: 0,
+                                initialValue: [2],
                                 rules: [
                                     { required: true, message: "请选择提醒方式" }
                                 ]
                             })(
-                                <Select style={styles.select} disabled={loadingFlag}>
-                                    {msgFormOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
-                                </Select>
+                                <Checkbox.Group style={{ width: '100%' }}>
+                                    <Row>
+                                        <Col span={8}>
+                                            <Checkbox value={1} disabled={loadingFlag}>短信</Checkbox>
+                                        </Col>
+                                        <Col span={8}>
+                                            <Checkbox value={2} checked disabled><span title="默认钉钉群必选">钉钉群</span></Checkbox>
+                                        </Col>
+                                    </Row>
+                                </Checkbox.Group>
+                                // <Select style={styles.select} disabled={loadingFlag}>
+                                //     {msgFormOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                // </Select>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="锁仓断电"
+                    >
+                        {
+                            getFieldDecorator('lockOut')(
+                                <div>
+                                    <Checkbox
+                                        disabled={loadingFlag}
+                                    >
+                                        勾选锁仓并断电
+                                </Checkbox>
+                                    <div style={styles.checkboxShow}>说明：勾选该选项，预警电池若在单元仓内，将直接锁仓同时做断电处理；若电池你在订单中，则电池下一次入柜时会被锁仓和断电。</div>
+                                </div>
                             )
                         }
                     </FormItem>
