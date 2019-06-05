@@ -116,11 +116,16 @@ class Detail extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            inputCounts: 0,//使用说明内容输入个数
+            inputCounts: {//使用说明内容输入个数
+                causes: 0,
+                result: 0,
+                proposal: 0,
+            },
         }
     }
 
     handleConfirmremarks = (rule, value, callback) => {
+        const { inputCounts } = this.state
         if (!value) {
             callback()
             return
@@ -130,8 +135,8 @@ class Detail extends Component {
             val = val.substr(0, 300)
         }
         const field = rule.field
-        this.props.form.setFieldsValue({ field: val })
-        this.setState({ inputCounts: val.length })
+        this.props.form.setFieldsValue({ [field]: val })
+        this.setState({ inputCounts: { ...inputCounts, [field]: val.length } })
         callback()
     }
 
@@ -220,7 +225,7 @@ class Detail extends Component {
                                 })(
                                     <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
                                 )}
-                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                                <span style={styles.countsSpan}>{inputCounts["causes"]}/300</span>
                             </Form.Item>
                         </Form>
                         <Form horizontal onSubmit={this.okHandler}>
@@ -236,7 +241,7 @@ class Detail extends Component {
                                 })(
                                     <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
                                 )}
-                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                                <span style={styles.countsSpan}>{inputCounts["result"]}/300</span>
                             </Form.Item>
                         </Form>
                         <Form horizontal onSubmit={this.okHandler}>
@@ -252,7 +257,7 @@ class Detail extends Component {
                                 })(
                                     <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
                                 )}
-                                <span style={styles.countsSpan}>{inputCounts}/300</span>
+                                <span style={styles.countsSpan}>{inputCounts["proposal"]}/300</span>
                             </Form.Item>
                         </Form>
                     </Modal>
