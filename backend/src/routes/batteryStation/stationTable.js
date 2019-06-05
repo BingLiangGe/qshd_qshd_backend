@@ -19,9 +19,15 @@ export const columns = [
     },
     {
         title: '柜门状态',
-        dataIndex: 'status',
-        render: v => !v ? '正常' : '故障',
-        key: 'status'
+        dataIndex: 'ctrlType',
+        render: v => v === 0 ? '正常' : v === 1 ? '已禁用' : '---',
+        key: 'ctrlType'
+    },
+    {
+        title: '单元仓版本号',
+        dataIndex: 'ver',
+        render: v => v || '---',
+        key: 'ver'
     },
     {
         title: '是否有电池',
@@ -149,7 +155,7 @@ class StationTable extends Component {
         const reasonMsg = reasonList ? reasonList[ctrlType] : []
         const modalTitle = `${ctrlType === 0 ? "禁用" : "启用"}原因`
         const inputErrorMessage = `请输入${ctrlType === 0 ? "禁用" : "启用"}原因`
-        const loadingModal = loading.effects["batteryStation/setCabinet"] 
+        const loadingModal = loading.effects["batteryStation/setCabinet"]
 
         return (
             <div>
