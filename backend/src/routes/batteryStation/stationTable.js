@@ -42,8 +42,8 @@ export const columns = [
     },
     {
         title: '操作',
-        dataIndex: 'ctrlType',
-        key: 'ctrlType'
+        dataIndex: 'opt',
+        key: 'opt'
     },
 ];
 
@@ -61,7 +61,7 @@ class StationTable extends Component {
             stationValue: "",
         };
         this.queryApi = 'batteryStation/queryDoors';
-        this.columns = columns.map(c => c.key === 'ctrlType' ? { ...c, render: this.renderOpt } : c)
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
     onChanges = (record) => {
         const { dispatch } = this.props;
