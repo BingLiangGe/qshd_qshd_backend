@@ -31,6 +31,12 @@ export const columns = [
         render: t => t || "---"
     },
     {
+        title: '返利满返',
+        key: 'fullNumber',
+        dataIndex: 'fullNumber',
+        render: (t, r) => t !== null && r.fullPersonRebate !== null ? "满 " + t + " 人返 " + r.fullPersonRebate + " 元" : "---"
+    },
+    {
         title: '单人返利',
         key: 'singlePersonRebate',
         dataIndex: 'singlePersonRebate',
@@ -107,7 +113,7 @@ class IndexTable extends Component {
             </div>
             : "---"
     )
-    
+
     confirmApproval = (id, type) => {
         const { dispatch, query } = this.props
         new Promise((resolve, reject) => {

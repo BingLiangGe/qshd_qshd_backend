@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input, Modal, DatePicker, Select, Button } from 'antd';
+import { Form, Input, Modal, DatePicker, Select, Button, Row, Col } from 'antd';
 const { RangePicker } = DatePicker
 import moment from 'moment';
 import 'moment/locale/zh-cn';
@@ -31,6 +31,8 @@ class MyModal extends React.Component {
     constructor(props) {
         super(props)
         this.state = {
+            fullNumber: null,
+            fullPersonRebate: null,
         }
     }
 
@@ -56,17 +58,68 @@ class MyModal extends React.Component {
         callback()
     }
 
+    testInt = (e) => {
+        let value = e.target.value
+        if (value) value = String(value).replace(/[\D.]/g, "")
+        if (value && Number(value) > 1000) {
+            value = "1000"
+        }
+        if (value < 1) {
+            value = "1"
+        }
+        this.setState({ fullNumber: value })
+    }
+
+    testFloat = (e) => {
+        const { form: { setFields } } = this.props
+        let value = e.target.value
+        // if (value) value = String(value).replace(/[^0-9.]/g, "")
+
+        if (value && Number(value) > 1000) {
+            value = "1000"
+        }
+        // if (!value) {
+        //     value = ""
+        // }
+        let fullNumber = null
+        if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/g.test(value)) {
+            fullNumber = {
+                value: "",
+                errors: [new Error("返利金额格式要求: 只能输入大于0的正整数或者两位小数")]
+            }
+        } else {
+            fullNumber = {
+                value: value,
+                errors: null
+            }
+        }
+        setFields({
+            fullNumber
+        })
+        this.setState({ fullPersonRebate: value })
+    }
+
     okHandler = () => {
         const { onOk, form: { setFields }, currentItem } = this.props;
+        const { fullNumber, fullPersonRebate } = this.state
         this.props.form.validateFields((err, values) => {
-            console.log(values.time)
             const beginTime = values.time && values.time[0] ? values.time[0].format('YYYY-MM-DD HH:mm:ss') : ''
             const endTime = values.time && values.time[1] ? values.time[1].format('YYYY-MM-DD HH:mm:ss') : ''
+            let errFlag = false
             if (err) {
-                return
+                errFlag = true
             }
-            values.startTime = beginTime
-            values.endTime = endTime
+            if (!fullNumber || !fullPersonRebate) {
+                setFields({
+                    fullNumber: {
+                        value: "",
+                        errors: [new Error("返利满足人数和金额必须填写")]
+                    }
+                })
+                errFlag = true
+            }
+            if (errFlag) return
+            values = { ...values, startTime: beginTime, endTime, fullNumber, fullPersonRebate }
             onOk(values)
         })
     }
@@ -115,7 +168,7 @@ class MyModal extends React.Component {
     }
 
     render() {
-        const { functionOpenTime, functionEndTime, title } = this.state;
+        const { fullNumber, fullPersonRebate } = this.state;
         const { data, handleCancel, loading, stationActivity, form: { getFieldDecorator } } = this.props;
         const { cityMsg } = stationActivity
         const loadingFlag = loading.effects[`stationActivity/create`]
@@ -200,6 +253,43 @@ class MyModal extends React.Component {
                                 disabled={loadingFlag}
                                 addonAfter={<div>元</div>}
                             />)
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="返利满足人数"
+                    >
+                        {
+                            getFieldDecorator('fullNumber')(
+                                <Row>
+                                    <Col span={2}>
+                                        <div style={{ textAlign: "center" }}>满</div>
+                                    </Col>
+                                    <Col span={10}>
+                                        <Input
+                                            style={styles.inputCss}
+                                            onChange={this.testInt}
+                                            value={fullNumber}
+                                            placeholder="返利满足人数"
+                                            disabled={loadingFlag}
+                                            addonAfter={<div>人</div>}
+                                        />
+                                    </Col>
+                                    <Col span={2}>
+                                        <div style={{ textAlign: "center" }}>返</div>
+                                    </Col>
+                                    <Col span={10}>
+                                        <Input
+                                            style={styles.inputCss}
+                                            onChange={this.testFloat}
+                                            value={fullPersonRebate}
+                                            placeholder="满足后返利金额"
+                                            disabled={!fullNumber || loadingFlag}
+                                            addonAfter={<div>元</div>}
+                                        />
+                                    </Col>
+                                </Row>
+                            )
                         }
                     </FormItem>
                 </Form>
