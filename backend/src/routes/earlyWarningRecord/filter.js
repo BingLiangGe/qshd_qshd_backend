@@ -65,6 +65,14 @@ export const workType = [
     { name: '软件故障', value: 2 },
 ];
 
+export const workLevel = [
+    { name: '预警级别', value: '' },
+    { name: '常规', value: 1 },
+    { name: '低风险', value: 2 },
+    { name: '高风险', value: 3 },
+    { name: '事故', value: 4 },
+];
+
 class IndexFilter extends Component {
     constructor(props, context) {
         super(props, context);
@@ -72,17 +80,19 @@ class IndexFilter extends Component {
             key: 'warningName',
             workStatusKey: '',
             workTypeKey: '',
+            workLevelKey: '',
             cityMsgKey: '',
             dateRange: dayToMoment(30),
         };
     }
 
     getQueryData(reload) {
-        const { key, keyWord, workStatusKey, workTypeKey, cityMsgKey, dateRange } = this.state;
+        const { key, keyWord, workStatusKey, workTypeKey, workLevelKey, cityMsgKey, dateRange } = this.state;
         return {
             [key]: keyWord,
             msgStatus: workStatusKey,
             warningType: workTypeKey,
+            level: workLevelKey,
             city: cityMsgKey,
             random: reload === 1 ? Math.random() : undefined,
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
@@ -107,13 +117,14 @@ class IndexFilter extends Component {
             keyWord: undefined,
             workStatusKey: '',
             workTypeKey: '',
+            workLevelKey: '',
             cityMsgKey: '',
             dateRange: dayToMoment(30),
         }, this.search);
     }
 
     render() {
-        const { key, workStatusKey, workTypeKey, cityMsgKey, keyWord, modalVisible, dateRange } = this.state;
+        const { key, workStatusKey, workTypeKey, workLevelKey, cityMsgKey, keyWord, modalVisible, dateRange } = this.state;
         const { keys, exportTitle, earlyWarningRecord: { tableDisplay, cityMsg } } = this.props;
         return (
             <div style={styles.main}>
@@ -152,6 +163,11 @@ class IndexFilter extends Component {
                     <div style={styles.dr}>
                         <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
                             {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        </Select>
+                    </div>
+                    <div style={styles.dr}>
+                        <Select style={styles.select} value={workLevelKey} onChange={v => this.setState({ workLevelKey: v })}>
+                            {workLevel.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
                     </div>
                     <div style={styles.dr}>
