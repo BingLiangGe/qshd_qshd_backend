@@ -354,11 +354,10 @@ class miniAppAannouncementTable extends Component {
                 this.props.select(selectedRowKeys);
             },
         };
-        console.log(miniAppAannouncement)
         return (
             <div>
                 <Table
-                    rowSelection={rowSelection}
+                    // rowSelection={rowSelection}
                     dataSource={miniAppAannouncement.list}
                     columns={this.columns}
                     pagination={getPagination({
