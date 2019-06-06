@@ -39,80 +39,33 @@ let lastTime,
     nextTime,
     lastCode,
     nextCode;
-
+@Form.create()
 class Sample extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            keyWord: [
-            ],//输入数据
             visible: false,
             inputCounts: 0,//内容输入个数
         }
     }
 
-    componentWillReceiveProps(nextProps) {
-        const { barCode } = nextProps
-        const { keyWord } = this.state
-        if (keyWord.length && barCode && JSON.stringify(barCode) !== "{}") {
-            const index = keyWord.findIndex(_ => {
-                return _.value === barCode.value
-            })
-            keyWord[index].status = barCode.status
-            keyWord[index].failDesc = barCode.failDesc
-            this.setState({ keyWord });
-        }
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        if (this.state.keyWord.length !== prevState.keyWord.length) {
-            var timer = setTimeout(() => {
-                this._barCodeBox.scrollTop = this._barCodeBox.scrollHeight
-            }, 1)
-        }
-    }
-
-    enterPress = ({ keyWord, index, cb }) => {
-        if (!code && !keyWord[index].value.replace(/(^\s*)|(\s*$)/g, "")) {
-            message.warning("未输入任何信息")
-            return
-        }
-        if (keyWord.find((_, idx) => {
-            if ((_.value === code) && code) {
-                return true
-            }
-            if (!code) {
-                return idx !== parseInt(index) && _.value === keyWord[index].value
-            }
-        })) {
-            message.warning("当前输入框已存在相同条码的电池", 5)
-            return
-        }
-        let manualInput = false
-        if (!code && keyWord[index] && keyWord[index].value) {
-            code = keyWord[index].value
-            manualInput = true
-        }
-
-        code && cb({ code, manualInput });
-        code = '';
-    }
-
     showModal = () => {
         const { ctrlType, record } = this.props
-        if (ctrlType === 2) {
-            this.props.form.setFieldsValue({
-                startTime: moment(record.releaseTime),
-                endTime: moment(record.endTime),
-                noticeTitle: record.title,
-                noticeContent: record.noticeDetail,
-                expiredType: record.expiredType,
-                displayType: record.displayType,
-            })
-            this.setState({ inputCounts: record.noticeDetail.length })
-        }
+        const { visible } = this.state
         this.setState({
             visible: true,
+        }, () => {
+            if (ctrlType === 2 && this.state.visible) {
+                this.props.form.setFieldsValue({
+                    startTime: moment(record.releaseTime),
+                    endTime: moment(record.endTime),
+                    noticeTitle: record.title,
+                    noticeContent: record.noticeDetail,
+                    expiredType: record.expiredType,
+                    displayType: record.displayType,
+                })
+                this.setState({ inputCounts: record.noticeDetail.length })
+            }
         });
     }
 
@@ -120,17 +73,10 @@ class Sample extends Component {
         this.setState({ visible: false });
     }
 
-    handleClear = () => {
-        this.setState({
-            keyWord: []
-        })
-    }
-
     handleSubmit = (e) => {
         e.preventDefault();
         const { dispatch, ctrlType, queryData } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
-            console.log(err)
             if (err) {
                 return;
             }
@@ -224,6 +170,8 @@ class Sample extends Component {
                 sm: { span: 12 },
             },
         };
+
+        const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice" }`]
         return (
             <div>
                 {
@@ -243,7 +191,7 @@ class Sample extends Component {
                             onOk={this.handleSubmit}
                             onCancel={this.handleCancel}
                             footer={[
-                                <Button type="primary" onClick={this.handleSubmit} loading={loading.effects['miniAppAannouncement/addNotice']}>提交</Button>
+                                <Button type="primary" onClick={this.handleSubmit} loading={loadingFlag}>提交</Button>
                                 // <Button key="submit" type="primary" loading={loading} onClick={this.handleOk}>提交</Button>
                             ]}
                         >
@@ -255,7 +203,7 @@ class Sample extends Component {
                                         label="开始时间"
                                     >
                                         {getFieldDecorator('startTime', config)(
-                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={loadingFlag}/>
                                         )}
                                     </Form.Item>
                                     <Form.Item
@@ -263,7 +211,7 @@ class Sample extends Component {
                                         label="结束时间"
                                     >
                                         {getFieldDecorator('endTime', config)(
-                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} />
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={loadingFlag}/>
                                         )}
                                     </Form.Item>
                                     <Form.Item
@@ -273,7 +221,7 @@ class Sample extends Component {
                                         {getFieldDecorator('expiredType', {
                                             rules: [{ required: true, message: '请选择过期类型!' }],
                                         })(
-                                            <RadioGroup >
+                                            <RadioGroup disabled={loadingFlag}>
                                                 <Radio value={0}>过期后在小程序展示</Radio>
                                                 <Radio value={1}>过期后不在小程序展示</Radio>
                                             </RadioGroup>
@@ -286,7 +234,7 @@ class Sample extends Component {
                                         {getFieldDecorator('displayType', {
                                             rules: [{ required: true, message: '请选择是否首页显示!' }],
                                         })(
-                                            <RadioGroup >
+                                            <RadioGroup disabled={loadingFlag}>
                                                 <Radio value={0}>是</Radio>
                                                 <Radio value={1}>否</Radio>
                                             </RadioGroup>
@@ -302,7 +250,7 @@ class Sample extends Component {
                                                 { validator: this.handleConfirmNoticeTitle }
                                             ],
                                         })(
-                                            <Input placeholder="请输入公告标题" />
+                                            <Input placeholder="请输入公告标题" disabled={loadingFlag}/>
                                         )}
                                     </Form.Item>
                                     <Form.Item
@@ -315,7 +263,7 @@ class Sample extends Component {
                                                 { validator: this.handleConfirmNoticeContent }
                                             ],
                                         })(
-                                            <TextArea autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />
+                                            <TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />
                                         )}
                                         <span style={styles.countsSpan}>{inputCounts}/200</span>
                                     </Form.Item>
