@@ -209,7 +209,7 @@ class Detail extends Component {
                         title="预警处理完成"
                         visible={finishWarnVisible}
                         confirmLoading={disabledFlag}
-                        onCancel={() => () => this.props.toggleFinish(false)}
+                        onCancel={() => this.props.toggleFinish(false)}
                         onOk={this.submitFinish}
                     >
                         <Form horizontal onSubmit={this.okHandler}>
@@ -218,6 +218,7 @@ class Detail extends Component {
                                 label="原因"
                             >
                                 {getFieldDecorator('causes', {
+                                    initialValue: detailMsg.causes,
                                     rules: [
                                         { required: true, message: '请输入原因!', whitespace: true },
                                         { validator: this.handleConfirmremarks }
