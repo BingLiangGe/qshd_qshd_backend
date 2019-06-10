@@ -1522,6 +1522,18 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: 'stationCashOut',
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/stationCashOut'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/stationCashOut'));
+                            }
+                        }, 'stationCashOut');
+                    },
+                },
+                {
                     path: 'approvalList',
                     getComponent(nextState, cb) {
                         pathChange = false;
