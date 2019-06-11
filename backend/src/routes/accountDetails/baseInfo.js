@@ -116,7 +116,7 @@ class BaseInfo extends Component {
 					<Col span={8}>
 						<FormItem label="企业员工单人押金总额" hasFeedback >
 							{getFieldDecorator('depositSingle', {
-								initialValue: data.depositSingle,
+								initialValue: JSON.stringify(data) !== "{}" ? data.depositSingle : "200",
 								rules: [
 									{
 										required: true,
@@ -130,7 +130,7 @@ class BaseInfo extends Component {
 					<Col span={8}>
 						<FormItem label="单次扣除保证金金额" hasFeedback >
 							{getFieldDecorator('depositLose', {
-								initialValue: data.depositLose,
+								initialValue:  JSON.stringify(data) !== "{}" ? data.depositLose : "1000",
 								rules: [
 									{
 										required: true,
@@ -144,7 +144,7 @@ class BaseInfo extends Component {
 					<Col span={8}>
 						<FormItem label="最低保证金金额" hasFeedback >
 							{getFieldDecorator('depositMininum', {
-								initialValue: data.depositMininum,
+								initialValue: JSON.stringify(data) !== "{}" ? data.depositMininum : "6000",
 								rules: [
 									{
 										required: true,
