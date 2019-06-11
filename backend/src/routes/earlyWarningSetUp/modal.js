@@ -66,7 +66,6 @@ class MyModal extends React.Component {
         const msg = data.id
         if (msg) {
             const msgForm = typeof msg.msgForm === "string" ? msg.msgForm.split(",") : []
-            console.log(msg)
             setFieldsValue({
                 warningName: msg.warningName,
                 type: msg.type,
@@ -111,8 +110,6 @@ class MyModal extends React.Component {
         const { onOk, form: { validateFields }, data } = this.props;
         const { informUserMobileTags } = this.state
         validateFields((err, values) => {
-            console.log(values);
-            console.log(informUserMobileTags);
             if (err) {
                 return
             }
@@ -406,7 +403,7 @@ class MyModal extends React.Component {
                             {
                                 getFieldDecorator('msgUrl', {
                                     rules: [
-                                        { message: "请填写钉钉群地址, 位数最多100位", whitespace: true, max: 100 },
+                                        { message: "请填写钉钉群地址, 位数最多100位", whitespace: true },
                                     ]
                                 })(<Input placeholder="请填写钉钉群地址" disabled={loadingFlag} />)
                             }
