@@ -404,7 +404,7 @@ class MyModal extends React.Component {
                             label="钉钉群地址"
                         >
                             {
-                                getFieldDecorator('msgurl', {
+                                getFieldDecorator('msgUrl', {
                                     rules: [
                                         { message: "请填写钉钉群地址, 位数最多100位", whitespace: true, max: 100 },
                                     ]
