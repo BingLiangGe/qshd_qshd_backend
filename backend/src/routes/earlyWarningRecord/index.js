@@ -101,10 +101,10 @@ class Index extends React.Component {
                 <div>
                     <span style={styles.warnTitle}>预警级别数量 </span>
                     <span>( </span>
-                    <span>低风险: {warningLevelData.two}</span>
-                    <span style={styles.warnContent}>常规: {warningLevelData.one}</span>
-                    <span style={styles.warnContent}>高风险: {warningLevelData.three}</span>
-                    <span style={styles.warnContent}>事故: {warningLevelData.four}</span>
+                    <span>低风险: {warningLevelData.two || 0}</span>
+                    <span style={styles.warnContent}>常规: {warningLevelData.one || 0}</span>
+                    <span style={styles.warnContent}>高风险: {warningLevelData.three || 0}</span>
+                    <span style={styles.warnContent}>事故: {warningLevelData.four || 0}</span>
                     <span> )</span>
                 </div>
                 <Filter

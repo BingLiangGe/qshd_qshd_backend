@@ -75,6 +75,7 @@ class MyModal extends React.Component {
                 informUserMobile: msg.informUserMobile,
                 msgForm: msgForm.length ? msgForm : [],
                 msgUrl: msg.msgUrl,
+                lockOut: msg.lockOut,
             })
             const informUserMobileTags = msg.informUserMobile ? msg.informUserMobile.split(",") : []
             this.setState({ informUserMobileTags })
@@ -120,6 +121,7 @@ class MyModal extends React.Component {
             values.informUserMobile = mobileStr
             if (data.id) values.id = data.id.id
             values.msgForm = values.msgForm.join()
+            values.msgUrl = values.msgUrl || ""
             onOk(values)
         })
     }
@@ -373,9 +375,9 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('msgForm', {
-                                initialValue: ["2"],
+                                initialValue: data.id ? ["2"] : [],
                                 rules: [
-                                    { required: true, message: "请选择提醒方式" }
+                                    { required: false, message: "请选择提醒方式" }
                                 ]
                             })(
                                 <Checkbox.Group style={{ width: '100%' }}>
