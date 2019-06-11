@@ -35,7 +35,7 @@ const levelOptions = [
 ]
 
 const msgFormOptions = [
-    { name: "全部", value: 0 },
+    { name: "全部", value: "" },
     { name: "短信", value: 1 },
     { name: "钉钉群", value: 2 },
 ]
@@ -65,6 +65,8 @@ class MyModal extends React.Component {
         const { form: { setFieldsValue }, data } = this.props
         const msg = data.id
         if (msg) {
+            const msgForm = typeof msg.msgForm === "string" ? msg.msgForm.split(",") : []
+            console.log(msg)
             setFieldsValue({
                 warningName: msg.warningName,
                 type: msg.type,
@@ -72,7 +74,8 @@ class MyModal extends React.Component {
                 number: String(msg.number),
                 informUser: msg.informUser,
                 informUserMobile: msg.informUserMobile,
-                msgForm: msg.msgForm === 0 ? [1, 2] : [2],
+                msgForm: msgForm.length ? msgForm : [],
+                msgUrl: msg.msgUrl,
             })
             const informUserMobileTags = msg.informUserMobile ? msg.informUserMobile.split(",") : []
             this.setState({ informUserMobileTags })
@@ -108,20 +111,18 @@ class MyModal extends React.Component {
         const { onOk, form: { validateFields }, data } = this.props;
         const { informUserMobileTags } = this.state
         validateFields((err, values) => {
+            console.log(values);
+            console.log(informUserMobileTags);
             if (err) {
                 return
             }
             let mobileStr = ""
-            informUserMobileTags.forEach((item, index) => {
+            informUserMobileTags instanceof Array && informUserMobileTags.forEach((item, index) => {
                 mobileStr += (index !== (informUserMobileTags.length - 1) || index === 0 ? item : `,${item}`)
             })
             values.informUserMobile = mobileStr
             if (data.id) values.id = data.id.id
-            if (values.msgForm.length > 1) { // 后台只接受number, 因为钉钉群:2 一定要勾选, 目前只有短信和钉钉群, 以后增加的话这里要改
-                values.msgForm = 0
-            } else {
-                values.msgForm = 2
-            }
+            values.msgForm = values.msgForm.join()
             onOk(values)
         })
     }
@@ -195,7 +196,7 @@ class MyModal extends React.Component {
 
     render() {
         const { functionOpenTime, functionEndTime, title } = this.state;
-        const { data, handleCancel, loading, earlyWarningSetUp, form: { getFieldDecorator, setFields } } = this.props;
+        const { data, handleCancel, loading, earlyWarningSetUp, form: { getFieldDecorator, setFields, getFieldValue } } = this.props;
         const loadingFlag = loading.effects[`earlyWarningSetUp/${data.id ? "modify" : "create"}`]
         const modalTitle = data.id ? "编辑预警" : "创建预警"
         return (
@@ -375,7 +376,7 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('msgForm', {
-                                initialValue: [2],
+                                initialValue: ["2"],
                                 rules: [
                                     { required: true, message: "请选择提醒方式" }
                                 ]
@@ -383,10 +384,10 @@ class MyModal extends React.Component {
                                 <Checkbox.Group style={{ width: '100%' }}>
                                     <Row>
                                         <Col span={8}>
-                                            <Checkbox value={1} disabled={loadingFlag}>短信</Checkbox>
+                                            <Checkbox value="1" disabled={loadingFlag}>短信</Checkbox>
                                         </Col>
                                         <Col span={8}>
-                                            <Checkbox value={2} checked disabled><span title="默认钉钉群必选">钉钉群</span></Checkbox>
+                                            <Checkbox value="2" checked disabled={loadingFlag}><span>钉钉群</span></Checkbox>
                                         </Col>
                                     </Row>
                                 </Checkbox.Group>
@@ -396,6 +397,21 @@ class MyModal extends React.Component {
                             )
                         }
                     </FormItem>
+                    {
+                        getFieldValue("msgForm").indexOf("2") !== -1 &&
+                        <FormItem
+                            {...formItemLayout}
+                            label="钉钉群地址"
+                        >
+                            {
+                                getFieldDecorator('msgurl', {
+                                    rules: [
+                                        { message: "请填写钉钉群地址, 位数最多100位", whitespace: true, max: 100 },
+                                    ]
+                                })(<Input placeholder="请填写钉钉群地址" disabled={loadingFlag} />)
+                            }
+                        </FormItem>
+                    }
                     <FormItem
                         {...formItemLayout}
                         label="锁仓断电"
