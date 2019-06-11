@@ -40,7 +40,21 @@ export const columns = [
         title: '提醒方式',
         key: 'msgForm',
         dataIndex: 'msgForm',
-        render: t => t === 0 ? "短信, 钉钉" : t === 1 ? "短信" : t === 2 ? "钉钉" : "---",
+        render: t => {
+            let str = "---"
+            if (typeof t === "string") {
+                if (t.indexOf(1) !== -1 && t.indexOf(2) !== -1) {
+                    str = "短信, 钉钉群"
+                }
+                else if (t.indexOf(1) !== -1) {
+                    str = "短信"
+                }
+                else if (t.indexOf(2) !== -1) {
+                    str = "钉钉群"
+                }
+            }
+            return str
+        }
     },
     // {
     //     title: '频次',
