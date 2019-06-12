@@ -70,12 +70,14 @@ class MyModal extends React.Component {
                 warningName: msg.warningName,
                 type: msg.type,
                 level: msg.level,
+                parameter: msg.parameter,
+                req: msg.req,
                 number: String(msg.number),
                 informUser: msg.informUser,
                 informUserMobile: msg.informUserMobile,
                 msgForm: msgForm.length ? msgForm : [],
                 msgUrl: msg.msgUrl,
-                lockOut: msg.lockOut,
+                lockout: msg.lockout ? true : false,
             })
             const informUserMobileTags = msg.informUserMobile ? msg.informUserMobile.split(",") : []
             this.setState({ informUserMobileTags })
@@ -122,6 +124,7 @@ class MyModal extends React.Component {
             if (data.id) values.id = data.id.id
             values.msgForm = values.msgForm.join()
             values.msgUrl = values.msgUrl || ""
+            values.lockout = values.lockout ? 1 : 0
             onOk(values)
         })
     }
@@ -265,13 +268,15 @@ class MyModal extends React.Component {
                     >
                         {
                             getFieldDecorator('parameter', {
-                                initialValue: 1,
+                                initialValue: "",
                                 rules: [
                                     { required: true, message: "请选择参数" }
                                 ]
                             })(
-                                <Select style={styles.select} disabled={true}>
-                                    <Option value={1}>电池温度</Option>
+                                <Select style={styles.select} disabled={loadingFlag}>
+                                    <Option value="">请选择参数</Option>
+                                    <Option value="check_error_CELL_TEMP">电池温度</Option>
+                                    <Option value="check_error_CELL_VOLTAGE_DIFF">压差</Option>
                                 </Select>
                             )
                         }
@@ -281,14 +286,16 @@ class MyModal extends React.Component {
                         label="条件"
                     >
                         {
-                            getFieldDecorator('term', {
-                                initialValue: 1,
+                            getFieldDecorator('req', {
+                                initialValue: "",
                                 rules: [
                                     { required: true, message: "请选择条件" }
                                 ]
                             })(
-                                <Select style={styles.select} disabled={true}>
-                                    <Option value={1}>大于</Option>
+                                <Select style={styles.select} disabled={loadingFlag}>
+                                    <Option value="">请选择条件</Option>
+                                    <Option value={true}>大于</Option>
+                                    <Option value={false}>小于</Option>
                                 </Select>
                             )
                         }
@@ -416,15 +423,15 @@ class MyModal extends React.Component {
                         label="锁仓断电"
                     >
                         {
-                            getFieldDecorator('lockOut')(
-                                <div>
-                                    <Checkbox
-                                        disabled={loadingFlag}
-                                    >
-                                        勾选锁仓并断电
+                            getFieldDecorator('lockout', {
+                                valuePropName: "checked",
+                            })(
+                                <Checkbox
+                                    disabled={loadingFlag}
+                                >
+                                    勾选锁仓并断电
+                                        <div style={styles.checkboxShow}>说明：勾选该选项，预警电池若在单元仓内，将直接锁仓同时做断电处理；若电池你在订单中，则电池下一次入柜时会被锁仓和断电。</div>
                                 </Checkbox>
-                                    <div style={styles.checkboxShow}>说明：勾选该选项，预警电池若在单元仓内，将直接锁仓同时做断电处理；若电池你在订单中，则电池下一次入柜时会被锁仓和断电。</div>
-                                </div>
                             )
                         }
                     </FormItem>
