@@ -34,7 +34,7 @@ export const columns = [
         title: '参数条件',
         key: 'number',
         dataIndex: 'number',
-        render: t => t !== null ? <div>电池温度大于<b>{t}</b></div> : "---",
+        render: (t, r) => t !== null ? <div>{r.parameter === "check_error_CELL_TEMP" ? "电池温度" : r.parameter === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : "---"}{r.req ? "大于" : "小于"}<b>{t}</b></div> : "---",
     },
     {
         title: '提醒方式',
