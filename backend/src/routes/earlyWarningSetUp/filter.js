@@ -50,7 +50,7 @@ export const options = [
 export const workStatus = [
     { name: '类型', value: '' },
     { name: '硬件故障', value: 1 },
-    { name: '软件故障', value: 2 },
+    // { name: '软件故障', value: 2 },
 ];
 
 class IndexFilter extends Component {
