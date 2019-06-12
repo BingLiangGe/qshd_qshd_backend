@@ -69,23 +69,10 @@ export const columns = [
     },
     {
         title: '提醒方式',
-        key: 'msgForm',
-        dataIndex: 'msgForm',
-        render: t => {
-            let str = "---"
-            if (typeof t === "string") {
-                if (t.indexOf(1) !== -1 && t.indexOf(2) !== -1) {
-                    str = "短信, 钉钉群"
-                }
-                else if (t.indexOf(1) !== -1) {
-                    str = "短信"
-                }
-                else if (t.indexOf(2) !== -1) {
-                    str = "钉钉群"
-                }
-            }
-            return str
-        }
+        width: '100px',
+        key: 'msgResult',
+        dataIndex: 'msgResult',
+        render: t => t || "---"
     },
     {
         title: '预警状态',
