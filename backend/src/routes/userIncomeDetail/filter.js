@@ -61,7 +61,7 @@ class IndexFilter extends Component {
 		this.state = {
 			key: 'userId',
 			workStatusKey: '',
-			dateRange: dayToMoment(0),
+			dateRange: dayToMoment(30),
 			city: "",
 		};
 	}
@@ -89,7 +89,7 @@ class IndexFilter extends Component {
 			key: 'userId',
 			keyWord: undefined,
 			workStatusKey: '',
-			dateRange: dayToMoment(0),
+			dateRange: dayToMoment(30),
 			city: ""
 		}, this.search);
 		this.area.setState({value: []})
