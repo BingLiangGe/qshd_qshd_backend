@@ -35,6 +35,7 @@ export const columns = [
         title: '上报数据',
         key: 'reportNumber',
         dataIndex: 'reportNumber',
+        sorter: (a, b) => a.reportNumber - b.reportNumber,
         render: t => t !== null ? t : "---"
     },
     {
@@ -47,6 +48,7 @@ export const columns = [
         title: '级别',
         key: 'level',
         dataIndex: 'level',
+        sorter: (a, b) => a.level - b.level,
         render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
     },
     {
@@ -58,6 +60,7 @@ export const columns = [
     {
         title: '位置信息',
         key: 'address',
+        width: '10%',
         dataIndex: 'address',
         render: t => t !== null ? t : "---"
     },
@@ -95,18 +98,18 @@ export const columns = [
         dataIndex: 'ctime',
         render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
     },
-    {
-        title: '接受时间',
-        key: 'confirmCtime',
-        dataIndex: 'confirmCtime',
-        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
-    },
-    {
-        title: '处理时长',
-        key: 'msgDuration',
-        dataIndex: 'msgDuration',
-        render: (t, record) => t !== null ? t + "小时" : "---",
-    },
+    // {
+    //     title: '接受时间',
+    //     key: 'confirmCtime',
+    //     dataIndex: 'confirmCtime',
+    //     render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
+    // },
+    // {
+    //     title: '处理时长',
+    //     key: 'msgDuration',
+    //     dataIndex: 'msgDuration',
+    //     render: (t, record) => t !== null ? t + "小时" : "---",
+    // },
     {
         title: '操作',
         key: 'opt',
