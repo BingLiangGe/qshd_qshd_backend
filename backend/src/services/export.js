@@ -30,6 +30,7 @@ export const api = {
 	dashboardExport: '/dashboard/export',
 	userIncomeDetailExport: '/statUserDayTimepack/export',
 	monthlyCardRefundRecordExport: '/packages/refundOrder/export',
+	earlyWarningRecordExport: '/warningEarlyInfo/export',
 };
 
 makeApi(api);
