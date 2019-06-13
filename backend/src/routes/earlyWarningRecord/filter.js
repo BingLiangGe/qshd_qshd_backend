@@ -73,6 +73,12 @@ export const workLevel = [
     { name: '事故', value: 4 },
 ];
 
+export const workParameter = [
+    { name: '参数', value: "" },
+    { name: '电池温度', value: "check_error_CELL_TEMP" },
+    { name: '压差', value: "check_error_CELL_VOLTAGE_DIFF" },
+];
+
 class IndexFilter extends Component {
     constructor(props, context) {
         super(props, context);
@@ -81,18 +87,20 @@ class IndexFilter extends Component {
             workStatusKey: '',
             workTypeKey: '',
             workLevelKey: '',
+            workParameterKey: '',
             cityMsgKey: '',
             dateRange: dayToMoment(30),
         };
     }
 
     getQueryData(reload) {
-        const { key, keyWord, workStatusKey, workTypeKey, workLevelKey, cityMsgKey, dateRange } = this.state;
+        const { key, keyWord, workStatusKey, workTypeKey, workLevelKey, workParameterKey, cityMsgKey, dateRange } = this.state;
         return {
             [key]: keyWord,
             msgStatus: workStatusKey,
             warningType: workTypeKey,
             level: workLevelKey,
+            parameter: workParameterKey,
             city: cityMsgKey,
             random: reload === 1 ? Math.random() : undefined,
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
@@ -118,13 +126,14 @@ class IndexFilter extends Component {
             workStatusKey: '',
             workTypeKey: '',
             workLevelKey: '',
+            workParameterKey: '',
             cityMsgKey: '',
             dateRange: dayToMoment(30),
         }, this.search);
     }
 
     render() {
-        const { key, workStatusKey, workTypeKey, workLevelKey, cityMsgKey, keyWord, modalVisible, dateRange } = this.state;
+        const { key, workStatusKey, workTypeKey, workLevelKey, workParameterKey, cityMsgKey, keyWord, modalVisible, dateRange } = this.state;
         const { keys, exportTitle, earlyWarningRecord: { tableDisplay, cityMsg } } = this.props;
         return (
             <div style={styles.main}>
@@ -174,6 +183,20 @@ class IndexFilter extends Component {
                         <Select style={styles.select} value={cityMsgKey} onChange={v => this.setState({ cityMsgKey: v })}>
                             {cityMsg.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
+                    </div>
+                    <div style={styles.dr}>
+                        <Select style={styles.select} value={workParameterKey} onChange={v => this.setState({ workParameterKey: v })}>
+                            {workParameter.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        </Select>
+                    </div>
+                    <div style={styles.s}>
+                        <Export
+                            columns={columns}
+                            title={exportTitle}
+                            queryData={this.getQueryData()}
+                            tableDisplay={tableDisplay}
+                            ids={keys}
+                        />
                     </div>
                 </div>
             </div>

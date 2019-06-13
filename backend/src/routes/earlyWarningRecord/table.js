@@ -27,26 +27,28 @@ export const columns = [
     },
     {
         title: '预警设备',
-        key: 'name',
-        dataIndex: 'name',
+        key: 'sn',
+        dataIndex: 'sn',
         render: t => t !== null ? t : "---"
     },
     {
         title: '上报数据',
-        key: 'name',
-        dataIndex: 'name',
+        key: 'reportNumber',
+        dataIndex: 'reportNumber',
+        sorter: (a, b) => a.reportNumber - b.reportNumber,
         render: t => t !== null ? t : "---"
     },
     {
         title: '预警值',
-        key: 'number',
-        dataIndex: 'number',
+        key: 'warningNumber',
+        dataIndex: 'warningNumber',
         render: t => t !== null ? t : "---"
     },
     {
         title: '级别',
         key: 'level',
         dataIndex: 'level',
+        sorter: (a, b) => a.level - b.level,
         render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
     },
     {
@@ -57,8 +59,9 @@ export const columns = [
     },
     {
         title: '位置信息',
-        key: 'name',
-        dataIndex: 'name',
+        key: 'address',
+        width: '10%',
+        dataIndex: 'address',
         render: t => t !== null ? t : "---"
     },
     {
@@ -76,8 +79,8 @@ export const columns = [
     },
     {
         title: '预警状态',
-        key: 'warningType',
-        dataIndex: 'warningType',
+        key: 'msgStatus',
+        dataIndex: 'msgStatus',
         render: t => (
             <div>
                 {
@@ -91,22 +94,22 @@ export const columns = [
     },
     {
         title: '预警时间',
-        key: 'begin',
-        dataIndex: 'begin',
+        key: 'ctime',
+        dataIndex: 'ctime',
         render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
     },
-    {
-        title: '接受时间',
-        key: 'end',
-        dataIndex: 'end',
-        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
-    },
-    {
-        title: '处理时长',
-        key: 'name',
-        dataIndex: 'name',
-        render: (t, record) => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
-    },
+    // {
+    //     title: '接受时间',
+    //     key: 'confirmCtime',
+    //     dataIndex: 'confirmCtime',
+    //     render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
+    // },
+    // {
+    //     title: '处理时长',
+    //     key: 'msgDuration',
+    //     dataIndex: 'msgDuration',
+    //     render: (t, record) => t !== null ? t + "小时" : "---",
+    // },
     {
         title: '操作',
         key: 'opt',
@@ -132,7 +135,7 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Link to={`/earlyWarningRecord/${record.sno}`}>详情</Link>
+            <a onClick={() => this.props.toggleModal(record)}>详情</a>
         </div>
     )
 
