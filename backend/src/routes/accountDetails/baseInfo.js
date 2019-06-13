@@ -128,9 +128,23 @@ class BaseInfo extends Component {
 						</FormItem>
 					</Col>
 					<Col span={8}>
-						<FormItem label="单次扣除保证金金额" hasFeedback >
-							{getFieldDecorator('depositLose', {
+						<FormItem label="单次扣除保证金金额(4818电池)" hasFeedback >
+							{getFieldDecorator('depositLoseOneEight', {
 								initialValue:  JSON.stringify(data) !== "{}" ? data.depositLose : "1000",
+								rules: [
+									{
+										required: true,
+										pattern: /^(\d)*$/,
+										message: '请输入正确的单次扣除保证金金额!',
+									}
+								],
+							})(<Input placeholder="请输入单次扣除保证金金额" />)}
+						</FormItem>
+					</Col>
+					<Col span={8}>
+						<FormItem label="单次扣除保证金金额(4814电池)" hasFeedback >
+							{getFieldDecorator('depositLoseOneFour', {
+								initialValue: data.depositLose,
 								rules: [
 									{
 										required: true,
