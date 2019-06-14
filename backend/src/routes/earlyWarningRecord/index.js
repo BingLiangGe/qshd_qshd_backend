@@ -25,7 +25,7 @@ class Index extends React.Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            queryData: {},
+            queryData: { orderByField: "warningNumber", isAsc: true },
             finishWarnVisible: false,
         };
     }
@@ -119,6 +119,7 @@ class Index extends React.Component {
                     select={this.select}
                     earlyWarningRecord={earlyWarningRecord}
                     selectedRowKeys={selectedRowKeys}
+                    queryChange={this.queryChange}
                     queryData={queryData}
                     loading={loading}
                     dispatch={dispatch}
