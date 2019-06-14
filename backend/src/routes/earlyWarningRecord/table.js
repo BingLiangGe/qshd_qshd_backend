@@ -61,13 +61,33 @@ export const columns = [
         key: 'address',
         width: '10%',
         dataIndex: 'address',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ?
+            t + (r.cabinetName ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")
+            : "---"
     },
     {
         title: '处理人',
+        key: 'informUser',
+        dataIndex: 'informUser',
+        render: (t, r) => t !== null && r.cabinetResponsible !== null ? t + ", " + r.cabinetResponsible : t !== null ? t : "---"
+    },
+    {
+        title: '第二处理人联系方式',
+        key: 'informUserMobile',
+        dataIndex: 'informUserMobile',
+        render: t => t || "---"
+    },
+    {
+        title: '设备负责人',
         key: 'cabinetResponsible',
         dataIndex: 'cabinetResponsible',
-        render: (t, r) => t !== null && r.informUser !== null ? t + ", " + r.informUser : t !== null ? t : "---"
+        render: t => t || "---"
+    },
+    {
+        title: '设备负责人联系方式',
+        key: 'cabinetResponsibleMobile',
+        dataIndex: 'cabinetResponsibleMobile',
+        render: t => t || "---"
     },
     {
         title: '提醒方式',
@@ -125,7 +145,13 @@ class IndexTable extends Component {
             current: 1, size: 20,
         };
         this.queryApi = 'earlyWarningRecord/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+        let newColumns = []
+        columns.forEach(item => {
+            if (item.dataIndex !== "cabinetResponsible" && item.dataIndex !== "cabinetResponsibleMobile" && item.dataIndex !== "informUserMobile") {
+                newColumns.push(item)
+            }
+        })
+        this.columns = newColumns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
     }
 
     onChange = selectedRowKeys => {
