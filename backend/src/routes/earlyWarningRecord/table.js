@@ -61,15 +61,15 @@ export const columns = [
         key: 'address',
         width: '10%',
         dataIndex: 'address',
-        render: (t, r) => t !== null ?
-            t + (r.cabinetName ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")
+        render: (t, r) => t !== null || r.cabinetName || r.cabinetIdx ?
+            <div>{t} <br /> {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
             : "---"
     },
     {
         title: '处理人',
         key: 'informUser',
         dataIndex: 'informUser',
-        render: (t, r) => t !== null && r.cabinetResponsible !== null ? t + ", " + r.cabinetResponsible : t !== null ? t : "---"
+        render: (t, r) => t !== null && r.cabinetResponsible !== null ? r.cabinetResponsible + ", " + t : t !== null ? t : "---"
     },
     {
         title: '第二处理人联系方式',
@@ -164,6 +164,17 @@ class IndexTable extends Component {
         </div>
     )
 
+    fieldQuery = (val) => {
+        if (!val || !val.field || !val.order) return
+        const { queryChange } = this.props
+        if (val)
+            queryChange({
+                orderByField: val.field,
+                isAsc: val.order === "descend" ? 0 : 1,
+                random: Math.random(),
+            })
+    }
+
     render() {
         const { select, selectedRowKeys, earlyWarningRecord: { list, pagination }, notShow = [], loading, ...props } = this.props;
         const { current } = this.state;
@@ -171,13 +182,12 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
-        console.log(this.state.defaultQuery);
         return (
             <div>
                 <Table
                     dataSource={list}
                     columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
-                    onChange={(pagination, filters, sorter) => { console.log(sorter) }}
+                    onChange={(pagination, filters, sorter) => { this.fieldQuery(sorter) }}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,
