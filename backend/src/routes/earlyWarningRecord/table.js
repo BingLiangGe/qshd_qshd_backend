@@ -61,15 +61,15 @@ export const columns = [
         key: 'address',
         width: '10%',
         dataIndex: 'address',
-        render: (t, r) => t !== null ?
-            t + (r.cabinetName ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")
+        render: (t, r) => t !== null || r.cabinetName || r.cabinetIdx ?
+            <div>{t} <br /> {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
             : "---"
     },
     {
         title: '处理人',
         key: 'informUser',
         dataIndex: 'informUser',
-        render: (t, r) => t !== null && r.cabinetResponsible !== null ? t + ", " + r.cabinetResponsible : t !== null ? t : "---"
+        render: (t, r) => t !== null && r.cabinetResponsible !== null ? r.cabinetResponsible + ", " + t : t !== null ? t : "---"
     },
     {
         title: '第二处理人联系方式',
@@ -165,7 +165,6 @@ class IndexTable extends Component {
     )
 
     fieldQuery = (val) => {
-        console.log(val)
         if (!val || !val.field || !val.order) return
         const { queryChange } = this.props
         if (val)
@@ -183,7 +182,6 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
-        console.log(this.state.defaultQuery);
         return (
             <div>
                 <Table
