@@ -99,7 +99,13 @@ class IndexTable extends Component {
             current: 1, size: 20,
         };
         this.queryApi = 'firmwareUpdate/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+        let newColumns = []
+        columns.forEach(item => {
+            if (item.key !== 'path' && item.key !== 'downLoadUrl') {
+                newColumns.push(item)
+            }
+        })
+        this.columns = newColumns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
     }
 
     onChange = selectedRowKeys => {
