@@ -138,6 +138,18 @@ class IndexTable extends Component {
         </div>
     )
 
+    fieldQuery = (val) => {
+        console.log(val)
+        if (!val || !val.field || !val.order) return
+        const { queryChange } = this.props
+        if (val)
+            queryChange({
+                orderByField: val.field,
+                isAsc: val.order === "descend" ? 0 : 1,
+                random: Math.random(),
+            })
+    }
+
     render() {
         const { select, selectedRowKeys, earlyWarningRecord: { list, pagination }, notShow = [], loading, ...props } = this.props;
         const { current } = this.state;
@@ -151,7 +163,7 @@ class IndexTable extends Component {
                 <Table
                     dataSource={list}
                     columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
-                    onChange={(pagination, filters, sorter) => { console.log(sorter) }}
+                    onChange={(pagination, filters, sorter) => { this.fieldQuery(sorter) }}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

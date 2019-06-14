@@ -25,13 +25,14 @@ class Index extends React.Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            queryData: { orderByField: "warningNumber", isAsc: true },
+            queryData: {},
             finishWarnVisible: false,
         };
     }
 
-    queryChange = queryData => {
-        this.setState({ queryData });
+    queryChange = queryDataVal => {
+        const { queryData } = this.state
+        this.setState({ queryData: { ...queryData, ...queryDataVal } });
     }
 
     select = selectedRowKeys => {
