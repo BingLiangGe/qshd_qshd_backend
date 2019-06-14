@@ -76,7 +76,9 @@ const detailRender = (record) =>
         },
         {
             name: "位置信息",
-            value: record.address !== null ? record.address : "---",
+            value: record.address !== null || record.cabinetName || record.cabinetIdx ?
+                <div>{record.address ? <span>{record.address} <br /></span> : null} {(record.cabinetName || record.cabinetIdx ? record.cabinetName + " - " + (record.cabinetIdx ? record.cabinetIdx + "号仓" : " 无") : "")}</div>
+                : "---",
         },
         {
             name: "上报数据",

@@ -68,7 +68,7 @@ export const columns = [
         width: '10%',
         dataIndex: 'address',
         render: (t, r) => t !== null || r.cabinetName || r.cabinetIdx ?
-            <div>{t} <br /> {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
+            <div>{t ? <span>{t} <br /></span> : null} {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
             : "---"
     },
     {
