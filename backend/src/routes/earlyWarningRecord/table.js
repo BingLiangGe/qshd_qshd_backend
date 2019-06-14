@@ -23,7 +23,7 @@ export const columns = [
         title: '参数',
         key: 'parameter',
         dataIndex: 'parameter',
-        render: t => t === "check_error_CELL_TEMP" ? "电池温度" : t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : "---"
+        render: t => t === "check_error_CELL_TEMP" ? "电池温度" : t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : (t === "电池温度" || t === "压差") ? t : "---"
     },
     {
         title: '预警设备',
@@ -44,11 +44,17 @@ export const columns = [
         dataIndex: 'warningNumber',
         render: t => t !== null ? t : "---"
     },
+    // {
+    //     title: '级别',
+    //     key: 'level',
+    //     dataIndex: 'level',
+    //     render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : (t === "常规" || t === "低风险" || t === "高风险" || t === "事故") ? t : "---",
+    // },
     {
         title: '级别',
-        key: 'level',
-        dataIndex: 'level',
-        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
+        key: 'levelName',
+        dataIndex: 'levelName',
+        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : t || "---",
     },
     {
         title: '城市',
@@ -98,14 +104,14 @@ export const columns = [
     },
     {
         title: '预警状态',
-        key: 'msgStatus',
-        dataIndex: 'msgStatus',
+        key: 'msgStatusName',
+        dataIndex: 'msgStatusName',
         render: t => (
             <div>
                 {
-                    t === 0 ? <div style={{ color: "#F00" }}>未处理</div> :
-                        t === 1 ? <div style={{ color: "#333" }}>处理中</div> :
-                            t === 2 ? <div style={{ color: "#090" }}>已处理</div> :
+                    (t === 0 || t === "未处理") ? <div style={{ color: "#F00" }}>未处理</div> :
+                        t === 1 || t === "处理中" ? <div style={{ color: "#333" }}>处理中</div> :
+                            t === 2 || t === "已处理" ? <div style={{ color: "#090" }}>已处理</div> :
                                 "---"
                 }
             </div>
@@ -164,15 +170,22 @@ class IndexTable extends Component {
         </div>
     )
 
-    fieldQuery = (val) => {
-        if (!val || !val.field || !val.order) return
+    fieldQuery = (pagination, filters, sorter) => {
         const { queryChange } = this.props
-        if (val)
+        if (sorter && sorter.field && sorter.order && pagination.current === this.state.current) {
             queryChange({
-                orderByField: val.field,
-                isAsc: val.order === "descend" ? 0 : 1,
+                orderByField: sorter.field,
+                isAsc: sorter.order === "descend" ? 0 : 1,
                 random: Math.random(),
             })
+        }
+        if (pagination.current !== this.state.current) {
+            console.log(pagination.current);
+            this.setState({ current: pagination.current }, () => {
+                console.log(this.state.current)
+            });
+        }
+
     }
 
     render() {
@@ -187,10 +200,10 @@ class IndexTable extends Component {
                 <Table
                     dataSource={list}
                     columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
-                    onChange={(pagination, filters, sorter) => { this.fieldQuery(sorter) }}
+                    onChange={this.fieldQuery}
                     pagination={getPagination({
                         current,
-                        onChange: this.pageChange,
+                        // onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
                     })}

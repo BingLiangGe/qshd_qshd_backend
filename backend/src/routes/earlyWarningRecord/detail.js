@@ -48,11 +48,11 @@ const detailRender = (record) =>
         },
         {
             name: "预警类型",
-            value: record.warningType === 1 ? "硬件故障" : record.warningType === 2 ? "软件故障" : "---",
+            value: record.warningType === 1 ? "硬件故障" : record.warningType === 2 ? "软件故障" : t || "---",
         },
         {
             name: "级别",
-            value: record.level === 1 ? "常规" : record.level === 2 ? "低风险" : record.level === 3 ? "高风险" : record.level === 4 ? "事故" : "---",
+            value: record.level === 1 ? "常规" : record.level === 2 ? "低风险" : record.level === 3 ? "高风险" : record.level === 4 ? "事故" : t || "---",
         },
         {
             name: "处理人",
@@ -64,7 +64,7 @@ const detailRender = (record) =>
         },
         {
             name: "预警状态",
-            value: record.msgStatus === 0 ? "未处理" : record.msgStatus === 1 ? "处理中" : record.msgStatus === 2 ? "已处理" : "---",
+            value: record.msgStatus === 0 ? "未处理" : record.msgStatus === 1 ? "处理中" : record.msgStatus === 2 ? "已处理" : t || "---",
         },
         {
             name: "预警时间",
