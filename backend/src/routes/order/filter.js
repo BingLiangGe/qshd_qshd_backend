@@ -126,7 +126,7 @@ class Filter extends Component {
     }
 
     timeTypeChange = key => {
-        this.setState({ timeTypeKey: key, keyWord: '' });
+        this.setState({ timeTypeKey: key });
     }
 
     changeRadio = e => {
@@ -143,7 +143,7 @@ class Filter extends Component {
 
     reset = () => {
         // 清理参数，调用上层
-        this.area.setValue([], "", ()=> {
+        this.area.setValue([], "", () => {
             this.setState({
                 key: 'orderNo',
                 timeTypeKey: '',
