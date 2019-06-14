@@ -35,7 +35,7 @@ export const columns = [
         title: '上报数据',
         key: 'reportNumber',
         dataIndex: 'reportNumber',
-        sorter: (a, b) => a.reportNumber - b.reportNumber,
+        sorter: true,
         render: t => t !== null ? t : "---"
     },
     {
@@ -48,7 +48,6 @@ export const columns = [
         title: '级别',
         key: 'level',
         dataIndex: 'level',
-        sorter: (a, b) => a.level - b.level,
         render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
     },
     {
@@ -146,11 +145,13 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
+        console.log(this.state.defaultQuery);
         return (
             <div>
                 <Table
                     dataSource={list}
                     columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    onChange={(pagination, filters, sorter) => { console.log(sorter) }}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,
