@@ -3,7 +3,7 @@
  */
 
 import React, { Component } from 'react';
-import { Table, Modal, message } from 'antd';
+import { Table, Modal, message, Input } from 'antd';
 import { Link } from 'dva/router';
 import { defaultData, api } from '../../services/stationCashOut';
 import Pc from "../../components/permissionControl";
@@ -58,7 +58,7 @@ export const columns = [
         title: '状态',
         key: 'status',
         dataIndex: 'status',
-        render: t => t === 1 ? "待处理" : t === 2 ? "已处理" : "---",
+        render: t => t === 1 ? "待处理" : t === 2 ? "已处理" : t === 3 ? "已拒绝" : "---",
     },
     {
         title: '操作',
@@ -74,6 +74,8 @@ class IndexTable extends Component {
         this.state = {
             defaultQuery: { ...defaultData.query },
             current: 1, size: 20,
+            rejectVisible: false,
+            rejectValue: "",
         };
         this.queryApi = 'stationCashOut/query';
         this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
@@ -84,53 +86,73 @@ class IndexTable extends Component {
     };
 
     showConfirm = (id) => {
-        const { dispatch, queryChange, loading } = this.props
+        const { loading } = this.props
         const apiName = "stationCashOut/operate"
         const loadingFlag = loading.effects[apiName]
         Modal.confirm({
             title: '你确定要该站长提现处理完成了吗?',
             confirmLoading: loadingFlag,
             // content: 'When clicked the OK button, this dialog will be closed after 1 second',
-            onOk() {
-                new Promise((resolve, reject) => {
-                    dispatch({
-                        type: apiName,
-                        payload: id,
-                        resolve,
-                    })
-                }).then(res => {
-                    if (res) {
-                        message.success("提现操作成功")
-                        queryChange({ random: Math.random() })
-                    } else {
-                        message.error("提现操作失败")
-                    }
-
-                })
+            onOk: () => {
+                this.submitReject({ id, status: 1 })
             },
             onCancel() { },
         });
+    }
+
+    submitReject = (arg) => {
+        const { dispatch, queryChange } = this.props
+        new Promise((resolve, reject) => {
+            dispatch({
+                type: "stationCashOut/operate",
+                payload: arg,
+                resolve,
+            })
+        }).then(res => {
+            if (res) {
+                message.success("操作成功")
+                queryChange({ random: Math.random() })
+                if (arg.refuseReason) this.setState({ rejectVisible: false })
+            } else {
+                message.error("操作失败")
+            }
+
+        })
     }
 
     renderOpt = (text, record) => (
         <div>
             {
                 record.status === 1 ?
-                    <Pc url={api.operate}>
-                        <a onClick={() => this.showConfirm(record.id)}>提现处理</a>
-                    </Pc>
+                    <div>
+                        <Pc url={api.operate}>
+                            <a onClick={() => this.showConfirm(record.id)} style={{ marginRight: "10px" }}>同意</a>
+                        </Pc>
+                        <Pc url={api.operate}>
+                            <a onClick={() => this.setState({ rejectVisible: record.id })}>拒绝</a>
+                        </Pc>
+                    </div>
                     : "---"
             }
         </div>
     )
 
+    textAreaChange = e => {
+        let tar = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
+        if (tar.length > 200) {
+            tar = tar.substr(0, 200)
+        }
+        this.setState({ rejectValue: tar })
+    }
+
     render() {
         const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current } = this.state;
+        const { current, rejectVisible, rejectValue } = this.state;
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
+        const loadingFlag = loading.effects["stationCashOut/operate"]
         return (
             <div>
                 <Table
@@ -147,6 +169,29 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="id"
                 />
+                {
+                    rejectVisible &&
+                    <Modal
+                        title="拒绝提现"
+                        visible={rejectVisible}
+                        maskClosable={false}
+                        confirmLoading={loadingFlag}
+                        centered={true}
+                        onOk={() => this.submitReject({ id: rejectVisible, refuseReason: rejectValue, status: 2 })}
+                        onCancel={() => this.setState({ rejectVisible: false })}
+                        okText="确认"
+                        cancelText="取消"
+                    >
+                        <Input.TextArea
+                            placeholder="请输入拒绝提现原因"
+                            value={rejectValue}
+                            disabled={loadingFlag}
+                            autosize={{ minRows: 4, maxRows: 6 }}
+                            onChange={this.textAreaChange}
+                        />
+                    </Modal>
+                }
+
             </div>
         );
     }
