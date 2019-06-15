@@ -50,6 +50,7 @@ export const workStatus = [
     { name: '状态', value: '' },
     { name: '待处理', value: 1 },
     { name: '已处理', value: 2 },
+    { name: '已拒绝', value: 3 },
 ];
 
 class IndexFilter extends Component {
