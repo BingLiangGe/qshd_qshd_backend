@@ -1654,6 +1654,54 @@ const Routers = ({ history, app }) => {
                         }, 'protocol');
                     },
                 },
+                {
+                    path: 'firmwareUpdate',//OTA固件升级
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/firmwareUpdate'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/firmwareUpdate'));
+                            }
+                        }, 'firmwareUpdate');
+                    },
+                },
+                {
+                    path: 'firmwareUpdate/:record',//OTA固件升级详情
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/firmwareUpdate'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/firmwareUpdate/detail'));
+                            }
+                        }, 'firmwareUpdate');
+                    },
+                },
+                {
+                    path: 'otaDeviceList',//OTA固件设备列表
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/otaDeviceList'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/otaDeviceList'));
+                            }
+                        }, 'otaDeviceList');
+                    },
+                },
+                {
+                    path: 'otaDeviceList/:id',//OTA固件设备列表
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/otaDeviceList'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/otaDeviceList/detail'));
+                            }
+                        }, 'otaDeviceList');
+                    },
+                },
                 {}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
