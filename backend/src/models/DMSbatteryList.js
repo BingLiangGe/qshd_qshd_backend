@@ -3,7 +3,7 @@ import { message } from 'antd';
 import DMSbatteryList, { defaultData } from '../services/DMSbatteryList';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, setOff } = DMSbatteryList;
+const { query, setOff, batchOff } = DMSbatteryList;
 
 export default modelExtend(pageModel, {
     namespace: 'DMSbatteryList',
@@ -19,6 +19,7 @@ export default modelExtend(pageModel, {
         modalVisible: false,
         selectedRowKeys: [],
         activateStatus: true,
+        barCodes: []
     },
 
     subscriptions: {
@@ -96,6 +97,20 @@ export default modelExtend(pageModel, {
                 });
             } else {
                 message.error('请选择需要注销的电池');
+            }
+        },
+        *batchOff({ payload }, { call, put, select }) {
+            yield put({ type: 'set', payload: { barCodes: [] } });
+            const res = yield call(batchOff, payload);
+            const resultData = res.data || [];
+            yield put({
+                type: 'set',
+                payload: {
+                    barCodes: resultData
+                }
+            });
+            if (!res.data) {
+                message.error(res.message)
             }
         },
 

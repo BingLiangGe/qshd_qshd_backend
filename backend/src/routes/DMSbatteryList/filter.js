@@ -3,12 +3,15 @@ import { Button, Input, Select, Modal, Radio, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import Pc from "../../components/permissionControl";
-import { api as apiPaths } from "../../services/DMSbatteryList";
+import DMSbatteryList, { api } from '../../services/DMSbatteryList';
 import DateRange, { dayToMoment } from "../../components/dateRange";
+import NewBarCodeScanning from "../../components/NewBarCodeScanning";
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 const { TextArea } = Input;
+
+const { template } = DMSbatteryList
 
 const styles = {
     main: {
@@ -194,7 +197,8 @@ class Filter extends Component {
 
     render() {
         const { key, keyWord, importVisible, dateRange, refundValue, refundSelectValue } = this.state;
-        const { keys, exportTitle, dispatch, isAdmin, terminal, loading, DMSbatteryList: { modalVisible, activateStatus } } = this.props;
+        const { keys, exportTitle, dispatch, isAdmin, terminal, loading, DMSbatteryList } = this.props;
+        const { modalVisible, activateStatus } = DMSbatteryList
 
         return (
             <div style={styles.main}>
@@ -224,7 +228,7 @@ class Filter extends Component {
                         <Button onClick={this.reset} icon="sync">重置</Button>
                     </div>
                 </div>
-                <div style={styles.rd}>
+                <div style={styles.rd} className="flex flex_justify_between">
                     {/* <Pc url={apiPaths.query}> */}
                     <RadioGroup value={activateStatus} onChange={this.changeRadio}>
                         {
@@ -239,8 +243,21 @@ class Filter extends Component {
                             )
                         }
                     </RadioGroup>
-                    <div style={styles.s}>
-                        <Button onClick={this.refund} icon="pay-circle-o" className="opt-but" >注销</Button>
+                    <div className="flex">
+                        <div className="marginR10">
+                            <NewBarCodeScanning
+                                dispatch={dispatch}
+                                loading={loading}
+                                ctrlType={1}
+                                dataObj={DMSbatteryList}
+                                queryApi="DMSbatteryList/batchOff"
+                                pageApi="DMSbatteryList/query"
+                                exportApi={template}
+                            />
+                        </div>
+                        <div>
+                            <Button onClick={this.refund} type="primary" icon="pay-circle-o" >注销</Button>
+                        </div>
                     </div>
                 </div>
 
