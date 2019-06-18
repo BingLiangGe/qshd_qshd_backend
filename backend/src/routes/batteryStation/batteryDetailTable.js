@@ -34,9 +34,9 @@ const columns = [
     },
     {
         title: '间隔时长',
-        key: 'intervalLength',
+        key: 'intervalLengthStr',
         sorter: true,
-        dataIndex: 'intervalLength',
+        dataIndex: 'intervalLengthStr',
         render: t => t || "---"
     },
     // {
@@ -69,12 +69,11 @@ class RulesTable extends Component {
     )
 
     fieldQuery = (val) => {
-        console.log(val)
         if (!val || !val.field || !val.order) return
         const { queryChange } = this.props
         if (val)
             queryChange({
-                orderByF: val.field === "intervalLength" ? "interval_length" : val.field,
+                orderByF: val.field === "intervalLengthStr" ? "interval_length" : val.field,
                 isAsc: val.order === "descend" ? 0 : 1,
                 random: Math.random(),
             })

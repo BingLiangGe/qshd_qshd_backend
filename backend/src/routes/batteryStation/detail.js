@@ -9,6 +9,7 @@ import StationTable from './stationTable';
 import RecordTable from './recordTable';
 import DevicePasswordRecording from './devicePasswordRecording';
 import CabinetRebootList from './cabinetRebootList';
+import WaitTimeList from './waitTimeList';
 import DeviceTable from "../device/table";
 require('./detailGrid.less');
 const TabPane = Tabs.TabPane;
@@ -97,6 +98,9 @@ class Detail extends Component {
                             </TabPane>
                             <TabPane tab="下发重启设备记录" key="5" style={styles.tabsPanel}>
                                 <CabinetRebootList batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
+                            </TabPane>
+                            <TabPane tab="用户等待时长统计列表" key="6" style={styles.tabsPanel}>
+                                <WaitTimeList batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
                             </TabPane>
 
 
