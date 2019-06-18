@@ -8,6 +8,8 @@ import MapLocation from './mapLocation';
 // import StreetSelect from '../../components/StreetSelect';
 import StreetSelect from '../../components/areaSelect';
 import { tableDecorator } from "../../components/tableDecorator";
+import BatteryDetailFilter from "./batteryDetailFilter"
+import BatteryDetailTable from "./batteryDetailTable"
 
 const styles = {
     detail: {
@@ -59,13 +61,28 @@ const styles = {
     },
     it: {
         padding: '4px 8px',
-    }
+    },
+    container: {
+        width: '100%',
+        minHeight: '400px',
+        padding: '1px',
+        overflow: 'hidden'
+    },
+    tabs: {
+        padding: '0 17px',
+    },
 };
 
 class DetailInfo extends Component {
 
     state = {
-        detailData: {}
+        detailData: {},
+        queryData: {},
+    }
+
+    queryChange = queryDataVal => {
+        const { queryData } = this.state
+        this.setState({ queryData: { ...queryData, ...queryDataVal } });
     }
 
     componentWillReceiveProps(nextProps) {
@@ -176,10 +193,12 @@ class DetailInfo extends Component {
     }
 
     render() {
-        const { detailData } = this.state;
+        const { detailData, queryData } = this.state;
+        const { dispatch, loading, batteryStation } = this.props
         const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus } = detailData;
 
         return (
+            <div>
             <Card title="基本信息" style={styles.detail}>
                 <div style={styles.rowContainer}>
                     <Form layout="vertical">
@@ -203,6 +222,8 @@ class DetailInfo extends Component {
                             {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
                             {onlineStatus === 1 && this.renderItem('消防固件版本', "fireDeviceVer")}
                             {this.renderItem('离线时间', "offLineTime")}
+                            {this.renderItem('柜子负责人的用户名', "userName")}
+                            {this.renderItem('柜子负责人电话', "mobile")}
                         </Row>
                         {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                         {this.renderFeeStandard()}
@@ -210,6 +231,31 @@ class DetailInfo extends Component {
                     </Form>
                 </div>
             </Card>
+                <br />
+                <Card
+                    hoverable
+                    title="用户等待时长统计列表"
+                    bodyStyle={styles.container}
+                >
+                    <div style={styles.tabs}>
+                        {/* <BatteryDetailFilter
+                            loading={loading}
+                            batteryStation={batteryStation}
+                            query={this.queryChange}
+                            dispatch={dispatch}
+                            exportTitle={'firmwareBatteryDetailExport'}
+                        /> */}
+                        <BatteryDetailTable
+                            batteryStation={batteryStation}
+                            queryData={queryData}
+                            loading={loading}
+                            queryChange={this.queryChange}
+                            dispatch={dispatch}
+                            exportTitle={'firmwareBatteryDetailExport'}
+                        />
+                    </div>
+                </Card>
+            </div>
         );
     }
 }

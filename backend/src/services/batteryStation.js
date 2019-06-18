@@ -23,6 +23,8 @@ export const api = {
 	openDoor: "/device/cabinet/openDoor",
 	queryReason: "/reason/reasonOption/getReasonOptionByType",
 	searchIccid: "/device/cabinet/querySimInfo",
+    waitTimeList: '/device/deviceWaitTime/getPage',
+	sendSyncUtc: "/device/device/sendSyncUtc",
 };
 
 export const defaultData = {
