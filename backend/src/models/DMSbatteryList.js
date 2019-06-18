@@ -56,7 +56,7 @@ export default modelExtend(pageModel, {
                 });
             }
         },
-        *setOff({ payload }, { select, put, call }) {
+        *setOff({ payload, resolve }, { select, put, call }) {
             const state = yield select(({ DMSbatteryList }) => DMSbatteryList);
             const selectKey = state.selectedRowKeys
             let newArr = []
@@ -70,11 +70,6 @@ export default modelExtend(pageModel, {
             });
             if (isSuccess(res) && res.data) {
                 yield put({
-                    type: 'query',
-                    payload: {
-                    },
-                });
-                yield put({
                     type: 'set',
                     payload: {
                         modalVisible: false,
@@ -82,6 +77,7 @@ export default modelExtend(pageModel, {
                     },
                 });
                 message.success("注销成功")
+                resolve && resolve()
             } else {
                 message.success("注销失败")
             }
@@ -96,7 +92,7 @@ export default modelExtend(pageModel, {
                     },
                 });
             } else {
-                message.error('请选择需要注销的电池');
+                message.warning('请选择需要注销的电池');
             }
         },
         *batchOff({ payload }, { call, put, select }) {
