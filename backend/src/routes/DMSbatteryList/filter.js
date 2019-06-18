@@ -82,6 +82,7 @@ class Filter extends Component {
         const { DMSbatteryList: { activateStatus } } = this.props
         return {
             [key]: keyWord || undefined,
+            random: reload === 1 ? Math.random() : undefined,
         };
     }
 
@@ -166,10 +167,16 @@ class Filter extends Component {
             message.warning("未输入任何内容")
             return
         }
-        dispatch({
-            type: 'DMSbatteryList/setOff',
-            payload: refundValue
+        new Promise((resolve) => {
+            dispatch({
+                type: 'DMSbatteryList/setOff',
+                payload: refundValue,
+                resolve
+            })
+        }).then(res => {
+            this.search(1)
         })
+
     }
 
     handleCancel = e => {
@@ -251,7 +258,7 @@ class Filter extends Component {
                                 ctrlType={1}
                                 dataObj={DMSbatteryList}
                                 queryApi="DMSbatteryList/batchOff"
-                                pageApi="DMSbatteryList/query"
+                                pageRequest={() => this.search(1)}
                                 exportApi={template}
                             />
                         </div>

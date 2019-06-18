@@ -6,6 +6,7 @@
 import React, { Component } from 'react';
 import { Button, Input, Modal, Row, Col, Form, message, Icon, Spin, Radio, Select } from 'antd';
 import ImportPage from './importBatteryModal';
+import { createXLSX } from "../components/createXLSX"
 import _ from 'lodash';
 const FormItem = Form.Item;
 
@@ -86,6 +87,7 @@ class Sample extends Component {
             newBatchArr: [], //批次数组
             atualNum: 0,//出库总数或者出库条码
             batchBarcodes: [],//批次出库条码
+            downloaded: false,//批次出库条码
         }
     }
 
@@ -98,15 +100,17 @@ class Sample extends Component {
     // }
 
     componentWillReceiveProps(nextProps) {
-        // console.log(nextProps);
         const { dataObj, selectedRowKeys, ctrlType, batch } = nextProps
         const { keyWord } = this.state
         let barCodes = []
         if (dataObj && dataObj.barCodes) {
             barCodes = dataObj.barCodes
         }
-
-        if ((ctrlType !== 7 && ctrlType !== 8) && keyWord.length && barCodes) {
+        if (nextProps.value && !_.isEqual(dataObj.barCodes, keyWord)) {
+            this.setValue(nextProps.value);
+        }
+        if (keyWord.length && barCodes.length) {
+            let xlsxArr = []
             for (let r = 0; r < keyWord.length; r++) {
                 for (let i = 0; i < barCodes.length; i++) {
                     if (barCodes.length && keyWord[r].value === barCodes[i].barCode && keyWord[r].status !== 4) {
@@ -116,6 +120,9 @@ class Sample extends Component {
                             }
                         } else {
                             keyWord[r].status = 2
+                            if (ctrlType === 1) { // 这里是判断是否需要下载失败的数据
+                                xlsxArr.push({ "电池条码": keyWord[r].value, "注销原因": keyWord[r].reasons })
+                            }
                         }
 
                         if (keyWord[r].status !== 4) {
@@ -126,6 +133,11 @@ class Sample extends Component {
                     }
 
                 }
+            }
+            if (!this.state.downloaded) {
+                this.setState({ downloaded: true }, () => {
+                    xlsxArr.length && createXLSX({ xlsxArr, outputName: "电池注销失败" })
+                })
             }
             this.setState({ keyWord });
 
@@ -222,8 +234,19 @@ class Sample extends Component {
         // if (!manualInput && !planValue && ctrlType === 4) {
         //     flag = false
         // }
-
-        const newCode = { status: flag ? 0 : 3, value: code }
+        let newCode = { status: flag ? 0 : 3, value: code }
+        if (code) {
+            if (!/^[A-Za-z0-9]{15,30}$/.test(code)) {
+                code = ""
+                message.warning("电池条码格式只能是15-30位数字或英文字母")
+                newCode.failDesc = "电池条码格式只能是15-30位数字或英文字母"
+                newCode.status = 4
+                this.setState({
+                    keyWord: manualInput ? keyWord : [...keyWord, ...[newCode]]
+                })
+                return
+            }
+        }
         this.setState({
             keyWord: manualInput ? keyWord : [...keyWord, ...[newCode]]
         }, () => {
@@ -234,12 +257,8 @@ class Sample extends Component {
 
     requestMsg = codeArg => {
         const { dispatch, queryApi, ctrlType } = this.props
-        if (code) {
-            if (!/^[A-Za-z0-9]{15,30}$/.test(code)) {
-                code = ""
-                message.warning("电池条码格式只能是15-30位数字或英文字母")
-                return
-            }
+        if (ctrlType === 1) {
+            this.setState({ downloaded: false })
         }
         dispatch({
             type: queryApi,
@@ -278,12 +297,12 @@ class Sample extends Component {
                 data[i] = { ...data[i], ...{ reasons: ExcelArr[i][newSheet["B1"].v].replace(/(^\s*)|(\s*$)/g, "") } }
             }
         }
-        console.log(data);
         this.manualAddition({ ExcelMsg: data })
     }
 
     showModal = () => {
-        window.addEventListener('keypress', this.scanWrapper, false);
+        const { ctrlType } = this.props
+        ctrlType !== 1 && window.addEventListener('keypress', this.scanWrapper, false);
         this.setState({
             visible: true,
             keyWord: [],
@@ -298,7 +317,7 @@ class Sample extends Component {
     }
 
     handleCancel = () => {
-        const { dispatch, loading, initRadio, queryApi, pageApi } = this.props
+        const { dispatch, loading, initRadio, queryApi, pageApi, pageRequest } = this.props
         if (!!loading.effects[queryApi]) return
         this.setState({ visible: false, showInputType: 0, });
         window.removeEventListener('keypress', this.scanWrapper, false);
@@ -306,10 +325,14 @@ class Sample extends Component {
             this.handleClear()
         }, 2)
         initRadio && initRadio()
-        dispatch({
-            type: pageApi,
-            payload: {}
-        })
+        if (pageRequest) {
+            pageRequest()
+        } else if (pageApi) {
+            dispatch({
+                type: pageApi,
+                payload: {}
+            })
+        }
     }
 
     handleClear = () => {
@@ -342,7 +365,7 @@ class Sample extends Component {
         let codeArr = []
         keyWord.forEach(item => {
             if (item.status !== 1 && item.status !== 4) {
-                if (codeArr.find(_ => _ === item.value)) {
+                if (ctrlType === 1 ? codeArr.find(_ => _.barCode === item.value) : codeArr.find(_ => _ === item.value)) {
                     // item.value = ""
                     item.failDesc = "重复条码"
                     item.status = 4
@@ -450,7 +473,12 @@ class Sample extends Component {
                             {
                                 keyWord.length > 0 ? null :
                                     <div>
-                                        <p style={{ textAlign: "center", color: "#999" }}>-请使用扫码枪或者手动输入电池条码-</p>
+                                        {
+                                            ctrlType === 1 ?
+                                                <p style={{ textAlign: "center", color: "#999" }}>-请导入需要注销的电池条码-</p>
+                                                :
+                                                <p style={{ textAlign: "center", color: "#999" }}>-请使用扫码枪或者手动输入电池条码-</p>
+                                        }
                                         <p style={{ textAlign: "center", color: "#999", marginTop: "15px" }}>
                                             <Button icon="upload" className="opt-but" style={styles.but} onClick={() => this.setState({ importVisible: true, type: 1 })} disabled={isQuerying}>导入{titleName}</Button>
                                         </p>
@@ -485,7 +513,7 @@ class Sample extends Component {
                                                             <Input
                                                                 ref={"codeInput" + index}
                                                                 placeholder={"请输入电池条码"}
-                                                                disabled={item.status < 2}
+                                                                disabled={ctrlType === 1 || item.status < 2}
                                                                 value={item.value}
                                                                 id={index}
                                                                 onChange={this.changeInput}
