@@ -9,7 +9,7 @@ import MapLocation from './mapLocation';
 import StreetSelect from '../../components/areaSelect';
 import { tableDecorator } from "../../components/tableDecorator";
 import BatteryDetailFilter from "./batteryDetailFilter"
-import BatteryDetailTable from "./batteryDetailTable"
+
 
 const styles = {
     detail: {
@@ -192,8 +192,7 @@ class DetailInfo extends Component {
     }
 
     render() {
-        const { detailData, queryData } = this.state;
-        const { dispatch, loading, batteryStation } = this.props
+        const { detailData } = this.state;
         const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus } = detailData;
 
         return (
@@ -227,31 +226,7 @@ class DetailInfo extends Component {
                     </Form>
                 </div>
             </Card>
-                <br />
-                <Card
-                    hoverable
-                    title="用户等待时长统计列表"
-                    bodyStyle={styles.container}
-                >
-                    <div style={styles.tabs}>
-                        {/* <BatteryDetailFilter
-                            loading={loading}
-                            batteryStation={batteryStation}
-                            query={this.queryChange}
-                            dispatch={dispatch}
-                            exportTitle={'firmwareBatteryDetailExport'}
-                        /> */}
-                        <BatteryDetailTable
-                            batteryStation={batteryStation}
-                            queryData={queryData}
-                            loading={loading}
-                            queryChange={this.queryChange}
-                            dispatch={dispatch}
-                            exportTitle={'firmwareBatteryDetailExport'}
-                        />
                     </div>
-                </Card>
-            </div>
         );
     }
 }
