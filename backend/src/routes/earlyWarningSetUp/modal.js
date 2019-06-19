@@ -277,7 +277,11 @@ class MyModal extends React.Component {
                                     <Option value="">请选择参数</Option>
                                     <Option value="check_error_CELL_TEMP">电池温度</Option>
                                     <Option value="check_error_CELL_VOLTAGE_DIFF">压差</Option>
-                                    <Option value="check_error_BATTERY_DISCHARGE_ABNORMAL">放电过度</Option>
+									<Option value="check_error_BATTERY_DISCHARGE_ABNORMAL">放电过度</Option>
+                                    <Option value="backup_bat_voltage_fire_pump">消防泵备用电池电压</Option>
+                                    <Option value="backup_bat_voltage_industrial_control_panel">工控板备用电池电压</Option>
+                                    <Option value="water_tanks">消防水箱</Option>
+                                    <Option value="smoke_enable">烟感触发</Option>
                                 </Select>
                             )
                         }

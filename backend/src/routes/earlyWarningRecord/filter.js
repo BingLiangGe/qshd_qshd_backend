@@ -78,7 +78,11 @@ export const workParameter = [
     { name: '参数', value: "" },
     { name: '电池温度', value: "check_error_CELL_TEMP" },
     { name: '压差', value: "check_error_CELL_VOLTAGE_DIFF" },
-    { name: '放电过度', value: "check_error_BATTERY_DISCHARGE_ABNORMAL" },
+	{ name: '放电过度', value: "check_error_BATTERY_DISCHARGE_ABNORMAL" },
+    { name: '消防泵备用电池电压', value: "backup_bat_voltage_fire_pump" },
+    { name: '工控板备用电池电压', value: "backup_bat_voltage_industrial_control_panel" },
+    { name: '消防水箱', value: "water_tanks" },
+    { name: '烟感触发', value: "smoke_enable" },
 ];
 
 class IndexFilter extends Component {

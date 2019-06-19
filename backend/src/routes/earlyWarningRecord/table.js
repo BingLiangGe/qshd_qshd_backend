@@ -23,7 +23,16 @@ export const columns = [
         title: '参数',
         key: 'parameter',
         dataIndex: 'parameter',
-        render: t => t === "check_error_CELL_TEMP" ? "电池温度" : t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : t === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度" : "---"    },
+    render: t =>
+            t === "check_error_CELL_TEMP" ? "电池温度" :
+                t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" :
+					t === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度"
+                    	t === "backup_bat_voltage_fire_pump" ? "消防泵备用电池电压" :
+                        	t === "backup_bat_voltage_industrial_control_panel" ? "工控板备用电池电压" :
+                            	t === "water_tanks" ? "消防水箱" :
+                                	t === "smoke_enable" ? "烟感触发" :
+                                    	(t || "---")
+    },
     {
         title: '预警设备',
         key: 'sn',

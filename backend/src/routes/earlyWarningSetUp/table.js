@@ -34,7 +34,16 @@ export const columns = [
         title: '参数条件',
         key: 'number',
         dataIndex: 'number',
-        render: (t, r) => t !== null ? <div>{r.parameter === "check_error_CELL_TEMP" ? "电池温度" : r.parameter === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : r.parameter === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度" : "---"}{r.req ? "大于" : "小于"}<b>{t}</b></div> : "---",
+        render: (t, r) => t !== null ? <div>{
+            r.parameter === "check_error_CELL_TEMP" ? "电池温度" :
+                r.parameter === "check_error_CELL_VOLTAGE_DIFF" ? "压差" :
+					r.parameter === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度"
+	                    r.parameter === "backup_bat_voltage_fire_pump" ? "消防泵备用电池电压" :
+	                        r.parameter === "backup_bat_voltage_industrial_control_panel" ? "工控板备用电池电压" :
+	                            r.parameter === "water_tanks" ? "消防水箱" :
+	                                r.parameter === "smoke_enable" ? "烟感触发" :
+	                                    "---"
+        }{r.req ? "大于" : "小于"}<b>{t}</b></div> : "---",
     },
     {
         title: '提醒方式',
