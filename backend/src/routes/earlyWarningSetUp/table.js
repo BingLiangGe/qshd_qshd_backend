@@ -74,24 +74,24 @@ export const columns = [
         dataIndex: 'informUserMobile',
         render: t => t || "---",
     },
-    {
-        title: '预警次数',
-        key: 'msgCount',
-        dataIndex: 'msgCount',
-        render: t => t !== null ? <div style={{ color: "#0033FF" }}>{t}</div> : "---",
-    },
-    {
-        title: '已处理',
-        key: 'msgIsComplet',
-        dataIndex: 'msgIsComplet',
-        render: t => t !== null ? <div style={{ color: "#08AF08" }}>{t}</div> : "---",
-    },
-    {
-        title: '未处理',
-        key: 'msgUntreated',
-        dataIndex: 'msgUntreated',
-        render: t => t !== null ? <div style={{ color: "#E81239" }}>{t}</div> : "---",
-    },
+    // {
+    //     title: '预警次数',
+    //     key: 'msgCount',
+    //     dataIndex: 'msgCount',
+    //     render: t => t !== null ? <div style={{ color: "#0033FF" }}>{t}</div> : "---",
+    // },
+    // {
+    //     title: '已处理',
+    //     key: 'msgIsComplet',
+    //     dataIndex: 'msgIsComplet',
+    //     render: t => t !== null ? <div style={{ color: "#08AF08" }}>{t}</div> : "---",
+    // },
+    // {
+    //     title: '未处理',
+    //     key: 'msgUntreated',
+    //     dataIndex: 'msgUntreated',
+    //     render: t => t !== null ? <div style={{ color: "#E81239" }}>{t}</div> : "---",
+    // },
     {
         title: '操作',
         key: 'opt',
