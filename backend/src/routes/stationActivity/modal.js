@@ -64,7 +64,7 @@ class MyModal extends React.Component {
         if (value && Number(value) > 1000) {
             value = "1000"
         }
-        if (value < 1) {
+        if (value !== "" && value < 1) {
             value = "1"
         }
         this.setState({ fullNumber: value })
@@ -109,15 +109,25 @@ class MyModal extends React.Component {
             if (err) {
                 errFlag = true
             }
-            if (!fullNumber || !fullPersonRebate) {
+            if ((fullNumber !== null && fullPersonRebate === null) || (fullPersonRebate !== null && fullNumber === null)) {
                 setFields({
                     fullNumber: {
                         value: "",
-                        errors: [new Error("返利满足人数和金额必须填写")]
+                        errors: [new Error("返利满足人数或金额未填写")]
                     }
                 })
                 errFlag = true
             }
+            if (fullNumber !== null && !/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/g.test(fullPersonRebate)) {
+                setFields({
+                    fullNumber: {
+                        value: "",
+                        errors: [new Error("返利金额格式要求: 只能输入大于0的正整数或者两位小数")]
+                    }
+                })
+                errFlag = true
+            }
+
             if (errFlag) return
             values = { ...values, startTime: beginTime, endTime, fullNumber, fullPersonRebate }
             onOk(values)
