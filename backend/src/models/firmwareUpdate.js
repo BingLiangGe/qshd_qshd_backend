@@ -123,9 +123,9 @@ export default modelExtend(pageModel, {
                 }
             })
 
-            if (isSuccess(res.data)) {
+            if (res.data) {
+                let err = ""
                 if (res.data.data) {
-                    message.success('添加成功!');
                     yield put({
                         type: 'edit',
                         payload: null,
@@ -135,8 +135,13 @@ export default modelExtend(pageModel, {
                         payload: {}
                     });
                 } else {
-                    message.error('添加失败: ' + res.message);
+                    err = res.data.message
                 }
+                notification.open({
+                    duration: 0,
+                    message: !err ? "添加固件成功" : ("添加固件失败: " + err),
+                    icon: <Icon type={!err ? "smile" : "frown"} style={{ color: !err ? "#108ee9" : "#ff0000" }} />,
+                });
             }
         },
         *addRule({ payload }, { put, call }) {
