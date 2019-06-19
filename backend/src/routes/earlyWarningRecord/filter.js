@@ -187,7 +187,7 @@ class IndexFilter extends Component {
                         </Select>
                     </div>
                     <div style={styles.dr}>
-                        <Select style={styles.select} value={workParameterKey} onChange={v => this.setState({ workParameterKey: v })}>
+                        <Select style={{ ...styles.select, width: "140px" }} value={workParameterKey} onChange={v => this.setState({ workParameterKey: v })}>
                             {workParameter.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
                     </div>
