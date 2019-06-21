@@ -133,7 +133,7 @@ export default modelExtend(pageModel, {
                         tableDisplayDetail: display
                     },
                 });
-                yield put({ type: "stationData" })
+                yield put({ type: "stationData", payload: payload.query.activityId })
             }
         },
 
