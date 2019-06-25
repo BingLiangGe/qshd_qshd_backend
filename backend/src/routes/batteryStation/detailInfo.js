@@ -201,6 +201,7 @@ class DetailInfo extends Component {
                             {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
                             {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
                             {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
+                            {this.renderItem('离线时间', "offlineTime")}
                         </Row>
                         {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                         {this.renderFeeStandard()}
