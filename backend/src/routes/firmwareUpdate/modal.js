@@ -91,7 +91,7 @@ class MyModal extends React.Component {
 
     render() {
         const { name, error } = this.state;
-        const { data, handleCancel, form: { getFieldDecorator }, loading } = this.props;
+        const { data, handleCancel, form: { getFieldDecorator, setFieldsValue }, loading } = this.props;
         const visible = data && !data.id;
         const loadingShow = loading.effects["firmwareUpdate/create"]
         return (
@@ -162,9 +162,16 @@ class MyModal extends React.Component {
                                 {
                                     validator: (rule, value, callback) => {
                                         const { getFieldValue } = this.props.form
-                                        if (value >= 2147483647) {
+                                        let newVal = parseInt(value)
+                                        if (newVal >= 2147483647) {
                                             callback("版本号不能大于2147483647")
                                         }
+                                        if (!newVal) {
+                                            newVal = ""
+                                        }
+                                        setFieldsValue({
+                                            version: newVal
+                                        })
                                         callback()
                                     }
                                 }
@@ -179,10 +186,10 @@ class MyModal extends React.Component {
                         label={(
                             <span>
                                 硬件版本号&nbsp; */}
-                                {/* <Tooltip title="What do you want others to call you?">
+                    {/* <Tooltip title="What do you want others to call you?">
                                     <Icon type="question-circle-o" />
                                 </Tooltip> */}
-                            {/* </span>
+                    {/* </span>
                         )}
                     >
                         {getFieldDecorator('hwVersion', {
