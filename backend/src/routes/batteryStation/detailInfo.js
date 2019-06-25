@@ -220,7 +220,7 @@ class DetailInfo extends Component {
                             {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
                             {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
                             {onlineStatus === 1 && this.renderItem('消防固件版本', "fireDeviceVer")}
-                            {this.renderItem('离线时间', "offLineTime")}
+                            {this.renderItem('离线时间', "offlineTime")}
                             {this.renderItem('柜子负责人的用户名', "userName")}
                             {this.renderItem('柜子负责人电话', "mobile")}
                         </Row>
