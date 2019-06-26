@@ -109,7 +109,7 @@ class IndexFilter extends Component {
                 <div>
                     <Row type="flex" justify="space-around" align="middle" style={styles.filterTitle}>
                         <Col>
-                            <div style={styles.someTitle}>总站长数</div>
+                            <div style={styles.someTitle}>活动地区站长数</div>
                             <div>{stationData.stationNumber !== undefined ? stationData.stationNumber : "---"}</div>
                         </Col>
                         <Col>
