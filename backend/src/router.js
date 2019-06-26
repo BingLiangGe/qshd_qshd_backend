@@ -1619,6 +1619,18 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: 'monthlyAccount/:id',
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/monthlyAccount'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/monthlyAccount/detail'));
+                            }
+                        }, 'monthlyAccount');
+                    },
+                },
+                {
                     path: 'DMSbatteryList',//DMS电池管理列表
                     getComponent(nextState, cb) {
                         pathChange = false;
