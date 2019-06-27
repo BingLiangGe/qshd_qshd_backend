@@ -161,7 +161,6 @@ class MyModal extends React.Component {
                                 { required: true, message: '请输入版本号', whitespace: true },
                                 {
                                     validator: (rule, value, callback) => {
-                                        const { getFieldValue } = this.props.form
                                         let newVal = parseInt(value)
                                         if (newVal >= 2147483647) {
                                             callback("版本号不能大于2147483647")
@@ -170,7 +169,7 @@ class MyModal extends React.Component {
                                             newVal = ""
                                         }
                                         setFieldsValue({
-                                            version: newVal
+                                            version: String(newVal)
                                         })
                                         callback()
                                     }
