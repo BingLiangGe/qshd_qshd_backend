@@ -2,7 +2,7 @@
  * 设备基本信息
  */
 import React, { Component } from 'react';
-import { Input, Card, Row, Col, Form, Switch, Button } from 'antd';
+import { Input, Card, Row, Col, Form, Switch, Table, Modal } from 'antd';
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util';
 import MapLocation from './mapLocation';
 // import StreetSelect from '../../components/StreetSelect';
@@ -73,12 +73,48 @@ const styles = {
     },
 };
 
+const columns = [
+    {
+        title: '柜门编号',
+        dataIndex: 'doorNo',
+        key: 'doorNo',
+        render: t => t !== null ? t : "---",
+    },
+    {
+        title: '柜门状态',
+        dataIndex: 'doorStatus',
+        key: 'doorStatus',
+        render: t => t === 0 ? "正常" : t === 1 ? "禁用" : "---",
+    },
+    {
+        title: '是否有电池',
+        dataIndex: 'existBar',
+        key: 'existBar',
+        render: t => t !== null ? t ? "有" : "没有" : "---",
+    },
+    {
+        title: '电池条码',
+        dataIndex: 'barSn',
+        key: 'barSn',
+        render: t => t || "---",
+    },
+    {
+        title: '电池容量',
+        dataIndex: 'barElectricity',
+        key: 'barElectricity',
+        render: t => t !== null ? t : "---",
+    },
+];
+
 class DetailInfo extends Component {
 
     state = {
         detailData: {},
         queryData: {},
+        modalVisible: false,
     }
+
+    modalTableQeury = "batteryStation/lastDoorInfo"
 
     queryChange = queryDataVal => {
         const { queryData } = this.state
@@ -121,6 +157,30 @@ class DetailInfo extends Component {
                 }</p>
             </Col>
         );
+    }
+
+    renderClickItem = (label, key, render) => {
+        const { detailData } = this.state;
+        const { dispatch } = this.props
+        return (
+            <Col span={8} style={styles.col}>
+                <p style={styles.label}>{label}：<a onClick={() => {
+                    this.setState({
+                        modalVisible: true,
+                    })
+                    dispatch({
+                        type: this.modalTableQeury,
+                        payload: detailData["mac"]
+                    })
+                }
+                }>[ 快照 ]</a></p>
+                <p style={styles.p}>
+                    {
+                        detailData ? render ? render(detailData[key], detailData) : (detailData[key] || "---") : ''
+                    }
+                </p>
+            </Col>
+        )
     }
 
     renderInput(label, value, key) {
@@ -193,44 +253,76 @@ class DetailInfo extends Component {
     }
 
     render() {
-        const { detailData } = this.state;
+        const { detailData, modalVisible } = this.state;
         const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus } = detailData;
+        const { batteryStation: { lastDoorInfoList }, loading, dispatch, ...props } = this.props
 
         return (
             <div>
-            <Card title="基本信息" style={styles.detail}>
-                <div style={styles.rowContainer}>
-                    <Form layout="vertical">
-                        <Row gutter={16} style={styles.rowStyle}>
-                            {this.renderInput('站点名称', name, 'name')}
-                            {this.renderItem('柜门数量', 'doors')}
-                            {this.renderItem('剩余电池数量', 'batterys')}
+                <Card title="基本信息" style={styles.detail}>
+                    <div style={styles.rowContainer}>
+                        <Form layout="vertical">
+                            <Row gutter={16} style={styles.rowStyle}>
+                                {this.renderInput('站点名称', name, 'name')}
+                                {this.renderItem('柜门数量', 'doors')}
+                                {this.renderItem('剩余电池数量', 'batterys')}
 
-                            {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
-                            {this.renderComponentItem('所属行政区', <StreetSelect
-                                ref={d => this.area = d}
-                                placeholder="请选择所属行政区"
-                            />)}
-                            {this.renderInput('详细地址', address, 'address')}
+                                {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
+                                {this.renderComponentItem('所属行政区', <StreetSelect
+                                    ref={d => this.area = d}
+                                    placeholder="请选择所属行政区"
+                                />)}
+                                {this.renderInput('详细地址', address, 'address')}
 
-                            {this.renderInput('备注', remarks, 'remarks')}
+                                {this.renderInput('备注', remarks, 'remarks')}
 
-                            {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
-                            {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
-                            {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
-                            {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
-                            {onlineStatus === 1 && this.renderItem('消防固件版本', "fireDeviceVer")}
-                            {this.renderItem('离线时间', "offlineTime")}
-                            {this.renderItem('柜子负责人的用户名', "userName")}
-                            {this.renderItem('柜子负责人电话', "mobile")}
-                        </Row>
-                        {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
-                        {this.renderFeeStandard()}
-                        {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
-                    </Form>
-                </div>
-            </Card>
+                                {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
+                                {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
+                                {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
+                                {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
+                                {onlineStatus === 1 && this.renderItem('消防固件版本', "fireDeviceVer")}
+                                {this.renderClickItem('离线时间', "offlineTime")}
+                                {this.renderItem('柜子负责人的用户名', "userName")}
+                                {this.renderItem('柜子负责人电话', "mobile")}
+                            </Row>
+                            {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
+                            {this.renderFeeStandard()}
+                            {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
+                        </Form>
                     </div>
+                </Card>
+                {
+                    modalVisible &&
+                    <Modal
+                        title={`快照: ${name}`}
+                        width="70%"
+                        footer={null}
+                        maskClosable={false}
+                        visible={modalVisible}
+                        onCancel={() => {
+                            this.setState({
+                                modalVisible: false,
+                            })
+                            dispatch({
+                                type: "batteryStation/set",
+                                payload: {
+                                    lastDoorInfoList: []
+                                }
+                            })
+                        }}
+                    >
+                        <Table
+                            dataSource={lastDoorInfoList}
+                            columns={columns}
+                            pagination={false}
+                            loading={loading.effects[this.modalTableQeury]}
+                            {...props}
+                            rowKey="doorNo"
+                        />
+                    </Modal>
+                }
+
+            </div>
         );
     }
 }
