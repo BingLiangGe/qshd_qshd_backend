@@ -69,7 +69,7 @@ class IndexFilter extends Component {
 			key: 'mac',
 			workStatusKey: null,
 			workStatusKeyFrom: null,
-            dateRange: dayToMoment(0),
+            dateRange: dayToMoment(1),
         };
     }
 
@@ -117,7 +117,7 @@ class IndexFilter extends Component {
 			keyWord: undefined,
 			workStatusKey: null,
             workStatusKeyFrom: null,
-            dateRange: dayToMoment(0),
+            dateRange: dayToMoment(1),
 		}, this.search);
 	}
 

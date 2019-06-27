@@ -2,13 +2,13 @@
  * 设备基本信息
  */
 import React, { Component } from 'react';
-import { Input, Card, Row, Col, Form, Switch, Table, Modal } from 'antd';
+import { Input, Card, Row, Col, Form, Switch, Table, Modal, Button } from 'antd';
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util';
 import MapLocation from './mapLocation';
+import { Link } from 'dva/router';
 // import StreetSelect from '../../components/StreetSelect';
 import StreetSelect from '../../components/areaSelect';
 import { tableDecorator } from "../../components/tableDecorator";
-import BatteryDetailFilter from "./batteryDetailFilter"
 
 
 const styles = {
@@ -291,6 +291,7 @@ class DetailInfo extends Component {
                                 {this.renderItem('柜子负责人的用户名', "userName")}
                                 {this.renderItem('柜子负责人电话', "mobile")}
                                 {this.renderItem('下发电池电量阈值', "borrowBarValue")}
+                            {this.renderItem('设备日志', "mac", (mac) => <Link to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
                             </Row>
                             {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                             {this.renderFeeStandard()}
