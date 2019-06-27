@@ -24,7 +24,8 @@ export const api = {
 	queryReason: "/reason/reasonOption/getReasonOptionByType",
 	searchIccid: "/device/cabinet/querySimInfo",
     waitTimeList: '/device/deviceWaitTime/getPage',
-	sendSyncUtc: "/device/device/sendSyncUtc",
+    sendSyncUtc: "/device/device/sendSyncUtc",
+    lastDoorInfo: "/device/cabinet/lastDoorInfo",
 };
 
 export const defaultData = {
