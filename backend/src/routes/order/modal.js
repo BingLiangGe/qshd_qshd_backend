@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'dva/router';
 import PropTypes from 'prop-types';
-import { Form, Modal, Row, Col } from 'antd';
+import { Form, Modal, Row, Col, Table } from 'antd';
 import moment from 'moment';
 import { timeToDes } from '../../utils/util';
 import { isBoliweiVersion } from '../../components/permissionControl';
@@ -11,6 +11,33 @@ require('./modal.less');
 
 
 const FormItem = Form.Item;
+
+export const optColumns = [
+    {
+        title: "时间",
+        dataIndex: "time",
+        key: "time",
+        render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
+    },
+    {
+        title: "操作/异常",
+        dataIndex: "operationOrUnusual",
+        key: "operationOrUnusual",
+        render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
+    },
+    {
+        title: "对象",
+        dataIndex: "cabinetAndDoor",
+        key: "cabinetAndDoor",
+        render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
+    },
+    {
+        title: "结果",
+        dataIndex: "result",
+        key: "result",
+        render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
+    },
+]
 
 class MyModal extends React.Component {
     constructor(props, context) {
@@ -112,8 +139,15 @@ class MyModal extends React.Component {
                 <Row gutter={16}>
 
                     <Col span={24} offset={1}>
-                        <FormItem label="操作流程" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
-                            <span>{data.flowProcess || '---'}</span>
+                        <FormItem label="操作流程" style={{ width: "90%" }}>
+                            <Table
+                                dataSource={data.orderCommandDtos}
+                                columns={optColumns}
+                                pagination={false}
+                                onRow={record => {
+                                    console.log(record);
+                                }}
+                            />
                         </FormItem>
                     </Col>
 
