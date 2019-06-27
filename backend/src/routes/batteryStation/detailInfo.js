@@ -117,6 +117,7 @@ class DetailInfo extends Component {
             <Col span={8} style={styles.col}>
                 <p style={styles.label}>{label}：</p>
                 <p style={styles.p}>{
+                    detailData ? render ? render(detailData[key], detailData) : detailData[key] || "---" : ''
                 }</p>
             </Col>
         );
@@ -197,36 +198,38 @@ class DetailInfo extends Component {
 
         return (
             <div>
-            <Card title="基本信息" style={styles.detail}>
-                <div style={styles.rowContainer}>
-                    <Form layout="vertical">
-                        <Row gutter={16} style={styles.rowStyle}>
-                            {this.renderInput('站点名称', name, 'name')}
-                            {this.renderItem('柜门数量', 'doors')}
-                            {this.renderItem('剩余电池数量', 'batterys')}
+                <Card title="基本信息" style={styles.detail}>
+                    <div style={styles.rowContainer}>
+                        <Form layout="vertical">
+                            <Row gutter={16} style={styles.rowStyle}>
+                                {this.renderInput('站点名称', name, 'name')}
+                                {this.renderItem('柜门数量', 'doors')}
+                                {this.renderItem('剩余电池数量', 'batterys')}
 
-                            {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
-                            {this.renderComponentItem('所属行政区', <StreetSelect
-                                ref={d => this.area = d}
-                                placeholder="请选择所属行政区"
-                            />)}
-                            {this.renderInput('详细地址', address, 'address')}
+                                {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d} />)}
+                                {this.renderComponentItem('所属行政区', <StreetSelect
+                                    ref={d => this.area = d}
+                                    placeholder="请选择所属行政区"
+                                />)}
+                                {this.renderInput('详细地址', address, 'address')}
 
-                            {this.renderInput('备注', remarks, 'remarks')}
+                                {this.renderInput('备注', remarks, 'remarks')}
 
-                            {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
-                            {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
-                            {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
-                            {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
-                            {this.renderItem('离线时间', "offlineTime")}
-                        </Row>
-                        {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
-                        {this.renderFeeStandard()}
-                        {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
-                    </Form>
-                </div>
-            </Card>
+                                {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
+                                {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
+                                {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
+                                {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
+                                {this.renderItem('离线时间', "offlineTime")}
+                                {this.renderItem('设备负责人', "userName")}
+                                {this.renderItem('负责人电话', "mobile")}
+                            </Row>
+                            {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
+                            {this.renderFeeStandard()}
+                            {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
+                        </Form>
                     </div>
+                </Card>
+            </div>
         );
     }
 }
