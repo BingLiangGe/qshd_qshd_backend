@@ -19,6 +19,14 @@ const columns = [
 		},
 	},
 	{
+		title: '类型',
+		dataIndex: 'orderTypeDesc',
+		key: 'orderTypeDesc',
+		render: (text) => {
+			return text && text !== "null" ? text : "---"
+		},
+	},
+	{
 		title: '创建时间',
 		dataIndex: 'ctime',
 		render: (text) => {
@@ -66,14 +74,14 @@ const columns = [
 			return text && text !== "null" ? text : "---"
 		},
 	},
-	{
-		title: '网络状态',
-		dataIndex: 'isOnline',
-		key: 'isOnline',
-		render: (text) => {
-			return text === 0 ? "离线" : text === 1 ? "在线" : "---"
-		},
-	},
+	// {
+	// 	title: '网络状态',
+	// 	dataIndex: 'isOnline',
+	// 	key: 'isOnline',
+	// 	render: (text) => {
+	// 		return text === 0 ? "离线" : text === 1 ? "在线" : "---"
+	// 	},
+	// },
 	{
 		title: '归还电池',
 		dataIndex: 'inBarSn',
@@ -90,14 +98,14 @@ const columns = [
 			return text && text !== "null" ? text : "---"
 		},
 	},
-	{
-		title: '更新时间',
-		dataIndex: 'utime',
-		render: (text) => {
-			return moment(text).format('YYYY-MM-DD HH:mm:ss');
-		},
-		key: 'utime'
-	},
+	// {
+	// 	title: '更新时间',
+	// 	dataIndex: 'utime',
+	// 	render: (text) => {
+	// 		return moment(text).format('YYYY-MM-DD HH:mm:ss');
+	// 	},
+	// 	key: 'utime'
+	// },
 	// {
 	// 	title: '操作',
 	// 	key: 'opt'
