@@ -33,8 +33,9 @@ class Detail extends React.Component {
         })
     }
 
-    queryChange = queryData => {
-        this.setState({ queryData });
+    queryChange = newQueryData => {
+        const { queryData } = this.state
+        this.setState({ queryData: { ...queryData, ...newQueryData } });
     }
 
     select = selectedRowKeysDetail => {
@@ -58,7 +59,7 @@ class Detail extends React.Component {
                 </Card>
                 <Card title={
                     <Radio.Group
-                        defaultValue={queryData.type}
+                        value={queryData.type}
                         buttonStyle="outline" onChange={
                             (e) => this.setState({
                                 queryData: { ...queryData, type: e.target.value }

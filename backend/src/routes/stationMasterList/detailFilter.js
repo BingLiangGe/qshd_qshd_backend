@@ -70,12 +70,14 @@ class IndexFilter extends Component {
 
     getQueryData(reload) {
         const { key, keyWord, dateRange } = this.state;
-        return {
+        let argument = {
             [key]: keyWord,
             random: reload === 1 ? Math.random() : undefined,
             beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
             endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
         };
+        if (reload === 2) argument.type = 1
+        return argument
     }
 
     dateChange = dateRange => {
@@ -94,7 +96,7 @@ class IndexFilter extends Component {
             key: 'userId',
             keyWord: undefined,
             dateRange: dayToMoment(0),
-        }, this.search);
+        }, () => this.search(2));
     }
 
     render() {
