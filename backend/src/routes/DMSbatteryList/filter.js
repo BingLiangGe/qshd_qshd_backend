@@ -59,7 +59,7 @@ export const options = [
 ];
 
 export const activeItems = [
-    { name: "全部", value: true },
+    { name: "正常", value: true },
     { name: "注销", value: false },
 ]
 
@@ -262,9 +262,13 @@ class Filter extends Component {
                                 exportApi={template}
                             />
                         </div>
-                        <div>
-                            <Button onClick={this.refund} type="primary" icon="pay-circle-o" >注销</Button>
-                        </div>
+                        {
+                            activateStatus &&
+                            <div>
+                                <Button onClick={this.refund} type="primary" icon="pay-circle-o" >注销</Button>
+                            </div>
+                        }
+
                     </div>
                 </div>
 

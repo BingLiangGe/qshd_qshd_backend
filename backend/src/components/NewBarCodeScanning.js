@@ -376,7 +376,7 @@ class Sample extends Component {
                         item.status = 4
                     } else {
                         if (ctrlType === 1) {
-                            codeArr.push({ barCode: item.value, reasons: item.reasons, isCancellation: true }) // isCancellation true=注销 false=不注销
+                            codeArr.push({ barCode: item.value, reasons: item.reasons, isCancellation: false }) // isCancellation false=注销 true=不注销
                         } else {
                             codeArr.push(item.value)
                         }
