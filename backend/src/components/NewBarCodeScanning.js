@@ -518,7 +518,7 @@ class Sample extends Component {
                                                                 id={index}
                                                                 onChange={this.changeInput}
                                                                 suffix={
-                                                                    item.status === 3 ?
+                                                                    item.status === 3 && ctrlType !== 1 ?
                                                                         <a onClick={() => this.submitMsg(index)} title="条码入库">
                                                                             <Icon type="upload" className="certain-category-icon" />
                                                                         </a>
