@@ -77,6 +77,7 @@ export const workParameter = [
     { name: '参数', value: "" },
     { name: '电池温度', value: "check_error_CELL_TEMP" },
     { name: '压差', value: "check_error_CELL_VOLTAGE_DIFF" },
+    { name: '放电过度', value: "check_error_BATTERY_DISCHARGE_ABNORMAL" },
 ];
 
 class IndexFilter extends Component {
