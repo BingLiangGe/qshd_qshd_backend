@@ -104,6 +104,12 @@ const columns = [
         key: 'barElectricity',
         render: t => t !== null ? t : "---",
     },
+    {
+        title: '更新时间',
+        dataIndex: 'utime',
+        key: 'utime',
+        render: t => t !== null ? t : "---",
+    },
 ];
 
 class DetailInfo extends Component {
