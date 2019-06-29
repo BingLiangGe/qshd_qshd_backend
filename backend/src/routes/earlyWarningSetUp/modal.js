@@ -91,8 +91,8 @@ class MyModal extends React.Component {
     FloatValidator = (rule, value, callback) => {
         const { data, form: { getFieldValue, setFieldsValue, setFields } } = this.props
         if (value) value = String(value).replace(/[^0-9.]/g, "")
-        if (value && Number(value) > 100) {
-            value = "100"
+        if (value && Number(value) > 70000) {
+            value = "70000"
         }
         if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(value)) {
             callback("格式要求: 只能输入大于0的正整数或者两位小数")
@@ -159,7 +159,7 @@ class MyModal extends React.Component {
         const { form: { getFieldValue, setFields } } = this.props
         const time = getFieldValue("time")
         if (!status) {
-            if (time && time[0] && (moment(time[0]).valueOf() + 120000) < moment().valueOf()) {
+            if (time && time[0] && (moment(time[0]).valueOf() + 170000) < moment().valueOf()) {
                 setFields({
                     time: {
                         value: null,
@@ -413,7 +413,7 @@ class MyModal extends React.Component {
                             {
                                 getFieldDecorator('msgUrl', {
                                     rules: [
-                                        { message: "请填写钉钉群地址, 位数最多100位", whitespace: true },
+                                        { message: "请填写钉钉群地址, 位数最多70000位", whitespace: true },
                                     ]
                                 })(<Input placeholder="请填写钉钉群地址" disabled={loadingFlag} />)
                             }
