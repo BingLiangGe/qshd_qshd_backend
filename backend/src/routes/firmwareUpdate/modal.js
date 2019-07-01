@@ -47,9 +47,28 @@ class MyModal extends React.Component {
     }
 
     handleSubmit = e => {
-        const { form: { validateFields }, dispatch } = this.props;
+        const { form: { validateFields }, form: { setFields } } = this.props;
         validateFields((err, values) => {
-            if (err) { return; }
+            let errFlag = ""
+            if (err) { errFlag = true }
+            let checksum = values.checksum
+            const reg = /^[0-9a-zA-Z]+$/
+            if (checksum.length < 20 || checksum.length > 100) {
+                errFlag = "校验码位数只能在20-100位之间"
+            }
+            if (!reg.test(checksum)) {
+                errFlag = "校验码只能是数字或者英文"
+            }
+            if (errFlag && typeof errFlag === "string") {
+                setFields({
+                    checksum: {
+                        value: String(checksum),
+                        errors: [new Error(errFlag)]
+                    }
+                })
+                return
+            }
+
             this.requestMsg(values)
             // dispatch({
             //     type: 'firmwareUpdate/create',
@@ -236,6 +255,26 @@ class MyModal extends React.Component {
                                 <Option value="2">消防固件</Option>
                                 <Option value="3">系统固件</Option>
                             </Select>
+                        )}
+                    </Form.Item>
+                    <Form.Item
+                        labelCol={{ span: 5 }}
+                        wrapperCol={{ span: 19 }}
+                        label={(
+                            <span>
+                                校验码&nbsp;
+                                {/* <Tooltip title="What do you want others to call you?">
+                                    <Icon type="question-circle-o" />
+                                </Tooltip> */}
+                            </span>
+                        )}
+                    >
+                        {getFieldDecorator('checksum', {
+                            rules: [
+                                { required: true, message: '请输入校验码', whitespace: true }
+                            ],
+                        })(
+                            <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                         )}
                     </Form.Item>
                 </Form>

@@ -27,6 +27,12 @@ const columns = [
 		},
 	},
 	{
+		title: '状态',
+		dataIndex: 'pinStatus',
+		key: 'pinStatus',
+		render: (text) => text === 1 ? "新生成" : text === 2 ? "已领用" : text === 3 ? "已消费" : text === 4 ? "已过期" : "---"
+	},
+	{
 		title: '创建时间',
 		dataIndex: 'ctime',
 		render: (text) => {
