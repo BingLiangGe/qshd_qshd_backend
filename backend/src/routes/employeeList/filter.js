@@ -487,7 +487,7 @@ class Filter extends Component {
                     </div>
                 </Modal>
                 <Modal
-                    title={modal2Visible === 2 ? "给员工退租" : "删除员工"}
+                    title={modal2Visible === 2 ? "员工退租" : "删除员工"}
                     visible={modal2Visible} style={{ textAlign: 'center' }}
                     onOk={this.deletePerson}
                     onCancel={() => this.setState({ modal2Visible: 0 })}
@@ -502,7 +502,11 @@ class Filter extends Component {
                     {
                         modal2Visible === 1 ?
                             <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
-                            : <p style={{ color: '#ff0000' }}>企业代缴月卡结算：用户使用不满十天的按照每天10元扣除，如果用户使用大于10天则全部扣除企业代缴月卡金额。</p>
+                            :
+                            <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
+                                <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
+                                <p>2. 月卡代缴, 押金代缴: 退款: 10天内归还电池可退; 按12元/天计算(最高计费299元);</p>
+                            </div>
                     }
                 </Modal>
                 <Modal
