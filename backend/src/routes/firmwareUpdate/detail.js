@@ -60,11 +60,11 @@ class Detail extends Component {
         });
     }
 
-    renderCol(label, value) {
+    renderCol(label, value, renderItem) {
         return (
             <Col span={8} style={styles.col}>
                 <p style={styles.label}>{label}：</p>
-                <p style={styles.p}>{value || "---"}</p>
+                <p style={styles.p}>{renderItem ? renderItem(value) : (value || "---")}</p>
             </Col>
         );
     }
@@ -124,7 +124,7 @@ class Detail extends Component {
                 <Button style={styles.back} onClick={() => window.history.back()}>返回列表</Button>
             </div>
         );
-
+        
         return (
             <div className="content-inner">
                 <Card
@@ -138,7 +138,9 @@ class Detail extends Component {
                         <Row gutter={16}>
                             {
                                 columns.map(item => {
-                                    return item.key !== "opt" ? this.renderCol(item.title, detailData[item.key]) : null
+                                    return item.key !== "opt" ?
+                                        item.key === "type" || item.key === "status" ? this.renderCol(item.title, detailData[item.key], item.render) : this.renderCol(item.title, detailData[item.key])
+                                        : null
                                 })
                             }
                         </Row>
