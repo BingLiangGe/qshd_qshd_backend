@@ -178,7 +178,6 @@ class WxListTable extends Component {
         const { queryData } = this.state;
         const data = { ...queryData };
         data.query = query;
-        console.dir(this.props.agentFlag)
         if (this.props.agentFlag != 10) {
             if (this.props.agentFlag) {
                 console.dir('ssss')
@@ -198,8 +197,10 @@ class WxListTable extends Component {
     pageChange = current => {
         const { queryData } = this.state;
         this.setState({
-            queryData: { ...queryData, current }
+            queryData: { ...queryData, current },
+            selectedRowKeys: []
         });
+        this.props.select([])
     }
 
     renderOpt = (text, record) => {
@@ -212,6 +213,7 @@ class WxListTable extends Component {
 
         const rowSelection = {
             selectedRowKeys,
+            type: 'radio',
             onChange: (selectedRowKeys, selectedRows) => {
                 this.setState({ selectedRowKeys });
                 this.props.select(selectedRowKeys);

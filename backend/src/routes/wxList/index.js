@@ -74,7 +74,8 @@ class WxList extends React.Component {
 			payload: {
 				userIds: keys
 			}
-		});
+        });
+        this.select([])
 	}
 
 	render() {
