@@ -23,8 +23,7 @@ export const columns = [
         title: '参数',
         key: 'parameter',
         dataIndex: 'parameter',
-        render: t => t === "check_error_CELL_TEMP" ? "电池温度" : t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : t === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度" : "---"
-    },
+        render: t => t === "check_error_CELL_TEMP" ? "电池温度" : t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" : t === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度" : "---"    },
     {
         title: '预警设备',
         key: 'sn',
@@ -35,7 +34,7 @@ export const columns = [
         title: '上报数据',
         key: 'reportNumber',
         dataIndex: 'reportNumber',
-        sorter: (a, b) => a.reportNumber - b.reportNumber,
+        sorter: true,
         render: t => t !== null ? t : "---"
     },
     {
@@ -44,12 +43,17 @@ export const columns = [
         dataIndex: 'warningNumber',
         render: t => t !== null ? t : "---"
     },
+    // {
+    //     title: '级别',
+    //     key: 'level',
+    //     dataIndex: 'level',
+    //     render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : (t === "常规" || t === "低风险" || t === "高风险" || t === "事故") ? t : "---",
+    // },
     {
         title: '级别',
-        key: 'level',
-        dataIndex: 'level',
-        sorter: (a, b) => a.level - b.level,
-        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---",
+        key: 'levelName',
+        dataIndex: 'levelName',
+        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : t || "---",
     },
     {
         title: '城市',
@@ -62,13 +66,33 @@ export const columns = [
         key: 'address',
         width: '10%',
         dataIndex: 'address',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null || r.cabinetName || r.cabinetIdx ?
+            <div>{t ? <span>{t} <br /></span> : null} {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
+            : "---"
     },
     {
         title: '处理人',
+        key: 'informUser',
+        dataIndex: 'informUser',
+        render: (t, r) => t !== null && r.cabinetResponsible !== null ? r.cabinetResponsible + ", " + t : t !== null ? t : "---"
+    },
+    {
+        title: '第二处理人联系方式',
+        key: 'informUserMobile',
+        dataIndex: 'informUserMobile',
+        render: t => t || "---"
+    },
+    {
+        title: '设备负责人',
         key: 'cabinetResponsible',
         dataIndex: 'cabinetResponsible',
-        render: (t, r) => t !== null && r.informUser !== null ? t + ", " + r.informUser : t !== null ? t : "---"
+        render: t => t || "---"
+    },
+    {
+        title: '设备负责人联系方式',
+        key: 'cabinetResponsibleMobile',
+        dataIndex: 'cabinetResponsibleMobile',
+        render: t => t || "---"
     },
     {
         title: '提醒方式',
@@ -79,14 +103,14 @@ export const columns = [
     },
     {
         title: '预警状态',
-        key: 'msgStatus',
-        dataIndex: 'msgStatus',
+        key: 'msgStatusName',
+        dataIndex: 'msgStatusName',
         render: t => (
             <div>
                 {
-                    t === 0 ? <div style={{ color: "#F00" }}>未处理</div> :
-                        t === 1 ? <div style={{ color: "#333" }}>处理中</div> :
-                            t === 2 ? <div style={{ color: "#090" }}>已处理</div> :
+                    (t === 0 || t === "未处理") ? <div style={{ color: "#F00" }}>未处理</div> :
+                        t === 1 || t === "处理中" ? <div style={{ color: "#333" }}>处理中</div> :
+                            t === 2 || t === "已处理" ? <div style={{ color: "#090" }}>已处理</div> :
                                 "---"
                 }
             </div>
@@ -126,7 +150,13 @@ class IndexTable extends Component {
             current: 1, size: 20,
         };
         this.queryApi = 'earlyWarningRecord/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+        let newColumns = []
+        columns.forEach(item => {
+            if (item.dataIndex !== "cabinetResponsible" && item.dataIndex !== "cabinetResponsibleMobile" && item.dataIndex !== "informUserMobile") {
+                newColumns.push(item)
+            }
+        })
+        this.columns = newColumns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
     }
 
     onChange = selectedRowKeys => {
@@ -138,6 +168,24 @@ class IndexTable extends Component {
             <a onClick={() => this.props.toggleModal(record)}>详情</a>
         </div>
     )
+
+    fieldQuery = (pagination, filters, sorter) => {
+        const { queryChange } = this.props
+        if (sorter && sorter.field && sorter.order && pagination.current === this.state.current) {
+            queryChange({
+                orderByField: sorter.field,
+                isAsc: sorter.order === "descend" ? 0 : 1,
+                random: Math.random(),
+            })
+        }
+        if (pagination.current !== this.state.current) {
+            console.log(pagination.current);
+            this.setState({ current: pagination.current }, () => {
+                console.log(this.state.current)
+            });
+        }
+
+    }
 
     render() {
         const { select, selectedRowKeys, earlyWarningRecord: { list, pagination }, notShow = [], loading, ...props } = this.props;
@@ -151,9 +199,10 @@ class IndexTable extends Component {
                 <Table
                     dataSource={list}
                     columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    onChange={this.fieldQuery}
                     pagination={getPagination({
                         current,
-                        onChange: this.pageChange,
+                        // onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
                     })}
