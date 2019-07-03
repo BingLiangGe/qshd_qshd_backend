@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo } = batteryStation;
+const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, cabinetBorrowValue } = batteryStation;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryStation',
@@ -342,6 +342,10 @@ export default modelExtend(pageModel, {
                     },
                 });
             }
+        },
+        *cabinetBorrowValue({ payload, resolve }, { call, put }) {
+            const data = yield call(cabinetBorrowValue, payload);
+            resolve && resolve(data)
         },
     },
 

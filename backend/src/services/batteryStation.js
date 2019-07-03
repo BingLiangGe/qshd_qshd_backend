@@ -26,6 +26,7 @@ export const api = {
     waitTimeList: '/device/deviceWaitTime/getPage',
     sendSyncUtc: "/device/device/sendSyncUtc",
     lastDoorInfo: "/device/cabinet/lastDoorInfo",
+    cabinetBorrowValue: "/device/cabinet/cabinetBorrowValue",
 };
 
 export const defaultData = {
