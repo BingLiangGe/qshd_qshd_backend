@@ -290,6 +290,7 @@ class DetailInfo extends Component {
                                 {this.renderClickItem('离线时间', "offlineTime")}
                                 {this.renderItem('柜子负责人的用户名', "userName")}
                                 {this.renderItem('柜子负责人电话', "mobile")}
+                                {this.renderItem('下发电池电量阈值', "borrowBarValue")}
                             </Row>
                             {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                             {this.renderFeeStandard()}

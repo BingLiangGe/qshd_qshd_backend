@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
+import { Button, Input, Select, Modal, message, Form } from 'antd';
 import Export from '../../components/export';
 import ImportPage from './importModal';
 import { columns } from './table';
@@ -75,6 +75,7 @@ export const deviceStatus = [
     { name: '重启系统', value: 2 }
 ];
 
+@Form.create()
 class Filter extends Component {
     constructor(props, context) {
         super(props, context);
@@ -85,6 +86,7 @@ class Filter extends Component {
             keyWord: '',
             agentFlag: true,
             searchIccidLoading: false, //查询iccid按钮loading
+            cabinetBorrowValueFlag: false, //下发电池电量阈值弹窗开关
         };
     }
 
@@ -204,6 +206,32 @@ class Filter extends Component {
         }
     }
 
+    cabinetBorrowValue = async () => {
+        const { dispatch, form: { validateFieldsAndScroll } } = this.props;
+        validateFieldsAndScroll((err, values) => {
+            if (err) {
+                return;
+            }
+            new Promise((resolve) => {
+                dispatch({
+                    type: "batteryStation/cabinetBorrowValue",
+                    payload: {
+                        cabinetOutBatteryParam: {
+                            cfg_type: "set_br_ele",
+                            value: values.borrowValue
+                        }
+                    },
+                    resolve
+                })
+            }).then(res => {
+                if (isSuccess(res)) {
+                    this.setState({ cabinetBorrowValueFlag: false })
+                    message.success('全部下发电池电量阈值成功');
+                }
+            })
+        });
+    }
+
     sendCode = async () => {
         const keys = this.props.keys;
         if (!keys || !keys.length) {
@@ -308,9 +336,24 @@ class Filter extends Component {
         if (e) this.search();
     }
 
+    handleBorrowValue = (rule, value, callback) => {
+        if (!value) {
+            callback()
+            return
+        }
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        val = val.replace(/[^0-9]/g, "")
+        if (val > 100) {
+            val = "100"
+        }
+        const field = rule.field
+        this.props.form.setFieldsValue({ [field]: val })
+        callback()
+    }
+
     render() {
-        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading } = this.state;
-        const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch } = this.props;
+        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading, cabinetBorrowValueFlag } = this.state;
+        const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch, loading, form: { getFieldDecorator } } = this.props;
         return (
             <div style={styles.main}>
                 <div style={styles.searchBox}>
@@ -374,6 +417,11 @@ class Filter extends Component {
                 </div>
                 <div className="clear"></div>
                 <div style={styles.ld}>
+                    <div style={{ ...styles.rightBorder, marginRight: "0" }}>
+                        <Pc url={api.searchIccid}>
+                            <Button icon="switcher" className="opt-but" onClick={() => this.setState({ cabinetBorrowValueFlag: true })}>下发全部电池电量阈值</Button>
+                        </Pc>
+                    </div>
                     <div style={styles.rightBorder}>
                         <Pc url={api.searchIccid}>
                             <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
@@ -396,6 +444,30 @@ class Filter extends Component {
                     确定要删除选择中的设备吗？
 				</Modal>
                 <ImportPage visible={importVisible} onCancel={this.onCancel} dispatch={dispatch} />
+                {
+                    cabinetBorrowValueFlag &&
+                    <Modal
+                        title="下发全部电池电量阈值"
+                        visible={cabinetBorrowValueFlag}
+                        maskClosable={false}
+                        onOk={this.cabinetBorrowValue}
+                        confirmLoading={loading.effects["batteryStation/cabinetBorrowValue"]}
+                        onCancel={() => this.setState({ cabinetBorrowValueFlag: false })}
+                    >
+                        <Form style={{ flex: '0 0 100%' }}>
+                            <Form.Item label="电量阈值">
+                                {getFieldDecorator('borrowValue', {
+                                    rules: [
+                                        { required: true, message: '请输入电量阈值, 0-100', whitespace: true },
+                                        { validator: this.handleBorrowValue }
+                                    ]
+                                })(
+                                    <Input placeholder="请输入电量阈值, 0-100" />
+                                )}
+                            </Form.Item>
+                        </Form>
+                    </Modal>
+                }
             </div>
         );
     }
