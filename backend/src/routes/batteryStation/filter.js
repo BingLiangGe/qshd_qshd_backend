@@ -87,6 +87,7 @@ class Filter extends Component {
             agentFlag: true,
             searchIccidLoading: false, //查询iccid按钮loading
             cabinetBorrowValueFlag: false, //下发电池电量阈值弹窗开关
+            borrowRange: "75-95", //电量阈值范围
         };
     }
 
@@ -343,11 +344,22 @@ class Filter extends Component {
         }
         let val = value.replace(/(^\s*)|(\s*$)/g, "");
         val = val.replace(/[^0-9]/g, "")
-        if (val > 100) {
-            val = "100"
+        if (val > 95) {
+            val = "95"
+        }
+        let ItemVal = {
+            value: val,
+            errors: null
+        }
+        if (val < 75) {
+            ItemVal = {
+                value: val,
+                errors: [new Error(`阈值范围: ${this.state.borrowRange}`)]
+            }
+            callback(`阈值范围: ${this.state.borrowRange}`)
         }
         const field = rule.field
-        this.props.form.setFieldsValue({ [field]: val })
+        this.props.form.setFields({ [field]: ItemVal })
         callback()
     }
 
@@ -458,11 +470,11 @@ class Filter extends Component {
                             <Form.Item label="电量阈值">
                                 {getFieldDecorator('borrowValue', {
                                     rules: [
-                                        { required: true, message: '请输入电量阈值, 0-100', whitespace: true },
+                                        { required: true, message: `请输入电量阈值, ${this.state.borrowRange}`, whitespace: true },
                                         { validator: this.handleBorrowValue }
                                     ]
                                 })(
-                                    <Input placeholder="请输入电量阈值, 0-100" />
+                                    <Input placeholder={`请输入电量阈值, ${this.state.borrowRange}`} />
                                 )}
                             </Form.Item>
                         </Form>
