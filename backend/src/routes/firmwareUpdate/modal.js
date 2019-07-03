@@ -53,19 +53,21 @@ class MyModal extends React.Component {
             if (err) { errFlag = true }
             let checksum = values.checksum
             const reg = /^[0-9a-zA-Z]+$/
-            if (checksum.length < 20 || checksum.length > 100) {
+            if (checksum && (checksum.length < 20 || checksum.length > 100)) {
                 errFlag = "校验码位数只能在20-100位之间"
             }
             if (!reg.test(checksum)) {
                 errFlag = "校验码只能是数字或者英文"
             }
-            if (errFlag && typeof errFlag === "string") {
-                setFields({
-                    checksum: {
-                        value: String(checksum),
-                        errors: [new Error(errFlag)]
-                    }
-                })
+            if (errFlag) {
+                if (typeof errFlag === "string") {
+                    setFields({
+                        checksum: {
+                            value: String(checksum),
+                            errors: [new Error(errFlag)]
+                        }
+                    })
+                }
                 return
             }
 
@@ -177,16 +179,10 @@ class MyModal extends React.Component {
                     >
                         {getFieldDecorator('version', {
                             rules: [
-                                { required: true, message: '请输入版本号', whitespace: true },
+                                { required: true, message: '请输入版本号, 长度最大60位', whitespace: true, max: 60 },
                                 {
                                     validator: (rule, value, callback) => {
-                                        let newVal = parseInt(value)
-                                        if (newVal >= 2147483647) {
-                                            callback("版本号不能大于2147483647")
-                                        }
-                                        if (!newVal) {
-                                            newVal = ""
-                                        }
+                                        let newVal = value.replace(/[^\-\_0-9a-zA-Z]/ig, "")
                                         setFieldsValue({
                                             version: String(newVal)
                                         })
