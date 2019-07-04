@@ -1,6 +1,6 @@
 
 import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message } from 'antd';
+import { Button, Input, Modal, Select, message, Form } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import Pc from '../../components/permissionControl';
@@ -74,6 +74,15 @@ export const styles = {
     }
 };
 
+const formItemLayout = {
+    labelCol: {
+        span: 8,
+    },
+    wrapperCol: {
+        span: 12,
+    },
+};
+
 export const options1 = [
     { name: '员工昵称', value: 'nickname' },
     { name: '员工电话', value: 'mobile' },
@@ -93,6 +102,7 @@ export const options3 = [
     { name: '手机号', value: 'userMobile' },
 ];
 
+@Form.create()
 class Filter extends Component {
     constructor(props, context) {
         super(props, context);
@@ -173,9 +183,17 @@ class Filter extends Component {
     }
     rentModal = () => {
         const { keys } = this.props;
+        const _this = this
         if (keys && keys.length) {
             if (keys.length == 1) {
-                this.setState({ modal5Visible: true })
+                Modal.confirm({
+                    title: '代缴租金',
+                    content: <p>租金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p>,
+                    onOk() {
+                        _this.setState({ modal5Visible: true })
+                    },
+                    onCancel() { },
+                });
             } else {
                 message.warning('请选择单个用户')
             }
@@ -246,24 +264,31 @@ class Filter extends Component {
         });
     }
     rentPay = () => {
-        axios.post(APIV1 + '/company/companyUser/payuserWalletRent', {
-            appKey,
-            data: {
-                "city": this.props.keys[0].city,
-                "companyId": this.props.keys[0].companyId,
-                "companyUserId": this.props.keys[0].userID,
-                "province": this.props.keys[0].province
-            },
-            version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
-        }).then((res) => {
-            if (res.data.code == 200) {
-                message.success("代缴租金成功")
-                this.setState({ modal5Visible: false })
-                this.props.query(this.getQueryData());
-                this.props.deleteRows();
-            } else {
-                message.error(res.data.message)
+        const { form: { validateFields } } = this.props
+        validateFields((err, values) => {
+            if (err) {
+                return
             }
+            axios.post(APIV1 + '/company/companyUser/payuserWalletRent', {
+                appKey,
+                data: {
+                    "type": values.type,
+                    "city": this.props.keys[0].city,
+                    "companyId": this.props.keys[0].companyId,
+                    "companyUserId": this.props.keys[0].userID,
+                    "province": this.props.keys[0].province
+                },
+                version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+            }).then((res) => {
+                if (res.data.code == 200) {
+                    message.success("代缴租金成功")
+                    this.setState({ modal5Visible: false })
+                    this.props.query(this.getQueryData());
+                    this.props.deleteRows();
+                } else {
+                    message.error(res.data.message)
+                }
+            })
         })
     }
 
@@ -386,7 +411,7 @@ class Filter extends Component {
 
     render() {
         const { key1, key2, key3, keyWord, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
-        const { keys, exportTitle, tableDisplay } = this.props;
+        const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props;
 
         return (
             <div style={styles.main}>
@@ -532,13 +557,32 @@ class Filter extends Component {
 
                 <Modal
                     title="租金代缴"
-                    visible={modal5Visible} style={{ textAlign: 'center' }}
+                    visible={modal5Visible}
                     onOk={this.rentPay}
+                    confirmLoading={false}
                     onCancel={() => this.setState({ modal5Visible: false })}
                 >
-                    {
-                        this.props.keys ? <p>租金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
-                    }
+                    <Form horizontal onSubmit={this.okHandler}>
+                        <Form.Item
+                            {...formItemLayout}
+                            label="类型"
+                        >
+                            {
+                                getFieldDecorator('type', {
+                                    initialValue: '',
+                                    rules: [
+                                        { required: true, message: "请选择支付余额类型" }
+                                    ]
+                                })(
+                                    <Select style={styles.select} style={{ width: "200px", textAlign: "left" }}>
+                                        <Option value="">请选择支付余额类型</Option>
+                                        <Option value={1}>可退余额</Option>
+                                        <Option value={2}>不可退余额</Option>
+                                    </Select>
+                                )
+                            }
+                        </Form.Item>
+                    </Form>
                 </Modal>
 
             </div>
