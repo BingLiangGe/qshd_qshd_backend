@@ -61,6 +61,7 @@ export const options = [
     { name: '柜门数量', value: 'doors' },
     { name: 'MAC', value: 'mac' },
     { name: '版本号', value: 'version' },
+    { name: '电量阈值小于', value: 'lessThanBorrowBarValue' },
 ];
 
 export const onlineStatus = [
