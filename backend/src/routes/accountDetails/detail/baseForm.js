@@ -4,7 +4,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'dva/router';
-import { Row, Col, Form, Button, Modal, InputNumber } from 'antd';
+import { Row, Col, Form, Button, Modal, Radio, Input, message } from 'antd';
 import { getColumns } from '../../../components/export';
 //import { columns } from './../table';
 import { connect } from 'dva';
@@ -47,7 +47,13 @@ const styles = {
     span: {
         minHeight: '1em',
         display: 'inline-block'
-    }
+    },
+    textAlignLeft: {
+        textAlign: "left"
+    },
+    textAlignRight: {
+        textAlign: "right"
+    },
 };
 
 const columns = [
@@ -92,9 +98,14 @@ const columns = [
         dataIndex: 'moneyfrozen'
     },
     {
-        title: '可用余额',
+        title: '可退余额',
         key: 'balance',
         dataIndex: 'balance'
+    },
+    {
+        title: '不可退余额',
+        key: 'irreversibleBalance',
+        dataIndex: 'irreversibleBalance'
     },
     {
         title: '免押人数',
@@ -126,6 +137,7 @@ class BaseForm extends Component {
             modalVal: '',
             visibleModal: 0,
             confirmLoading: false,
+            discountType: 1,
         }
     }
 
@@ -139,15 +151,20 @@ class BaseForm extends Component {
     }
 
     handleOk = () => {
-        const { visibleModal, modalVal } = this.state
+        const { visibleModal, modalVal, discountType } = this.state
         const { dispatch, agentId } = this.props
+        if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(modalVal)) {
+            message.warning("格式要求: 只能输入大于0的正整数或者两位小数")
+            return
+        }
         new Promise(resolve => {
             dispatch({
                 type: "accountDetails/addMoney",
                 payload: {
                     "companyId": agentId,
                     "fee": modalVal,
-                    "type": visibleModal
+                    "type": visibleModal,
+                    discountType
                 },
                 resolve
             })
@@ -164,41 +181,81 @@ class BaseForm extends Component {
         });
     }
 
-    testInputVal = (val) => {
-        const reg = /\D/g
-        if (!reg.test(val)) {
-            this.setState({ modalVal: val })
-        }
+    testInputVal = (e) => {
+        this.setState({ modalVal: e.target.value })
     }
+
+    onChangeDiscountType = e => {
+        this.setState({
+            discountType: e.target.value,
+        });
+    };
 
     renderItem = (c) => {
         const { detailData, loading } = this.props;
-        const { visibleModal, modalVal } = this.state;
+        const { visibleModal, modalVal, discountType } = this.state;
         return (
 
             <Col span={7} offset={1} key={c.key}>
                 <FormItem label={
-                    <div><span>{c.title}</span>{c.dataIndex === "moneyfrozen" || c.dataIndex === "balance" ?
+                    <div><span>{c.title}</span>{c.dataIndex === "moneyfrozen" || c.dataIndex === "balance" || c.dataIndex === "irreversibleBalance" ?
                         <div style={styles.addBtnContainer}>
                             <Pc url={api.addMoney}>
-                                <Button type="primary" icon="plus" style={styles.addBtn} onClick={() => this.showModal(c.dataIndex === "moneyfrozen" ? 2 : 1)}></Button>
+                                <Button type="primary" icon="plus" style={styles.addBtn} onClick={() => this.showModal(c.dataIndex === "moneyfrozen" ? 2 : c.dataIndex === "irreversibleBalance" ? 3 : 1)}></Button>
                             </Pc>
-                            <Modal
-                                title={`增加${visibleModal === 1 ? "余额" : "保证金"}金额`}
-                                visible={visibleModal}
-                                onOk={this.handleOk}
-                                confirmLoading={loading.effects[`accountDetails/addMoney`]}
-                                onCancel={this.handleCancel}
-                                centered={true}
-                                width="300px"
-                            >
-                                <div style={{ "textAlign": "center" }}>
-                                    <p style={{ "marginBottom": "15px" }}>操作企业: {detailData.companyName}</p>
-                                    <p style={{ "marginBottom": "15px" }}>操作类型: {`${visibleModal === 1 ? "余额" : "保证金"}充值`}</p>
-                                    <InputNumber min={0} disabled={loading.effects[`accountDetails/addMoney`]} value={modalVal}
-                                        onChange={v => this.testInputVal(v)} />
-                                </div>
-                            </Modal>
+                            {
+                                visibleModal ? <Modal
+                                    title={`增加${visibleModal === 1 ? "可退余额" : visibleModal === 2 ? "保证金" : "不可退余额"}`}
+                                    visible={visibleModal}
+                                    onOk={this.handleOk}
+                                    confirmLoading={loading.effects[`accountDetails/addMoney`]}
+                                    onCancel={this.handleCancel}
+                                    centered={true}
+                                    width="300px"
+                                >
+                                    <div style={{ "textAlign": "center" }}>
+                                        <Row style={{ marginBottom: "15px" }}>
+                                            <Col span={6} style={styles.textAlignRight}>操作企业: </Col>
+                                            <Col span={14} offset={1} style={styles.textAlignLeft}>
+                                                {detailData.companyName}
+                                            </Col>
+                                        </Row>
+                                        {
+                                            visibleModal === 3 ?
+                                                <Row style={{ marginBottom: "15px" }}>
+                                                    <Col span={6} style={styles.textAlignRight}>操作类型: </Col>
+                                                    <Col span={14} offset={1} style={styles.textAlignLeft}>
+                                                        <Radio.Group
+                                                            onChange={this.onChangeDiscountType}
+                                                            value={discountType}
+                                                        >
+                                                            <Radio value={1}>不可退余额充值(优惠)</Radio>
+                                                            <Radio value={2}>不可退余额充值</Radio>
+                                                        </Radio.Group>
+                                                    </Col>
+                                                </Row>
+                                                :
+                                                <Row style={{ marginBottom: "15px" }}>
+                                                    <Col span={6} style={styles.textAlignRight}>操作类型: </Col>
+                                                    <Col span={14} offset={1} style={styles.textAlignLeft}>
+                                                        {`${visibleModal === 1 ? "余额" : "保证金"}充值`}
+                                                    </Col>
+                                                </Row>
+                                        }
+                                        <Row style={{ marginBottom: "15px" }}>
+                                            <Col span={6} style={styles.textAlignRight}>金额: </Col>
+                                            <Col span={14} offset={1} style={styles.textAlignLeft}>
+                                                <Input min={0} disabled={loading.effects[`accountDetails/addMoney`]} value={modalVal}
+                                                    onChange={v => this.testInputVal(v)} />
+                                            </Col>
+                                        </Row>
+                                        {
+                                            visibleModal === 3 && discountType === 1 && <p style={{ color: "#999", fontSize: "10px" }}>优惠: 单次充值每满10000元赠送500元</p>
+                                        }
+                                    </div>
+                                </Modal>
+                                    : null
+                            }
                         </div>
                         : null}</div>
                 } {...itemCol}>
