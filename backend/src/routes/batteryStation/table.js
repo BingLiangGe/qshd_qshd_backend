@@ -14,149 +14,166 @@ import { isSuccess } from '../../configs/error';
 const { confirm } = Modal;
 
 export const columns = [
-	{
-		title: '站点名称',
-		dataIndex: 'name',
-		key: 'name',
-	},
-	{
-		title: '所属行政区',
-		dataIndex: 'region',
-		key: 'region'
-	},
-	{
-		title: '通讯模组MAC',
-		dataIndex: 'mac',
-		key: 'mac'
-	},
-	{
-		title: '版本号',
-		dataIndex: 'version',
-		key: 'version'
-	},
-	{
-		title: '柜门数量',
-		dataIndex: 'doors',
-		key: 'doors'
-	},
-	{
-		title: '当前电池数量',
-		dataIndex: 'batterys',
-		key: 'batterys'
-	},
-	{
-		title: '备注',
-		dataIndex: 'remarks',
-		key: 'remarks'
-	},
-/*  {
-    title: '电费结算日',
-    dataIndex: 'settlementDay',
-    key: 'settlementDay'
-  },
-  {
-    title:'本月度数',
-    dataIndex:'sumDayuse',
-    key:'sumDayuse'
-  },*/
-	{
-		title: '可借电池数',
-		dataIndex: 'borrowAvail',
-		key: 'borrowAvail'
-	},
-	{
-		title: '可还电池数',
-		dataIndex: 'repayAvail',
-		key: 'repayAvail'
-	},
-	{
-		title: '电表(kWh)',
-		dataIndex: 'energy',
-		key: 'energy'
-	},
-  {
-    title: '绑定用户数',
-    dataIndex: 'validUserCount',
-    key: 'validUserCount'
-  },
-	{
-		title: '在线状态',
-		dataIndex: 'onlineStatus',
-		render: getOnlineStatus,
-		key: 'onlineStatus'
-	},
-	{
-		title: '操作',
-		key: 'opt',
-	}
+    {
+        title: '站点名称',
+        dataIndex: 'name',
+        key: 'name',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '所属行政区',
+        dataIndex: 'region',
+        key: 'region',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '通讯模组MAC',
+        dataIndex: 'mac',
+        key: 'mac',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '版本号',
+        dataIndex: 'version',
+        key: 'version',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '柜门',
+        dataIndex: 'doors',
+        key: 'doors',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '当前电池',
+        dataIndex: 'batterys',
+        key: 'batterys',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '电量阈值',
+        dataIndex: 'borrowBarValue',
+        key: 'borrowBarValue',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '备注',
+        dataIndex: 'remarks',
+        key: 'remarks',
+        render: t => t !== null ? t : "---"
+    },
+    /*  {
+        title: '电费结算日',
+        dataIndex: 'settlementDay',
+        key: 'settlementDay'
+      },
+      {
+        title:'本月度数',
+        dataIndex:'sumDayuse',
+        key:'sumDayuse'
+      },*/
+    {
+        title: '可借电池',
+        dataIndex: 'borrowAvail',
+        key: 'borrowAvail',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '可还电池',
+        dataIndex: 'repayAvail',
+        key: 'repayAvail',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '电表(kWh)',
+        dataIndex: 'energy',
+        key: 'energy',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '绑定用户',
+        dataIndex: 'validUserCount',
+        key: 'validUserCount',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '在线状态',
+        dataIndex: 'onlineStatus',
+        render: getOnlineStatus,
+        key: 'onlineStatus'
+    },
+    {
+        title: '操作',
+        key: 'opt',
+    }
 ];
 
 @tableDecorator
 @onSetItemDecorator
 class DeviceTable extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			defaultQuery: { ...defaultData.query },
-			current: 1, size: 20,
-		};
-		this.queryApi = 'batteryStation/query';
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20,
+        };
+        this.queryApi = 'batteryStation/query';
+    }
 
-	columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+    columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
 
-	onChange = selectedRowKeys => {
-		this.props.select(selectedRowKeys);
-	};
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys);
+    };
 
-	unLock = (record) => {
-		confirm({
-			title: '解除锁定',
-			content: '确定要解除锁定吗?',
-			onOk: () => this.confirmUnlock(record),
-		});
-	}
+    unLock = (record) => {
+        confirm({
+            title: '解除锁定',
+            content: '确定要解除锁定吗?',
+            onOk: () => this.confirmUnlock(record),
+        });
+    }
 
-	confirmUnlock = async (record) => {
-		const res = await services.unLockDevice(record.sno);
-		if (isSuccess(res)) {
-			message.success('解除锁定成功');
-		} else message.error(res.message);
-	}
+    confirmUnlock = async (record) => {
+        const res = await services.unLockDevice(record.sno);
+        if (isSuccess(res)) {
+            message.success('解除锁定成功');
+        } else message.error(res.message);
+    }
 
-	renderOpt = (text, record) => (
-		<div>
-			<Link to={`/batteryStation/${record.sno}`}>详情</Link>
-		</div>
-	)
+    renderOpt = (text, record) => (
+        <div>
+            <Link to={`/batteryStation/${record.sno}`}>详情</Link>
+        </div>
+    )
 
-	render() {
-		const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = ["remarks"], loading, ...props } = this.props;
-		const { current } = this.state;
-		const rowSelection = select ? {
-			onChange: this.onChange,
-			selectedRowKeys
-		} : null;
+    render() {
+        const { select, selectedRowKeys, batteryStation: { list, pagination }, notShow = ["remarks"], loading, ...props } = this.props;
+        const { current } = this.state;
+        const rowSelection = select ? {
+            onChange: this.onChange,
+            selectedRowKeys
+        } : null;
         const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
-		return (
-			<div>
-				<Table
-					dataSource={list}
-					columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
-					pagination={getPagination({
-						current,
-						onChange: this.pageChange,
-						total: pagination.total,
-						onShowSizeChange: this.pagesizgeChange
-					})}
-					rowSelection={rowSelection}
-					loading={loading.effects[this.queryApi]}
-					{...props}
-					rowKey="sno"
-				/>
-			</div>
-		);
-	}
+        return (
+            <div>
+                <Table
+                    dataSource={list}
+                    columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: pagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="sno"
+                />
+            </div>
+        );
+    }
 }
 
 DeviceTable.propTypes = {
