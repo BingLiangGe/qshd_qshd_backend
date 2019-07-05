@@ -208,27 +208,55 @@ class Filter extends Component {
         }
     }
 
+    showBorrow = (type) => {
+        const { keys, batteryStation: { list } } = this.props
+        let obj = { msg: null, Item: null, type }
+        if (type === 2) {
+            if (!keys || !keys.length) {
+                message.warning('请选择要下发电池电量的站点');
+                return;
+            }
+            let msg = []
+            let Item = []
+            list.forEach(RItem => {
+                keys.forEach(LItem => {
+                    if (RItem.sno === LItem) {
+                        msg.push(RItem.mac)
+                        Item.push(RItem)
+                    }
+                })
+            })
+            obj = { ...obj, msg, Item }
+        }
+        this.setState({ cabinetBorrowValueFlag: obj })
+    }
+
     cabinetBorrowValue = async () => {
-        const { dispatch, form: { validateFieldsAndScroll } } = this.props;
+        const { cabinetBorrowValueFlag } = this.state
+        const { dispatch, form: { validateFieldsAndScroll }, keys } = this.props;
         validateFieldsAndScroll((err, values) => {
             if (err) {
                 return;
             }
             new Promise((resolve) => {
+                let obj = {
+                    cabinetOutBatteryParam: {
+                        cfg_type: "set_br_ele",
+                        value: values.borrowValue
+                    }
+                }
+                if (cabinetBorrowValueFlag.type === 2) {
+                    obj.cabinetMacList = cabinetBorrowValueFlag.msg
+                }
                 dispatch({
                     type: "batteryStation/cabinetBorrowValue",
-                    payload: {
-                        cabinetOutBatteryParam: {
-                            cfg_type: "set_br_ele",
-                            value: values.borrowValue
-                        }
-                    },
+                    payload: obj,
                     resolve
                 })
             }).then(res => {
                 if (isSuccess(res)) {
                     this.setState({ cabinetBorrowValueFlag: false })
-                    message.success('全部下发电池电量阈值成功');
+                    message.success(`${cabinetBorrowValueFlag.type === 1 ? "全部" : ""}下发电池电量阈值成功`);
                 }
             })
         });
@@ -431,8 +459,13 @@ class Filter extends Component {
                 <div className="clear"></div>
                 <div style={styles.ld}>
                     <div style={{ ...styles.rightBorder, marginRight: "0" }}>
-                        <Pc url={api.searchIccid}>
-                            <Button icon="switcher" className="opt-but" onClick={() => this.setState({ cabinetBorrowValueFlag: true })}>下发全部电池电量阈值</Button>
+                        <Pc url={api.cabinetBorrowValue}>
+                            <Button icon="switcher" className="opt-but" onClick={() => this.showBorrow(1)}>下发全部电池电量阈值</Button>
+                        </Pc>
+                    </div>
+                    <div style={{ ...styles.rightBorder, marginRight: "0" }}>
+                        <Pc url={api.cabinetBorrowValue}>
+                            <Button icon="cloud-download-o" className="opt-but" onClick={() => this.showBorrow(2)}>下发电池电量阈值</Button>
                         </Pc>
                     </div>
                     <div style={styles.rightBorder}>
@@ -460,25 +493,37 @@ class Filter extends Component {
                 {
                     cabinetBorrowValueFlag &&
                     <Modal
-                        title="下发全部电池电量阈值"
+                        title={`下发${cabinetBorrowValueFlag.type === 1 ? "全部" : ""}电池电量阈值`}
                         visible={cabinetBorrowValueFlag}
                         maskClosable={false}
                         onOk={this.cabinetBorrowValue}
                         confirmLoading={loading.effects["batteryStation/cabinetBorrowValue"]}
                         onCancel={() => this.setState({ cabinetBorrowValueFlag: false })}
                     >
-                        <Form style={{ flex: '0 0 100%' }}>
-                            <Form.Item label="电量阈值">
-                                {getFieldDecorator('borrowValue', {
-                                    rules: [
-                                        { required: true, message: `请输入电量阈值, ${this.state.borrowRange}`, whitespace: true },
-                                        { validator: this.handleBorrowValue }
-                                    ]
-                                })(
-                                    <Input placeholder={`请输入电量阈值, ${this.state.borrowRange}`} />
-                                )}
-                            </Form.Item>
-                        </Form>
+                        <div>
+                            {
+                                cabinetBorrowValueFlag.type === 2 && <div>
+                                    <p><b>下发站点MAC: </b></p>
+                                    <p style={{ paddingLeft: "20px" }}>
+                                        {
+                                            cabinetBorrowValueFlag.Item.map((item, index) => <span>{item.name + (index < (keys.length - 1) ? ", " : "")}</span>)
+                                        }
+                                    </p>
+                                </div>
+                            }
+                            <Form style={{ flex: '0 0 100%' }}>
+                                <Form.Item label="电量阈值">
+                                    {getFieldDecorator('borrowValue', {
+                                        rules: [
+                                            { required: true, message: `请输入电量阈值, ${this.state.borrowRange}`, whitespace: true },
+                                            { validator: this.handleBorrowValue }
+                                        ]
+                                    })(
+                                        <Input placeholder={`请输入电量阈值, ${this.state.borrowRange}`} />
+                                    )}
+                                </Form.Item>
+                            </Form>
+                        </div>
                     </Modal>
                 }
             </div>
