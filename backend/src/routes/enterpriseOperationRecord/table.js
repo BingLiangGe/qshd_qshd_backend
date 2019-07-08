@@ -61,6 +61,12 @@ export const columns = [
             }
         },
     },
+    {
+        title: '赠送金额',
+        dataIndex: 'discountMoney',
+        key: 'discountMoney',
+        render: text => text !== null ? text : "---",
+    },
     // {
     // 	title: '操作',
     // 	key: 'opt'
