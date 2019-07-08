@@ -293,6 +293,7 @@ class DetailInfo extends Component {
                                 {this.renderItem('下发电池电量阈值', "borrowBarValue")}
                             {this.renderItem('设备日志', "mac", (mac) => <Link to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
                             {this.renderItem('柜子网络地址', "cabinet2HostAddress")}
+                            {this.renderItem('信号强度', "rssi")}
                             </Row>
                             {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                             {this.renderFeeStandard()}
