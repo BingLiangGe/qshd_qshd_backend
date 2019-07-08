@@ -511,29 +511,33 @@ class Filter extends Component {
                         />
                     </div>
                 </Modal>
-                <Modal
-                    title={modal2Visible === 2 ? "员工退租" : "删除员工"}
-                    visible={modal2Visible} style={{ textAlign: 'center' }}
-                    onOk={this.deletePerson}
-                    onCancel={() => this.setState({ modal2Visible: 0 })}
-                >
-                    {
-                        this.props.keys ? <p>{`是否${modal2Visible === 2 ? "给员工退租" : "删除员工"}：`}{
-                            modal2Visible === 2 ? this.props.keys.map((item, index) => {
-                                return <span style={{ paddingRight: "10px" }}>{item.nickName}</span>
-                            }) : this.props.keys.length >= 1 ? this.props.keys[0].nickName : null
-                        }</p> : null
-                    }
-                    {
-                        modal2Visible === 1 ?
-                            <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
-                            :
-                            <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
-                                <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
-                                <p>2. 月卡代缴, 押金代缴: 退款: 10天内归还电池可退; 按12元/天计算(最高计费299元);</p>
-                            </div>
-                    }
-                </Modal>
+                {
+                    modal2Visible ?
+                        <Modal
+                            title={modal2Visible === 2 ? "员工退租" : "删除员工"}
+                            visible={modal2Visible} style={{ textAlign: 'center' }}
+                            onOk={this.deletePerson}
+                            onCancel={() => this.setState({ modal2Visible: 0 })}
+                        >
+                            {
+                                this.props.keys ? <p>{`是否${modal2Visible === 2 ? "给员工退租" : "删除员工"}：`}{
+                                    modal2Visible === 2 ? this.props.keys.map((item, index) => {
+                                        return <span style={{ paddingRight: "10px" }}>{item.nickName}</span>
+                                    }) : this.props.keys.length >= 1 ? this.props.keys[0].nickName : null
+                                }</p> : null
+                            }
+                            {
+                                modal2Visible === 1 ?
+                                    <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
+                                    :
+                                    <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
+                                        <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
+                                        <p>2. 月卡代缴, 押金代缴: 退款: 10天内归还电池可退; 按12元/天计算(最高计费299元);</p>
+                                    </div>
+                            }
+                        </Modal>
+                        : null
+                }
                 <Modal
                     title="押金归还"
                     visible={modal4Visible} style={{ textAlign: 'center' }}

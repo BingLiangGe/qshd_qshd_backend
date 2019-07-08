@@ -35,7 +35,13 @@ export const columns = [
 		key: 'fee',
 		dataIndex: 'fee',
 		render: (text, record) => text || "---"
-	},
+    },
+    {
+        title: '赠送金额',
+        dataIndex: 'discountMoney',
+        key: 'discountMoney',
+        render: text => text !== null ? text : "---",
+    },
 	{
 		title: '操作时间',
 		key: 'sysUtime',
