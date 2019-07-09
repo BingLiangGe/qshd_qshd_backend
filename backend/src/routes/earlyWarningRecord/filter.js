@@ -50,6 +50,7 @@ const styles = {
 
 export const options = [
     { name: '预警名称', value: 'warningName' },
+    { name: '预警设备', value: 'sn' },
 ];
 
 export const workStatus = [
