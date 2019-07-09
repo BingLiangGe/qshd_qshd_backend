@@ -580,7 +580,7 @@ class Filter extends Component {
                                 })(
                                     <Select style={styles.select} style={{ width: "200px", textAlign: "left" }}>
                                         <Option value="">请选择支付余额类型</Option>
-                                        <Option value={1}>可退余额</Option>
+                                        <Option value={1}>余额</Option>
                                         <Option value={2}>不可退余额</Option>
                                     </Select>
                                 )

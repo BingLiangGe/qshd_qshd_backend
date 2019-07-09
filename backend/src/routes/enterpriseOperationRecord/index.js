@@ -102,7 +102,7 @@ class EnterpriseOperationRecord extends React.Component {
         return (
             <div className="content-inner">
                 <div><h3 style={{
-                    fontSize: '18px',
+                    fontSize: '14px',
                     paddingLeft: '15px',
                     paddingBottom: '10px',
                     paddingTop: '20px',
@@ -110,10 +110,10 @@ class EnterpriseOperationRecord extends React.Component {
                 }}>
                     账号信息</h3><div style={{ float: 'right', paddingTop: '20px' }}></div></div>
                 <div style={{ textAlign: 'center', margin: "30px 0 60px" }}>
-                    <div style={{ fontSize: '28px', width: '25%', display: 'inline-block' }}>可退余额: <span>{this.state.balance}</span></div>
-                    <div style={{ fontSize: '28px', width: '25%', display: 'inline-block' }}>不可退余额: <span>{this.state.irreversibleBalance}</span></div>
-                    <div style={{ fontSize: '28px', width: '25%', display: 'inline-block' }}>保证金: <span>{this.state.moneyfrozen}</span></div>
-                    <div style={{ fontSize: '28px', width: '25%', display: 'inline-block' }}>免押人数: <span>{this.state.moneytotal}</span></div>
+                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>余额: </span><span style={{ fontSize: "28px" }}>{this.state.balance}</span></div>
+                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>不可退余额: </span><span style={{ fontSize: "28px" }}>{this.state.irreversibleBalance}</span></div>
+                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>保证金: </span><span style={{ fontSize: "28px" }}>{this.state.moneyfrozen}</span></div>
+                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>免押人数: </span><span style={{ fontSize: "28px" }}>{this.state.moneytotal}</span></div>
                 </div>
                 <Filter
                     payTypeIds={payTypeIds}

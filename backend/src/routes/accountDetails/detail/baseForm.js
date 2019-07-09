@@ -98,7 +98,7 @@ const columns = [
         dataIndex: 'moneyfrozen'
     },
     {
-        title: '可退余额',
+        title: '余额',
         key: 'balance',
         dataIndex: 'balance'
     },
@@ -205,7 +205,7 @@ class BaseForm extends Component {
                             </Pc>
                             {
                                 visibleModal ? <Modal
-                                    title={`增加${visibleModal === 1 ? "可退余额" : visibleModal === 2 ? "保证金" : "不可退余额"}`}
+                                    title={`增加${visibleModal === 1 ? "余额" : visibleModal === 2 ? "保证金" : "不可退余额"}`}
                                     visible={visibleModal}
                                     onOk={this.handleOk}
                                     confirmLoading={loading.effects[`accountDetails/addMoney`]}
