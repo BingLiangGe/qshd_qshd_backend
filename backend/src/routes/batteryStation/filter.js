@@ -514,7 +514,7 @@ class Filter extends Component {
                                 </div>
                             }
                             <Form style={{ flex: '0 0 100%' }}>
-                                <Form.Item label="电量阈值">
+                                <Form.Item label={<span>电量阈值(<span style={{ color: "#f00" }}> 默认91 </span>)</span>}>
                                     {getFieldDecorator('borrowValue', {
                                         rules: [
                                             { required: true, message: `请输入电量阈值, ${this.state.borrowRange}`, whitespace: true },
