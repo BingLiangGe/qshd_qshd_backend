@@ -62,6 +62,7 @@ export const options = [
     { name: 'MAC', value: 'mac' },
     { name: '版本号', value: 'version' },
     { name: '电量阈值小于', value: 'lessThanBorrowBarValue' },
+    { name: '电量阈值大于', value: 'moreThanBorrowBarValue' },
 ];
 
 export const onlineStatus = [
@@ -257,6 +258,7 @@ class Filter extends Component {
                 if (isSuccess(res)) {
                     this.setState({ cabinetBorrowValueFlag: false })
                     message.success(`${cabinetBorrowValueFlag.type === 1 ? "全部" : ""}下发电池电量阈值成功`);
+                    this.search(1)
                 }
             })
         });
