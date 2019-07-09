@@ -28,7 +28,7 @@ export const columns = [
         title: '对象',
         dataIndex: 'operationType',
         key: 'operationType',
-        render: (t, r) => t === 8 ? (r.walletName || "---") : (r.nickName || "---")
+        render: (t, r) => (t === 8 || t === 10) ? (r.walletName || "---") : (r.nickName || "---")
     },
     {
         title: '手机号码',
@@ -65,7 +65,17 @@ export const columns = [
         title: '赠送金额',
         dataIndex: 'discountMoney',
         key: 'discountMoney',
-        render: text => text !== null ? text : "---",
+        render: (text, record) => {
+            const type = record.operationType
+            if (text === 0) {
+                return text
+            }
+            if (type === 7 || type === 3 || type === 4 || type === 10 || type === 11) {
+                return "-" + text
+            } else {
+                return "+" + text
+            }
+        },
     },
     // {
     // 	title: '操作',
