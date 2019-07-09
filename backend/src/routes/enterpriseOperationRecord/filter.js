@@ -174,14 +174,20 @@ class Filter extends Component {
         const { dispatch } = this.props
         let arr = [4, 6, 8, 10]
         if (type === 2) {
-            arr = [7, 9, 11]
+            arr = [7, 9, 11, 12]
         }
-        this.reset()
-        dispatch({
-            type: "enterpriseOperationRecord/query",
-            payLoad: {},
-            payTypeIds: arr
-        })
+        this.setState({
+            key1: 'tradeNo',
+            key2: '',
+            keyWord: '',
+            dateRange: ['', '']
+        }, () => {
+            dispatch({
+                type: "enterpriseOperationRecord/query",
+                payLoad: {},
+                payTypeIds: arr
+            })
+        });
     }
 
     render() {
