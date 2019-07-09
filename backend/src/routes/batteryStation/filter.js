@@ -505,7 +505,7 @@ class Filter extends Component {
                         <div>
                             {
                                 cabinetBorrowValueFlag.type === 2 && <div>
-                                    <p><b>下发站点MAC: </b></p>
+                                    <p><b>下发站点: </b></p>
                                     <p style={{ paddingLeft: "20px" }}>
                                         {
                                             cabinetBorrowValueFlag.Item.map((item, index) => <span>{item.name + (index < (keys.length - 1) ? ", " : "")}</span>)
