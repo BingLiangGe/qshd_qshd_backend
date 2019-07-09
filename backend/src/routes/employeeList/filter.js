@@ -528,7 +528,7 @@ class Filter extends Component {
                             }
                             {
                                 modal2Visible === 1 ?
-                                    <p style={{ color: '#ff0000' }}>删除员工将不再退还租金，如需退还租金，请单独操作员工退租。</p>
+                                    <p style={{ color: '#ff0000' }}>删除员工将不再退还押金，如需退还押金，请先单独操作员工退押金。</p>
                                     :
                                     <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
                                         <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
