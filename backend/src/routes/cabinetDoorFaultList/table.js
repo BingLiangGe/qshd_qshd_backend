@@ -29,6 +29,12 @@ export const columns = [
         render: (text, record) => text || "---"
     },
     {
+        title: '电池条码',
+        key: 'barsn',
+        dataIndex: 'barsn',
+        render: (text, record) => text || "---"
+    },
+    {
         title: '设置原因',
         key: 'reason',
         dataIndex: 'reason',
