@@ -58,7 +58,6 @@ class MyModal extends React.Component {
 		const { name, error } = this.state;
 		const { data, handleCancel } = this.props;
 		const visible = data;
-		console.log(visible)
 		return (
 			<Modal
 				title={'新增商户'}
