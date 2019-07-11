@@ -2,9 +2,10 @@
  * 设备表格
  */
 import React, { Component } from "react";
-import { Table, Popconfirm, message } from "antd";
+import { Table, Popconfirm, message, Modal } from "antd";
 import { connect } from "dva";
-import Modal from "./modal";
+import PageModal from "./modal";
+import ReasonModal from '../../components/reasonModal';
 import {
     detail,
     defaultData,
@@ -121,6 +122,17 @@ export const columns = [
     }
 ];
 
+//结束原因
+const endReason = [
+    "电池被吞",
+    "电池占用",
+]
+
+//恢复原因
+const recoveryReason = [
+    "误操作",
+]
+
 @connect(({ order }) => ({ order }))
 @tableDecorator
 @onSetItemDecorator
@@ -130,7 +142,8 @@ class OrderTable extends Component {
         this.state = {
             defaultQuery: { ...defaultData.query },
             current: 1,
-            size: 20
+            size: 20,
+            refundVisible: 0,
         };
         this.isBoliwei = isBoliweiVersion(props.permissions, apiPaths.finish);
         this.queryApi = "order/query";
@@ -151,14 +164,6 @@ class OrderTable extends Component {
         }
     };
 
-    finsh = async orderNo => {
-        const res = await finish(orderNo);
-        if (res.code === "200") {
-            message.success("订单已结束");
-            this.query();
-        } else message.error(res.message);
-    };
-
     lose = async orderNo => {
         const res = await detail(orderNo);
         if (res.code === "200") {
@@ -171,23 +176,6 @@ class OrderTable extends Component {
             });
             // dispatch({ type: 'query' });
         }
-    };
-
-    recovery = async orderNo => {
-        const res = await recovery(orderNo);
-        if (isSuccess(res)) {
-            const { dispatch } = this.props;
-            message.success("订单恢复成功")
-            dispatch({
-                type: "order/query",
-                payload: {
-                    currentPage: 1,
-                    pagesize: 20,
-                    total: 1
-                }
-            });
-        }
-
     };
 
     query = () => {
@@ -222,14 +210,9 @@ class OrderTable extends Component {
                 {/*{(record.orderBaseListDto && record.orderBaseListDto.status === 4 && isBoliwei) && (*/}
                 <div>
                     {record.orderBaseListDto && record.orderBaseListDto.status === 4 && (
-                        <Popconfirm
-                            title="确定终止正在使用的订单吗？"
-                            onConfirm={() => this.finsh(record.orderBaseListDto.orderNo)}
-                            okText="确定"
-                            cancelText="取消"
-                        >
-                            <a style={{ marginRight: "10px" }}>结束订单</a>
-                        </Popconfirm>
+                        <a style={{ marginRight: "10px" }}
+                            onClick={() => this.setState({ refundVisible: { idx: 1, msg: record.orderBaseListDto } })}
+                        >结束订单</a>
                     )}
 
                     {record.orderBaseListDto && record.orderBaseListDto.status === 4 && (
@@ -246,20 +229,34 @@ class OrderTable extends Component {
 
                 <div style={{ marginTop: "5px" }}>
                     {record.orderStatus === "手动结束" ? (
-                        <Popconfirm
-                            title="确定恢复订单?"
-                            onConfirm={() => this.recovery(record.orderBaseListDto.orderNo)}
-                            okText="确定"
-                            cancelText="取消"
-                        >
-                            <a style={{ marginRight: "10px" }}>恢复订单</a>
-                        </Popconfirm>
+                        <a style={{ marginRight: "10px" }}
+                            onClick={() => this.setState({ refundVisible: { idx: 2, msg: record.orderBaseListDto } })}
+                        >恢复订单</a>
                     ) : null}
                     <a onClick={() => this.edit(record.orderBaseListDto.orderNo)}>详情</a>
                 </div>
             </div>
         );
     };
+
+    modalHandleOk = (stationValue) => {
+        const { refundVisible } = this.state
+        const { dispatch } = this.props
+        new Promise((resolve) => {
+            dispatch({
+                type: `order/${refundVisible.idx === 1 ? "finish" : "recovery"}`,
+                payload: {
+                    reason: stationValue,
+                    orderNo: refundVisible.msg.orderNo
+                },
+                resolve
+            })
+        }).then(res => {
+            message.success(`${refundVisible.idx === 1 ? "结束订单" : "恢复订单"}成功`);
+            this.setState({ refundVisible: 0 })
+            this.query();
+        })
+    }
 
     render() {
         const {
@@ -278,7 +275,8 @@ class OrderTable extends Component {
             isShowModal2,
             edit,
             userName,
-            orderNo
+            orderNo,
+            refundVisible,
         } = this.state;
         const rowSelection = select
             ? {
@@ -286,6 +284,10 @@ class OrderTable extends Component {
                 selectedRowKeys
             }
             : null;
+        const reasonMsg = refundVisible.idx === 1 ? endReason : recoveryReason
+        const modalTitle = refundVisible.idx === 1 ? "结束订单" : "恢复订单"
+        const inputErrorMessage = `请输入${refundVisible.idx === 1 ? "结束订单" : "恢复订单"}原因`
+        const loadingModal = loading.effects[`order/${refundVisible.idx === 1 ? "finish" : "recovery"}`]
         return (
             <div>
                 <Table
@@ -305,12 +307,31 @@ class OrderTable extends Component {
                     loading={loading.effects[this.queryApi]}
                     rowKey={["orderBaseListDto.orderNo"]}
                 />
-                <Modal
+                <PageModal
                     isShowModal={isShowModal}
                     data={edit}
                     permissions={permissions}
                     handleCancel={() => this.edit(null)}
                 />
+
+                {
+                    refundVisible ?
+                        <ReasonModal
+                            refundVisible={refundVisible} //是否显示隐藏modal
+                            reasonMsg={reasonMsg} //原因列表
+                            modalTitle={modalTitle} //弹窗title
+                            inputErrorMessage={inputErrorMessage} //输入框错误提示信息
+                            loadingModal={loadingModal} //加载loading
+                            dispatch={dispatch}
+                            modalHandleOk={this.modalHandleOk} //确定回调函数
+                            cancel={() => this.setState({ refundVisible: 0 })} //取消回调函数
+                            HeaderContent={
+                                <p style={{ color: "#999", marginBottom: "10px" }}>选择{refundVisible.idx === 1 ? "结束" : "恢复"}用户 <span style={{ fontWeight: "bold" }}>“ {refundVisible.msg.userName} ”</span> 订单原因</p>
+                            }
+                            otherCounts={30}
+                        />
+                        : null
+                }
 
                 {/* <Modal
           title="押金清零确认"

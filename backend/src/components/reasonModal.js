@@ -25,6 +25,9 @@ const sty = {
         display: "flex",
         alignItems: "middle",
     },
+    countsSpan: {
+        textAlign: "right",
+    },
 }
 
 @Form.create()
@@ -35,11 +38,12 @@ class ReasonModal extends Component {
             reasonContent: "",
             stationSelectValue: "",
             stationValue: "",
+            inputCounts: 0,//使用说明内容输入个数
         }
     }
 
     ok = () => {
-        const { dispatch, form: { validateFieldsAndScroll }, reasonMsg, modalHandleOk } = this.props;
+        const { dispatch, form: { validateFieldsAndScroll }, reasonMsg, modalHandleOk, otherCounts } = this.props;
         const { stationSelectValue, stationValue, ctrlType } = this.state
         if (stationSelectValue === "") {
             message.warning(`未选择任何原因`)
@@ -52,7 +56,7 @@ class ReasonModal extends Component {
             } else {
                 validateFieldsAndScroll((err, values) => {
                     if (err) {
-                        message.warning("最多只能输入200个字")
+                        message.warning(`最多只能输入${otherCounts || 200}个字`)
                         return;
                     }
                     modalHandleOk(stationValue)
@@ -76,22 +80,23 @@ class ReasonModal extends Component {
     }
 
     textAreaChange = (rule, value, callback) => {
-        const { form: { setFieldsValue, getFieldsValue, setFields } } = this.props;
-        value = value.replace(/(^\s*)|(\s*$)/g, "")
-        if (value.length > 200) {
-            value = value.substr(0, 200)
-            callback("最多只能输入200个字")
-        } else {
+        const { otherCounts } = this.props
+        if (!value) {
             callback()
+            return
         }
-        this.setState({
-            stationValue: value
-        })
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (val.length > (otherCounts || 200)) {
+            val = val.substr(0, (otherCounts || 200))
+        }
+        this.props.form.setFieldsValue({ [rule.field]: val })
+        this.setState({ inputCounts: val.length, stationValue: val })
+        callback()
     }
 
     render() {
-        const { reasonMsg, refundVisible, modalTitle, inputErrorMessage, loadingModal, form: { getFieldDecorator }, cancel } = this.props
-        const { stationSelectValue, reasonContent } = this.state
+        const { reasonMsg, refundVisible, modalTitle, inputErrorMessage, loadingModal, form: { getFieldDecorator }, cancel, HeaderContent, otherCounts } = this.props
+        const { stationSelectValue, reasonContent, inputCounts } = this.state
         return (
             <div>
                 {
@@ -110,12 +115,16 @@ class ReasonModal extends Component {
                             visible={refundVisible}
                             onCancel={cancel}
                             onOk={this.ok}
+                            maskClosable={false}
                             footer={[
                                 <Button key="back" onClick={cancel}>取消</Button>,
                                 <Button key="submit" type="primary" onClick={this.ok} loading={loadingModal}>确定</Button>,
                             ]}
                         >
                             <div style={sty.fullWidth}>
+                                {
+                                    HeaderContent || null
+                                }
                                 <RadioGroup onChange={this.onChangeRefund} value={stationSelectValue} style={sty.fullWidth}>
                                     {
                                         reasonMsg.map((item, index) => {
@@ -128,7 +137,26 @@ class ReasonModal extends Component {
                                             {stationSelectValue === reasonMsg.length + 1 ?
                                                 <Col>
                                                     <Form style={{ flex: '0 0 100%' }}>
-                                                        <FormItem label="">
+                                                        <Form.Item
+                                                            label=""
+                                                        >
+                                                            {getFieldDecorator('reason', {
+                                                                initialValue: reasonContent || "",
+                                                                rules: [
+                                                                    { required: true, message: inputErrorMessage, whitespace: true },
+                                                                    { validator: this.textAreaChange }
+                                                                ],
+                                                            })(
+                                                                <TextArea
+                                                                    disabled={loadingModal}
+                                                                    autosize={{ minRows: 4 }}
+                                                                    style={sty.textArea}
+                                                                    placeholder="请输入其它原因"
+                                                                />
+                                                            )}
+                                                            <p style={sty.countsSpan}>{inputCounts}/{otherCounts || 200}</p>
+                                                        </Form.Item>
+                                                        {/* <FormItem label="">
                                                             {getFieldDecorator('reason', {
                                                                 initialValue: reasonContent || "",
                                                                 rules: [
@@ -146,7 +174,7 @@ class ReasonModal extends Component {
                                                                     />
                                                                 </div>
                                                             )}
-                                                        </FormItem>
+                                                        </FormItem> */}
                                                     </Form>
                                                 </Col>
                                                 : null}
