@@ -124,7 +124,12 @@ class Filter extends Component {
 
     //柜子密码输入
     changePassword = e => {
-        this.setState({ pwdkeyWord: e.target.value });
+        let val = e.target.value
+        val = val.replace(/[^0-9a-zA-Z]/ig, "");
+        if (val.length > 8) {
+            val = val.substr(0, 8)
+        }
+        this.setState({ pwdkeyWord: val });
     }
 
     keyChange = key => {
@@ -168,8 +173,8 @@ class Filter extends Component {
             message.warning('请输入要设置的柜子密码');
             return;
         }
-        if (pwds.length > 20) {
-            message.warning('请设置20位长度内的密码');
+        if (pwds.length > 8 || pwds.length < 6) {
+            message.warning('请设置6-8位长度的密码');
             return;
         }
         const res = await services.sendPassword({ all: true, password: pwds });
@@ -189,8 +194,8 @@ class Filter extends Component {
             message.warning('请输入要设置的柜子密码');
             return;
         }
-        if (pwds.length > 20) {
-            message.warning('请设置20位长度内的密码');
+        if (pwds.length > 8 || pwds < 6) {
+            message.warning('请设置6-8位长度的密码');
             return;
         }
         const res = await services.sendPassword({
