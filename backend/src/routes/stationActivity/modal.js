@@ -109,7 +109,7 @@ class MyModal extends React.Component {
             if (err) {
                 errFlag = true
             }
-            if ((fullNumber !== null && fullPersonRebate === null) || (fullPersonRebate !== null && fullNumber === null)) {
+            if ((fullNumber && !fullPersonRebate) || (fullPersonRebate && !fullNumber)) {
                 setFields({
                     fullNumber: {
                         value: "",
@@ -118,7 +118,7 @@ class MyModal extends React.Component {
                 })
                 errFlag = true
             }
-            if (fullNumber !== null && !/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/g.test(fullPersonRebate)) {
+            if (fullNumber && !/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/g.test(fullPersonRebate)) {
                 setFields({
                     fullNumber: {
                         value: "",
