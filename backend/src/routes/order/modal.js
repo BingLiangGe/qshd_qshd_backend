@@ -23,12 +23,14 @@ export const optColumns = [
         title: "操作/异常",
         dataIndex: "operationOrUnusual",
         key: "operationOrUnusual",
+        width: "35%",
         render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: "对象",
         dataIndex: "cabinetAndDoor",
         key: "cabinetAndDoor",
+        width: "30%",
         render: (t, r) => t ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
