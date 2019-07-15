@@ -10,7 +10,7 @@ import batteryStation from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
 const { query, detail, setCabinet } = cabinetDoorFaultList;
-const { queryReason } = batteryStation
+const { queryReason, setCabinetDoorAndChargeEnableStatus } = batteryStation
 
 export default modelExtend(pageModel, {
     namespace: 'cabinetDoorFaultList',
@@ -78,6 +78,30 @@ export default modelExtend(pageModel, {
         },
         *setCabinet({ payload }, { call, put }) {
             const res = yield call(setCabinet, payload);
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'query',
+                    payload: {
+                        "pages": 1,
+                        "query": {
+                            "sno": payload.sno,
+                        },
+                        "size": 20,
+                        "total": 0,
+                    },
+                });
+                yield put({
+                    type: 'updateState',
+                    payload: {
+                        refundVisible: false,
+                    }
+                })
+
+                message.success('操作成功');
+            }
+        },
+        *setCabinetDoorAndChargeEnableStatus({ payload }, { call, put }) {
+            const res = yield call(setCabinetDoorAndChargeEnableStatus, payload);
             if (isSuccess(res)) {
                 yield put({
                     type: 'query',

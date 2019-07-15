@@ -41,6 +41,36 @@ export const columns = [
         key: 'power'
     },
     {
+        title: '禁用状态',
+        dataIndex: 'doorEnable',
+        key: 'doorEnable',
+        render: t => t === 0 ? "启用" : t === 1 ? "禁用" : "---",
+    },
+    {
+        title: '充电状态',
+        dataIndex: 'charge',
+        key: 'charge',
+        render: t => t === 1 ? "充电中" : "无充电",
+    },
+    {
+        title: '使能状态',
+        dataIndex: 'chargeEnable',
+        key: 'chargeEnable',
+        render: t => t === 1 ? "充电功能开启" : "充电功能关闭",
+    },
+    {
+        title: '2.x单元仓版本号',
+        dataIndex: 'ver',
+        key: 'ver',
+        render: t => t || "---",
+    },
+    {
+        title: '1.x单元仓版本号',
+        dataIndex: 'box_ver',
+        key: 'box_ver',
+        render: t => t || "---",
+    },
+    {
         title: '操作',
         dataIndex: 'opt',
         key: 'opt'
@@ -63,7 +93,7 @@ class StationTable extends Component {
         this.queryApi = 'batteryStation/queryDoors';
         this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
-    onChanges = (record) => {
+    onChanges = (record, type) => {
         const { dispatch } = this.props;
         this.setState({
             sno: record.cabinetSno,
@@ -73,20 +103,32 @@ class StationTable extends Component {
         })
         dispatch({
             type: 'batteryStation/updateState',
-            payload: {
-                refundVisible: true,
-                refundItem: record,
-            }
+            payload:
+                type === 1 ? {
+                    refundVisible: true,
+                    refundItem: record,
+                } :
+                    type === 2 ? {
+                        lockPositionVisible: true,
+                        refundItem: record,
+                    } :
+                        {}
         });
     };
 
-    cancel = () => {
+    cancel = (idx) => {
         const { dispatch } = this.props;
         dispatch({
             type: 'batteryStation/updateState',
-            payload: {
-                refundVisible: false,
-            }
+            payload:
+                idx === 1 ? {
+                    refundVisible: false,
+                }
+                    :
+                    idx === 2 ? {
+                        lockPositionVisible: false,
+                    }
+                        : {}
         });
     }
 
@@ -105,8 +147,11 @@ class StationTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Button type="primary" onClick={val => this.onChanges(record)}>
+            <Button type="primary" onClick={val => this.onChanges(record, 1)}>
                 {record.ctrlType == 0 ? '禁用舱门' : '启用舱门'}
+            </Button>
+            <Button type="primary" onClick={val => this.onChanges(record, 2)} style={{ marginLeft: "10px" }}>
+                {record.chargeEnable == 0 ? '开启且充电' : '禁用且断充'}
             </Button>
             {
                 !record.isBatteryInside && record.ctrlType == 0 ?
@@ -123,33 +168,55 @@ class StationTable extends Component {
 
     )
 
-    modalHandleOk = (stationValue) => {
+    modalHandleOk = (stationValue, type) => {
         const { batteryStation: { refundItem }, dispatch } = this.props
-        dispatch({
-            type: 'batteryStation/setCabinet',
-            payload: {
-                mac: refundItem.mac,
-                sno: refundItem.cabinetSno,
-                ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
-                doors: [
-                    {
-                        idx: refundItem.serial
-                    }
-                ],
-                reason: stationValue,
-                refundVisible: false,
-            }
-        });
+        if (type === 1) {
+            dispatch({
+                type: 'batteryStation/setCabinet',
+                payload: {
+                    mac: refundItem.mac,
+                    sno: refundItem.cabinetSno,
+                    ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
+                    doors: [
+                        {
+                            idx: refundItem.serial
+                        }
+                    ],
+                    reason: stationValue,
+                    refundVisible: false,
+                }
+            });
+        } else if (type === 2) {
+            dispatch({
+                type: 'batteryStation/setCabinetDoorAndChargeEnableStatus',
+                payload: {
+                    chargeCtrlType: refundItem.chargeEnable == 1 ? 1 : 0,
+                    mac: refundItem.mac,
+                    sno: refundItem.cabinetSno,
+                    doors: [
+                        {
+                            idx: refundItem.serial
+                        }
+                    ],
+                    reason: stationValue,
+                    refundVisible: false,
+                }
+            });
+        }
+
     }
 
     render() {
-        const { batteryStation: { refundVisible, doorList, doorListPagination, reasonList, refundItem }, loading, dispatch, ...props } = this.props;
-        const { current, ctrlType } = this.state;
+        const { batteryStation: { refundVisible, lockPositionVisible, doorList, doorListPagination, reasonList, refundItem }, loading, dispatch, ...props } = this.props;
+        const { current, ctrlType, chargeEnable } = this.state;
 
         const reasonMsg = reasonList ? reasonList[ctrlType] : []
         const modalTitle = `${ctrlType === 0 ? "禁用" : "启用"}原因`
+        const lockPosition = `${chargeEnable === 1 ? "开启且充电" : "禁用且断充"}`
         const inputErrorMessage = `请输入${ctrlType === 0 ? "禁用" : "启用"}原因`
-        const loadingModal = loading.effects["batteryStation/setCabinet"] 
+        const lockPositionMessage = `请输入${chargeEnable === 1 ? "开启且充电" : "禁用且断充"}原因`
+        const loadingModal = loading.effects["batteryStation/setCabinet"]
+        const lockPositionLoadingModal = loading.effects["batteryStation/setCabinetDoorAndChargeEnableStatus"]
 
         return (
             <div>
@@ -173,8 +240,18 @@ class StationTable extends Component {
                     inputErrorMessage={inputErrorMessage} //输入框错误提示信息
                     loadingModal={loadingModal} //加载loading
                     dispatch={dispatch}
-                    modalHandleOk={this.modalHandleOk} //确定回调函数
-                    cancel={this.cancel} //取消回调函数
+                    modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
+                    cancel={() => this.cancel(1)} //取消回调函数
+                />
+                <ReasonModal
+                    refundVisible={lockPositionVisible} //是否显示隐藏modal
+                    reasonMsg={reasonMsg} //原因列表
+                    modalTitle={lockPosition} //弹窗title
+                    inputErrorMessage={lockPositionMessage} //输入框错误提示信息
+                    loadingModal={lockPositionLoadingModal} //加载loading
+                    dispatch={dispatch}
+                    modalHandleOk={(arg) => this.modalHandleOk(arg, 2)} //确定回调函数
+                    cancel={() => this.cancel(2)} //取消回调函数
                 />
 
             </div>

@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, cabinetBorrowValue } = batteryStation;
+const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus } = batteryStation;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryStation',
@@ -18,6 +18,7 @@ export default modelExtend(pageModel, {
         waitTimeList: [],
         lastDoorInfoList: [],
         refundVisible: false,
+        lockPositionVisible: false,
         doorListPagination: {
             current: 1,
             size: 20,
@@ -166,6 +167,7 @@ export default modelExtend(pageModel, {
                             total: resultData.total,
                         },
                         refundVisible: false,
+                        lockPositionVisible: false,
                     },
                 });
                 yield put({
@@ -187,6 +189,27 @@ export default modelExtend(pageModel, {
         },
         *setCabinet({ payload }, { call, put }) {
             const res = yield call(setCabinet, payload);
+            if (isSuccess(res)) {
+                if (res.data) {
+                    yield put({
+                        type: 'queryDoors',
+                        payload: {
+                            "pages": 1,
+                            "query": {
+                                "sno": payload.sno,
+                            },
+                            "size": 20,
+                            "total": 0,
+                        },
+                    });
+                    message.success('操作成功');
+                } else {
+                    message.success('操作失败');
+                }
+            }
+        },
+        *setCabinetDoorAndChargeEnableStatus({ payload }, { call, put }) {
+            const res = yield call(setCabinetDoorAndChargeEnableStatus, payload);
             if (isSuccess(res)) {
                 if (res.data) {
                     yield put({

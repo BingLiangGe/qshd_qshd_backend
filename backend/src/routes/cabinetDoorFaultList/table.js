@@ -149,24 +149,42 @@ class IndexTable extends Component {
             }
         });
     }
-    
+
     modalHandleOk = (stationValue) => {
         const { cabinetDoorFaultList: { refundItem }, dispatch } = this.props
-        dispatch({
-            type: 'cabinetDoorFaultList/setCabinet',
-            payload: {
-                mac: refundItem.mac,
-                sno: refundItem.cabinetSno,
-                ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
-                doors: [
-                    {
-                        idx: refundItem.serial
-                    }
-                ],
-                reason: stationValue,
-                refundVisible: false,
-            }
-        });
+        if (refundItem.chargeEnable) {
+            dispatch({
+                type: 'cabinetDoorFaultList/setCabinetDoorAndChargeEnableStatus',
+                payload: {
+                    mac: refundItem.mac,
+                    sno: refundItem.cabinetSno,
+                    chargeCtrlType: 0,
+                    doors: [
+                        {
+                            idx: refundItem.serial
+                        }
+                    ],
+                    reason: stationValue,
+                    refundVisible: false,
+                }
+            });
+        } else {
+            dispatch({
+                type: 'cabinetDoorFaultList/setCabinet',
+                payload: {
+                    mac: refundItem.mac,
+                    sno: refundItem.cabinetSno,
+                    ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
+                    doors: [
+                        {
+                            idx: refundItem.serial
+                        }
+                    ],
+                    reason: stationValue,
+                    refundVisible: false,
+                }
+            });
+        }
     }
 
     renderOpt = (text, record) => (
@@ -177,7 +195,7 @@ class IndexTable extends Component {
     )
 
     render() {
-        const { select, selectedRowKeys, cabinetDoorFaultList: { list, pagination, refundVisible, reasonList }, form: { getFieldDecorator }, notShow = [], loading, dispatch, ...props } = this.props;
+        const { select, selectedRowKeys, cabinetDoorFaultList: { list, pagination, refundVisible, reasonList, refundItem }, form: { getFieldDecorator }, notShow = [], loading, dispatch, ...props } = this.props;
         const { current } = this.state;
         const rowSelection = select ? {
             onChange: this.onChange,
@@ -187,7 +205,11 @@ class IndexTable extends Component {
         const reasonMsg = reasonList || []
         const modalTitle = `原因`
         const inputErrorMessage = `请输入原因`
-        const loadingModal = loading.effects["cabinetDoorFaultList/setCabinet"] 
+        let loadingModal = false
+        if (refundItem) {
+            const loadingStr = `cabinetDoorFaultList/${!refundItem.chargeEnable ? "setCabinet" : "setCabinetDoorAndChargeEnableStatus"}`
+            loadingModal = refundItem ? loading.effects[loadingStr] : false
+        }
 
         return (
             <div>
