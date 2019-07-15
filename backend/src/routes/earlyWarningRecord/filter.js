@@ -51,6 +51,9 @@ const styles = {
 export const options = [
     { name: '预警名称', value: 'warningName' },
     { name: '预警设备', value: 'sn' },
+    { name: '柜子MAC', value: 'cabinetMac' },
+    { name: '柜子名称', value: 'cabinetName' },
+    { name: '柜子单元仓', value: 'cabinetIdx' },
 ];
 
 export const workStatus = [
