@@ -4,7 +4,7 @@
  */
 
 import modelExtend from 'dva-model-extend';
-import { message } from 'antd';
+import { message, notification, Icon } from 'antd';
 import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
@@ -73,7 +73,7 @@ export default modelExtend(pageModel, {
             }
         },
         *detail({ payload }, { call, put }) {
-            const res = yield call(query, { ...defaultData.query, query: { id: payload, isDetail: true} });
+            const res = yield call(query, { ...defaultData.query, query: { id: payload, isDetail: true } });
             if (isSuccess(res)) {
                 const resultData = res.data.records[0];
                 yield put({
