@@ -32,13 +32,13 @@ export const columns = [
         title: '电池条码',
         key: 'barsn',
         dataIndex: 'barsn',
-        render: (text, record) => text || "---"
+        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : "---"
     },
     {
         title: '设置原因',
         key: 'reason',
         dataIndex: 'reason',
-        width: "40%",
+        width: "25%",
         render: (text, record) => text ? <div>
             {text}
         </div> : "---"
@@ -152,11 +152,12 @@ class IndexTable extends Component {
 
     modalHandleOk = (stationValue) => {
         const { cabinetDoorFaultList: { refundItem }, dispatch } = this.props
+        const barCode = (refundItem.barsn === "---" || refundItem.barsn === "--" || refundItem.barsn === "") ? "未读到电池条码电池" : refundItem.barsn
         if (refundItem.chargeEnable) {
             dispatch({
                 type: 'cabinetDoorFaultList/setCabinetDoorAndChargeEnableStatus',
                 payload: {
-                    barCode: refundItem.barsn,
+                    barCode,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
                     chargeCtrlType: 0,
@@ -173,7 +174,7 @@ class IndexTable extends Component {
             dispatch({
                 type: 'cabinetDoorFaultList/setCabinet',
                 payload: {
-                    barCode: refundItem.barsn,
+                    barCode,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
                     ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
