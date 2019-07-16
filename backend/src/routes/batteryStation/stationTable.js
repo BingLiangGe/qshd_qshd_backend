@@ -24,12 +24,6 @@ export const columns = [
         key: 'ctrlType'
     },
     {
-        title: '单元仓版本号',
-        dataIndex: 'ver',
-        render: v => v || '---',
-        key: 'ver'
-    },
-    {
         title: '是否有电池',
         dataIndex: 'isBatteryInside',
         render: v => v ? '是' : '否',
