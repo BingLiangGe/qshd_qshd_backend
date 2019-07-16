@@ -19,9 +19,9 @@ export const columns = [
     },
     {
         title: '柜门状态',
-        dataIndex: 'status',
-        render: v => !v ? '正常' : '故障',
-        key: 'status'
+        dataIndex: 'ctrlType',
+        render: v => v === 0 ? '正常' : v === 1 ? '已禁用' : '---',
+        key: 'ctrlType'
     },
     {
         title: '是否有电池',
@@ -105,8 +105,8 @@ class StationTable extends Component {
             type: 'batteryStation/updateState',
             payload:
                 type === 1 ? {
-                    refundVisible: true,
-                    refundItem: record,
+                refundVisible: true,
+                refundItem: record,
                 } :
                     type === 2 ? {
                         lockPositionVisible: true,
@@ -122,8 +122,8 @@ class StationTable extends Component {
             type: 'batteryStation/updateState',
             payload:
                 idx === 1 ? {
-                    refundVisible: false,
-                }
+                refundVisible: false,
+            }
                     :
                     idx === 2 ? {
                         lockPositionVisible: false,
@@ -171,21 +171,21 @@ class StationTable extends Component {
     modalHandleOk = (stationValue, type) => {
         const { batteryStation: { refundItem }, dispatch } = this.props
         if (type === 1) {
-            dispatch({
-                type: 'batteryStation/setCabinet',
-                payload: {
-                    mac: refundItem.mac,
-                    sno: refundItem.cabinetSno,
-                    ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
-                    doors: [
-                        {
-                            idx: refundItem.serial
-                        }
-                    ],
-                    reason: stationValue,
-                    refundVisible: false,
-                }
-            });
+        dispatch({
+            type: 'batteryStation/setCabinet',
+            payload: {
+                mac: refundItem.mac,
+                sno: refundItem.cabinetSno,
+                ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
+                doors: [
+                    {
+                        idx: refundItem.serial
+                    }
+                ],
+                reason: stationValue,
+                refundVisible: false,
+            }
+        });
         } else if (type === 2) {
             dispatch({
                 type: 'batteryStation/setCabinetDoorAndChargeEnableStatus',
@@ -196,7 +196,7 @@ class StationTable extends Component {
                     doors: [
                         {
                             idx: refundItem.serial
-                        }
+    }
                     ],
                     reason: stationValue,
                     refundVisible: false,
