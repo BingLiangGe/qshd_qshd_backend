@@ -31,6 +31,12 @@ export const columns = [
         render: t => t || "---",
     },
     {
+        title: '身份证号码',
+        key: 'cardNo',
+        dataIndex: 'cardNo',
+        render: t => t || "---",
+    },
+    {
         title: '提现金额',
         key: 'preTaxMoney',
         dataIndex: 'preTaxMoney',
