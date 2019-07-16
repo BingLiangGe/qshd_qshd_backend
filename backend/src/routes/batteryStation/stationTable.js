@@ -33,7 +33,7 @@ export const columns = [
         title: '电池条码',
         dataIndex: 'barCode',
         key: 'barCode',
-        render: t => t === "---" ? "未读到电池条码电池" : t
+        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : "---"
     },
     {
         title: '电池容量',
@@ -170,11 +170,12 @@ class StationTable extends Component {
 
     modalHandleOk = (stationValue, type) => {
         const { batteryStation: { refundItem }, dispatch } = this.props
+        const barCode = (refundItem.barCode === "---" || refundItem.barCode === "--" || refundItem.barCode === "") ? "未读到电池条码电池" : refundItem.barCode
         if (type === 1) {
             dispatch({
                 type: 'batteryStation/setCabinet',
                 payload: {
-                    barCode: refundItem.barCode,
+                    barCode,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
                     ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
@@ -191,7 +192,7 @@ class StationTable extends Component {
             dispatch({
                 type: 'batteryStation/setCabinetDoorAndChargeEnableStatus',
                 payload: {
-                    barCode: refundItem.barCode,
+                    barCode,
                     chargeCtrlType: refundItem.chargeEnable == 1 ? 1 : 0,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
