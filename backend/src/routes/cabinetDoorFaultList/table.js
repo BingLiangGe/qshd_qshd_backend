@@ -156,6 +156,7 @@ class IndexTable extends Component {
             dispatch({
                 type: 'cabinetDoorFaultList/setCabinetDoorAndChargeEnableStatus',
                 payload: {
+                    barCode: refundItem.barsn,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
                     chargeCtrlType: 0,
@@ -172,6 +173,7 @@ class IndexTable extends Component {
             dispatch({
                 type: 'cabinetDoorFaultList/setCabinet',
                 payload: {
+                    barCode: refundItem.barsn,
                     mac: refundItem.mac,
                     sno: refundItem.cabinetSno,
                     ctrlType: refundItem.ctrlType == 0 ? 1 : 0,
