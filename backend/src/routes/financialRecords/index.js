@@ -7,19 +7,27 @@ import { connect } from 'dva';
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
 import Table from './table';
 import Filter from './filter';
+import { dayToMoment } from '../../components/dateRange';
 
 @shouldComponentUpdate
 class Index extends React.Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            queryData: {},
+            queryData: {
+                beginTime: dayToMoment(1)[0] ? dayToMoment(1)[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
+                endTime: dayToMoment(1)[1] ? dayToMoment(1)[1].format('YYYY-MM-DD HH:mm:ss') : undefined
+            },
         };
     }
 
     queryChange = newQueryData => {
         const { queryData } = this.state
-        this.setState({ queryData: { ...queryData, ...newQueryData } });
+        if (newQueryData.random !== queryData.random) {
+            this.setState({ queryData: { ...queryData, ...newQueryData } });
+        } else {
+            this.setState({ queryData: newQueryData });
+        }
     }
 
     select = selectedRowKeys => {

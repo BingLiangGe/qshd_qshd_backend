@@ -150,7 +150,7 @@ class IndexFilter extends Component {
 
                     <div style={styles.dr}>
                         <DateRange
-                            defaultRange={[1, 7, 30]}
+                            defaultRange={[1, 7, 30, 0]}
                             value={dateRange}
                             style={styles.dr}
                             onChange={this.dateChange}

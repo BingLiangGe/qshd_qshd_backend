@@ -15,18 +15,13 @@ class Detail extends React.Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            queryData: {
-                type: 1, // 1 被邀请人 2 缴费人 3 已返利 4 失效人
-            },
+            queryData: {},
+            radioType: 1, // 1 被邀请人 2 缴费人 3 已返利 4 失效人
         };
     }
 
     componentWillMount() {
         const { dispatch, params: { id } } = this.props
-        const { queryData } = this.state
-        this.setState({
-            queryData: { ...queryData, inviterId: id }
-        })
         dispatch({
             type: "stationMasterList/detailMsg",
             payload: id
@@ -35,7 +30,11 @@ class Detail extends React.Component {
 
     queryChange = newQueryData => {
         const { queryData } = this.state
-        this.setState({ queryData: { ...queryData, ...newQueryData } });
+        if (newQueryData.random !== queryData.random) {
+            this.setState({ queryData: { ...queryData, ...newQueryData } });
+        } else {
+            this.setState({ queryData: newQueryData });
+        }
     }
 
     select = selectedRowKeysDetail => {
@@ -48,8 +47,8 @@ class Detail extends React.Component {
     }
 
     render() {
-        const { queryData } = this.state;
-        const { stationMasterList, loading, dispatch } = this.props;
+        const { queryData, radioType } = this.state;
+        const { stationMasterList, loading, dispatch, params: { id } } = this.props;
         const { selectedRowKeysDetail, detailMsg } = stationMasterList;
 
         return (
@@ -59,10 +58,10 @@ class Detail extends React.Component {
                 </Card>
                 <Card title={
                     <Radio.Group
-                        value={queryData.type}
+                        value={radioType}
                         buttonStyle="outline" onChange={
                             (e) => this.setState({
-                                queryData: { ...queryData, type: e.target.value }
+                                radioType: e.target.value
                             })
                         }
                     >
@@ -83,7 +82,7 @@ class Detail extends React.Component {
                         select={this.select}
                         stationMasterList={stationMasterList}
                         selectedRowKeys={selectedRowKeysDetail}
-                        queryData={queryData}
+                        queryData={{ ...queryData, type: radioType, inviterId: id }}
                         loading={loading}
                         dispatch={dispatch}
                         exportTitle={'stationMasterDetailExport'}

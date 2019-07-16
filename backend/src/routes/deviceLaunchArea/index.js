@@ -122,10 +122,14 @@ class DeviceLaunchArea extends React.Component {
 		this.setState({ queryData: { ...queryData, size, current: 1 } });
 	}
 
-	queryChange = data => {
-		const { queryData } = this.state;
-		this.setState({ queryData: { ...queryData, ...data, current: 1 } });
-	}
+    queryChange = newQueryData => {
+        const { queryData } = this.state
+        if (newQueryData.random !== queryData.random) {
+            this.setState({ queryData: { ...queryData, ...newQueryData } });
+        } else {
+            this.setState({ queryData: newQueryData });
+        }
+    }
 
 	render() {
 		const { deviceLaunchArea, loading, dispatch } = this.props;

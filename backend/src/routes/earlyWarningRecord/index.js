@@ -9,6 +9,7 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table';
 import Filter from './filter';
 import Detail from './detail';
+import { dayToMoment } from "../../components/dateRange";
 
 
 const styles = {
@@ -25,13 +26,21 @@ class Index extends React.Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            queryData: {},
+            queryData: {
+                begin: dayToMoment(30)[0] ? dayToMoment(30)[0].format('YYYY-MM-DD HH:mm:ss') : '',
+                end: dayToMoment(30)[1] ? dayToMoment(30)[1].format('YYYY-MM-DD HH:mm:ss') : '',
+            },
             finishWarnVisible: false,
         };
     }
 
-    queryChange = queryData => {
-        this.setState({ queryData });
+    queryChange = newQueryData => {
+        const { queryData } = this.state
+        if (newQueryData.random !== queryData.random) {
+            this.setState({ queryData: { ...queryData, ...newQueryData } });
+        } else {
+            this.setState({ queryData: newQueryData });
+        }
     }
 
     select = selectedRowKeys => {
