@@ -20,9 +20,13 @@ class WaitTimeList extends Component {
         }
     }
 
-    queryChange = queryDataVal => {
+    queryChange = newQueryData => {
         const { queryData } = this.state
-        this.setState({ queryData: { ...queryData, ...queryDataVal } });
+        if (newQueryData.random !== queryData.random) {
+            this.setState({ queryData: { ...queryData, ...newQueryData } });
+        } else {
+            this.setState({ queryData: newQueryData });
+        }
     }
 
     render() {
