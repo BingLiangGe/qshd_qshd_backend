@@ -32,7 +32,7 @@ export const columns = [
         title: '电池条码',
         key: 'barsn',
         dataIndex: 'barsn',
-        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : "---"
+        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : (text || "---")
     },
     {
         title: '设置原因',
