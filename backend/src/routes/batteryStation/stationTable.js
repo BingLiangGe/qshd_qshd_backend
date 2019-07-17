@@ -33,7 +33,7 @@ export const columns = [
         title: '电池条码',
         dataIndex: 'barCode',
         key: 'barCode',
-        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : "---"
+        render: (text, record) => (text === "---" || text === "--" || text === "") ? "未读到电池条码电池" : (text || "---")
     },
     {
         title: '电池容量',
