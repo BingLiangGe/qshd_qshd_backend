@@ -2,7 +2,7 @@
  * 设备表格
  */
 import React, { Component } from 'react';
-import { Table, Button, Spin, Popconfirm, Modal } from 'antd';
+import { Table, Button, Spin, Popconfirm, Tooltip } from 'antd';
 import { defaultData } from '../../services/batteryStation';
 import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
@@ -10,7 +10,6 @@ import { connect } from "dva";
 import Pc from '../../components/permissionControl';
 import { api } from '../../services/cardCoupons';
 import ReasonModal from '../../components/reasonModal';
-const { info } = Modal;
 
 export const columns = [
     {
@@ -63,13 +62,21 @@ export const columns = [
         title: '禁用原因',
         dataIndex: 'reason',
         key: 'reason',
-        render: (t, r) => r.doorEnable === 1 && t ? <a onClick={() => info({
-            title: '禁用原因',
-            content: t,
-            okText: "关闭",
-            maskClosable: true
-        })}>查看</a>
-            : "---"
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
+        // render: (t, r) => r.doorEnable === 1 && t ? <a onClick={() => info({
+        //     title: '禁用原因',
+        //     content: t,
+        //     okText: "关闭",
+        //     maskClosable: true
+        // })}>查看</a>
+        //     : "---"
         ,
     },
     {
