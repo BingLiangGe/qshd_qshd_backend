@@ -2,7 +2,7 @@
  * 设备表格
  */
 import React, { Component } from 'react';
-import { Table, Button, Spin, Popconfirm } from 'antd';
+import { Table, Button, Spin, Popconfirm, Modal } from 'antd';
 import { defaultData } from '../../services/batteryStation';
 import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
@@ -10,6 +10,7 @@ import { connect } from "dva";
 import Pc from '../../components/permissionControl';
 import { api } from '../../services/cardCoupons';
 import ReasonModal from '../../components/reasonModal';
+const { info } = Modal;
 
 export const columns = [
     {
@@ -17,18 +18,18 @@ export const columns = [
         dataIndex: 'serial',
         key: 'serial',
     },
-    {
-        title: '柜门状态',
-        dataIndex: 'ctrlType',
-        render: v => v === 0 ? '正常' : v === 1 ? '已禁用' : '---',
-        key: 'ctrlType'
-    },
-    {
-        title: '是否有电池',
-        dataIndex: 'isBatteryInside',
-        render: v => v ? '是' : '否',
-        key: 'isBatteryInside'
-    },
+    // {
+    //     title: '柜门状态',
+    //     dataIndex: 'ctrlType',
+    //     render: v => v === 0 ? '正常' : v === 1 ? '已禁用' : '---',
+    //     key: 'ctrlType'
+    // },
+    // {
+    //     title: '是否有电池',
+    //     dataIndex: 'isBatteryInside',
+    //     render: v => v ? '是' : '否',
+    //     key: 'isBatteryInside'
+    // },
     {
         title: '电池条码',
         dataIndex: 'barCode',
@@ -40,12 +41,12 @@ export const columns = [
         dataIndex: 'power',
         key: 'power'
     },
-    {
-        title: '禁用状态',
-        dataIndex: 'doorEnable',
-        key: 'doorEnable',
-        render: t => t === 0 ? "启用" : t === 1 ? "禁用" : "---",
-    },
+    // {
+    //     title: '禁用状态',
+    //     dataIndex: 'doorEnable',
+    //     key: 'doorEnable',
+    //     render: t => t === 0 ? "启用" : t === 1 ? "禁用" : "---",
+    // },
     {
         title: '充电状态',
         dataIndex: 'charge',
@@ -59,15 +60,28 @@ export const columns = [
         render: t => t === 1 ? "充电功能开启" : "充电功能关闭",
     },
     {
-        title: '2.x单元仓版本号',
-        dataIndex: 'ver',
-        key: 'ver',
-        render: t => t || "---",
+        title: '禁用原因',
+        dataIndex: 'reason',
+        key: 'reason',
+        render: (t, r) => r.doorEnable === 1 && t ? <a onClick={() => info({
+            title: '禁用原因',
+            content: t,
+            okText: "关闭",
+            maskClosable: true
+        })}>查看</a>
+            : "---"
+        ,
     },
     {
         title: '1.x单元仓版本号',
         dataIndex: 'box_ver',
         key: 'box_ver',
+        render: t => t || "---",
+    },
+    {
+        title: '2.x单元仓版本号',
+        dataIndex: 'ver',
+        key: 'ver',
         render: t => t || "---",
     },
     {
