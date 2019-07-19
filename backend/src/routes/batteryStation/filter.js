@@ -77,6 +77,7 @@ export const deviceStatus = [
     { name: '重启系统', value: 2 },
     { name: '断电重启', value: 3 },
     { name: '断电', value: 4 },
+    { name: '重启网络', value: 5 },
 ];
 
 @Form.create()
