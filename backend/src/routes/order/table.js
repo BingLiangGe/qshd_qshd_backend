@@ -2,7 +2,7 @@
  * 设备表格
  */
 import React, { Component } from "react";
-import { Table, Popconfirm, message, Modal } from "antd";
+import { Table, Popconfirm, message, Modal, Input, Form, Tooltip } from "antd";
 import { connect } from "dva";
 import PageModal from "./modal";
 import ReasonModal from '../../components/reasonModal';
@@ -19,6 +19,22 @@ import { onSetItemDecorator } from "../../components/export";
 import { tableDecorator } from "../../components/tableDecorator";
 import { isBoliweiVersion } from "../../components/permissionControl";
 import { isSuccess } from "../../configs/error";
+
+const TextArea = Input.TextArea;
+
+const sty = {
+    textArea: {
+        resize: 'none',
+    },
+    countsSpan: {
+        textAlign: "right",
+        float: "right"
+    },
+    loseProsent: {
+        marginBottom: "20px",
+        color: "#C70000",
+    },
+}
 
 export const columns = [
     {
@@ -102,7 +118,14 @@ export const columns = [
         title: "异常原因",
         dataIndex: "orderBaseListDto.remark",
         key: "orderBaseListDto.remark",
-        render: text => text || "---"
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
     },
     // {
     // 	title: '收费名称',
@@ -132,7 +155,7 @@ const endReason = [
 const recoveryReason = [
     "误操作",
 ]
-
+@Form.create()
 @connect(({ order }) => ({ order }))
 @tableDecorator
 @onSetItemDecorator
@@ -144,6 +167,8 @@ class OrderTable extends Component {
             current: 1,
             size: 20,
             refundVisible: 0,
+            loseVisible: false,
+            inputCounts: 0,//使用说明内容输入个数
         };
         this.isBoliwei = isBoliweiVersion(props.permissions, apiPaths.finish);
         this.queryApi = "order/query";
@@ -164,17 +189,28 @@ class OrderTable extends Component {
         }
     };
 
-    lose = async orderNo => {
-        const res = await detail(orderNo);
+    lose = async () => {
+        const { loseVisible } = this.state
+        const { form: { validateFieldsAndScroll }, dispatch } = this.props
+        const res = await detail(loseVisible);
         if (res.code === "200") {
-            const { dispatch } = this.props;
-            dispatch({
-                type: "order/withdrawing",
-                payload: {
-                    orderNo: orderNo
+            validateFieldsAndScroll((err, values) => {
+                if (err) {
+                    return;
                 }
-            });
-            // dispatch({ type: 'query' });
+                new Promise((resolve, reject) => {
+                    dispatch({
+                        type: "order/withdrawing",
+                        payload: {
+                            orderNo: loseVisible,
+                            reason: values.reason
+                        },
+                        resolve
+                    });
+                }).then(res => {
+                    this.setState({ loseVisible: false })
+                })
+            })
         }
     };
 
@@ -216,14 +252,15 @@ class OrderTable extends Component {
                     )}
 
                     {record.orderBaseListDto && record.orderBaseListDto.status === 4 && (
-                        <Popconfirm
-                            title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
-                            onConfirm={() => this.lose(record.orderBaseListDto.orderNo)}
-                            okText="确定"
-                            cancelText="取消"
-                        >
-                            <a style={{ marginRight: "10px" }}>丢失</a>
-                        </Popconfirm>
+                        // <Popconfirm
+                        //     title="请确定该用户电池丢失?确认后会把该用户的押金,租金清空!"
+                        //     onConfirm={() => this.lose(record.orderBaseListDto.orderNo)}
+                        //     okText="确定"
+                        //     cancelText="取消"
+                        // >
+                        //     <a style={{ marginRight: "10px" }}>丢失</a>
+                        // </Popconfirm>
+                        <a style={{ marginRight: "10px" }} onClick={() => this.setState({ loseVisible: record.orderBaseListDto.orderNo })}>丢失</a>
                     )}
                 </div>
 
@@ -258,6 +295,21 @@ class OrderTable extends Component {
         })
     }
 
+    textAreaChange = (rule, value, callback) => {
+        if (!value) {
+            this.setState({ inputCounts: 0, stationValue: "" })
+            callback()
+            return
+        }
+        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        if (val.length > 100) {
+            val = val.substr(0, 100)
+        }
+        this.props.form.setFieldsValue({ [rule.field]: val })
+        this.setState({ inputCounts: val.length, stationValue: val })
+        callback()
+    }
+
     render() {
         const {
             select,
@@ -267,6 +319,7 @@ class OrderTable extends Component {
             notShow = [],
             loading,
             permissions,
+            form: { getFieldDecorator },
             ...props
         } = this.props;
         const {
@@ -277,6 +330,8 @@ class OrderTable extends Component {
             userName,
             orderNo,
             refundVisible,
+            loseVisible,
+            inputCounts,
         } = this.state;
         const rowSelection = select
             ? {
@@ -332,30 +387,42 @@ class OrderTable extends Component {
                         />
                         : null
                 }
-
-                {/* <Modal
-          title="押金清零确认"
-          visible={isShowModal2}
-          onOk={() =>dispatch({
-            type: 'order/withdrawing',
-            payload: {
-              orderNo:orderNo
-            }
-          },this.setState({
-            isShowModal2: false,
-          }))
-
-          }
-          onCancel={() =>
-            this.setState({
-              isShowModal2: false,
-            })
-          }
-          okButtonProps={{ disabled: true }}
-          cancelButtonProps={{ disabled: true }}
-        >
-          <p>“{userName}”的电池 是否丢失？电池丢失后将会把用户的押金、租金清空。</p>
-        </Modal>*/}
+                {
+                    loseVisible ?
+                        <Modal
+                            title="丢失确认"
+                            visible={loseVisible}
+                            onCancel={() => this.setState({ loseVisible: false })}
+                            onOk={this.lose}
+                            maskClosable={false}
+                            confirmLoading={loading.effects["order/withdrawing"]}
+                        >
+                            <div style={sty.fullWidth}>
+                                <p style={sty.loseProsent}>请确定该用户电池丢失? 确认后会把该用户的押金, 租金清空! </p>
+                                <Form style={{ flex: '0 0 100%' }}>
+                                    <Form.Item
+                                        label=""
+                                    >
+                                        {getFieldDecorator('reason', {
+                                            rules: [
+                                                { required: true, message: "请填写备注", whitespace: true },
+                                                { validator: this.textAreaChange }
+                                            ],
+                                        })(
+                                            <TextArea
+                                                disabled={loadingModal}
+                                                autosize={{ minRows: 4 }}
+                                                style={sty.textArea}
+                                                placeholder="请填写备注"
+                                            />
+                                        )}
+                                        <p style={sty.countsSpan}>{inputCounts}/{100}</p>
+                                    </Form.Item>
+                                </Form>
+                            </div>
+                        </Modal>
+                        : null
+                }
             </div>
         );
     }
