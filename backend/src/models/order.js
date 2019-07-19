@@ -70,8 +70,8 @@ export default createModel({
                 resolve && resolve(res)
             }
         },
-        *withdrawing({ payload = {} }, { select, put, call }) {
-            const res = yield call(lossBattery, payload.orderNo);
+        *withdrawing({ payload = {}, resolve }, { select, put, call }) {
+            const res = yield call(lossBattery, payload);
             if (isSuccess(res)) {
                 yield put({
                     type: 'querySuccess',
@@ -87,6 +87,7 @@ export default createModel({
                         total: 1
                     },
                 });
+                resolve && resolve()
                 Modal.success({
                     title: '清除成功',
                     content: (

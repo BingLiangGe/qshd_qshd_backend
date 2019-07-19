@@ -111,6 +111,12 @@ class IndexFilter extends Component {
     }, this.search);
   }
 
+    showRestoreModal = () => {
+        const { keys, modalToggle, batteryLose: { list } } = this.props
+        const record = list.filter(_ => _.id === keys[0])[0]
+        modalToggle({ args: record, pageType: 1 })
+    }
+
   render() {
     const { key, workStatusKey, keyWord, modalVisible ,dateRange} = this.state;
     const { keys, exportTitle, batteryLose: { tableDisplay } } = this.props;
@@ -132,8 +138,8 @@ class IndexFilter extends Component {
           </div>
         </div>
         <div style={styles.rd}>
+                    <Button onClick={this.showRestoreModal} className="opt-but">恢复账号</Button>
         </div>
-
       </div>
     );
   }

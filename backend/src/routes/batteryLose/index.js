@@ -7,60 +7,100 @@ import { connect } from 'dva';
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
 import Table from './table';
 import Filter from './filter';
-import {dayToMoment} from "../../components/dateRange";
+import { dayToMoment } from "../../components/dateRange";
+import RestoreAccountModal from "./restoreAccountModal"
 
 @shouldComponentUpdate
 class Index extends React.Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			queryData: {
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            queryData: {
 
-      },
-		};
-	}
+            },
+        };
+    }
 
-	queryChange = queryData => {
-		this.setState({ queryData });
-	}
+    queryChange = queryData => {
+        this.setState({ queryData });
+    }
 
-	select = selectedRowKeys => {
-		this.props.dispatch({
-			type: 'batteryLose/set',
-			payload: {
-				selectedRowKeys
-			}
-		});
-	}
+    select = selectedRowKeys => {
+        this.props.dispatch({
+            type: 'batteryLose/set',
+            payload: {
+                selectedRowKeys
+            }
+        });
+    }
 
-	render() {
-		const { queryData } = this.state;
-		const { batteryLose, loading, dispatch } = this.props;
-		const { selectedRowKeys } = batteryLose;
+    modalToggle = ({ args = {}, pageType }) => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "batteryLose/edit",
+            payload: { ...args, pageType }
+        })
+    }
 
-		return (
-			<div className="content-inner">
-				<Filter
-					keys={selectedRowKeys}
-					batteryLose={batteryLose}
-					query={this.queryChange}
-					dispatch={dispatch}
-					exportTitle={'batteryLoseExport'}
-				/>
-				<Table
-					select={this.select}
-					batteryLose={batteryLose}
-					selectedRowKeys={selectedRowKeys}
-					queryData={queryData}
-					loading={loading}
-					dispatch={dispatch}
-					exportTitle={'batteryLoseExport'}
-				/>
-			</div>
-		);
-	}
+    onOk = (val) => {
+        const { dispatch, purchaseManage: { currentItem } } = this.props
+        dispatch({
+            type: `batteryLose/${currentItem.id ? "update" : "create"}`,
+            payload: currentItem.id ? { ...val, id: currentItem.id } : val
+        })
+
+    }
+
+    hideModal = () => {
+        const { dispatch, batteryLose: { currentItem }, loading } = this.props
+        const loadingFlag = currentItem ? loading.effects[`batteryLose/${currentItem.id ? "update" : "create"}`] : false
+        if (loadingFlag) return
+        dispatch({
+            type: "batteryLose/edit",
+            payload: null
+        })
+    }
+
+    render() {
+        const { queryData } = this.state;
+        const { batteryLose, loading, dispatch } = this.props;
+        const { selectedRowKeys, currentItem } = batteryLose;
+        return (
+            <div className="content-inner">
+                <Filter
+                    modalToggle={this.modalToggle}
+                    keys={selectedRowKeys}
+                    batteryLose={batteryLose}
+                    query={this.queryChange}
+                    dispatch={dispatch}
+                    exportTitle={'batteryLoseExport'}
+                />
+                <Table
+                    select={this.select}
+                    batteryLose={batteryLose}
+                    selectedRowKeys={selectedRowKeys}
+                    queryData={queryData}
+                    loading={loading}
+                    dispatch={dispatch}
+                    exportTitle={'batteryLoseExport'}
+                />
+                {
+                    currentItem && (
+                        <RestoreAccountModal
+                            currentItem={currentItem}
+                            hideModal={this.hideModal}
+                            onOk={this.onOk}
+                            loading={loading}
+                            dispatch={dispatch}
+                            dataObj={batteryLose}
+                        />
+                    )
+                }
+            </div>
+        );
+    }
 }
 
 export default connect(
-	({ batteryLose, app, loading }) => ({ batteryLose, productId: app.productId, loading })
+    ({ batteryLose, app, loading }) => ({ batteryLose, productId: app.productId, loading })
 )(Index);
