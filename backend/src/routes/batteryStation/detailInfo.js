@@ -105,6 +105,12 @@ const columns = [
         render: t => t !== null ? t : "---",
     },
     {
+        title: '电池温度',
+        dataIndex: 'battery_chip_realtime_highest_temperature',
+        key: 'battery_chip_realtime_highest_temperature',
+        render: t => t !== null ? t : "---",
+    },
+    {
         title: '更新时间',
         dataIndex: 'utime',
         key: 'utime',
