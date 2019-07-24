@@ -8,6 +8,8 @@ import services, { api } from '../../services/batteryStation';
 import { isSuccess } from '../../configs/error';
 import Pc from "../../components/permissionControl";
 import "./detailGrid.less";
+import ExportMultiple from "../../components/ExportMultiple";
+import ExportItem from "./exportItem";
 
 const styles = {
     main: {
@@ -76,6 +78,90 @@ export const deviceStatus = [
     { name: '重启程序', value: 1 },
     { name: '重启系统', value: 2 }
 ];
+
+export const childrenHandle = (values, item) => {
+    if (values.waitTimeMin > values.wartTimeMax || (values.waitTimeMin !== undefined && values.wartTimeMax === undefined)) {
+        const newWaitTimeMin = values.waitTimeMin
+        values.waitTimeMin = values.wartTimeMax
+        values.wartTimeMax = newWaitTimeMin
+    }
+    if (item.childrenProps.type === 1) {
+        if (values.waitCountMin > values.waitCountMax || (values.waitCountMin !== undefined && values.waitCountMax === undefined)) {
+            const newWaitCountMin = values.waitCountMin
+            values.waitCountMin = values.waitCountMax
+            values.waitCountMax = newWaitCountMin
+        }
+    }
+    if (values.time) {
+        values.startTime = values.time[0] ? values.time[0].format('YYYY-MM-DD HH:mm:ss') : ''
+        values.endTime = values.time[1] ? values.time[1].format('YYYY-MM-DD HH:mm:ss') : ''
+    }
+    return values
+}
+
+export const exportList = [
+
+    {
+        columns: [
+            {
+                title: '站点名称',
+                dataIndex: 'name',
+                key: 'name',
+            },
+            {
+                title: '柜子sno',
+                dataIndex: 'sno',
+                key: 'sno',
+            },
+            {
+                title: '不可借电开始时间',
+                dataIndex: 'startTime',
+                key: 'startTime',
+            },
+            {
+                title: '不可借电结束时间',
+                dataIndex: 'endTime',
+                key: 'endTime',
+            },
+            {
+                title: '间隔时长',
+                dataIndex: 'intervalLengthStr',
+                key: 'intervalLengthStr',
+            },
+        ],
+        btnName: "导出用户时长记录",
+        exportTitle: "userDurationRecordExport",
+        QueryData: {},
+        children: ExportItem,
+        childrenProps: { type: 0 },
+        childrenHandle: childrenHandle
+    },
+    {
+        columns: [
+            {
+                title: '站点名称',
+                dataIndex: 'name',
+                key: 'name',
+            },
+            {
+                title: '柜子sno',
+                dataIndex: 'sno',
+                key: 'sno',
+            },
+            {
+                title: '柜子被等待次数',
+                dataIndex: 'countTotal',
+                key: 'countTotal',
+            },
+        ],
+        btnName: "导出用户时长统计数据",
+        exportTitle: "userDurationStatisticsExport",
+        QueryData: {},
+        children: ExportItem,
+        childrenProps: { type: 1 },
+        childrenHandle: childrenHandle
+    },
+]
 
 @Form.create()
 class Filter extends Component {
@@ -458,6 +544,8 @@ class Filter extends Component {
                         tableDisplay={tableDisplay}
                         ids={keys}
                     />
+
+
                     {
                         !this.state.agentFlag ? <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button> : null
                     }
@@ -486,6 +574,9 @@ class Filter extends Component {
                     {
                         !this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
                     }
+                    <div style={styles.dr}>
+                        <ExportMultiple exportList={exportList} btnName="导出用户时长" />
+                    </div>
                 </div>
                 <div className="clear"></div>
                 <Modal
