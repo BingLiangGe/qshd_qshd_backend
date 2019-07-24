@@ -1750,6 +1750,18 @@ const Routers = ({ history, app }) => {
                         }, 'otaDeviceList');
                     },
                 },
+                {
+                    path: 'unitWarehouseSingular',//单元仓异常
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/unitWarehouseSingular'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/unitWarehouseSingular'));
+                            }
+                        }, 'unitWarehouseSingular');
+                    },
+                },
                 {}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
