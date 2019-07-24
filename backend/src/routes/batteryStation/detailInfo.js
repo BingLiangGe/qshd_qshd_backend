@@ -82,9 +82,9 @@ const columns = [
     },
     {
         title: '柜门状态',
-        dataIndex: 'doorStatus',
-        key: 'doorStatus',
-        render: t => t === 0 ? "正常" : t === 1 ? "禁用" : "---",
+        dataIndex: 'cabinetDoorStatusDesc',
+        key: 'cabinetDoorStatusDesc',
+        render: t => t || "---",
     },
     {
         title: '是否有电池',
