@@ -32,6 +32,8 @@ export const api = {
     monthlyCardRefundRecordExport: '/packages/refundOrder/export',
     earlyWarningRecordExport: '/warningEarlyInfo/export',
     vehicleListExport: '/electric/user/export',
+    userDurationRecordExport: '/device/deviceWaitTime/export',
+    userDurationStatisticsExport: '/device/deviceWaitTime/export',
 };
 
 makeApi(api);
