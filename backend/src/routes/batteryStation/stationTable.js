@@ -80,15 +80,9 @@ export const columns = [
         ,
     },
     {
-        title: '1.x单元仓版本号',
-        dataIndex: 'box_ver',
-        key: 'box_ver',
-        render: t => t || "---",
-    },
-    {
-        title: '2.x单元仓版本号',
-        dataIndex: 'ver',
-        key: 'ver',
+        title: '单元仓版本号',
+        dataIndex: 'cabinet_door_version',
+        key: 'cabinet_door_version',
         render: t => t || "---",
     },
     {
