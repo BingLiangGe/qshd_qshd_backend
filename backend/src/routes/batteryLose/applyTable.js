@@ -1,0 +1,140 @@
+/**
+ * Created by C:\Users\admin on 2019/04/15.
+ */
+
+import React, { Component } from 'react';
+import { Table, Tooltip } from 'antd';
+import { Link } from 'dva/router';
+import { defaultData } from '../../services/batteryLose';
+import getPagination from '../../components/pagination';
+import { onSetItemDecorator } from '../../components/export';
+import { tableDecorator } from '../../components/tableDecorator';
+import moment from "moment"
+
+export const columns = [
+    {
+        title: '订单编号',
+        key: 'orderNos',
+        dataIndex: 'orderNos',
+        render: t => t || "---"
+    },
+    {
+        title: '电池条码',
+        key: 'barCode',
+        dataIndex: 'barCode',
+        render: t => t || "---"
+    },
+    {
+        title: '用户昵称',
+        key: 'userNickname',
+        dataIndex: 'userNickname',
+        render: t => t || "---"
+    },
+    {
+        title: '用户ID',
+        key: 'userId',
+        dataIndex: 'userId',
+        render: t => t || "---"
+    },
+    {
+        title: '用户类型',
+        dataIndex: 'companyId',
+        render: (t, r) => t ? `企业( ${r.companyName} )` : '个人',
+        key: 'companyId',
+    },
+    // 丢失操作
+    {
+        title: '操作时间',
+        key: 'ctime',
+        dataIndex: 'ctime',
+        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+    },
+    {
+        title: '扣除押金',
+        key: 'amount',
+        dataIndex: 'amount',
+        render: t => t ? t + " 元" : "---"
+    },
+    {
+        title: '操作人',
+        key: 'refunderSysName',
+        dataIndex: 'refunderSysName',
+        render: t => t || "---"
+    },
+    {
+        title: '申请原因',
+        key: 'refundReason',
+        dataIndex: 'refundReason',
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
+    },
+    {
+        title: "操作",
+        key: "opt",
+        dataIndex: "opt",
+    }
+];
+
+@tableDecorator
+@onSetItemDecorator
+class DetailTable extends Component {
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20,
+        };
+        this.queryApi = 'batteryLose/applylist';
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+    }
+
+    renderOpt = (text, record) => (
+        <div>
+            {
+                record.status === 1 ?
+                    <a onClick={() => this.showRestoreModal(record)}>审批</a>
+                    : "---"
+            }
+        </div>
+    )
+
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys);
+    };
+
+    showRestoreModal = (record) => {
+        const { modalToggle } = this.props
+        modalToggle({ args: record, pageType: 2 })
+    }
+
+    render() {
+        const { batteryLose: { applyList, applyPagination }, notShow = [], loading, ...props } = this.props;
+        const { current } = this.state;
+        return (
+            <div>
+                <Table
+                    dataSource={applyList}
+                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: applyPagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="id"
+                />
+            </div>
+        );
+    }
+}
+
+export default DetailTable;
+

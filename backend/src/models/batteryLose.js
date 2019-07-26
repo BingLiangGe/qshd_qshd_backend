@@ -7,21 +7,29 @@ import modelExtend from 'dva-model-extend';
 import batteryLose, { defaultData } from '../services/batteryLose';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail } = batteryLose;
+import { message } from "antd"
+const { query, apply, applylist, audit } = batteryLose;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryLose',
 
     state: {
         list: [],
+        applyList: [],
         selectedRowKeys: [],
         pagination: {
             current: 1,
             size: 20,
             total: 0
         },
+        applyPagination: {
+            current: 1,
+            size: 20,
+            total: 0
+        },
         detail: {},
         tableDisplay: [],
+        applyTableDisplay: [],
     },
 
     subscriptions: {
@@ -56,16 +64,45 @@ export default modelExtend(pageModel, {
                 });
             }
         },
-        *detail({ payload }, { call, put }) {
-            const res = yield call(detail, payload);
-            if (isSuccess(res)) {
-                const resultData = res.data;
+        *applylist({ payload }, { call, put, select }) {
+            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+            const data = yield call(applylist, payload);
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data;
+                const records = resultData.records || [];
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1;
+                });
                 yield put({
                     type: 'set',
                     payload: {
-                        detailData: resultData,
-                    }
+                        applyList: records,
+                        applyPagination: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total,
+                        },
+                        applyTableDisplay: display
+                    },
                 });
+            }
+        },
+        *apply({ payload, resolve }, { call, put, select }) {
+            const res = yield call(apply, payload);
+            if (isSuccess(res)) {
+                const resultData = res.data;
+                if (resultData) {
+                    message.success("申请成功")
+                    yield put({
+                        type: "edit",
+                        payload: null
+                    })
+                    resolve && resolve()
+                } else {
+                    message.error("申请失败")
+                }
+
             }
         },
 
