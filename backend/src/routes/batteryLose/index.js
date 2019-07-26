@@ -43,10 +43,16 @@ class Index extends React.Component {
     }
 
     onOk = (val) => {
-        const { dispatch, purchaseManage: { currentItem } } = this.props
-        dispatch({
-            type: `batteryLose/${currentItem.id ? "update" : "create"}`,
-            payload: currentItem.id ? { ...val, id: currentItem.id } : val
+        const { dispatch, batteryLose: { currentItem } } = this.props
+        new Promise((resolve) => {
+            dispatch({
+                type: `batteryLose/apply`,
+                payload: { ...val, id: currentItem.id },
+                resolve
+            })
+        }).then(res => {
+            const { queryData } = this.state
+            this.setState({ queryData: { ...queryData, random: Math.random() } });
         })
 
     }

@@ -4,9 +4,12 @@
 
 import React, { Component } from 'react';
 import { Button, Input, Select, Modal, message } from 'antd';
+import { Link } from 'dva/router';
 import Export from '../../components/export';
 import { columns } from './table';
 import DateRange, { dayToMoment } from "../../components/dateRange";
+import Pc from "../../components/permissionControl";
+import { api } from "../../services/batteryLose";
 
 const styles = {
     main: {
@@ -112,6 +115,10 @@ class IndexFilter extends Component {
 
     showRestoreModal = () => {
         const { keys, modalToggle, batteryLose: { list } } = this.props
+        if (!keys.length) {
+            message.warning("请先选择订单!")
+            return
+        }
         const record = list.filter(_ => _.id === keys[0])[0]
         modalToggle({ args: record, pageType: 1 })
     }
@@ -144,7 +151,14 @@ class IndexFilter extends Component {
                     </div>
                 </div>
                 <div style={styles.rd}>
-                    <Button onClick={this.showRestoreModal} className="opt-but">恢复账号</Button>
+                    <Pc url={api.audit}>
+                        <Link to={`/batteryLoseApplayList`}>申请列表</Link>
+                    </Pc>
+                </div>
+                <div style={styles.rd}>
+                    <Pc url={api.apply}>
+                        <Button onClick={this.showRestoreModal} className="opt-but">恢复账号</Button>
+                    </Pc>
                 </div>
             </div >
         );

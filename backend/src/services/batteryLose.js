@@ -6,18 +6,21 @@
 import makeApi from './index';
 
 export const api = {
-	query: '/device/deviceLose/list',
-	detail: '/device/battery/detail',
-  export:'/device/deviceLose/export',
+    query: '/device/deviceLose/list',
+    detail: '/device/battery/detail',
+    export: '/device/deviceLose/export',
+    apply: '/refund/refundLossApply/apply',
+    applylist: '/refund/refundLossApply/applylist',
+    audit: '/refund/refundLossApply/audit',
 };
 
 export const defaultData = {
-	query: {
-		size: 20,
-		current: 1,
-		asc: false,
-		orderByField: 'ctime'
-	}
+    query: {
+        size: 20,
+        current: 1,
+        asc: false,
+        orderByField: 'ctime'
+    }
 };
 
 const services = makeApi(api);

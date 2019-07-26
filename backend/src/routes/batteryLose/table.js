@@ -94,7 +94,11 @@ class DeviceTable extends Component {
         const rowSelection = select ? {
             type: "radio",
             onChange: this.onChange,
-            selectedRowKeys
+            selectedRowKeys,
+            getCheckboxProps: record => ({
+                //禁止掉的就是Disabled User这一项，也就是不能点
+                disabled: record.auditStatus === 1 || record.auditStatus === 2,
+            }),
         } : null;
         const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
         return (

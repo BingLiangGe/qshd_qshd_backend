@@ -1226,6 +1226,18 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: '/batteryLoseApplayList',
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/batteryLose'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/batteryLose/applyList'));
+                            }
+                        }, 'batteryLose');
+                    },
+                },
+                {
                     path: 'recordDay',
                     getComponent(nextState, cb) {
                         pathChange = false;
