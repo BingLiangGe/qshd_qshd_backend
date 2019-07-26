@@ -3,7 +3,8 @@
  * 原因弹窗
  */
 import React, { Component } from 'react';
-import { Table, Button, Form, Modal, Input, Spin, Popconfirm, Radio, Row, Col, message } from 'antd';
+import { Table, Button, Form, Modal, Input, Spin, Popconfirm, Radio, Row, Col, message, Checkbox } from 'antd';
+import { styles } from './Layout';
 
 const FormItem = Form.Item;
 const TextArea = Input.TextArea;
@@ -37,7 +38,7 @@ class ReasonModal extends Component {
         this.state = {
             reasonContent: "",
             stationSelectValue: "",
-            stationValue: "",
+            stationValue: [],
             inputCounts: 0,//使用说明内容输入个数
         }
     }
@@ -45,37 +46,26 @@ class ReasonModal extends Component {
     ok = () => {
         const { dispatch, form: { validateFieldsAndScroll }, reasonMsg, modalHandleOk, otherCounts } = this.props;
         const { stationSelectValue, stationValue, ctrlType } = this.state
-        if (stationSelectValue === "") {
-            message.warning(`未选择任何原因`)
+        if (!stationSelectValue.length && !stationValue.length) {
+            message.warning(`未选择或输入任何内容`)
             return
         }
-        if (stationSelectValue === reasonMsg.length + 1) {
-            if (!stationValue) {
-                message.warning("未输入任何内容")
-                return
-            } else {
-                validateFieldsAndScroll((err, values) => {
-                    if (err) {
-                        message.warning(`最多只能输入${otherCounts || 200}个字`)
-                        return;
-                    }
-                    modalHandleOk(stationValue)
-                    this.setState({ reasonContent: values.reason })
-                });
-            }
-        } else {
-            modalHandleOk(stationValue)
+        if (stationValue.length) {
+            validateFieldsAndScroll((err, values) => {
+                if (err) {
+                    message.warning(`最多只能输入${otherCounts || 200}个字`)
+                    return;
+                }
+                this.setState({ reasonContent: values.reason })
+            });
         }
-
-
+        const newStr = stationSelectValue.toString()
+        modalHandleOk(newStr ? (newStr + "," + stationValue) : stationValue)
     }
 
-    onChangeRefund = (e) => {
-        const { reasonMsg } = this.props
-        const tar = e.target.value
+    onChangeCheckbox = (val) => {
         this.setState({
-            stationSelectValue: tar,
-            stationValue: reasonMsg[tar],
+            stationSelectValue: val,
         });
     }
 
@@ -96,7 +86,8 @@ class ReasonModal extends Component {
 
     render() {
         const { reasonMsg, refundVisible, modalTitle, inputErrorMessage, loadingModal, form: { getFieldDecorator }, cancel, HeaderContent, otherCounts } = this.props
-        const { stationSelectValue, reasonContent, inputCounts } = this.state
+        const { reasonContent, inputCounts } = this.state
+
         return (
             <div>
                 {
@@ -125,38 +116,44 @@ class ReasonModal extends Component {
                                 {
                                     HeaderContent || null
                                 }
-                                <RadioGroup onChange={this.onChangeRefund} value={stationSelectValue} style={sty.fullWidth}>
-                                    {
-                                        reasonMsg.map((item, index) => {
-                                            return <Radio style={sty.radioStyle} value={index}>{item}</Radio>
-                                        })
-                                    }
-                                    <Radio style={sty.radioStyle} value={reasonMsg.length + 1} >
-                                        <span>其它: </span>
-                                        <Row>
-                                            {stationSelectValue === reasonMsg.length + 1 ?
-                                                <Col>
-                                                    <Form style={{ flex: '0 0 100%' }}>
-                                                        <Form.Item
-                                                            label=""
-                                                        >
-                                                            {getFieldDecorator('reason', {
-                                                                initialValue: reasonContent || "",
-                                                                rules: [
-                                                                    { required: true, message: inputErrorMessage, whitespace: true },
-                                                                    { validator: this.textAreaChange }
-                                                                ],
-                                                            })(
-                                                                <TextArea
-                                                                    disabled={loadingModal}
-                                                                    autosize={{ minRows: 4 }}
-                                                                    style={sty.textArea}
-                                                                    placeholder="请输入其它原因"
-                                                                />
-                                                            )}
-                                                            <p style={sty.countsSpan}>{inputCounts}/{otherCounts || 200}</p>
-                                                        </Form.Item>
-                                                        {/* <FormItem label="">
+                                <Checkbox.Group
+                                    style={{ width: '100%' }}
+                                    onChange={this.onChangeCheckbox}
+                                >
+                                    <Row>
+                                        {
+                                            reasonMsg.map((item, index) => {
+                                                return (
+                                                    <Col style={sty.radioStyle} span={12}>
+                                                        <Checkbox value={item}>{item}</Checkbox>
+                                                    </Col>
+                                                )
+                                            })
+                                        }
+                                    </Row>
+                                    <Row>
+                                        <Col>
+                                            <Form style={{ flex: '0 0 100%' }}>
+                                                <Form.Item
+                                                    label=""
+                                                >
+                                                    {getFieldDecorator('reason', {
+                                                        initialValue: reasonContent || "",
+                                                        rules: [
+                                                            { required: true, message: inputErrorMessage, whitespace: true },
+                                                            { validator: this.textAreaChange }
+                                                        ],
+                                                    })(
+                                                        <TextArea
+                                                            disabled={loadingModal}
+                                                            autosize={{ minRows: 4 }}
+                                                            style={sty.textArea}
+                                                            placeholder="请输入其它原因"
+                                                        />
+                                                    )}
+                                                    <p style={sty.countsSpan}>{inputCounts}/{otherCounts || 200}</p>
+                                                </Form.Item>
+                                                {/* <FormItem label="">
                                                             {getFieldDecorator('reason', {
                                                                 initialValue: reasonContent || "",
                                                                 rules: [
@@ -175,13 +172,10 @@ class ReasonModal extends Component {
                                                                 </div>
                                                             )}
                                                         </FormItem> */}
-                                                    </Form>
-                                                </Col>
-                                                : null}
-                                        </Row>
-
-                                    </Radio>
-                                </RadioGroup>
+                                            </Form>
+                                        </Col>
+                                    </Row>
+                                </Checkbox.Group>
                             </div>
                         </Modal>
                         : null
