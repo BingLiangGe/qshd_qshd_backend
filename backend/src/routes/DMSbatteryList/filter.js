@@ -6,6 +6,7 @@ import Pc from "../../components/permissionControl";
 import DMSbatteryList, { api } from '../../services/DMSbatteryList';
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import NewBarCodeScanning from "../../components/NewBarCodeScanning";
+import FilterBottons from "@/components/FilterBottons"
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -225,14 +226,7 @@ class Filter extends Component {
                     </div>
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div style={styles.rd} className="flex flex_justify_between">

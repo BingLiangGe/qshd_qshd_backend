@@ -8,6 +8,7 @@ import { api as apiPaths } from '../../services/order';
 import Export from '../../components/export';
 import { columns } from './table';
 import StreetSelect from '../../components/areaSelect';
+import FilterBottons from "@/components/FilterBottons"
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -185,14 +186,7 @@ class Filter extends Component {
                         </Select>
                     </div>
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 {importKeyWord ? null : (

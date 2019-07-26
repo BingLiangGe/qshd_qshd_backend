@@ -7,6 +7,7 @@ import { Button, Input, Select, Modal, Row, Col } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import DateRange, { dayToMoment } from "../../components/dateRange";
+import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
     main: {
@@ -81,7 +82,7 @@ export const workParameter = [
     { name: '参数', value: "" },
     { name: '电池温度', value: "check_error_CELL_TEMP" },
     { name: '压差', value: "check_error_CELL_VOLTAGE_DIFF" },
-	{ name: '放电过度', value: "check_error_BATTERY_DISCHARGE_ABNORMAL" },
+    { name: '放电过度', value: "check_error_BATTERY_DISCHARGE_ABNORMAL" },
     { name: '消防泵备用电池电压', value: "backup_bat_voltage_fire_pump" },
     { name: '工控板备用电池电压', value: "backup_bat_voltage_industrial_control_panel" },
     { name: '消防水箱', value: "water_tanks" },
@@ -162,14 +163,7 @@ class IndexFilter extends Component {
                     </div>
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div style={styles.searchArg}>

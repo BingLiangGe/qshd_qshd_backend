@@ -7,6 +7,7 @@ import Pc from '../../components/permissionControl';
 import { api } from '../../services/enterpriseOperationRecord';
 import { columns } from './table';
 import { options } from '../Doorfailure/filter';
+import FilterBottons from "@/components/FilterBottons"
 const ButtonGroup = Button.Group;
 
 export const styles = {
@@ -218,14 +219,7 @@ class Filter extends Component {
                         onChange={this.dateChange}
                     />
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
 

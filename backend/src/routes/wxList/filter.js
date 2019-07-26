@@ -7,6 +7,7 @@ import { api } from '../../services/wxList';
 import { columns } from './table';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
 import { api as apiPath } from '../../services/feedback';
+import FilterBottons from "@/components/FilterBottons"
 
 export const styles = {
     main: {
@@ -192,14 +193,7 @@ class Filter extends Component {
                         onChange={this.dateChange}
                     />
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div>

@@ -4,7 +4,7 @@ import ImportPage from './importModal';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { columnsCar } from './table';
-
+import FilterBottons from "@/components/FilterBottons"
 
 
 const styles = {
@@ -58,8 +58,6 @@ const styles = {
     searchBox: {
         padding: '10px',
         borderRadius: '6px',
-        display: "flex",
-        alignItem: "middle",
     }
 };
 
@@ -162,6 +160,12 @@ class Filter extends Component {
                         style={styles.dr}
                         onChange={this.dateChange}
                     />
+
+                    <div style={styles.s}>
+                        <FilterBottons search={this.search} reset={this.reset} />
+                    </div>
+                </div>
+                <div style={styles.rd}>
                     {status ? null : <div style={styles.dr}>
                         <Select style={{ ...styles.widthLg, ...styles.overflowLine1 }} value={enterpriseId} onChange={this.workStatusKeyChange}>
                             {workStatus.map(o => <Option value={o.value} title={o.name}>
@@ -171,17 +175,6 @@ class Filter extends Component {
                             </Option>)}
                         </Select>
                     </div>}
-
-                    <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
-                    </div>
                 </div>
                 <div style={styles.rd}>
                     <div style={styles.fl}>{title}</div>

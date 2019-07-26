@@ -6,6 +6,7 @@ import Pc, { isReleaseVersion, isBoliweiVersion } from '../../components/permiss
 import { api as apiPaths } from '../../services/deposit';
 import Export from '../../components/export';
 import { columns } from './depositList';
+import FilterBottons from "@/components/FilterBottons"
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -145,14 +146,7 @@ class Filter extends Component {
                         onChange={this.dateChange}
                     />
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-
-                            onClick={this.search}
-                            icon="search" className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div style={styles.rd}>

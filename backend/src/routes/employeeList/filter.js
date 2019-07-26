@@ -11,6 +11,7 @@ import { config } from '../../configs';
 const { appKey } = config;
 import { getVersion } from '../../utils/request';
 const { TextArea } = Input;
+import FilterBottons from "@/components/FilterBottons"
 
 let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
@@ -437,14 +438,7 @@ class Filter extends Component {
                         {options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
                     </Select>
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div>
