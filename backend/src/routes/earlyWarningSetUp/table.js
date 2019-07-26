@@ -10,6 +10,7 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import Pc from "../../components/permissionControl";
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 export const columns = [
     {
@@ -132,14 +133,12 @@ class IndexTable extends Component {
                 </Pc>
             </span>
             <Pc url={api.remove}>
-                <Popconfirm
+                <PopconfirmCustom
                     title="你确定要删除该预警?"
-                    onConfirm={() => this.props.removeWarning(record.id)}
-                    okText="确定"
-                    cancelText="取消"
+                    onPopOk={() => this.props.removeWarning(record.id)}
                 >
                     <a>删除</a>
-                </Popconfirm>
+                </PopconfirmCustom>
             </Pc>
         </div>
     )

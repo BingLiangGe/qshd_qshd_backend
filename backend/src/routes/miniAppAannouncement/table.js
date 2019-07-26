@@ -9,10 +9,11 @@ import { browserHistory } from 'dva/router';
 import { defaultData } from '../../services/miniAppAannouncement';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
-import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import Pc, { isReleaseVersion } from '@/components/permissionControl';
 import { api } from '../../services/miniAppAannouncement';
 import s from '../login/index.less';
 import AddModal from "./addModal";
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 const FormItem = Form.Item;
 
@@ -328,10 +329,12 @@ class miniAppAannouncementTable extends Component {
                     record.stat === 1 || record.stat === 3 ?
                         <Col offset={1}>
                             <Pc url={api.deleteNotice}>
-                                <Popconfirm title="确定要注销?"
-                                    onConfirm={() => this.deleteNotice(record)} okText="确定" cancelText="取消">
+                                <PopconfirmCustom
+                                    title="确定要注销?"
+                                    onPopOk={() => this.deleteNotice(record)}
+                                >
                                     <a>{record.stat === 3 ? "取消" : "下架"}</a>
-                                </Popconfirm>
+                                </PopconfirmCustom>
                             </Pc>
                         </Col>
                         : null

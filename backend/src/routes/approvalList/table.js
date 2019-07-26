@@ -11,6 +11,7 @@ import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import { updateBase } from './updateBase';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 export const columns = [
     {
@@ -108,10 +109,12 @@ class IndexTable extends Component {
             {
                 record.status === 1 ?
                     <Pc url={api.update}>
-                        <Popconfirm title={`确定要同意?`}
-                            onConfirm={() => this.update(record.couponId, 1)} okText="确定" cancelText="取消">
+                        <PopconfirmCustom
+                            title="确定要同意?"
+                            onPopOk={() => this.update(record.couponId, 1)}
+                        >
                             <a>同意</a>
-                        </Popconfirm>
+                        </PopconfirmCustom>
                     </Pc>
                     : null
             }
@@ -137,7 +140,7 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
-        
+
         return (
             <div>
                 <Table

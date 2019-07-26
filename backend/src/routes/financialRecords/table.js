@@ -5,11 +5,13 @@
 import React, { Component } from 'react';
 import { Table, Popconfirm } from 'antd';
 import { Link } from 'dva/router';
-import { defaultData } from '../../services/financialRecords';
+import { defaultData, api } from '../../services/financialRecords';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
+import Pc, { isReleaseVersion } from '@/components/permissionControl';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 export const columns = [
     {
@@ -100,10 +102,14 @@ class IndexTable extends Component {
     renderOpt = (text, record) => {
         if (moment(record.sysUtime).valueOf() + (1000 * 60 * 60 * 24) > Date.now() && record.status !== -1) {
             return (
-                <Popconfirm title="确定要撤销?"
-                    onConfirm={() => this.revoke(record.chargeOrderNo)} okText="确定" cancelText="取消">
-                    <a>撤销</a>
-                </Popconfirm>
+                <Pc url={api.revoke}>
+                    <PopconfirmCustom
+                        title="确定要撤销?"
+                        onPopOk={() => this.revoke(record.chargeOrderNo)}
+                    >
+                        <a>撤销</a>
+                    </PopconfirmCustom>
+                </Pc>
             )
         }
         return null
