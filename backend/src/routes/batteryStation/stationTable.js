@@ -7,9 +7,10 @@ import { defaultData } from '../../services/batteryStation';
 import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
 import { connect } from "dva";
-import Pc from '../../components/permissionControl';
+import Pc from '@/components/permissionControl';
 import { api } from '../../services/cardCoupons';
 import ReasonModal from '../../components/reasonModal';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 export const columns = [
     {
@@ -171,12 +172,12 @@ class StationTable extends Component {
             {
                 !record.isBatteryInside && record.ctrlType == 0 ?
                     <Pc url={api.openDoor}>
-                        <Popconfirm title="确定要开启空仓吗?"
-                            onConfirm={() => this.openDoor(record)} okText="确定" cancelText="取消">
-                            <Button type="primary" style={{ marginLeft: "10px" }}>
-                                开启空仓
-            </Button>
-                        </Popconfirm>
+                        <PopconfirmCustom
+                            title="确定要开启空仓吗?"
+                            onPopOk={() => this.openDoor(record)}
+                        >
+                            <Button type="primary" style={{ marginLeft: "10px" }}>开启空仓</Button>
+                        </PopconfirmCustom>
                     </Pc> : null
             }
         </div>

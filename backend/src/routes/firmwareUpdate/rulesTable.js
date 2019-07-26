@@ -10,7 +10,8 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
-import PermissionControl from '../../components/permissionControl';
+import PermissionControl from '@/components/permissionControl';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 const renderArr = (t) => {
     if (t && t instanceof Array) {
@@ -99,10 +100,12 @@ class RulesTable extends Component {
     renderOpt = (text, record) => (
         <div>
             <PermissionControl url="/device/cabinet/otarule/start">
-                <Popconfirm title="确定要开始执行升级规则?"
-                    onConfirm={() => this.startRule(record.otaRuleSno)} okText="确定" cancelText="取消">
+                <PopconfirmCustom
+                    title="确定要开始执行升级规则?"
+                    onPopOk={() => this.startRule(record.otaRuleSno)}
+                >
                     <a>执行</a>
-                </Popconfirm>
+                </PopconfirmCustom>
             </PermissionControl>
         </div>
     )

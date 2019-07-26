@@ -5,9 +5,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'dva';
 import { Card, Row, Col, Popconfirm, Button } from 'antd';
-import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import Pc, { isReleaseVersion } from '@/components/permissionControl';
 import { api } from '../../services/approvalList';
 import { updateBase } from './updateBase';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 const styles = {
     marginBt: {
@@ -37,7 +38,7 @@ class Detail extends React.Component {
     constructor(props) {
         super(props)
         this.state = {
-            textAreaValue: "", 
+            textAreaValue: "",
             approvalVisible: false,
         }
 
@@ -140,13 +141,15 @@ class Detail extends React.Component {
                                 detailData.status === 1 ?
                                     <Col span={18} style={styles.cols}>
                                         <Pc url={api.update}>
-                                            <Popconfirm title={`确定要同意?`}
-                                                onConfirm={() => this.update(detailData.couponId, 1)} okText="确定" cancelText="取消">
-                                                <Button style={{width: "100px", marginLeft: "30%"}} type="primary">同意</Button>
-                                            </Popconfirm>
+                                            <PopconfirmCustom
+                                                title="确定要同意?"
+                                                onPopOk={() => this.update(detailData.couponId, 1)}
+                                            >
+                                                <Button style={{ width: "100px", marginLeft: "30%" }} type="primary">同意</Button>
+                                            </PopconfirmCustom>
                                         </Pc>
                                         <Pc url={api.update}>
-                                            <Button style={{width: "100px", marginLeft: "30%"}} onClick={() => this.setState({ approvalVisible: detailData.couponId })}>拒绝</Button>
+                                            <Button style={{ width: "100px", marginLeft: "30%" }} onClick={() => this.setState({ approvalVisible: detailData.couponId })}>拒绝</Button>
                                         </Pc>
                                     </Col>
                                     :

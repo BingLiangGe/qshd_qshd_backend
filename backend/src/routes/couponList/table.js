@@ -9,10 +9,11 @@ import { api, defaultData } from '../../services/couponList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
-import Pc, { isReleaseVersion } from '../../components/permissionControl';
+import Pc, { isReleaseVersion } from '@/components/permissionControl';
 import "./index.less"
 import InputEnterTags from "../../components/InputEnterTags"
 import feedback from '../../models/feedback';
+import PopconfirmCustom from "@/components/PopconfirmCustom"
 
 export const styles = {
     divTitle: {
@@ -162,8 +163,9 @@ class IndexTable extends Component {
                 {
                     record.status === 4 || record.status === 0 ?
                         <Pc url={api.update}>
-                            <Popconfirm title={`确定要${title}?`}
-                                onConfirm={() =>
+                            <PopconfirmCustom
+                                title={`确定要${title}?`}
+                                onPopOk={() =>
                                     new Promise((resolve, reject) => {
                                         this.props.dispatch({
                                             type: "couponList/update",
@@ -181,9 +183,10 @@ class IndexTable extends Component {
                                         }
                                     })
 
-                                } okText="确定" cancelText="取消">
+                                }
+                            >
                                 <a>{title}</a>
-                            </Popconfirm>
+                            </PopconfirmCustom>
                         </Pc>
                         : null
                 }
