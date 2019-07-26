@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { Button, Select, Input } from 'antd';
 import { connect } from 'dva';
 import DateRange, { dayToMoment } from '../../../components/dateRange';
+import FilterBottons from "@/components/FilterBottons"
 
 const Option = Select.Option;
 
@@ -134,21 +135,7 @@ export default class Filter extends Component {
                     style={{ marginLeft: '1em' }}
                 />
                 <div style={{ flex: 1 }} />
-                <Button
-                    type="primary"
-                    style={sty.btn}
-                    icon="search"
-                    className="search"
-                    onClick={this.search}
-                >
-                    搜索
-        </Button>
-                <Button
-                    icon="sync"
-                    onClick={this.reset}
-                >
-                    重置
-        </Button>
+                <FilterBottons search={this.search} reset={this.reset} />
             </div>
         );
     }

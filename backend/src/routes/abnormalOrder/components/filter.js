@@ -4,6 +4,7 @@ import { connect } from 'dva';
 import DateRange, { dayToMoment } from '../../../components/dateRange';
 import Export from '../../../components/export';
 import { columns } from './table';
+import FilterBottons from "@/components/FilterBottons"
 
 const Option = Select.Option;
 const flagOptions = [
@@ -136,17 +137,7 @@ export default class Filter extends Component {
                         onChange={this.dateChage}
                     />
                     <div style={{ flex: 1 }} />
-                    <Button
-                        type="primary"
-                        icon="search"
-                        style={sty.searchBtn}
-                        className="search"
-                        onClick={this.search}
-                    >搜索</Button>
-                    <Button
-                        icon="sync"
-                        onClick={this.reset}
-                    >重置</Button>
+                    <FilterBottons search={this.search} reset={this.reset} />
                 </div>
                 <div style={sty.exportBtn}>
                     {/* <Button

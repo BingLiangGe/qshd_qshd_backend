@@ -8,6 +8,7 @@ import Export from '../../components/export';
 import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
 import DateRange, { dayToMoment } from '../../components/dateRange';
+import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
     main: {
@@ -63,10 +64,10 @@ class RulesFilter extends Component {
             dateRange: dayToMoment(0),
         };
     }
-    
-	dateChange = dateRange => {
-		this.setState({ dateRange });
-	}
+
+    dateChange = dateRange => {
+        this.setState({ dateRange });
+    }
 
     getQueryData(reload) {
         const { key, keyWord, workStatusKey, dateRange } = this.state;
@@ -74,7 +75,7 @@ class RulesFilter extends Component {
             [key]: keyWord,
             otaRuleType: workStatusKey,
             beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-			endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
+            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
         };
     }
 
@@ -107,11 +108,11 @@ class RulesFilter extends Component {
                     <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
                     <DateRange
-						defaultRange={[1, 7, 30, 0]}
-						value={dateRange}
-						style={styles.dr}
-						onChange={this.dateChange}
-					/>
+                        defaultRange={[1, 7, 30, 0]}
+                        value={dateRange}
+                        style={styles.dr}
+                        onChange={this.dateChange}
+                    />
 
                     {/* <div style={styles.dr}>
                         <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
@@ -120,14 +121,7 @@ class RulesFilter extends Component {
                     </div> */}
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
             </div>

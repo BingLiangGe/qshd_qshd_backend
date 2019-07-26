@@ -7,6 +7,7 @@ import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import DateRange, { dayToMoment } from "../../components/dateRange";
+import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
     main: {
@@ -121,14 +122,7 @@ class IndexFilter extends Component {
                     </div>
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
             </div>

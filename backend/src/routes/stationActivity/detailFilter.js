@@ -7,6 +7,7 @@ import { Button, Input, Select, Row, Col } from 'antd';
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import Export from '../../components/export';
 import { columns } from './table';
+import FilterBottons from "@/components/FilterBottons"
 
 
 const styles = {
@@ -122,7 +123,7 @@ class IndexFilter extends Component {
                         </Col>
                         <Col>
                             <div style={styles.someTitle}>返利转化率</div>
-                            <div>{stationData.returnRate !==undefined ? stationData.returnRate + "%" : "---"}</div>
+                            <div>{stationData.returnRate !== undefined ? stationData.returnRate + "%" : "---"}</div>
                         </Col>
                     </Row>
                 </div>
@@ -144,14 +145,7 @@ class IndexFilter extends Component {
                     </div>
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
             </div>

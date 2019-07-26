@@ -8,6 +8,7 @@ import Export from '../../components/export';
 import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
 import DateRange, { dayToMoment } from '../../components/dateRange';
+import FilterBottons from "@/components/FilterBottons"
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -146,14 +147,7 @@ class IndexFilter extends Component {
                     </div> */}
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div style={{ ...styles.rd, width: "100%" }}>
@@ -166,7 +160,7 @@ class IndexFilter extends Component {
                     /> */}
 
                     <div style={{ float: "left" }}>
-                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, ()=> { this.search()})}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.search() })}>
                             {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
                         </RadioGroup>
                     </div>

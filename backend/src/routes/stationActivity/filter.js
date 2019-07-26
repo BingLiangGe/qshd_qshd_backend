@@ -9,6 +9,7 @@ import { columns } from './table';
 import Pc from "../../components/permissionControl";
 import { api } from "../../services/stationActivity"
 import DateRange, { dayToMoment } from "../../components/dateRange";
+import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
     main: {
@@ -141,14 +142,7 @@ class IndexFilter extends Component {
                     </div>
 
                     <div style={styles.s}>
-                        <Button
-                            type="primary"
-                            style={styles.but}
-                            onClick={this.search}
-                            icon="search"
-                            className="search"
-                        >搜索</Button>
-                        <Button onClick={this.reset} icon="sync">重置</Button>
+                        <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
                 <div style={{ ...styles.s, marginTop: "10px" }}>
