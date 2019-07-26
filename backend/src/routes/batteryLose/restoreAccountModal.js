@@ -1,6 +1,6 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
-import { Modal, Form, Input, Select, DatePicker, Radio } from "antd"
+import { Modal, Form, Input, Select, DatePicker, Radio, Row, Col } from "antd"
 import ProvinceSelect from '../../components/provinceSelect';
 import moment from "moment"
 import RemarksValidator from "../../components/remarksValidator"
@@ -24,69 +24,50 @@ const styles = {
 }
 
 /**
- * pageType // 1=分仓创建, 2=审核前，分仓可编辑, 3=财务审批, 4=审核后，仅总仓管理员/供应链用户可编辑
+ * pageType // 1=申请恢复账号, 2=审核恢复账号
  */
 @Form.create()
 class RestoreAccountModal extends Component {
     constructor(props) {
         super(props)
         this.state = {
-            citySValue: [],//选择的城市
+
         }
     }
 
     componentDidMount() {
         const { currentItem, form: { setFieldsValue } } = this.props
-        if (currentItem.pageType === 2 || currentItem.pageType === 3 || currentItem.pageType === 4) {
+        const { companyId, pageType } = currentItem
+        if (pageType === 1) {
             setFieldsValue({
-                planName: currentItem.planName,
-                productId: currentItem.productId,
-                planNum: String(currentItem.planNum),
-                supplierId: currentItem.supplierId,
-                price: currentItem.price,
-                totalPrice: currentItem.totalPrice,
-                deliveryDate: currentItem.deliveryDate ? moment(currentItem.deliveryDate) : "",
-                remarks: currentItem.remarks,
-                approvalNum: currentItem.approvalNum,
-                status: currentItem.status || undefined,
+                orderNos: currentItem.orderNos,
+                depositComapanyOrderNos: currentItem.depositComapanyOrderNos,
+                depositOrderNos: currentItem.depositOrderNos,
+                money: String(currentItem.money),
+                // remainderDay: currentItem.remainderDay, // 添加的天数
+                refundReason: currentItem.lossRemake,
+            })
+        } else if (pageType === 2) {
+            setFieldsValue({
+                userNickname: companyId ? currentItem.companyName : currentItem.userNickname,
             })
         }
+
     }
 
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem: { pageType } } = this.props;
+        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId } } = this.props;
         this.props.form.validateFields((err, values) => {
             let errorFlag = false
-            // if (!(values.region && values.region[0] && values.region[1])) {
-            //     setFields({
-            //         region: {
-            //             errors: [new Error("请选择所在地域")],
-            //         }
-            //     })
-            //     errorFlag = true
-            // }
             if (err) {
-                for (var i in values) {
-                    if (pageType === 1 || pageType === 2) {
-                        if ((i !== "supplierId" || i !== "price" || i !== "totalPrice") && !values[i]) {
-                            errorFlag = true
-                        }
-                    } else if (pageType === 3) {
-                        if ((i === "status" || i === "approvalNum" || i === "remarks") && !values[i]) {
-                            errorFlag = true
-                        }
-                    } else if (pageType === 4) {
-                        if ((i === "supplierId" || i === "price" || i === "totalPrice" || i === "remarks") && !values[i]) {
-                            errorFlag = true
-                        }
-                    }
-                }
-
+                errorFlag = true
             }
             if (errorFlag) {
                 return
             }
+
+            values = { ...values, refundReason: values.remarks, barCode: sno, userId }
             onOk(values)
         });
     }
@@ -143,13 +124,231 @@ class RestoreAccountModal extends Component {
         })
     }
 
-    render() {
-        const { currentItem, hideModal, form, loading } = this.props
-        const { citySValue } = this.state
+    renderApply = () => {
+        const { currentItem, form, loading } = this.props
+        const { pageType, isCompany, lossRemake } = currentItem
         const { getFieldDecorator, getFieldValue } = form
-        const { pageType } = currentItem
-        const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "create" : "update"
+        const loadingFlag = loading.effects[`batteryLose/apply`]
+
+        return (
+            <Form horizontal onSubmit={this.okHandler}>
+                <FormItem
+                    {...formItemLayout}
+                    label="月卡订单号"
+                >
+                    {
+                        getFieldDecorator('orderNos', {
+                            rules: [
+                                { required: true, message: "请填写月卡订单号, 位数最多50位", whitespace: true, max: 50 },
+                            ]
+                        })(<Input style={styles.inputCss} placeholder="请填写月卡订单号" disabled={loadingFlag} />)
+                    }
+                </FormItem>
+
+                {
+                    isCompany ?
+                        <FormItem
+                            {...formItemLayout}
+                            label="企业保证金订单号"
+                        >
+                            {
+                                getFieldDecorator('depositComapanyOrderNos', {
+                                    rules: [
+                                        { required: true, message: "请填写企业保证金订单号, 位数最多50位", whitespace: true, max: 50 },
+                                    ]
+                                })(<Input style={styles.inputCss} placeholder="请填写企业保证金订单号" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
+                            }
+                        </FormItem>
+                        :
+                        <FormItem
+                            {...formItemLayout}
+                            label="押金订单号"
+                        >
+                            {
+                                getFieldDecorator('depositOrderNos', {
+                                    rules: [
+                                        { required: true, message: "请填写押金订单号, 位数最多50位", whitespace: true, max: 50 },
+                                    ]
+                                })(<Input style={styles.inputCss} placeholder="请填写押金订单号" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
+                            }
+                        </FormItem>
+                }
+
+                {
+                    isCompany ?
+                        <FormItem
+                            {...formItemLayout}
+                            label="恢复的保证金"
+                        >
+                            {
+                                getFieldDecorator('money', {
+                                    rules: [
+                                        { required: true, message: "请填写恢复的保证金", whitespace: true },
+                                        { validator: this.FloatValidator, }
+                                    ]
+                                })(<Input
+                                    style={styles.inputCss}
+                                    placeholder="请填写产品恢复的保证金"
+                                    disabled={loadingFlag}
+                                    addonAfter={<div>元</div>}
+                                />)
+                            }
+                        </FormItem>
+                        :
+                        <FormItem
+                            {...formItemLayout}
+                            label="添加的天数"
+                        >
+                            {
+                                getFieldDecorator('remainderDay', {
+                                    rules: [
+                                        { required: true, message: "请填写添加的天数", whitespace: true },
+                                        { validator: this.NumberValidator, }
+                                    ]
+                                })(<Input
+                                    style={styles.inputCss}
+                                    placeholder="请填写添加的天数"
+                                    disabled={loadingFlag}
+                                    addonAfter={<div>天</div>}
+                                />)
+                            }
+                        </FormItem>
+                }
+
+                {
+                    // refundReason
+                    <RemarksValidator
+                        message="请填写备注, 字数最多120位"
+                        loadingFlag={loadingFlag}
+                        required={false}
+                        form={form}
+                        inputCounts={lossRemake}
+                    />
+                }
+
+            </Form>
+        )
+    }
+
+    renderAudit = () => {
+        const { currentItem, form, loading } = this.props
+        const { pageType, companyId, lossRemake } = currentItem
+        const { getFieldDecorator, getFieldValue } = form
+        const loadingFlag = loading.effects[`batteryLose/audit`]
+        return (
+            <Form horizontal onSubmit={this.okHandler}>
+                <FormItem
+                    {...formItemLayout}
+                    label="恢复账号"
+                >
+                    {
+                        getFieldDecorator('userNickname', {
+                            rules: [
+                                { required: true, message: "恢复账号必须存在" },
+                            ]
+                        })(<Input style={styles.inputCss} disabled={true} />)
+                    }
+                </FormItem>
+
+                <FormItem
+                    {...formItemLayout}
+                    label="恢复押金"
+                >
+                    {
+                        getFieldDecorator('amount', {
+                            rules: [
+                                { required: true, message: "请填写恢复押金", whitespace: true },
+                                { validator: this.FloatValidator, }
+                            ]
+                        })(<Input
+                            style={styles.inputCss}
+                            placeholder="请填写恢复押金"
+                            disabled={loadingFlag}
+                            addonAfter={<div>元</div>}
+                        />)
+                    }
+                </FormItem>
+
+                {
+                    companyId ?
+                        <FormItem
+                            {...formItemLayout}
+                            label="恢复租金"
+                        >
+                            {
+                                getFieldDecorator('companyFee', {
+                                    rules: [
+                                        { required: true, message: "请填写恢复租金", whitespace: true },
+                                        { validator: this.FloatValidator, }
+                                    ]
+                                })(<Input
+                                    style={styles.inputCss}
+                                    placeholder="请填写恢复租金"
+                                    disabled={loadingFlag}
+                                    addonAfter={<div>元</div>}
+                                />)
+                            }
+                        </FormItem>
+                        :
+                        <FormItem
+                            {...formItemLayout}
+                            label="添加的天数"
+                        >
+                            {
+                                getFieldDecorator('cardDay', {
+                                    rules: [
+                                        { required: true, message: "请填写添加的天数", whitespace: true },
+                                        { validator: this.NumberValidator, }
+                                    ]
+                                })(<Input
+                                    style={styles.inputCss}
+                                    placeholder="请填写添加的天数"
+                                    disabled={loadingFlag}
+                                    addonAfter={<div>天</div>}
+                                />)
+                            }
+                        </FormItem>
+                }
+
+                <FormItem
+                    {...formItemLayout}
+                    label="审批"
+                >
+                    {
+                        getFieldDecorator('status', {
+                            rules: [
+                                { required: true, message: "请选择审批状态" },
+                            ]
+                        })(
+                            <RadioGroup disabled={loadingFlag}>
+                                <Radio value={1}>审批通过</Radio>
+                                <Radio value={2}>审批不通过</Radio>
+                            </RadioGroup>
+                        )
+                    }
+                </FormItem>
+
+                {
+                    // refundReason
+                    <RemarksValidator
+                        message="请填写备注, 字数最多120位"
+                        loadingFlag={loadingFlag}
+                        required={false}
+                        form={form}
+                        inputCounts={lossRemake}
+                    />
+                }
+
+            </Form>
+        )
+    }
+
+    render() {
+        const { currentItem, hideModal, loading } = this.props
+        const { pageType, args } = currentItem
+        const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
+        console.log(currentItem)
         return (
             <div>
                 {
@@ -157,7 +356,9 @@ class RestoreAccountModal extends Component {
                         <Modal
                             title={<div>
                                 <p><b>{`${pageType === 1 ? "申请" : "审批"}恢复账号`}</b></p>
-                                <p style={styles.tipsTitle}>请确认恢复账号申请流程发起!</p>
+                                {
+                                    currentItem.pageType === 1 && <p style={styles.tipsTitle}>请确认恢复账号申请流程发起!</p>
+                                }
                             </div>}
                             visible={currentItem}
                             onOk={this.okHandler}
@@ -165,177 +366,12 @@ class RestoreAccountModal extends Component {
                             onCancel={hideModal}
                             maskClosable={false}
                         >
-                            <Form horizontal onSubmit={this.okHandler}>
-                                <FormItem
-                                    {...formItemLayout}
-                                    label="月卡订单号"
-                                >
-                                    {
-                                        getFieldDecorator('planName', {
-                                            rules: [
-                                                { required: pageType === 1 || pageType === 2, message: "请填写月卡订单号, 位数最多50位", whitespace: true, max: 50 },
-                                            ]
-                                        })(<Input style={styles.inputCss} placeholder="请填写月卡订单号" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
-                                    }
-                                </FormItem>
-                                {/* <FormItem
-                                    {...formItemLayout}
-                                    label="产品类型"
-                                >
-                                    {
-                                        getFieldDecorator('productId', {
-                                            initialValue: "",
-                                            rules: [
-                                                { required: pageType === 1 || pageType === 2, message: "请选择产品类型" }
-                                            ]
-                                        })(
-                                            <Select style={styles.inputCss} disabled={pageType === 3 || pageType === 4 || loadingFlag}>
-                                                {productList.map(o => <Option value={o.value}>{o.name}</Option>)}
-                                            </Select>
-                                        )
-                                    }
-                                </FormItem> */}
-                                <FormItem
-                                    {...formItemLayout}
-                                    label="计划数量"
-                                >
-                                    {
-                                        getFieldDecorator('planNum', {
-                                            rules: [
-                                                { required: pageType === 1 || pageType === 2, message: "请填写计划数量", whitespace: true },
-                                                { validator: this.NumberValidator, }
-                                            ]
-                                        })(<Input style={styles.inputCss} placeholder="请填写计划数量" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
-                                    }
-                                </FormItem>
-                                {/* <FormItem
-                                    {...formItemLayout}
-                                    label="供应商"
-                                >
-                                    {
-                                        getFieldDecorator('supplierId', {
-                                            initialValue: "",
-                                            rules: [
-                                                { required: pageType === 4, message: "请选择供应商" }
-                                            ]
-                                        })(
-                                            <Select style={styles.inputCss} disabled={pageType !== 4 || loadingFlag}>
-                                                {supplierList.map(o => <Option value={o.value}>{o.name}</Option>)}
-                                            </Select>
-                                        )
-                                    }
-                                </FormItem> */}
-                                <FormItem
-                                    {...formItemLayout}
-                                    label="产品单价"
-                                >
-                                    {
-                                        getFieldDecorator('price', {
-                                            rules: [
-                                                { required: pageType === 4, message: "请填写单价", whitespace: true },
-                                                { validator: this.FloatValidator, }
-                                            ]
-                                        })(<Input
-                                            style={styles.inputCss}
-                                            placeholder="请填写产品单价"
-                                            disabled={pageType !== 4 || loadingFlag}
-                                            addonAfter={<div>元</div>}
-                                        />)
-                                    }
-                                </FormItem>
-                                <FormItem
-                                    {...formItemLayout}
-                                    label="总计"
-                                >
-                                    {
-                                        getFieldDecorator('totalPrice', {
-                                            rules: [
-                                                { required: pageType === 4, message: "请填写单价", whitespace: true },
-                                                { validator: this.FloatValidator, }
-                                            ]
-                                        })(<Input
-                                            style={styles.inputCss}
-                                            placeholder="请填写单价"
-                                            disabled={pageType !== 4 || loadingFlag}
-                                            readOnly={pageType === 4}
-                                            addonAfter={<div>元</div>}
-                                        />)
-                                    }
-                                </FormItem>
-                                <FormItem
-                                    {...formItemLayout}
-                                    label="交货日期"
-                                >
-                                    {
-                                        getFieldDecorator('deliveryDate', {
-                                            rules: [
-                                                { required: pageType === 1 || pageType === 2, message: "请填写交货日期" },
-                                            ]
-                                        })(
-                                            <DatePicker
-                                                disabled={pageType === 3 || pageType === 4 || loadingFlag}
-                                                placeholder="请填写交货日期"
-                                                disabledDate={this.disabledDate}
-                                                showTime={{
-                                                    hideDisabledOptions: true,
-                                                    defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')],
-                                                }}
-                                                format="YYYY-MM-DD HH:mm:ss"
-                                            />
-                                        )
-                                    }
-                                </FormItem>
-                                {
-                                    (pageType === 3 || pageType === 4) && (
-                                        <FormItem
-                                            {...formItemLayout}
-                                            label="审批"
-                                        >
-                                            {
-                                                getFieldDecorator('status', {
-                                                    rules: [
-                                                        { required: true, message: "请选择审批状态" },
-                                                    ]
-                                                })(
-                                                    <RadioGroup disabled={pageType === 4 || loadingFlag}>
-                                                        <Radio value={1}>审批通过</Radio>
-                                                        <Radio value={2}>审批不通过</Radio>
-                                                    </RadioGroup>
-                                                )
-                                            }
-                                        </FormItem>
-                                    )
-                                }
-                                {
-                                    (pageType === 3 || pageType === 4) && getFieldValue("status") === 1 && (
-                                        <FormItem
-                                            {...formItemLayout}
-                                            label="审批数量"
-                                        >
-                                            {
-                                                getFieldDecorator('approvalNum', {
-                                                    initialValue: currentItem.approvalNum !== null ? currentItem.approvalNum : currentItem.planNum,
-                                                    rules: [
-                                                        { required: true, message: "请填写审批数量", whitespace: true },
-                                                        { validator: this.NumberValidator, }
-                                                    ]
-                                                })(<Input style={styles.inputCss} placeholder="请填写审批数量" disabled={pageType === 4 || loadingFlag} />)
-                                            }
-                                        </FormItem>
-                                    )
-                                }
-                                {
-                                    (pageType === 3 || pageType === 4) && (
-                                        <RemarksValidator
-                                            message="请填写备注, 字数最多120位"
-                                            loadingFlag={loadingFlag}
-                                            required={pageType === 3 || pageType === 4}
-                                            form={form}
-                                            inputCounts={currentItem.remarks}
-                                        />
-                                    )
-                                }
-                            </Form>
+                            {
+                                pageType === 1 ?
+                                    this.renderApply()
+                                    :
+                                    this.renderAudit()
+                            }
                         </Modal>
                     )
                 }
