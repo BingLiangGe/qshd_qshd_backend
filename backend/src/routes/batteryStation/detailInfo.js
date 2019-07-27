@@ -295,15 +295,16 @@ class DetailInfo extends Component {
                                 {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
                                 {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
                                 {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否" checked={showInClient} onChange={this.switchChange} />)}
-                                {onlineStatus === 1 && this.renderItem('iccid', "iccid")}
-                                {onlineStatus === 1 && this.renderItem('消防固件版本', "fireDeviceVer")}
+                                {this.renderItem('iccid', "iccid")}
+                                {this.renderItem('消防固件版本', "fireDeviceVer")}
+                                {this.renderItem('水泵固件版本', "pumpDeviceVersion")}
                                 {this.renderClickItem('离线时间', "offlineTime")}
                                 {this.renderItem('柜子负责人的用户名', "userName")}
                                 {this.renderItem('柜子负责人电话', "mobile")}
                                 {this.renderItem('下发电池电量阈值', "borrowBarValue")}
-                            {this.renderItem('设备日志', "mac", (mac) => <Link to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
-                            {this.renderItem('柜子网络地址', "cabinet2HostAddress")}
-                            {this.renderItem('信号强度', "rssi")}
+                                {this.renderItem('设备日志', "mac", (mac) => <Link to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
+                                {this.renderItem('柜子网络地址', "cabinet2HostAddress")}
+                                {this.renderItem('信号强度', "rssi")}
                             </Row>
                             {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img} />)}
                             {this.renderFeeStandard()}

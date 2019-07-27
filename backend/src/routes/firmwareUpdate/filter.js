@@ -59,6 +59,7 @@ export const workStatus = [
     { name: '单元仓固件', value: 1 },
     { name: '消防固件', value: 2 },
     { name: '系统固件', value: 3 },
+    { name: '水泵固件', value: 4 },
 ];
 
 class IndexFilter extends Component {
