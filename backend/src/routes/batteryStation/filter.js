@@ -259,7 +259,7 @@ class Filter extends Component {
                     obj.cabinetMacList = cabinetBorrowValueFlag.msg
                 }
                 dispatch({
-                    type: "batteryStation/cabinetBorrowValue",
+                    type: cabinetBorrowValueFlag.type === 1 ? "batteryStation/setAllcabinetBorrowValue" : "batteryStation/cabinetBorrowValue",
                     payload: obj,
                     resolve
                 })
@@ -547,7 +547,7 @@ class Filter extends Component {
                         visible={cabinetBorrowValueFlag}
                         maskClosable={false}
                         onOk={this.cabinetBorrowValue}
-                        confirmLoading={loading.effects["batteryStation/cabinetBorrowValue"]}
+                        confirmLoading={loading.effects[cabinetBorrowValueFlag.type === 1 ? "batteryStation/setAllcabinetBorrowValue" : "batteryStation/cabinetBorrowValue"]}
                         onCancel={() => this.setState({ cabinetBorrowValueFlag: false })}
                     >
                         <div>
