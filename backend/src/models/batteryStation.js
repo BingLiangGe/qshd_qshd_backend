@@ -3,7 +3,7 @@ import { message } from 'antd';
 import batteryStation, { defaultData } from '../services/batteryStation';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus } = batteryStation;
+const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus, historyUpgradeLogsList } = batteryStation;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryStation',
@@ -12,10 +12,12 @@ export default modelExtend(pageModel, {
         creating: false,
         tableDisplay: [],
         tableDisplayWaitTimeList: [],
+        tableDisplayHistoryUpgradeLogsList: [],
         selectedRowKeys: [],
         detailData: {},
         doorList: [],
         waitTimeList: [],
+        historyUpgradeLogsList: [],
         lastDoorInfoList: [],
         refundVisible: false,
         lockPositionVisible: false,
@@ -30,6 +32,11 @@ export default modelExtend(pageModel, {
             total: 0
         },
         paginationWaitTimeList: {
+            current: 1,
+            size: 20,
+            total: 0
+        },
+        paginationHistoryUpgradeLogsList: {
             current: 1,
             size: 20,
             total: 0
@@ -103,6 +110,33 @@ export default modelExtend(pageModel, {
                             total: resultData.total,
                         },
                         tableDisplayWaitTimeList: display
+                    },
+                });
+            }
+        },
+        *historyUpgradeLogsList({ payload }, { call, put, select }) {
+            const sno = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
+            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+            payload.orderByField = "start_time"
+            payload.query.cabinet_sno = sno
+            const data = yield call(historyUpgradeLogsList, payload);
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data;
+                const records = resultData.records || [];
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1;
+                });
+                yield put({
+                    type: 'set',
+                    payload: {
+                        historyUpgradeLogsList: records,
+                        paginationHistoryUpgradeLogsList: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total,
+                        },
+                        tableDisplayHistoryUpgradeLogsList: display
                     },
                 });
             }
