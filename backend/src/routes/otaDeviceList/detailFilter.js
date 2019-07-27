@@ -55,6 +55,7 @@ export const workStatus = [
     { name: '离线', value: 2 },
     { name: '在线', value: 3 },
     { name: '其它', value: 4 },
+    { name: '异常', value: 5 },
 ];
 
 export const workStatusFrom = [
