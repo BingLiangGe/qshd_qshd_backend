@@ -28,6 +28,7 @@ export const api = {
     lastDoorInfo: "/device/cabinet/lastDoorInfo",
     cabinetBorrowValue: "/device/cabinet/cabinetBorrowValue",
     setCabinetDoorAndChargeEnableStatus: "/device/cabinet/setCabinetDoorAndChargeEnableStatus",
+    historyUpgradeLogsList: "/device/cabinet/updateHistoryList",
 };
 
 export const defaultData = {
