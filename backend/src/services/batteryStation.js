@@ -27,6 +27,7 @@ export const api = {
     sendSyncUtc: "/device/device/sendSyncUtc",
     lastDoorInfo: "/device/cabinet/lastDoorInfo",
     cabinetBorrowValue: "/device/cabinet/cabinetBorrowValue",
+    setAllcabinetBorrowValue: "/device/cabinet/setAllcabinetBorrowValue",
     setCabinetDoorAndChargeEnableStatus: "/device/cabinet/setCabinetDoorAndChargeEnableStatus",
     historyUpgradeLogsList: "/device/cabinet/updateHistoryList",
 };
