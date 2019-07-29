@@ -1,9 +1,11 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import { Modal, Form, Input, Select, DatePicker, Radio, Row, Col } from "antd"
-import ProvinceSelect from '../../components/provinceSelect';
+import ProvinceSelect from '@/components/provinceSelect';
 import moment from "moment"
-import RemarksValidator from "../../components/remarksValidator"
+import RemarksValidator from "@/components/remarksValidator"
+import UploadImage from "@/components/UploadImage"
+import { api } from '@/services/batteryLose';
 
 const RadioGroup = Radio.Group;
 const FormItem = Form.Item;
@@ -31,7 +33,7 @@ class RestoreAccountModal extends Component {
     constructor(props) {
         super(props)
         this.state = {
-
+            fileList: [], //图片列表
         }
     }
 
@@ -45,11 +47,14 @@ class RestoreAccountModal extends Component {
                 depositOrderNos: currentItem.depositOrderNos,
                 money: String(currentItem.money),
                 // remainderDay: currentItem.remainderDay, // 添加的天数
-                refundReason: currentItem.lossRemake,
+                // refundReason: currentItem.lossRemake,
             })
         } else if (pageType === 2) {
             setFieldsValue({
                 userNickname: companyId ? currentItem.companyName : currentItem.userNickname,
+                amount: String(currentItem.amount),
+                companyFee: String(currentItem.companyFee),
+                cardDay: currentItem.cardDay,
             })
         }
 
@@ -59,6 +64,7 @@ class RestoreAccountModal extends Component {
     okHandler = () => {
         const { onOk, form: { setFields }, currentItem: { pageType, sno, userId } } = this.props;
         this.props.form.validateFields((err, values) => {
+            console.log(err, values)
             let errorFlag = false
             if (err) {
                 errorFlag = true
@@ -67,7 +73,7 @@ class RestoreAccountModal extends Component {
                 return
             }
 
-            values = { ...values, refundReason: values.remarks, barCode: sno, userId }
+            values = { ...values, barCode: sno, userId, remainderDay: parseInt(values.remainderDay) }
             onOk(values)
         });
     }
@@ -79,14 +85,13 @@ class RestoreAccountModal extends Component {
     }
 
     FloatValidator = (rule, value, callback) => {
-        const { currentItem: { pageType }, form: { getFieldValue, setFields } } = this.props
-
+        const { form: { getFieldValue, setFields } } = this.props
         if (value) value = String(value).replace(/[^0-9.]/g, "")
-        if (value && rule.field === "price" && Number(value) > 100000) {
-            value = "100000"
+        if (value && Number(value) > 100000) {
+            value = "100000.00"
         }
-        if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(value) && pageType === 4) {
-            callback("格式要求: 只能输入大于0的正整数或者两位小数")
+        if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$|^0$/.test(value)) {
+            callback("格式要求: 只能输入0或者大于0的正整数或者两位小数")
             this.props.form.setFields({
                 totalPrice: {
                     value: "",
@@ -95,10 +100,7 @@ class RestoreAccountModal extends Component {
             })
             return
         }
-        let params = { [rule.field]: value }
-        if (rule.field === "price") {
-            params = { ...params, totalPrice: (getFieldValue("approvalNum") * value).toFixed(2) }
-        }
+        let params = { [rule.field]: String(value) }
         this.props.form.setFieldsValue(params)
         callback()
     }
@@ -108,24 +110,13 @@ class RestoreAccountModal extends Component {
         return current && current < moment(new Date()).add(-1, 'days');
     }
 
-    setValue = (val, id) => {
-        const { dispatch, dataObj: { list } } = this.props
-        let newList = list
-        newList.forEach(item => {
-            if (item.id === id) {
-                item.imgList = val
-            }
-        })
-        dispatch({
-            type: "batteryLose/set",
-            payload: {
-                list: newList
-            }
-        })
+    setValue = ({ ImgList, remove }) => {
+        this.setState({ fileList: ImgList })
     }
 
     renderApply = () => {
         const { currentItem, form, loading } = this.props
+        const { fileList } = this.state
         const { pageType, isCompany, lossRemake } = currentItem
         const { getFieldDecorator, getFieldValue } = form
         const loadingFlag = loading.effects[`batteryLose/apply`]
@@ -139,9 +130,9 @@ class RestoreAccountModal extends Component {
                     {
                         getFieldDecorator('orderNos', {
                             rules: [
-                                { required: true, message: "请填写月卡订单号, 位数最多50位", whitespace: true, max: 50 },
+                                { required: true, message: "该月卡订单号为空, 不能提交", whitespace: true },
                             ]
-                        })(<Input style={styles.inputCss} placeholder="请填写月卡订单号" disabled={loadingFlag} />)
+                        })(<Input style={styles.inputCss} disabled={true} />)
                     }
                 </FormItem>
 
@@ -154,9 +145,9 @@ class RestoreAccountModal extends Component {
                             {
                                 getFieldDecorator('depositComapanyOrderNos', {
                                     rules: [
-                                        { required: true, message: "请填写企业保证金订单号, 位数最多50位", whitespace: true, max: 50 },
+                                        { required: true, message: "企业保证金订单号为空, 不能提交", whitespace: true },
                                     ]
-                                })(<Input style={styles.inputCss} placeholder="请填写企业保证金订单号" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
+                                })(<Input style={styles.inputCss} disabled={true} />)
                             }
                         </FormItem>
                         :
@@ -167,34 +158,15 @@ class RestoreAccountModal extends Component {
                             {
                                 getFieldDecorator('depositOrderNos', {
                                     rules: [
-                                        { required: true, message: "请填写押金订单号, 位数最多50位", whitespace: true, max: 50 },
+                                        { required: true, message: "押金订单号为空, 不能提交", whitespace: true },
                                     ]
-                                })(<Input style={styles.inputCss} placeholder="请填写押金订单号" disabled={pageType === 3 || pageType === 4 || loadingFlag} />)
+                                })(<Input style={styles.inputCss} disabled={true} />)
                             }
                         </FormItem>
                 }
 
                 {
-                    isCompany ?
-                        <FormItem
-                            {...formItemLayout}
-                            label="恢复的保证金"
-                        >
-                            {
-                                getFieldDecorator('money', {
-                                    rules: [
-                                        { required: true, message: "请填写恢复的保证金", whitespace: true },
-                                        { validator: this.FloatValidator, }
-                                    ]
-                                })(<Input
-                                    style={styles.inputCss}
-                                    placeholder="请填写产品恢复的保证金"
-                                    disabled={loadingFlag}
-                                    addonAfter={<div>元</div>}
-                                />)
-                            }
-                        </FormItem>
-                        :
+                    !isCompany ?
                         <FormItem
                             {...formItemLayout}
                             label="添加的天数"
@@ -213,11 +185,56 @@ class RestoreAccountModal extends Component {
                                 />)
                             }
                         </FormItem>
+                        : null
                 }
+
+                <FormItem
+                    {...formItemLayout}
+                    label="恢复押金"
+                >
+                    {
+                        getFieldDecorator('momey', {
+                            rules: [
+                                { required: true, message: "请填写恢复押金", whitespace: true },
+                                { validator: this.FloatValidator, }
+                            ]
+                        })(<Input
+                            style={styles.inputCss}
+                            placeholder="请填写恢复押金"
+                            disabled={loadingFlag}
+                            addonAfter={<div>元</div>}
+                        />)
+                    }
+                </FormItem>
+
+                <FormItem
+                    {...formItemLayout}
+                    label="申请凭据"
+                >
+                    {
+                        getFieldDecorator('applyImages', {
+                            rules: [
+                                { message: "请选择申请凭据" }
+                            ]
+                        })(
+                            <UploadImage
+                                fileList={fileList}
+                                setValue={this.setValue}
+                                pageType={2}
+                                uploadImgQuery={api.uploadImg}
+                                handleRemoveQuery={api.removeImg}
+                                paramList={{
+                                    lossRecordId: currentItem.id,
+                                }}
+                            />
+                        )
+                    }
+                </FormItem>
 
                 {
                     // refundReason
                     <RemarksValidator
+                        name="refundReason"
                         message="请填写备注, 字数最多120位"
                         loadingFlag={loadingFlag}
                         required={false}
@@ -321,8 +338,8 @@ class RestoreAccountModal extends Component {
                             ]
                         })(
                             <RadioGroup disabled={loadingFlag}>
-                                <Radio value={1}>审批通过</Radio>
-                                <Radio value={2}>审批不通过</Radio>
+                                <Radio value={2}>审批通过</Radio>
+                                <Radio value={3}>审批不通过</Radio>
                             </RadioGroup>
                         )
                     }
@@ -331,6 +348,7 @@ class RestoreAccountModal extends Component {
                 {
                     // refundReason
                     <RemarksValidator
+                        name="auditReason"
                         message="请填写备注, 字数最多120位"
                         loadingFlag={loadingFlag}
                         required={false}
@@ -348,7 +366,6 @@ class RestoreAccountModal extends Component {
         const { pageType, args } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
-        console.log(currentItem)
         return (
             <div>
                 {

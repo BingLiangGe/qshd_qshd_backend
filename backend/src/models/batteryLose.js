@@ -105,6 +105,23 @@ export default modelExtend(pageModel, {
 
             }
         },
+        *audit({ payload, resolve }, { call, put, select }) {
+            const res = yield call(audit, payload);
+            if (isSuccess(res)) {
+                const resultData = res.data;
+                if (resultData) {
+                    message.success("审批成功")
+                    yield put({
+                        type: "edit",
+                        payload: null
+                    })
+                    resolve && resolve()
+                } else {
+                    message.error("审批失败")
+                }
+
+            }
+        },
 
 
     },

@@ -45,13 +45,13 @@ export const columns = [
         title: '扣除押金',
         dataIndex: 'money',
         key: 'money',
-        render: t => t || "---",
+        render: t => t !== null ? t : "---",
     },
     {
         title: '扣除月租',
         dataIndex: 'fee',
         key: 'fee',
-        render: t => t || "---",
+        render: t => t !== null ? t : "---",
     },
     {
         title: '用户类型',
