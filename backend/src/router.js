@@ -1774,6 +1774,9 @@ const Routers = ({ history, app }) => {
                         }, 'unitWarehouseSingular');
                     },
                 },
+                {
+                    path: 'filesimg',
+                },
                 {}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',

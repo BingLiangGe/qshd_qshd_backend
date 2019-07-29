@@ -14,6 +14,7 @@ import moment from "moment"
 export const columns = [
     {
         title: '订单编号',
+        width: "28%",
         key: 'orderNos',
         dataIndex: 'orderNos',
         render: t => t || "---"
@@ -53,12 +54,12 @@ export const columns = [
         title: '扣除押金',
         key: 'amount',
         dataIndex: 'amount',
-        render: t => t ? t + " 元" : "---"
+        render: t => t !== null ? t + " 元" : "---"
     },
     {
         title: '操作人',
-        key: 'refunderSysName',
-        dataIndex: 'refunderSysName',
+        key: 'sysUserName',
+        dataIndex: 'sysUserName',
         render: t => t || "---"
     },
     {
