@@ -51,8 +51,8 @@ export const options = [
 export const workStatus = [
     { name: '无 -> 有', value: 0 },
     { name: '有 -> 无', value: 1 },
-    { name: '有 -> 有', value: 2 },
-    { name: '无 -> 无', value: 3 },
+    { name: '有', value: 2 },
+    { name: '无', value: 3 },
 ];
 
 class IndexFilter extends Component {
