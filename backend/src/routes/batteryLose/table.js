@@ -48,9 +48,15 @@ export const columns = [
         render: t => t !== null ? t : "---",
     },
     {
-        title: '扣除月租',
+        title: '扣除个人月租',
         dataIndex: 'fee',
         key: 'fee',
+        render: t => t !== null ? t : "---",
+    },
+    {
+        title: '扣除企业月租',
+        dataIndex: 'companyFee',
+        key: 'companyFee',
         render: t => t !== null ? t : "---",
     },
     {
