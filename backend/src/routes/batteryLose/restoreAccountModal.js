@@ -48,6 +48,7 @@ class RestoreAccountModal extends Component {
                 money: String(currentItem.money),
                 remainderDay: currentItem.remainderDay, // 添加的天数
                 // refundReason: currentItem.lossRemake,
+                remainderCompanyMoney: String(currentItem.remainderCompanyMoney),
             })
         } else if (pageType === 2) {
             setFieldsValue({
@@ -71,15 +72,15 @@ class RestoreAccountModal extends Component {
             if (errorFlag) {
                 return
             }
-            values = { ...values, barCode: sno, userId, remainderDay: parseInt(values.remainderDay) }
+            values = { ...values, barCode: sno, userId }
             if (pageType === 1) {
-                values = { ...values, userMobile, userName }
+                values = { ...values, userMobile, userName, remainderDay: parseInt(values.remainderDay) }
             }
             onOk(values)
         });
     }
     NumberValidator = (rule, value, callback) => {
-        if (value) value = String(value).replace(/^[^1-9]|[^0-9]*$/g, "")
+        if (value) value = String(value).replace(/^[^0-9]?|[^0-9]*$/g, "")
         if (Number(value) > 10000) value = "10000"
         this.props.form.setFieldsValue({ [rule.field]: value })
         callback()
@@ -118,7 +119,7 @@ class RestoreAccountModal extends Component {
     renderApply = () => {
         const { currentItem, form, loading } = this.props
         const { fileList } = this.state
-        const { pageType, isCompany, lossRemake } = currentItem
+        const { pageType, isCompany, lossRemake, remainderCompanyMoney } = currentItem
         const { getFieldDecorator, getFieldValue } = form
         const loadingFlag = loading.effects[`batteryLose/apply`]
 
@@ -186,7 +187,34 @@ class RestoreAccountModal extends Component {
                                 />)
                             }
                         </FormItem>
-                        : null
+                        :
+                        null
+
+                }
+
+                {
+                    remainderCompanyMoney ?
+                        <FormItem
+                            {...formItemLayout}
+                            label="企业余额"
+                        >
+                            {
+                                getFieldDecorator('remainderCompanyMoney', {
+                                    rules: [
+                                        { required: true, message: "请填写企业余额", whitespace: true },
+                                        { validator: this.FloatValidator, }
+                                    ]
+                                })(<Input
+                                    style={styles.inputCss}
+                                    placeholder="请填写企业余额"
+                                    disabled={loadingFlag}
+                                    addonAfter={<div>元</div>}
+                                />)
+                            }
+                        </FormItem>
+                        :
+                        null
+
                 }
 
                 <FormItem
@@ -352,7 +380,7 @@ class RestoreAccountModal extends Component {
                         name="auditReason"
                         message="请填写备注, 字数最多120位"
                         loadingFlag={loadingFlag}
-                        required={false}
+                        required={true}
                         form={form}
                         inputCounts={lossRemake}
                     />
