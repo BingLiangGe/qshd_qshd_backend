@@ -46,7 +46,7 @@ class RestoreAccountModal extends Component {
                 depositComapanyOrderNos: currentItem.depositComapanyOrderNos,
                 depositOrderNos: currentItem.depositOrderNos,
                 money: String(currentItem.money),
-                // remainderDay: currentItem.remainderDay, // 添加的天数
+                remainderDay: currentItem.remainderDay, // 添加的天数
                 // refundReason: currentItem.lossRemake,
             })
         } else if (pageType === 2) {
@@ -54,7 +54,7 @@ class RestoreAccountModal extends Component {
                 userNickname: companyId ? currentItem.companyName : currentItem.userNickname,
                 amount: String(currentItem.amount),
                 companyFee: String(currentItem.companyFee),
-                cardDay: currentItem.cardDay,
+                cardDay: String(currentItem.cardDay),
             })
         }
 
@@ -62,9 +62,8 @@ class RestoreAccountModal extends Component {
 
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId } } = this.props;
+        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId, userMobile, userName } } = this.props;
         this.props.form.validateFields((err, values) => {
-            console.log(err, values)
             let errorFlag = false
             if (err) {
                 errorFlag = true
@@ -72,8 +71,10 @@ class RestoreAccountModal extends Component {
             if (errorFlag) {
                 return
             }
-
             values = { ...values, barCode: sno, userId, remainderDay: parseInt(values.remainderDay) }
+            if (pageType === 1) {
+                values = { ...values, userMobile, userName }
+            }
             onOk(values)
         });
     }
@@ -174,7 +175,7 @@ class RestoreAccountModal extends Component {
                             {
                                 getFieldDecorator('remainderDay', {
                                     rules: [
-                                        { required: true, message: "请填写添加的天数", whitespace: true },
+                                        { required: true, message: "请填写添加的天数" },
                                         { validator: this.NumberValidator, }
                                     ]
                                 })(<Input
@@ -193,7 +194,7 @@ class RestoreAccountModal extends Component {
                     label="恢复押金"
                 >
                     {
-                        getFieldDecorator('momey', {
+                        getFieldDecorator('money', {
                             rules: [
                                 { required: true, message: "请填写恢复押金", whitespace: true },
                                 { validator: this.FloatValidator, }
