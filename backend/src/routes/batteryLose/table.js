@@ -60,6 +60,12 @@ export const columns = [
         key: 'isCompany',
     },
     {
+        title: '恢复审批状态',
+        dataIndex: 'auditStatus',
+        key: 'auditStatus',
+        render: t => t === 1 ? "待审核" : t === 2 ? "审核通过" : t === 3 ? "审核不通过" : t === 4 ? "已退款" : "---"
+    },
+    {
         title: '操作',
         key: 'opt',
     }

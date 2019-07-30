@@ -14,10 +14,16 @@ import moment from "moment"
 export const columns = [
     {
         title: '订单编号',
-        width: "28%",
         key: 'orderNos',
         dataIndex: 'orderNos',
-        render: t => t || "---"
+        render: t => {
+            const text = t && t.length > 20 ? t.substr(0, 20) + "..." : (t || "---")
+            return (
+                <Tooltip title={t}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
     },
     {
         title: '电池条码',
@@ -45,16 +51,16 @@ export const columns = [
     },
     // 丢失操作
     {
-        title: '操作时间',
+        title: '申请时间',
         key: 'ctime',
         dataIndex: 'ctime',
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     {
-        title: '扣除押金',
-        key: 'amount',
-        dataIndex: 'amount',
-        render: t => t !== null ? t + " 元" : "---"
+        title: '恢复请求',
+        key: 'utime',
+        dataIndex: 'utime',
+        render: (t, r) => r.companyId ? `押金: ${(r.amount || "0") + "元"}, 租金: ${(r.companyFee || "0") + "元"}` : `押金: ${(r.amount || "0") + "元"}, 增加天数: ${(r.cardDay || "0") + "天"}`
     },
     {
         title: '操作人',
@@ -74,6 +80,12 @@ export const columns = [
                 </Tooltip>
             )
         }
+    },
+    {
+        title: '状态',
+        dataIndex: 'status',
+        key: 'status',
+        render: t => t === 1 ? "待审核" : t === 2 ? "审核通过" : t === 3 ? "审核不通过" : t === 4 ? "已退款" : "---"
     },
     {
         title: "操作",

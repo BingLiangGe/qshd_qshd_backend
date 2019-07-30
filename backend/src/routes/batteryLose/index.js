@@ -53,6 +53,7 @@ class Index extends React.Component {
         }).then(res => {
             const { queryData } = this.state
             this.setState({ queryData: { ...queryData, random: Math.random() } });
+            this.select([])
         })
 
     }
