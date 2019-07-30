@@ -4,7 +4,7 @@ let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
 	APIV1 = '/api/v1';
 }
-const versin = ' 版本号:2.0.0.1'
+const versin = ' 版本号:2.0.0.2'
 const config = {
 	name: '设备运营管理平台',
 	appKey: 'sdsddfasdfasdfsdfasfdsf',
