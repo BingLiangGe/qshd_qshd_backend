@@ -3,6 +3,7 @@
  */
 import React, { Component } from 'react';
 import { Table, Button, Spin, Popconfirm, Tooltip } from 'antd';
+import { Link } from "dva/router"
 import { defaultData } from '../../services/batteryStation';
 import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
@@ -91,6 +92,11 @@ export const columns = [
         dataIndex: 'opt',
         key: 'opt'
     },
+    {
+        title: '日志',
+        dataIndex: 'logs',
+        key: 'logs'
+    },
 ];
 
 @connect(({ batteryStation }) => ({ batteryStation }))
@@ -107,7 +113,10 @@ class StationTable extends Component {
             stationValue: "",
         };
         this.queryApi = 'batteryStation/queryDoors';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+        this.columns = columns.map(c =>
+            c.key === 'opt' ? { ...c, render: this.renderOpt } :
+                c.key === 'logs' ? { ...c, render: this.renderLogs } :
+                    c)
     }
     onChanges = (record, type) => {
         const { dispatch } = this.props;
@@ -184,6 +193,16 @@ class StationTable extends Component {
 
     )
 
+    renderLogs = (text, record) => {
+        const { batteryStation } = this.props
+        return (
+            <div>
+                <Link to={{ pathname: "/unitCabinOrderLog", query: { mac: record.mac, door: record.serial, cabinetName: batteryStation.detailData.name } }}>详情</Link>
+            </div>
+
+        )
+    }
+
     modalHandleOk = (stationValue, type) => {
         const { batteryStation: { refundItem }, dispatch } = this.props
         const barCode = (refundItem.barCode === "---" || refundItem.barCode === "--" || refundItem.barCode === "") ? "未读到电池条码电池" : refundItem.barCode
@@ -226,8 +245,9 @@ class StationTable extends Component {
     }
 
     render() {
-        const { batteryStation: { refundVisible, lockPositionVisible, doorList, doorListPagination, reasonList, refundItem }, loading, dispatch, ...props } = this.props;
+        const { batteryStation, loading, dispatch, ...props } = this.props;
         const { current, ctrlType, chargeEnable } = this.state;
+        const { refundVisible, lockPositionVisible, doorList, doorListPagination, reasonList, refundItem } = batteryStation
 
         const reasonMsg = reasonList ? reasonList[ctrlType] : []
         const modalTitle = `${ctrlType === 0 ? "禁用" : "启用"}原因`

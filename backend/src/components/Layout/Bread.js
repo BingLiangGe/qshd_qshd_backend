@@ -5,6 +5,7 @@ import { Link, browserHistory } from 'dva/router';
 import styles from './Bread.less';
 import pathToRegexp from 'path-to-regexp';
 import { queryArray } from '../../configs';
+import { getUrlkey } from "@/utils/util"
 
 function exec(pathname, menu) {
     if (!pathname || pathname === '/') return null;
@@ -25,13 +26,13 @@ const Bread = ({ menu, secondBread }) => {
     let exception = null;
     if (location.pathname === '/setting') {
         exception = (<span>账号设置</span>);
-    } 
+    }
     else if (pathToRegexp('/otaDeviceList/:id').exec(location.pathname)) {
-		exception = (<span>日志列表</span>);
-    } 
+        exception = (<span>日志列表</span>);
+    }
     else if (location.pathname === '/shareBenefitInfo') {
         exception = (<span>分润信息</span>);
-    } 
+    }
     else if (pathToRegexp('/recordList/:mouth').exec(location.pathname.split("?")[0])) {
         let pathArr = location.pathname.split("/")
         let date = new Date(parseInt(pathArr[pathArr.length - 1]))
@@ -44,6 +45,12 @@ const Bread = ({ menu, secondBread }) => {
         let date = new Date(parseInt(mouth))
         const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
         exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>{M}月返点详情 </span> / <span>{decodeURI(merchant)}</span></div>)
+    } else if (location.pathname === "/unitCabinOrderLog") {
+        const search = location.search
+        if (search) {
+            const params = getUrlkey(location.search)
+            exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>换电柜详情 </span> / <span>{`${params.cabinetName + " - #" + params.door + "舱日志"}`}</span></div>)
+        }
     }
     if (!menu || !menu.length) return null;
     // 匹配当前路由
@@ -64,7 +71,7 @@ const Bread = ({ menu, secondBread }) => {
                 id: recordDay.id,
                 name: '日记录',
             })
-        } 
+        }
         else if (pathToRegexp('/batteryLoseApplayList').exec(location.pathname)) {
             let recordDay = exec('/batteryLose', menu)
             pathArray.push(recordDay)
