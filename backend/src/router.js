@@ -1169,6 +1169,15 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: 'unitCabinOrderLog',
+                    getComponent(nextState, cb) {
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/unitCabinOrderLog'));
+                            cb(null, require('./routes/unitCabinOrderLog'));
+                        }, 'unitCabinOrderLog');
+                    },
+                },
+                {
                     path: 'recordDay/day/:id/:mac',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
