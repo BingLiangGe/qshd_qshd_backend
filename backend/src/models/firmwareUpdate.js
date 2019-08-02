@@ -8,7 +8,7 @@ import { message, notification, Icon } from 'antd';
 import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart, macList } = firmwareUpdate;
+const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart, macList, precheck } = firmwareUpdate;
 import { getVersion } from '../utils/request';
 import axios from 'axios'
 import { Set } from 'immutable';
@@ -141,6 +141,21 @@ export default modelExtend(pageModel, {
                     duration: 0,
                     message: !err ? "添加固件成功" : ("添加固件失败: " + err),
                     icon: <Icon type={!err ? "smile" : "frown"} style={{ color: !err ? "#108ee9" : "#ff0000" }} />,
+                });
+            }
+        },
+        *precheck({ payload }, { put, call }) {
+            const res = yield call(precheck, payload)
+            if (res.code === "200") {
+                yield put({
+                    type: 'create',
+                    payload,
+                });
+            } else {
+                notification.open({
+                    duration: 0,
+                    message: "添加固件失败: " + res.message,
+                    icon: <Icon type={"frown"} style={{ color: "#ff0000" }} />,
                 });
             }
         },

@@ -8,6 +8,7 @@ import makeApi from './index';
 export const api = {
 	query: '/device/cabinet/ota/list',
 	create: '/device/cabinet/ota/package/create',
+	precheck: '/device/cabinet/ota/package/create/precheck',
 	remove: '/device/cabinet/ota/package/delete',
 	ruleList: '/device/cabinet/otarule/list',
 	addRule: '/device/cabinet/otarule/create',
@@ -32,6 +33,7 @@ const services = makeApi(api);
 const {
     query,
     create,
+    precheck,
     remove,
     ruleList,
     addRule,
@@ -44,6 +46,7 @@ const {
 export {
     query,
     create,
+    precheck,
     remove,
     ruleList,
     addRule,

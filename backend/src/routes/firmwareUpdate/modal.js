@@ -105,7 +105,7 @@ class MyModal extends React.Component {
     requestMsg = (values) => {
         const { dispatch } = this.props
         dispatch({
-            type: "firmwareUpdate/create",
+            type: "firmwareUpdate/precheck",
             payload: values
         })
     }
@@ -114,7 +114,7 @@ class MyModal extends React.Component {
         const { name, error } = this.state;
         const { data, handleCancel, form: { getFieldDecorator, setFieldsValue }, loading } = this.props;
         const visible = data && !data.id;
-        const loadingShow = loading.effects["firmwareUpdate/create"]
+        const loadingShow = loading.effects["firmwareUpdate/create"] || loading.effects["firmwareUpdate/precheck"]
         return (
             <Modal
                 title={'新增固件'}
