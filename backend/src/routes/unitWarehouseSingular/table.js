@@ -24,10 +24,16 @@ export const columns = [
         render: t => t || "---",
     },
     {
-        title: '仓门号',
+        title: '舱门号',
         key: 'door',
         dataIndex: 'door',
         render: t => t || "---",
+    },
+    {
+        title: '舱门状态',
+        key: 'doorType',
+        dataIndex: 'doorType',
+        render: t => t === 0 ? "关闭" : t === 1 ? "开启" : "---",
     },
     {
         title: '是否禁用',
