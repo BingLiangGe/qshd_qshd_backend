@@ -123,11 +123,31 @@ class ReasonModal extends Component {
                                     <Row>
                                         {
                                             reasonMsg.map((item, index) => {
-                                                return (
-                                                    <Col style={sty.radioStyle} span={12}>
-                                                        <Checkbox value={item}>{item}</Checkbox>
-                                                    </Col>
-                                                )
+                                                if (typeof item === "object") {
+                                                    let itemArr = []
+                                                    for (let r in item) {
+                                                        itemArr.push(<Col span={24}><b>{r}</b></Col>)
+                                                        itemArr.push(<Col span={24} style={{ height: "10px" }}></Col>)
+                                                        item[r].forEach((Ritem, Rindex) => {
+                                                            itemArr.push(
+                                                                <Col style={sty.radioStyle} span={12} title={Ritem}>
+                                                                    <Checkbox value={Ritem}>{Ritem.length > 15 ? (Ritem.substr(0, 15) + "...") : Ritem}</Checkbox>
+                                                                </Col>
+                                                            )
+                                                            if (Rindex === (item[r].length - 1) && (Rindex % 2 === 0)) {
+                                                                itemArr.push(<Col span={24} style={{ height: "10px" }}></Col>)
+                                                            }
+                                                        })
+
+                                                    }
+                                                    return itemArr
+                                                } else if (typeof item === "string") {
+                                                    return (
+                                                        <Col style={sty.radioStyle} span={12}>
+                                                            <Checkbox value={item}>{item}</Checkbox>
+                                                        </Col>
+                                                    )
+                                                }
                                             })
                                         }
                                     </Row>
