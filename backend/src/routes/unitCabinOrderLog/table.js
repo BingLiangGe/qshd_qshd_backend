@@ -54,6 +54,12 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
+        title: '操作类型',
+        key: 'borrowOrReturn',
+        dataIndex: 'borrowOrReturn',
+        render: t => t !== null ? t : "---"
+    },
+    {
         title: '操作',
         key: 'opt',
     }
