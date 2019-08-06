@@ -41,6 +41,7 @@ export default modelExtend(pageModel, {
             size: 20,
             total: 0
         },
+        TabsKey: "1",
     },
 
     subscriptions: {

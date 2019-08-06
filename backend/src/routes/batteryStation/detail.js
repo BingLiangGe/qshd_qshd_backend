@@ -72,22 +72,24 @@ class Detail extends Component {
 
 
     render() {
+        const { loading, batteryStation, dispatch } = this.props;
+        const { TabsKey } = batteryStation
         const rightButton = (
             <div style={styles.bv}>
-                {this.state.k === '1' ? <Button type="primary" onClick={() => this.save(true)}>激活保存</Button> : null}
-                {this.state.k === '1' ? <Button type="primary" style={styles.back} onClick={() => this.save(false)}>保存</Button> : null}
+                {TabsKey === '1' ? <Button type="primary" onClick={() => this.save(true)}>激活保存</Button> : null}
+                {TabsKey === '1' ? <Button type="primary" style={styles.back} onClick={() => this.save(false)}>保存</Button> : null}
                 <Button style={styles.back} onClick={() => window.history.back()}>返回列表</Button>
             </div>
         );
-        const { loading, batteryStation, dispatch } = this.props;
         return (
             <Spin spinning={loading.effects['batteryStation/detail']}>
                 <div className="content-inner">
                     <Card title={'充电站详情'} noHovering={false} bodyStyle={styles.container} extra={rightButton}>
-                        <Tabs defaultActiveKey="1" type="line" style={styles.tabs} onChange={k => this.setState({ k })}>
+                        <Tabs defaultActiveKey={TabsKey} type="line" style={styles.tabs} onChange={k => dispatch({ type: "batteryStation/set", payload: { TabsKey: k } })}>
                             <TabPane tab="基本信息" key="1" style={styles.tabsPanel}>
                                 <DetailInfo batteryStation={batteryStation} ref={d => this.detail = d} loading={loading} dispatch={dispatch} />
                             </TabPane>
+
                             <TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
                                 <StationTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }} dispatch={dispatch} loading={loading} />
                             </TabPane>
