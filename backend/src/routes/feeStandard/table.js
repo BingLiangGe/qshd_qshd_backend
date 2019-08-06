@@ -26,7 +26,7 @@ export const columns = [
                 }
                 return item
             } else {
-                return t
+                return t || "---"
             }
         }
     },
