@@ -172,7 +172,7 @@ class Detail extends React.Component {
 
     beOverdueNubChange = e => {
         const { error } = this.state;
-        const beOverdueNubError = !/^\+?[1-9][0-9]*$/.test(e.target.value) || (e.target.value < 4) ? '天数只能是整数且必须大于3天' : null;
+        const beOverdueNubError = !/^\+?[1-9][0-9]*$/.test(e.target.value) || (e.target.value < 3) ? '天数只能是整数且必须大于2天' : null;
         this.setState({ error: { ...error, beOverdueNub: beOverdueNubError }, beOverdueNub: e.target.value });
     }
 
