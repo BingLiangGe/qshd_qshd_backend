@@ -256,7 +256,7 @@ class StationTable extends Component {
         const lockPositionMessage = `请输入${chargeEnable === 1 ? "开启且充电" : "禁用且断充"}原因`
         const loadingModal = loading.effects["batteryStation/setCabinet"]
         const lockPositionLoadingModal = loading.effects["batteryStation/setCabinetDoorAndChargeEnableStatus"]
-
+        
         return (
             <div>
                 <Table
@@ -272,26 +272,33 @@ class StationTable extends Component {
                     {...props}
                     rowKey="serial"
                 />
-                <ReasonModal
-                    refundVisible={refundVisible} //是否显示隐藏modal
-                    reasonMsg={reasonMsg} //原因列表
-                    modalTitle={modalTitle} //弹窗title
-                    inputErrorMessage={inputErrorMessage} //输入框错误提示信息
-                    loadingModal={loadingModal} //加载loading
-                    dispatch={dispatch}
-                    modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
-                    cancel={() => this.cancel(1)} //取消回调函数
-                />
-                <ReasonModal
-                    refundVisible={lockPositionVisible} //是否显示隐藏modal
-                    reasonMsg={reasonMsg} //原因列表
-                    modalTitle={lockPosition} //弹窗title
-                    inputErrorMessage={lockPositionMessage} //输入框错误提示信息
-                    loadingModal={lockPositionLoadingModal} //加载loading
-                    dispatch={dispatch}
-                    modalHandleOk={(arg) => this.modalHandleOk(arg, 2)} //确定回调函数
-                    cancel={() => this.cancel(2)} //取消回调函数
-                />
+                {
+                    refundVisible ? <ReasonModal
+                        refundVisible={refundVisible} //是否显示隐藏modal
+                        reasonMsg={reasonMsg} //原因列表
+                        modalTitle={modalTitle} //弹窗title
+                        inputErrorMessage={inputErrorMessage} //输入框错误提示信息
+                        loadingModal={loadingModal} //加载loading
+                        dispatch={dispatch}
+                        modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
+                        cancel={() => this.cancel(1)} //取消回调函数
+                    />
+                        : null
+                }
+                {
+                    lockPositionVisible ?
+                        <ReasonModal
+                            refundVisible={lockPositionVisible} //是否显示隐藏modal
+                            reasonMsg={reasonMsg} //原因列表
+                            modalTitle={lockPosition} //弹窗title
+                            inputErrorMessage={lockPositionMessage} //输入框错误提示信息
+                            loadingModal={lockPositionLoadingModal} //加载loading
+                            dispatch={dispatch}
+                            modalHandleOk={(arg) => this.modalHandleOk(arg, 2)} //确定回调函数
+                            cancel={() => this.cancel(2)} //取消回调函数
+                        />
+                        : null
+                }
 
             </div>
         );
