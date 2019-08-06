@@ -230,16 +230,20 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="id"
                 />
-                <ReasonModal
-                    refundVisible={refundVisible} //是否显示隐藏modal
-                    reasonMsg={reasonMsg} //原因列表
-                    modalTitle={modalTitle} //弹窗title
-                    inputErrorMessage={inputErrorMessage} //输入框错误提示信息
-                    loadingModal={loadingModal} //加载loading
-                    dispatch={dispatch}
-                    modalHandleOk={this.modalHandleOk} //确定回调函数
-                    cancel={this.cancel} //取消回调函数
-                />
+                {
+                    refundVisible ?
+                        <ReasonModal
+                            refundVisible={refundVisible} //是否显示隐藏modal
+                            reasonMsg={reasonMsg} //原因列表
+                            modalTitle={modalTitle} //弹窗title
+                            inputErrorMessage={inputErrorMessage} //输入框错误提示信息
+                            loadingModal={loadingModal} //加载loading
+                            dispatch={dispatch}
+                            modalHandleOk={this.modalHandleOk} //确定回调函数
+                            cancel={this.cancel} //取消回调函数
+                        />
+                        : null
+                }
             </div>
         );
     }

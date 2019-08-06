@@ -38,19 +38,20 @@ class ReasonModal extends Component {
         this.state = {
             reasonContent: "",
             stationSelectValue: "",
-            stationValue: [],
+            stationValue: "",
             inputCounts: 0,//使用说明内容输入个数
         }
     }
 
     ok = () => {
-        const { dispatch, form: { validateFieldsAndScroll }, reasonMsg, modalHandleOk, otherCounts } = this.props;
+        const { dispatch, form: { validateFieldsAndScroll, getFieldsValue }, reasonMsg, modalHandleOk, otherCounts } = this.props;
         const { stationSelectValue, stationValue, ctrlType } = this.state
-        if (!stationSelectValue.length && !stationValue.length) {
+        const { reason } = getFieldsValue()
+        if (!stationSelectValue.length && !reason.length) {
             message.warning(`未选择或输入任何内容`)
             return
         }
-        if (stationValue.length) {
+        if (reason.length) {
             validateFieldsAndScroll((err, values) => {
                 if (err) {
                     message.warning(`最多只能输入${otherCounts || 200}个字`)
@@ -60,7 +61,7 @@ class ReasonModal extends Component {
             });
         }
         const newStr = stationSelectValue.toString()
-        modalHandleOk(newStr ? (newStr + "," + stationValue) : stationValue)
+        modalHandleOk(newStr ? (reason.length ? (newStr + "," + reason) : newStr) : reason)
     }
 
     onChangeCheckbox = (val) => {
@@ -86,7 +87,7 @@ class ReasonModal extends Component {
 
     render() {
         const { reasonMsg, refundVisible, modalTitle, inputErrorMessage, loadingModal, form: { getFieldDecorator }, cancel, HeaderContent, otherCounts } = this.props
-        const { reasonContent, inputCounts } = this.state
+        const { reasonContent, inputCounts, stationValue } = this.state
 
         return (
             <div>
@@ -160,7 +161,7 @@ class ReasonModal extends Component {
                                                     {getFieldDecorator('reason', {
                                                         initialValue: reasonContent || "",
                                                         rules: [
-                                                            { required: true, message: inputErrorMessage, whitespace: true },
+                                                            { message: inputErrorMessage, whitespace: true },
                                                             { validator: this.textAreaChange }
                                                         ],
                                                     })(
