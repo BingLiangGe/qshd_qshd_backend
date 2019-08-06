@@ -54,15 +54,27 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
-        title: '操作类型',
-        key: 'borrowOrReturn',
-        dataIndex: 'borrowOrReturn',
+        title: '对象',
+        key: 'cabinetAndDoor',
+        dataIndex: 'cabinetAndDoor',
+        width: "25%"
+    },
+    {
+        title: '操作/异常',
+        key: 'operationOrUnusual',
+        dataIndex: 'operationOrUnusual',
         render: t => t !== null ? t : "---"
     },
     {
-        title: '操作',
-        key: 'opt',
-    }
+        title: '结果',
+        key: 'result',
+        dataIndex: 'result',
+        render: t => t !== null ? t : "---"
+    },
+    // {
+    //     title: '操作',
+    //     key: 'opt',
+    // }
 ];
 
 @tableDecorator
