@@ -49,7 +49,7 @@ export const columns = [
         title: '类型',
         key: 'type',
         dataIndex: 'type',
-        render: t => t === 1 ? "天数卷" : t === 2 ? "现金券" : "---"
+        render: t => t === 1 ? "天数卷" : t === 2 ? "现金券" : t === 3 ? "用户领取" : "---"
     },
     {
         title: '已发/剩余/总量',
