@@ -134,6 +134,7 @@ class Sample extends Component {
             if (err) {
                 errorFlag = true
             }
+            
             if (errorFlag) {
                 return
             }
@@ -322,7 +323,7 @@ class Sample extends Component {
             validDayRadioVal,
         } = this.state
         const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
-        const { getFieldDecorator, setFields } = this.props.form;
+        const { getFieldDecorator, setFields, getFieldValue } = this.props.form;
         const ctrlType = currentItem && currentItem.id ? 2 : 1
         const titleName = ctrlType === 2 ? "编辑优惠券" : "添加优惠券"
         const config = {
@@ -396,6 +397,7 @@ class Sample extends Component {
                                             <Select disabled={disabledFlag} placeholder="请选择发放条件" onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
                                                 <Option value={1}>老带新</Option>
                                                 <Option value={2}>客服奖励</Option>
+                                                <Option value={3}>用户领取</Option>
                                             </Select>
                                         )}
                                     </Form.Item>
@@ -481,31 +483,35 @@ class Sample extends Component {
                                                 </Col>
                                             </Row>
                                         )}
-                                    </Form.Item>
 
-                                    <Form.Item
-                                        {...formItemLayout}
-                                        label="优惠券数量"
-                                    >
-                                        {getFieldDecorator('couponNumber', {
-                                            rules: [
-                                                { required: true, message: '请输入优惠券数量!' },
-                                                { validator: this.handleConfirmCouponNumber }
-                                            ],
-                                        })(
-                                            <Input
-                                                disabled={disabledFlag}
-                                                placeholder="请输入优惠券数量"
-                                                className="couponTitleCss"
-                                                style={{ width: "100%" }}
-                                                addonAfter={
-                                                    <div style={{ backgroundColor: "transparent" }}>
-                                                        <span className="currentCountsCss">{couponNumberCounts}</span>
-                                                        <span className="totalCountsCss">/{couponNumberTotalCounts}</span>
-                                                    </div>
-                                                } />
-                                        )}
                                     </Form.Item>
+                                    {
+                                        getFieldValue("grantCondition") !== 3 ?
+                                            <Form.Item
+                                                {...formItemLayout}
+                                                label="优惠券数量"
+                                            >
+                                                {getFieldDecorator('couponNumber', {
+                                                    rules: [
+                                                        { required: true, message: '请输入优惠券数量!' },
+                                                        { validator: this.handleConfirmCouponNumber }
+                                                    ],
+                                                })(
+                                                    <Input
+                                                        disabled={disabledFlag}
+                                                        placeholder="请输入优惠券数量"
+                                                        className="couponTitleCss"
+                                                        style={{ width: "100%" }}
+                                                        addonAfter={
+                                                            <div style={{ backgroundColor: "transparent" }}>
+                                                                <span className="currentCountsCss">{couponNumberCounts}</span>
+                                                                <span className="totalCountsCss">/{couponNumberTotalCounts}</span>
+                                                            </div>
+                                                        } />
+                                                )}
+                                            </Form.Item>
+                                            : null
+                                    }
 
                                     <Form.Item
                                         {...formItemLayout}
@@ -587,7 +593,7 @@ class Sample extends Component {
                                         label={(
                                             <span>
                                                 每人限领&nbsp;
-                                                <Tooltip title={<div><span style={{color: "#f04134"}}> 0 </span>为不限制领取张数</div>}>
+                                                <Tooltip title={<div><span style={{ color: "#f04134" }}> 0 </span>为不限制领取张数</div>}>
                                                     <Icon type="question-circle-o" />
                                                 </Tooltip>
                                             </span>
