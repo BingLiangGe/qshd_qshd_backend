@@ -45,9 +45,9 @@ export const columns = [
     },
     {
         title: '用户类型',
-        dataIndex: 'companyId',
+        dataIndex: 'depositCompanyOrderNos',
         render: (t, r) => t ? `企业( ${r.companyName} )` : '个人',
-        key: 'companyId',
+        key: 'depositCompanyOrderNos',
     },
     // 丢失操作
     {
