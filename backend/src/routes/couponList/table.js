@@ -53,10 +53,14 @@ export const columns = [
     },
     {
         title: '已发/剩余/总量',
-        key: 'couponNumber',
-        dataIndex: 'couponNumber',
+        key: 'grantNumber',
+        dataIndex: 'grantNumber',
         render: (t, record) => {
-            return (record.grantNumber || 0) + "/" + (record.surplusMumber || 0) + "/" + (t || 0)
+            if (record.grantCondition === 3) {
+                return (t || 0) + "/无限/无限"
+            } else {
+                return (t || 0) + "/" + (record.surplusMumber || 0) + "/" + (record.couponNumber || 0)
+            }
         }
     },
     {
