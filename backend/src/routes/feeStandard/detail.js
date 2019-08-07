@@ -186,7 +186,7 @@ class Detail extends React.Component {
     beOverdueNubChange = e => {
         const { error } = this.state;
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
-        const beOverdueNubError = !/^\+?[1-9][0-9]{1,4}$/.test(val) || (val < 3) ? '请输入合法的数字, 小于10万的正整数' : null;
+        const beOverdueNubError = !/^\+?[1-9][0-9]{0,5}$/.test(val) || (val < 3) ? '请输入合法的数字, 最少3天, 小于10万的正整数' : null;
         this.setState({ error: { ...error, beOverdueNub: beOverdueNubError }, beOverdueNub: val });
     }
 
