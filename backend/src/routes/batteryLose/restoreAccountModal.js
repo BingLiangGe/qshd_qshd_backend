@@ -53,7 +53,7 @@ class RestoreAccountModal extends Component {
         } else if (pageType === 2) {
             setFieldsValue({
                 userNickname: companyId ? currentItem.companyName : currentItem.userNickname,
-                amount: String(currentItem.amount),
+                finalRefundFee: String(currentItem.amount),
                 companyFee: String(currentItem.companyFee),
                 cardDay: String(currentItem.cardDay),
             })
@@ -301,7 +301,7 @@ class RestoreAccountModal extends Component {
                     label="恢复押金"
                 >
                     {
-                        getFieldDecorator('amount', {
+                        getFieldDecorator('finalRefundFee', {
                             rules: [
                                 { required: true, message: "请填写恢复押金", whitespace: true },
                                 { validator: this.FloatValidator, }
@@ -395,6 +395,7 @@ class RestoreAccountModal extends Component {
         const { pageType, args } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
+        console.log(currentItem)
         return (
             <div>
                 {
@@ -416,7 +417,25 @@ class RestoreAccountModal extends Component {
                                 pageType === 1 ?
                                     this.renderApply()
                                     :
-                                    this.renderAudit()
+                                    <div>
+                                        <div>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>应退回押金或保证金: </b></Col>
+                                                <Col span={14}><b>{currentItem.refundableAmount}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>应扣除的逾期金额: </b></Col>
+                                                <Col span={14}><b>{currentItem.overdueFee}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>逾期天数: </b></Col>
+                                                <Col span={14}><b>{currentItem.overdueDay}</b> 天</Col>
+                                            </Row>
+                                        </div>
+                                        <div>
+                                            {this.renderAudit()}
+                                        </div>
+                                    </div>
                             }
                         </Modal>
                     )
