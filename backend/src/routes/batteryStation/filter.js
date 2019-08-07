@@ -12,6 +12,8 @@ import ExportMultiple from "../../components/ExportMultiple";
 import ExportItem from "./exportItem";
 import FilterBottons from "@/components/FilterBottons"
 
+const { confirm } = Modal;
+
 const styles = {
     main: {
         margin: '1em 0',
@@ -389,17 +391,35 @@ class Filter extends Component {
             message.warning('请选择要重启的类型');
             return;
         }
-        const res = await services.rebootDevice({
-            all: false, snos: keys, level: deviceStatusKey
+        confirm({
+            title: <div>确定要给该柜子
+                {<b style={{ color: "#f00" }}> {deviceStatus.filter(_ => _.value === deviceStatusKey)[0].name} </b>}
+                吗?</div>,
+            content: null,
+            okText: "确定",
+            okType: 'danger',
+            okButtonProps: {
+                disabled: true,
+            },
+            cancelText: "取消",
+            onOk: async () => {
+                const res = await services.rebootDevice({
+                    all: false, snos: keys, level: deviceStatusKey
+                });
+                if (isSuccess(res)) {
+                    message.success('柜子重启成功');
+                    this.props.dispatch({
+                        type: 'batteryStation/set',
+                        payload: { selectedRowKeys: [] }
+                    });
+                    this.search(1)
+                }
+            },
+            onCancel() {
+
+            },
         });
-        if (isSuccess(res)) {
-            message.success('柜子重启成功');
-            this.props.dispatch({
-                type: 'batteryStation/set',
-                payload: { selectedRowKeys: [] }
-            });
-            this.search(1)
-        }
+
     }
 
     searchIccid = async () => {
