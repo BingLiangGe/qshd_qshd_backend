@@ -39,7 +39,7 @@ class RestoreAccountModal extends Component {
 
     componentDidMount() {
         const { currentItem, form: { setFieldsValue } } = this.props
-        const { companyId, pageType } = currentItem
+        const { depositCompanyOrderNos, pageType } = currentItem
         if (pageType === 1) {
             setFieldsValue({
                 orderNos: currentItem.orderNos,
@@ -52,8 +52,8 @@ class RestoreAccountModal extends Component {
             })
         } else if (pageType === 2) {
             setFieldsValue({
-                userNickname: companyId ? currentItem.companyName : currentItem.userNickname,
-                finalRefundFee: String(currentItem.amount),
+                // userNickname: depositCompanyOrderNos ? currentItem.companyName : currentItem.userNickname,
+                finalRefundFee: String(currentItem.finalRefundFee || 0),
                 companyFee: String(currentItem.companyFee),
                 cardDay: String(currentItem.cardDay),
             })
@@ -278,12 +278,12 @@ class RestoreAccountModal extends Component {
 
     renderAudit = () => {
         const { currentItem, form, loading } = this.props
-        const { pageType, companyId, lossRemake } = currentItem
+        const { companyFee, cardDay, lossRemake } = currentItem
         const { getFieldDecorator, getFieldValue } = form
         const loadingFlag = loading.effects[`batteryLose/audit`]
         return (
             <Form horizontal onSubmit={this.okHandler}>
-                <FormItem
+                {/* <FormItem
                     {...formItemLayout}
                     label="恢复账号"
                 >
@@ -294,7 +294,7 @@ class RestoreAccountModal extends Component {
                             ]
                         })(<Input style={styles.inputCss} disabled={true} />)
                     }
-                </FormItem>
+                </FormItem> */}
 
                 <FormItem
                     {...formItemLayout}
@@ -316,7 +316,7 @@ class RestoreAccountModal extends Component {
                 </FormItem>
 
                 {
-                    companyId ?
+                    companyFee ?
                         <FormItem
                             {...formItemLayout}
                             label="恢复租金"
@@ -335,7 +335,11 @@ class RestoreAccountModal extends Component {
                                 />)
                             }
                         </FormItem>
-                        :
+                        : null
+                }
+
+                {
+                    cardDay ?
                         <FormItem
                             {...formItemLayout}
                             label="添加的天数"
@@ -354,6 +358,7 @@ class RestoreAccountModal extends Component {
                                 />)
                             }
                         </FormItem>
+                        : null
                 }
 
                 <FormItem
@@ -392,10 +397,10 @@ class RestoreAccountModal extends Component {
 
     render() {
         const { currentItem, hideModal, loading } = this.props
-        const { pageType, args } = currentItem
+        const { pageType, depositCompanyOrderNos, args } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
-        console.log(currentItem)
+            
         return (
             <div>
                 {
@@ -420,16 +425,24 @@ class RestoreAccountModal extends Component {
                                     <div>
                                         <div>
                                             <Row>
-                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>应退回押金或保证金: </b></Col>
-                                                <Col span={14}><b>{currentItem.refundableAmount}</b> 元</Col>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>恢复账号: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{(depositCompanyOrderNos ? currentItem.companyName : currentItem.userNickname) || "0"}</b></Col>
                                             </Row>
                                             <Row>
-                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>应扣除的逾期金额: </b></Col>
-                                                <Col span={14}><b>{currentItem.overdueFee}</b> 元</Col>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请退回押金: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.amount || "0"}</b> 元</Col>
                                             </Row>
                                             <Row>
-                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><b>逾期天数: </b></Col>
-                                                <Col span={14}><b>{currentItem.overdueDay}</b> 天</Col>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>逾期天数: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.overdueDay || "0"}</b> 天</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>应扣除的逾期金额: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.overdueFee || "0"}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>应退回押金或保证金: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.refundableAmount || "0"}</b> 元</Col>
                                             </Row>
                                         </div>
                                         <div>
