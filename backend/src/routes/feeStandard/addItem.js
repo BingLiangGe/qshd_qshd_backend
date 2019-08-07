@@ -93,13 +93,13 @@ class AddItem extends Component {
         statusChange(rules.find(r => {
             let { num, price } = r;
             if (type === 1) {
-                status = !/^[0-9]+([.]\d{1,2})?$/.test(price) ? '请输入合法的数字,最多两位小数' : null;
+                status = !/^[0-9]{1,5}([.]\d{1,2})?$/.test(price) ? '请输入合法的数字, 小于10万, 最多两位小数' : null;
             } else {
-                status = !/^\+?[1-9][0-9]*$/.test(price) ? '天数只能是整数' : null;
+                status = !/^\+?[1-9][0-9]{1,4}$/.test(price) ? '天数只能是小于10万的正整数' : null;
             }
 
             if (!status) {
-                status = !/^[0-9]+$/.test(num) ? '单位只能是整数' : null;
+                status = !/^\+?[1-9][0-9]{1,4}$/.test(num) ? '单位只能是小于10万的正整数' : null;
             }
             if (!status && (num === 0 || price === 0)) {
                 status = '单价或者单位不可以为0';

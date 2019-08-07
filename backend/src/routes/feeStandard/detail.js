@@ -75,7 +75,7 @@ class Detail extends React.Component {
         });
     }
 
-    onOk = async () => {
+    onOk = () => {
         const { onOk, detail } = this.props;
         const { name, price, deposit, discountType = 0, beOverdueFee, beOverdueNub, error } = this.state;
         const areas = this.area ? this.area.getValue('name') : null;
@@ -85,11 +85,19 @@ class Detail extends React.Component {
             name, price, deposit, discountType, beOverdueFee, beOverdueNub,
             province: areas[0], city: areas[1],
         };
+        let err = false
+        for (let i in error) {
+
+            if (error[i] && (i !== "promotionList" && i !== "giveList")) {
+                err = true
+                return
+            }
+        }
+        if (err) return
         const newError = {};
         for (const k in d) {
             if (!d[k] && k !== 'discountType') newError[k] = `${keys[k]}为必填项`;
         }
-
         if (newError.province || newError.city) {
             delete newError.province;
             delete newError.city;
@@ -164,28 +172,28 @@ class Detail extends React.Component {
     priceChange = e => {
         const { error } = this.state;
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
-        const priceError = !/^[0-9]+([.]\d{1,2})?$/.test(val) ? '请输入合法的数字,最多两位小数' : null;
+        const priceError = !/^[0-9]{1,5}([.]\d{1,2})?$/.test(val) ? '请输入合法的数字, 小于10万, 最多两位小数' : null;
         this.setState({ error: { ...error, price: priceError }, price: val });
     }
 
     beOverdueFeeChange = e => {
         const { error } = this.state;
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
-        const beOverdueFeeError = !/^[0-9]+([.]\d{1,2})?$/.test(val) ? '请输入合法的数字,最多两位小数' : null;
+        const beOverdueFeeError = !/^[0-9]{1,5}([.]\d{1,2})?$/.test(val) ? '请输入合法的数字, 小于10万, 最多两位小数' : null;
         this.setState({ error: { ...error, beOverdueFee: beOverdueFeeError }, beOverdueFee: val });
     }
 
     beOverdueNubChange = e => {
         const { error } = this.state;
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
-        const beOverdueNubError = !/^\+?[1-9][0-9]*$/.test(e.target.value) || (val < 3) ? '请输入合法的数字,只能是整数且最小3天' : null;
+        const beOverdueNubError = !/^\+?[1-9][0-9]{1,4}$/.test(val) || (val < 3) ? '请输入合法的数字, 小于10万的正整数' : null;
         this.setState({ error: { ...error, beOverdueNub: beOverdueNubError }, beOverdueNub: val });
     }
 
     depositChange = e => {
         const { error } = this.state;
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
-        const depositError = !/^[0-9]+([.]\d{1,2})?$/.test(val) ? '请输入合法的数字,最多两位小数' : null;
+        const depositError = !/^[0-9]{1,5}([.]\d{1,2})?$/.test(val) ? '请输入合法的数字, 小于10万, 最多两位小数' : null;
         this.setState({ error: { ...error, deposit: depositError }, deposit: val });
     }
 
