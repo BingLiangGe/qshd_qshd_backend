@@ -15,61 +15,62 @@ export const columns = [
         title: '创建日期',
         key: 'ctime',
         dataIndex: 'ctime',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '订单编号',
         key: 'orderNo',
         dataIndex: 'orderNo',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '用户ID',
         key: 'userId',
         dataIndex: 'userId',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '用户昵称',
         key: 'nickname',
         dataIndex: 'nickname',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '订单类型',
         key: 'orderType',
         dataIndex: 'orderType',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '电池条码',
         key: 'barSn',
         dataIndex: 'barSn',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '订单状态',
         key: 'orderStatus',
         dataIndex: 'orderStatus',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '对象',
         key: 'cabinetAndDoor',
         dataIndex: 'cabinetAndDoor',
-        width: "25%"
+        width: "25%",
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '操作/异常',
         key: 'operationOrUnusual',
         dataIndex: 'operationOrUnusual',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     {
         title: '结果',
         key: 'result',
         dataIndex: 'result',
-        render: t => t !== null ? t : "---"
+        render: (t, r) => t !== null ? <span style={{ color: `${!r.resultType ? "#FF1414" : ""}` }}>{t}</span> : "---"
     },
     // {
     //     title: '操作',
