@@ -45,10 +45,10 @@ class RestoreAccountModal extends Component {
                 orderNos: currentItem.orderNos,
                 depositComapanyOrderNos: currentItem.depositComapanyOrderNos,
                 depositOrderNos: currentItem.depositOrderNos,
-                money: String(currentItem.money),
-                remainderDay: currentItem.remainderDay, // 添加的天数
+                money: String(currentItem.money || "0"),
+                remainderDay: String(currentItem.remainderDay || "0"), // 添加的天数
                 // refundReason: currentItem.lossRemake,
-                remainderCompanyMoney: String(currentItem.remainderCompanyMoney),
+                remainderCompanyMoney: String(currentItem.remainderCompanyMoney || 0),
             })
         } else if (pageType === 2) {
             setFieldsValue({
@@ -176,13 +176,13 @@ class RestoreAccountModal extends Component {
                             {
                                 getFieldDecorator('remainderDay', {
                                     rules: [
-                                        { required: true, message: "请填写添加的天数" },
+                                        { message: "请填写添加的天数" },
                                         { validator: this.NumberValidator, }
                                     ]
                                 })(<Input
                                     style={styles.inputCss}
                                     placeholder="请填写添加的天数"
-                                    disabled={loadingFlag}
+                                    disabled={true}
                                     addonAfter={<div>天</div>}
                                 />)
                             }
@@ -201,13 +201,13 @@ class RestoreAccountModal extends Component {
                             {
                                 getFieldDecorator('remainderCompanyMoney', {
                                     rules: [
-                                        { required: true, message: "请填写企业余额", whitespace: true },
+                                        { message: "请填写企业余额", whitespace: true },
                                         { validator: this.FloatValidator, }
                                     ]
                                 })(<Input
                                     style={styles.inputCss}
                                     placeholder="请填写企业余额"
-                                    disabled={loadingFlag}
+                                    disabled={true}
                                     addonAfter={<div>元</div>}
                                 />)
                             }
@@ -224,13 +224,13 @@ class RestoreAccountModal extends Component {
                     {
                         getFieldDecorator('money', {
                             rules: [
-                                { required: true, message: "请填写恢复押金", whitespace: true },
+                                { message: "请填写恢复押金", whitespace: true },
                                 { validator: this.FloatValidator, }
                             ]
                         })(<Input
                             style={styles.inputCss}
                             placeholder="请填写恢复押金"
-                            disabled={loadingFlag}
+                            disabled={true}
                             addonAfter={<div>元</div>}
                         />)
                     }
@@ -268,7 +268,7 @@ class RestoreAccountModal extends Component {
                         loadingFlag={loadingFlag}
                         required={false}
                         form={form}
-                        inputCounts={lossRemake}
+                    // inputCounts={lossRemake}
                     />
                 }
 
@@ -400,7 +400,7 @@ class RestoreAccountModal extends Component {
         const { pageType, depositCompanyOrderNos, args } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
-            
+
         return (
             <div>
                 {
