@@ -119,6 +119,30 @@ export const columns = [
         render: balance => `￥${balance || 0}`
     },
     {
+        title: '实名认证状态',
+        dataIndex: 'authenticationType',
+        key: 'authenticationType',
+        render: t => t === 1 ? "已认证" : "未认证"
+    },
+    {
+        title: '真实姓名',
+        dataIndex: 'name',
+        key: 'name',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '身份证号',
+        dataIndex: 'cardNo',
+        key: 'cardNo',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '实名认证时间',
+        dataIndex: 'realNameTime',
+        key: 'realNameTime',
+        render: t => t !== null ? t : "---"
+    },
+    {
         title: '操作',
         key: 'opt'
     }
@@ -219,6 +243,7 @@ class WxListTable extends Component {
                 this.props.select(selectedRowKeys);
             },
         };
+        console.log(this.columns.length)
         return (
             <div>
                 <Table
