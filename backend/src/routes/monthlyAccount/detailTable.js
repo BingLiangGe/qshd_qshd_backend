@@ -36,7 +36,15 @@ export const columns = [
         title: '操作类型',
         key: 'type',
         dataIndex: 'type',
-        render: t => typeOptions && t !== null ? typeOptions.filter(_ => _.value === t)[0].name : "---"
+        render: t => {
+            if (typeOptions && t !== null) {
+                const type = typeOptions.filter(_ => _.value === t)
+                if (type && type[0] && type[0].name) {
+                    return type[0].name
+                }
+            }
+            return "---"
+        }
     },
     {
         title: '现金金额(元)',
