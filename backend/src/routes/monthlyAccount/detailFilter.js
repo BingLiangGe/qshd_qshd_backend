@@ -65,6 +65,9 @@ export const typeOptions = [
     { name: "客服方法优惠券", value: 14 },
     { name: "美团返惠抵扣", value: 15 },
     { name: "老带新优惠券", value: 16 },
+    { name: "逾期每日押金扣除", value: 17 },
+    { name: "找回扣除月卡撤销", value: 18 },
+    { name: "找回逾期扣款", value: 19 },
 ]
 
 export const feeTypeOptions = [
