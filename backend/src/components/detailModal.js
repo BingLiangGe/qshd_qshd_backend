@@ -33,7 +33,6 @@ class detailModal extends Component {
 
     render() {
         const { title, onOkCallBack, onCancelCallBack, content, renderItem } = this.props
-        console.log(renderItem);
         return (
             <div>
                 {

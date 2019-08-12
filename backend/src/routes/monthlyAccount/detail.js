@@ -51,7 +51,6 @@ class Detail extends React.Component {
 
     renderItem = () => {
         const { monthlyAccount: { currentItem } } = this.props
-        console.log(currentItem);
         if (currentItem) {
             return {
                 "ID": currentItem["id"],
