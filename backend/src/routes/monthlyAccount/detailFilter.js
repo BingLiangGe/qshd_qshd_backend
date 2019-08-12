@@ -5,7 +5,7 @@
 import React, { Component } from 'react';
 import { Button, Input, Select, Row, Col } from 'antd';
 import Export from '../../components/export';
-import { columns } from './table';
+import { columns } from './detailTable';
 import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
@@ -144,6 +144,14 @@ class IndexFilter extends Component {
                     <div style={styles.s}>
                         <FilterBottons search={this.search} reset={this.reset} />
                     </div>
+                </div>
+                <div style={styles.s}>
+                    <Export
+                        columns={columns}
+                        title={exportTitle}
+                        queryData={this.getQueryData()}
+                    // ids={123}
+                    />
                 </div>
             </div>
         );

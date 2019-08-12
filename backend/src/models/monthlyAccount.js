@@ -29,6 +29,7 @@ export default modelExtend(pageModel, {
         detail: [],
         tableDisplayDetail: [],
         tableDisplay: [],
+        currentItem: null,
     },
 
     subscriptions: {
@@ -93,6 +94,9 @@ export default modelExtend(pageModel, {
     },
 
     reducers: {
+        edit(state, { payload }) {
+            return { ...state, currentItem: payload };
+        },
         set(state, { payload }) {
             return { ...state, ...payload };
         },
