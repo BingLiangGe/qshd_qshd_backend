@@ -34,6 +34,7 @@ export const api = {
     vehicleListExport: '/electric/user/export',
     userDurationRecordExport: '/device/deviceWaitTime/export',
     userDurationStatisticsExport: '/device/deviceWaitTime/export',
+    monthlyAccountDetailExport: '/capital/flow/export',
 };
 
 makeApi(api);

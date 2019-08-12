@@ -15,65 +15,63 @@ import { typeOptions } from "./detailFilter"
 
 export const columns = [
     {
-        title: '时间',
-        key: 'ctime',
-        dataIndex: 'ctime',
-        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+        title: '创建时间',
+        key: 'ctimeDesc',
+        dataIndex: 'ctimeDesc',
+        render: t => t !== null ? t : "---"
     },
     {
-        title: 'ID',
+        title: '用户ID',
         key: 'userId',
         dataIndex: 'userId',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
     {
         title: '用户名称',
         key: 'name',
         dataIndex: 'name',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
     {
         title: '操作类型',
-        key: 'type',
-        dataIndex: 'type',
-        render: t => {
-            if (typeOptions && t !== null) {
-                const type = typeOptions.filter(_ => _.value === t)
-                if (type && type[0] && type[0].name) {
-                    return type[0].name
-                }
-            }
-            return "---"
-        }
+        key: 'typeDesc',
+        dataIndex: 'typeDesc',
+        render: t => t !== null ? t : "---"
     },
     {
         title: '现金金额(元)',
         key: 'currentAmount',
         dataIndex: 'currentAmount',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
     {
         title: '优惠券金额(元)',
         key: 'mobilePeferences',
         dataIndex: 'mobilePeferences',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
     {
         title: '现金余额(元)',
         key: 'accountBalance',
         dataIndex: 'accountBalance',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
     {
         title: '优惠券余额(元)',
         key: 'preferentialBalance',
         dataIndex: 'preferentialBalance',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     },
-    // {
-    //     title: '操作',
-    //     key: 'opt',
-    // }
+    {
+        title: '交易状态',
+        key: 'statusDesc',
+        dataIndex: 'statusDesc',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '操作',
+        key: 'opt',
+    }
 ];
 
 @tableDecorator
@@ -98,7 +96,7 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Link to={`/monthlyAccount/${record.sno}`}>详情</Link>
+            <a onClick={() => this.props.toggleDetailModal(record)}>详情</a>
         </div>
     )
 
