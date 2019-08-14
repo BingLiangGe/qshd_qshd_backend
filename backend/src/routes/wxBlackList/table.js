@@ -3,7 +3,7 @@
  */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Table } from 'antd';
+import { Table, Tooltip } from 'antd';
 import { connect } from 'dva';
 import { Link } from 'dva/router';
 import { defaultData } from '../../services/wxList';
@@ -66,7 +66,14 @@ export const columns = [
         title: '拉黑原因',
         dataIndex: 'reason',
         key: 'reason',
-        render: t => t || "---"
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
     },
     {
         title: '操作',
