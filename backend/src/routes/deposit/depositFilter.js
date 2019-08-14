@@ -154,7 +154,8 @@ class Filter extends Component {
                         <RadioGroup value={this.state.status} onChange={this.changeRadio}>
                             <RadioButton value="1">已缴纳</RadioButton>
                             <RadioButton value="2">已退还</RadioButton>
-                            <RadioButton value="3">已清零</RadioButton>
+                            <RadioButton value="3">已丢失</RadioButton>
+                            <RadioButton value="4">退款失败</RadioButton>
                         </RadioGroup>
                     </Pc>
                     <div style={styles.s}>
