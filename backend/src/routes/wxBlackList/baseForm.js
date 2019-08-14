@@ -108,6 +108,11 @@ class BaseForm extends Component {
 							<span style={{ color: 'red' }}>{detailData.moveInBlackTime}</span>
 						</FormItem>
 					</Col>
+					<Col span={7}>
+						<FormItem label={<span style={{ color: 'red' }}>拉黑原因 :</span>} labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+							<span style={{ color: 'red' }}>{detailData.reason}</span>
+						</FormItem>
+					</Col>
 				</Row>
 
 			</div>
