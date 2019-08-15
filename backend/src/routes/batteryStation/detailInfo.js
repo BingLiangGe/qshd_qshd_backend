@@ -137,6 +137,17 @@ class DetailInfo extends Component {
         }
     }
 
+    componentWillMount() {
+        const { detailData } = this.state;
+        if (detailData !== this.props.batteryStation.detailData) {
+            this.setState({ detailData: this.props.batteryStation.detailData });
+            const { longitude, latitude, province, city, area, street } = detailData;
+            this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null;
+            // this.area ? this.area.setValue([province, city, area, street], "street") : null;
+            this.area ? this.area.setValue([province, city, area], "street") : null;
+        }
+    }
+
     componentWillReceiveProps(nextProps) {
         const { detailData } = nextProps.batteryStation;
         if (detailData !== this.props.batteryStation.detailData) {
