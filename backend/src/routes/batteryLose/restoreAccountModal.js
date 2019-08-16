@@ -63,7 +63,7 @@ class RestoreAccountModal extends Component {
 
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId, userMobile, userName } } = this.props;
+        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId, userMobile, userName, remainderDayInfo } } = this.props;
         this.props.form.validateFields((err, values) => {
             let errorFlag = false
             if (err) {
@@ -74,7 +74,7 @@ class RestoreAccountModal extends Component {
             }
             values = { ...values, barCode: sno, userId }
             if (pageType === 1) {
-                values = { ...values, userMobile, userName, remainderDay: parseInt(values.remainderDay) }
+                values = { ...values, userMobile, userName, remainderDay: parseInt(values.remainderDay), remainderDayInfo }
             }
             onOk(values)
         });
@@ -134,7 +134,10 @@ class RestoreAccountModal extends Component {
                             rules: [
                                 { required: true, message: "该月卡订单号为空, 不能提交", whitespace: true },
                             ]
-                        })(<Input style={styles.inputCss} disabled={true} />)
+                        })(
+                            // <Input style={styles.inputCss} disabled={true} />
+                            <div style={{ overflowWrap: "break-word" }}>{currentItem.orderNos[currentItem.orderNos.length - 1] === "," ? currentItem.orderNos.substr(0, currentItem.orderNos.length - 1) : currentItem.orderNos}</div>
+                        )
                     }
                 </FormItem>
 
@@ -149,7 +152,10 @@ class RestoreAccountModal extends Component {
                                     rules: [
                                         { required: true, message: "企业保证金订单号为空, 不能提交", whitespace: true },
                                     ]
-                                })(<Input style={styles.inputCss} disabled={true} />)
+                                })(
+                                    // <Input style={styles.inputCss} disabled={true} />
+                                    <div style={{ overflowWrap: "break-word" }}>{currentItem.depositComapanyOrderNos[currentItem.depositComapanyOrderNos.length - 1] === "," ? currentItem.depositComapanyOrderNos.substr(0, currentItem.depositComapanyOrderNos.length - 1) : currentItem.depositComapanyOrderNos}</div>
+                                )
                             }
                         </FormItem>
                         :
@@ -426,7 +432,7 @@ class RestoreAccountModal extends Component {
                                         <div>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>恢复账号: </span></Col>
-                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{(depositCompanyOrderNos ? currentItem.companyName : currentItem.userNickname) || "0"}</b></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{(depositCompanyOrderNos ? (currentItem.depositOrderNos && currentItem.cardDay ? `企业( ${currentItem.companyName} ), 个人( ${currentItem.userNickname} )` : `企业( ${currentItem.companyName} )`) : `个人( ${currentItem.userNickname} )`) || "0"}</b></Col>
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请退回押金: </span></Col>
@@ -440,9 +446,25 @@ class RestoreAccountModal extends Component {
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>应扣除的逾期金额: </span></Col>
                                                 <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.overdueFee || "0"}</b> 元</Col>
                                             </Row>
-                                            <Row>
+                                            {/* <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>应退回押金或保证金: </span></Col>
                                                 <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.refundableAmount || "0"}</b> 元</Col>
+                                            </Row> */}
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除个人押金: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.depositOrderNos || "0"}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除个人天数: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.cardDay || "0"}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除企业保证金: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.amount || "0"}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除企业月租: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.companyFee || "0"}</b> 元</Col>
                                             </Row>
                                         </div>
                                         <div>

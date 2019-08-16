@@ -30,6 +30,12 @@ export const columns = [
         render: t => t || "---",
     },
     {
+        title: '用户ID',
+        dataIndex: 'userId',
+        key: 'userId',
+        render: t => t || "---",
+    },
+    {
         title: '用户昵称',
         dataIndex: 'userName',
         key: 'userName',
@@ -42,28 +48,34 @@ export const columns = [
         render: t => t || "---",
     },
     {
-        title: '扣除押金',
-        dataIndex: 'money',
-        key: 'money',
-        render: t => t !== null ? t : "---",
+        title: '扣除个人押金',
+        dataIndex: 'depositOrderNos',
+        key: 'depositOrderNos',
+        render: (t, r) => t !== null ? r.money : "0",
     },
     {
         title: '扣除个人月租',
         dataIndex: 'fee',
         key: 'fee',
-        render: t => t !== null ? t : "---",
+        render: t => t !== null ? t : "0",
     },
     {
         title: '扣除企业月租',
         dataIndex: 'companyFee',
         key: 'companyFee',
-        render: t => t !== null ? t : "---",
+        render: t => t !== null ? t : "0",
     },
     {
-        title: '用户类型',
-        dataIndex: 'isCompany',
-        render: (t, r) => t ? `企业( ${r.companyName} )` : '个人',
-        key: 'isCompany',
+        title: '扣除企业保证金',
+        dataIndex: 'depositComapanyOrderNos',
+        key: 'depositComapanyOrderNos',
+        render: (t, r) => t !== null ? r.money : "0",
+    },
+    {
+        title: '可补偿天数明细',
+        dataIndex: 'remainderDayInfo',
+        key: 'remainderDayInfo',
+        render: t => t || "---"
     },
     {
         title: '恢复审批状态',
@@ -96,7 +108,8 @@ class DeviceTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Link to={`/batteryList/${record.sno}`}>详情</Link>
+            {/* <Link to={`/batteryList/${record.sno}`}>详情</Link> */}
+            <a onClick={() => this.props.toggleDetailModal(record)}>详情</a>
         </div>
     )
 

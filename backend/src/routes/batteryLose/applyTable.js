@@ -19,7 +19,7 @@ export const columns = [
         render: t => {
             const text = t && t.length > 20 ? t.substr(0, 20) + "..." : (t || "---")
             return (
-                <Tooltip title={t}>
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
                     <span>{text}</span>
                 </Tooltip>
             )
@@ -43,12 +43,12 @@ export const columns = [
         dataIndex: 'userId',
         render: t => t || "---"
     },
-    {
-        title: '用户类型',
-        dataIndex: 'depositCompanyOrderNos',
-        render: (t, r) => t ? `企业( ${r.companyName} )` : '个人',
-        key: 'depositCompanyOrderNos',
-    },
+    // {
+    //     title: '用户类型',
+    //     dataIndex: 'depositCompanyOrderNos',
+    //     render: (t, r) => t ? `企业( ${r.companyName} )` : '个人',
+    //     key: 'depositCompanyOrderNos',
+    // },
     // 丢失操作
     {
         title: '申请时间',
@@ -56,12 +56,12 @@ export const columns = [
         dataIndex: 'ctime',
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
-    {
-        title: '恢复请求',
-        key: 'utime',
-        dataIndex: 'utime',
-        render: (t, r) => r.companyId ? `押金: ${(r.amount || "0") + "元"}, 租金: ${(r.companyFee || "0") + "元"}` : `押金: ${(r.amount || "0") + "元"}, 增加天数: ${(r.cardDay || "0") + "天"}`
-    },
+    // {
+    //     title: '恢复请求',
+    //     key: 'utime',
+    //     dataIndex: 'utime',
+    //     render: (t, r) => r.companyId ? `押金: ${(r.amount || "0") + "元"}, 租金: ${(r.companyFee || "0") + "元"}` : `押金: ${(r.amount || "0") + "元"}, 增加天数: ${(r.cardDay || "0") + "天"}`
+    // },
     {
         title: '操作人',
         key: 'sysUserName',
@@ -75,7 +75,7 @@ export const columns = [
         render: t => {
             const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
             return (
-                <Tooltip title={t}>
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
                     <span>{text}</span>
                 </Tooltip>
             )

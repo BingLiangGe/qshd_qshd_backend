@@ -63,6 +63,19 @@ export const columns = [
 		key: 'moveInBlackTime'
 	},
 	{
+        title: '拉黑原因',
+        dataIndex: 'reason',
+        key: 'reason',
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
+    },
+    {
 		title: '操作',
 		key: 'opt'
 	}

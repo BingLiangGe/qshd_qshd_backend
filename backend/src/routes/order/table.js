@@ -121,7 +121,7 @@ export const columns = [
         render: t => {
             const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
             return (
-                <Tooltip title={t}>
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
                     <span>{text}</span>
                 </Tooltip>
             )
