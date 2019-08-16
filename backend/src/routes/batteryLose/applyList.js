@@ -29,8 +29,18 @@ class Apply extends React.Component {
     modalToggle = ({ args = {}, pageType }) => {
         const { dispatch } = this.props
         dispatch({
+            type: "set",
+            payload: {
+                applyImgs: []
+            }
+        })
+        dispatch({
             type: "batteryLose/edit",
             payload: { ...args, pageType }
+        })
+        dispatch({
+            type: "batteryLose/getApplyImgs",
+            payload: { lossRecordId: args.lossRecordId }
         })
     }
 

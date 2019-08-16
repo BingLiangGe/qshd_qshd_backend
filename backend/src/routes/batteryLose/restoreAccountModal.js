@@ -6,6 +6,7 @@ import moment from "moment"
 import RemarksValidator from "@/components/remarksValidator"
 import UploadImage from "@/components/UploadImage"
 import { api } from '@/services/batteryLose';
+import ViewImages from "../../components/ViewImages"
 
 const RadioGroup = Radio.Group;
 const FormItem = Form.Item;
@@ -402,7 +403,7 @@ class RestoreAccountModal extends Component {
     }
 
     render() {
-        const { currentItem, hideModal, loading } = this.props
+        const { currentItem, hideModal, loading, dataObj: { applyImgs } } = this.props
         const { pageType, depositCompanyOrderNos, args } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
@@ -432,7 +433,7 @@ class RestoreAccountModal extends Component {
                                         <div>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>恢复账号: </span></Col>
-                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{(depositCompanyOrderNos ? (currentItem.depositOrderNos && currentItem.cardDay ? `企业( ${currentItem.companyName} ), 个人( ${currentItem.userNickname} )` : `企业( ${currentItem.companyName} )`) : `个人( ${currentItem.userNickname} )`) || "0"}</b></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{(depositCompanyOrderNos ? (currentItem.amount && currentItem.cardDay ? `企业( ${currentItem.companyName} ), 个人( ${currentItem.userNickname} )` : `企业( ${currentItem.companyName} )`) : `个人( ${currentItem.userNickname} )`) || "0"}</b></Col>
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请退回押金: </span></Col>
@@ -452,19 +453,23 @@ class RestoreAccountModal extends Component {
                                             </Row> */}
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除个人押金: </span></Col>
-                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.depositOrderNos || "0"}</b> 元</Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.depositOrderNos ? currentItem.amount : "0"}</b> 元</Col>
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除个人天数: </span></Col>
-                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.cardDay || "0"}</b> 元</Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.cardDay || "0"}</b> 天</Col>
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除企业保证金: </span></Col>
-                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.amount || "0"}</b> 元</Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.depositCompanyOrderNos ? currentItem.amount : "0"}</b> 元</Col>
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>扣除企业月租: </span></Col>
                                                 <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.companyFee || "0"}</b> 元</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请凭证: </span></Col>
+                                                <Col span={14}>{<ViewImages btnName="查看" imgMsg={applyImgs} btnTitle="查看照片" />}</Col>
                                             </Row>
                                         </div>
                                         <div>

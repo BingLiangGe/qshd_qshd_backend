@@ -8,7 +8,7 @@ import batteryLose, { defaultData } from '../services/batteryLose';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
 import { message } from "antd"
-const { query, apply, applylist, audit } = batteryLose;
+const { query, apply, applylist, audit, getApplyImgs } = batteryLose;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryLose',
@@ -30,6 +30,7 @@ export default modelExtend(pageModel, {
         detail: {},
         tableDisplay: [],
         applyTableDisplay: [],
+        applyImgs: []
     },
 
     subscriptions: {
@@ -118,6 +119,21 @@ export default modelExtend(pageModel, {
                     resolve && resolve()
                 } else {
                     message.error("审批失败")
+                }
+
+            }
+        },
+        *getApplyImgs({ payload, resolve }, { call, put, select }) {
+            const res = yield call(getApplyImgs, payload);
+            if (isSuccess(res)) {
+                const resultData = res.data;
+                if (resultData) {
+                    yield put({
+                        type: "set",
+                        payload: {
+                            applyImgs: resultData
+                        }
+                    })
                 }
 
             }
