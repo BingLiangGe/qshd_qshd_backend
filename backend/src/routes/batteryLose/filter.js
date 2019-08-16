@@ -145,11 +145,6 @@ class IndexFilter extends Component {
                     </div>
                 </div>
                 <div style={styles.rd}>
-                    <Pc url={api.audit}>
-                        <Link to={`/batteryLoseApplayList`}>申请列表</Link>
-                    </Pc>
-                </div>
-                <div style={styles.rd}>
                     <Pc url={api.apply}>
                         <Button onClick={this.showRestoreModal} className="opt-but">恢复账号</Button>
                     </Pc>

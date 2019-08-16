@@ -67,7 +67,7 @@ export const columns = [
         render: t => {
             const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
             return (
-                <Tooltip title={t}>
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
                     <span>{text}</span>
                 </Tooltip>
             )
@@ -256,7 +256,7 @@ class StationTable extends Component {
         const lockPositionMessage = `请输入${chargeEnable === 1 ? "开启且充电" : "禁用且断充"}原因`
         const loadingModal = loading.effects["batteryStation/setCabinet"]
         const lockPositionLoadingModal = loading.effects["batteryStation/setCabinetDoorAndChargeEnableStatus"]
-        
+
         return (
             <div>
                 <Table

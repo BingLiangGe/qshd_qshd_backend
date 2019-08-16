@@ -13,12 +13,13 @@ const styles = {
     colItemLeft: {
         padding: "5px",
         fontSize: "1.1em",
-        color: "#666",
+        color: "#888",
     },
     colItemRight: {
         padding: "5px",
         fontSize: "1.1em",
         color: "#333",
+        overflowWrap: "break-word",
     },
 }
 
@@ -33,10 +34,11 @@ class detailModal extends Component {
 
     render() {
         const { title, onOkCallBack, onCancelCallBack, content, renderItem } = this.props
+        console.log(renderItem);
         return (
             <div>
                 {
-                    1 ?
+                    renderItem ?
                         <Modal
                             title={title || "详情"}
                             visible={content}
