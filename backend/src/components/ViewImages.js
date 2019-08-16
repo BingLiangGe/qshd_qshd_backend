@@ -28,7 +28,7 @@ class ViewImages extends Component {
                     images={
                         imgMsg instanceof Array ?
                             imgMsg.map(item => {
-                                return { src: item.src || item, alt: item.alt || "" }
+                                return { src: item.src || item.path || item, alt: item.alt || "" }
                             })
                             :
                             [{ src: imgMsg, alt: "" }]

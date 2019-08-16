@@ -14,6 +14,7 @@ export const api = {
     audit: '/refund/refundLossApply/audit',
     uploadImg: '/refund/refundLossApply/fileUpload',
     removeImg: '/refund/refundLossApply/updateStatus',
+    getApplyImgs: '/refund/refundLossApply/applyImg',
 };
 
 export const defaultData = {
