@@ -7,6 +7,8 @@ import { api as apiPaths } from '../../services/deposit';
 import Export from '../../components/export';
 import { columns } from './depositList';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -138,7 +140,7 @@ class Filter extends Component {
                     <Select style={styles.select} value={keyName} onChange={this.keyNameChange}>
                         {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyValue} onChange={this.keyValueChange} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyValue} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
                         value={dateRange}

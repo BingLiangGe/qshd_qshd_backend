@@ -8,6 +8,7 @@ import { api } from '../../services/enterpriseOperationRecord';
 import { columns } from './table';
 import { options } from '../Doorfailure/filter';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
 const ButtonGroup = Button.Group;
 
 export const styles = {
@@ -209,7 +210,7 @@ class Filter extends Component {
                         placeholder={'输入关键字'}
                         style={styles.input}
                         value={keyWord}
-                        onChange={this.change}
+                        onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key1 === "userID" }) }) }}
                     />
                     <Select style={styles.select} value={key2} onChange={this.keyChange2}>
                         {optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}

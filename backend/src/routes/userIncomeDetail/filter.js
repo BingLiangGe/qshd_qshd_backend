@@ -9,6 +9,8 @@ import { columns } from './table';
 import ProvinceSelect from '../../components/provinceSelect';
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 const styles = {
     main: {
@@ -116,7 +118,7 @@ class IndexFilter extends Component {
                     <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
                         value={dateRange}

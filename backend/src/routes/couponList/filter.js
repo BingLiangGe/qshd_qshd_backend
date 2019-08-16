@@ -6,6 +6,7 @@ import React, { Component } from 'react';
 import { Button, Input, Select, Modal, message } from 'antd';
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
 
 const styles = {
     main: {
@@ -113,12 +114,12 @@ class IndexFilter extends Component {
         const { key, workStatusKey, keyWord, modalVisible, dateRange } = this.state;
         const { keys, exportTitle, couponList: { tableDisplay } } = this.props;
         return (
-            <div style={styles.main}>
+            <div style={styles.main} >
                 <div style={styles.searchBox}>
                     <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "couponId" }) }) }} />
 
                     <div style={styles.dr}>
                         <DateRange

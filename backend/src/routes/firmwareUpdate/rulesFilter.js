@@ -46,7 +46,6 @@ const styles = {
 
 export const options = [
     { name: '规则SNO', value: 'otaRuleSno' },
-    { name: '固件ID', value: 'packageId' },
 ];
 
 export const workStatus = [
@@ -61,6 +60,7 @@ class RulesFilter extends Component {
         super(props, context);
         this.state = {
             key: 'otaRuleSno',
+            keyWord: '',
             workStatusKey: '',
             dateRange: dayToMoment(0),
         };
@@ -91,7 +91,6 @@ class RulesFilter extends Component {
 
     delete = () => {
         const { keys, dispatch } = this.props;
-        console.log(keys)
         dispatch({
             type: "firmwareUpdate/deleteRule",
             payload: keys,

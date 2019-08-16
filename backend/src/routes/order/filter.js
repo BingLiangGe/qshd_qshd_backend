@@ -9,6 +9,7 @@ import Export from '../../components/export';
 import { columns } from './table';
 import StreetSelect from '../../components/areaSelect';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -60,7 +61,6 @@ export const blwOptions = [
     { name: '用户呢称', value: 'userName' },
     { name: '设备MAC', value: 'deviceMac' },
     { name: '租借地点', value: 'leaseLocation' },
-    { name: '用户ID', value: 'userId' }
 ];
 
 export const timeTypeOptions = [
@@ -164,7 +164,7 @@ class Filter extends Component {
                     <Select style={styles.select} value={key} onChange={this.keyChange}>
                         {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
 
                     <div style={{ ...styles.dr, ...styles.but, width: "13em" }}>
                         <StreetSelect

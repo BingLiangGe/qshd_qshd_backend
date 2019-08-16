@@ -3,6 +3,8 @@ import { Button, Input, Select } from 'antd';
 import DateRange from '../../components/dateRange';
 import { connect } from 'dva';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 const styles = {
     main: {
@@ -106,7 +108,7 @@ class Filter extends Component {
                     <Select style={styles.select} value={key} onChange={this.keyChange}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
                         value={dateRange}

@@ -8,6 +8,8 @@ import { columns } from './table';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
 import { api as apiPath } from '../../services/feedback';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 export const styles = {
     main: {
@@ -178,7 +180,7 @@ class Filter extends Component {
                         placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
                         style={styles.input}
                         value={keyWord}
-                        onChange={this.change}
+                        onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }}
                     />
                     <Select style={styles.select} value={key1} onChange={this.keyChange1}>
                         {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}

@@ -7,6 +7,8 @@ import { Button, Input, Select, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 const styles = {
     main: {
@@ -46,7 +48,6 @@ export const options = [
     { name: '订单号', value: 'orderNo' },
     { name: '用户ID', value: 'userId' },
     { name: '用户呢称', value: 'userName' },
-    { name: '用户ID', value: 'userId' }
     // { name: '用户手机号', value: 'userMobile' },
 ];
 
@@ -105,7 +106,7 @@ class IndexFilter extends Component {
                     <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
 
                     <div style={styles.s}>
                         <FilterBottons search={this.search} reset={this.reset} />

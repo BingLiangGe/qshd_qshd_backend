@@ -5,6 +5,8 @@ import DateRange, { dayToMoment } from '../../../components/dateRange';
 import Export from '../../../components/export';
 import { columns } from './table';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 const Option = Select.Option;
 const flagOptions = [
@@ -127,7 +129,7 @@ export default class Filter extends Component {
                         onPressEnter={this.search}
                         style={sty.input}
                         placeholder="请输入关键字"
-                        onChange={this.inputChange}
+                        onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.flag === "userId" }) }) }}
                         value={keyword}
                     />
                     <DateRange

@@ -8,6 +8,8 @@ import { isReleaseVersion } from "../../components/permissionControl";
 import { api as apiPath } from "../../services/feedback";
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+
 
 export const options = [
     { name: '用户ID', value: 'userId' },
@@ -50,7 +52,6 @@ class Filter extends Component {
 
     getQueryData() {
         const { key, keyWord, key1, key2, dateRange = [] } = this.state;
-        console.log(key)
         return {
             [key]: keyWord || undefined,
             // nickname: keyWord || undefined,
@@ -143,7 +144,7 @@ class Filter extends Component {
                         placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
                         style={styles.input}
                         value={keyWord}
-                        onChange={this.change}
+                        onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }}
                     />
                     <Select style={styles.select} value={key1} onChange={this.keyChange1}>
                         {options1.map(o => <Option value={o.value}>{o.name}</Option>)}

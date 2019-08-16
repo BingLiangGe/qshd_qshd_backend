@@ -9,6 +9,7 @@ import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
 import DateRange, { dayToMoment } from '../../components/dateRange';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -132,7 +133,7 @@ class IndexFilter extends Component {
                     <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "id" }) }) }} />
 
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
