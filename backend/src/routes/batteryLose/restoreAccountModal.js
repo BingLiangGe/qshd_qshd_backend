@@ -1,6 +1,6 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
-import { Modal, Form, Input, Select, DatePicker, Radio, Row, Col } from "antd"
+import { Modal, Form, Input, Select, Button, Radio, Row, Col } from "antd"
 import ProvinceSelect from '@/components/provinceSelect';
 import moment from "moment"
 import RemarksValidator from "@/components/remarksValidator"
@@ -40,7 +40,7 @@ class RestoreAccountModal extends Component {
 
     componentDidMount() {
         const { currentItem, form: { setFieldsValue } } = this.props
-        const { depositCompanyOrderNos, pageType } = currentItem
+        const { depositCompanyOrderNos, pageType, readonly, status, auditReason } = currentItem
         if (pageType === 1) {
             setFieldsValue({
                 orderNos: currentItem.orderNos,
@@ -52,19 +52,24 @@ class RestoreAccountModal extends Component {
                 remainderCompanyMoney: String(currentItem.remainderCompanyMoney || 0),
             })
         } else if (pageType === 2) {
-            setFieldsValue({
+            let obj = {
                 // userNickname: depositCompanyOrderNos ? currentItem.companyName : currentItem.userNickname,
                 finalRefundFee: String(currentItem.finalRefundFee || 0),
                 companyFee: String(currentItem.companyFee),
                 cardDay: String(currentItem.cardDay),
-            })
+            }
+            if (readonly) {//1待审核，2审核通过，3审核不通过，4已退款
+                obj.status = status === 1 || status === 4 ? "" : status
+                obj.auditReason = auditReason
+            }
+            setFieldsValue(obj)
         }
 
     }
 
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId, userMobile, userName, remainderDayInfo } } = this.props;
+        const { onOk, form: { setFields }, currentItem: { pageType, sno, userId, userMobile, userName, remainderDayInfo, remainderDay } } = this.props;
         this.props.form.validateFields((err, values) => {
             let errorFlag = false
             if (err) {
@@ -75,7 +80,7 @@ class RestoreAccountModal extends Component {
             }
             values = { ...values, barCode: sno, userId }
             if (pageType === 1) {
-                values = { ...values, userMobile, userName, remainderDay: parseInt(values.remainderDay), remainderDayInfo }
+                values = { ...values, userMobile, userName, remainderDay: parseInt(remainderDay), remainderDayInfo }
             }
             onOk(values)
         });
@@ -285,11 +290,11 @@ class RestoreAccountModal extends Component {
 
     renderAudit = () => {
         const { currentItem, form, loading } = this.props
-        const { companyFee, cardDay, lossRemake } = currentItem
+        const { companyFee, cardDay, lossRemake, readonly, auditReason } = currentItem
         const { getFieldDecorator, getFieldValue } = form
-        const loadingFlag = loading.effects[`batteryLose/audit`]
+        const loadingFlag = loading.effects[`batteryLose/audit`] || readonly
         return (
-            <Form horizontal onSubmit={this.okHandler}>
+            <Form horizontal onSubmit={!readonly ? this.okHandler : false}>
                 {/* <FormItem
                     {...formItemLayout}
                     label="恢复账号"
@@ -392,9 +397,10 @@ class RestoreAccountModal extends Component {
                         name="auditReason"
                         message="请填写备注, 字数最多120位"
                         loadingFlag={loadingFlag}
+                        inputCounts={readonly ? auditReason : 0}
                         required={true}
                         form={form}
-                        inputCounts={lossRemake}
+                    // inputCounts={lossRemake}
                     />
                 }
 
@@ -404,7 +410,7 @@ class RestoreAccountModal extends Component {
 
     render() {
         const { currentItem, hideModal, loading, dataObj: { applyImgs } } = this.props
-        const { pageType, depositCompanyOrderNos, args } = currentItem
+        const { pageType, depositCompanyOrderNos, readonly } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
 
@@ -414,7 +420,7 @@ class RestoreAccountModal extends Component {
                     currentItem && (
                         <Modal
                             title={<div>
-                                <p><b>{`${pageType === 1 ? "申请" : "审批"}恢复账号`}</b></p>
+                                <p><b>{`${pageType === 1 ? "申请" : readonly ? "查看" : "审批"}恢复`}</b></p>
                                 {
                                     currentItem.pageType === 1 && <p style={styles.tipsTitle}>请确认恢复账号申请流程发起!</p>
                                 }
@@ -423,7 +429,12 @@ class RestoreAccountModal extends Component {
                             onOk={this.okHandler}
                             confirmLoading={loadingFlag}
                             onCancel={hideModal}
-                            maskClosable={false}
+                            maskClosable={readonly}
+                            footer={
+                                readonly ? null : [
+                                    <Button key="back" onClick={hideModal}>取消</Button>,
+                                    <Button key="submit" type="primary" onClick={this.okHandler} loading={loadingFlag}>确定</Button>,
+                                ]}
                         >
                             {
                                 pageType === 1 ?

@@ -112,7 +112,7 @@ class DetailTable extends Component {
             {
                 record.status === 1 ?
                     <a onClick={() => this.showRestoreModal(record)}>审批</a>
-                    : "---"
+                    : <a onClick={() => this.showRestoreModal(record, 1)}>详情</a>
             }
         </div>
     )
@@ -121,9 +121,9 @@ class DetailTable extends Component {
         this.props.select(selectedRowKeys);
     };
 
-    showRestoreModal = (record) => {
+    showRestoreModal = (record, readonly) => {
         const { modalToggle } = this.props
-        modalToggle({ args: record, pageType: 2 })
+        modalToggle({ args: record, pageType: 2, readonly })
     }
 
     render() {

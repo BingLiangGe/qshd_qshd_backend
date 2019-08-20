@@ -26,7 +26,7 @@ class Apply extends React.Component {
         this.setState({ queryData });
     }
 
-    modalToggle = ({ args = {}, pageType }) => {
+    modalToggle = ({ args = {}, pageType, readonly }) => {
         const { dispatch } = this.props
         dispatch({
             type: "set",
@@ -36,7 +36,7 @@ class Apply extends React.Component {
         })
         dispatch({
             type: "batteryLose/edit",
-            payload: { ...args, pageType }
+            payload: { ...args, pageType, readonly }
         })
         dispatch({
             type: "batteryLose/getApplyImgs",
