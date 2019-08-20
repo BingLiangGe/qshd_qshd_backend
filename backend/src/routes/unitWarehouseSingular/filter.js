@@ -162,6 +162,15 @@ class IndexFilter extends Component {
                         </Select>
                     </div>
                 </div>
+                <div style={styles.s}>
+                    <Export
+                        columns={columns}
+                        title={exportTitle}
+                        queryData={this.getQueryData()}
+                        tableDisplay={tableDisplay}
+                        ids={keys}
+                    />
+                </div>
             </div>
         );
     }

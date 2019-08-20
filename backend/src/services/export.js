@@ -35,6 +35,7 @@ export const api = {
     userDurationRecordExport: '/device/deviceWaitTime/export',
     userDurationStatisticsExport: '/device/deviceWaitTime/export',
     monthlyAccountDetailExport: '/capital/flow/export',
+    unitWarehouseSingularExport: '/device/door/log/export',
 };
 
 makeApi(api);
