@@ -64,7 +64,7 @@ class IndexFilter extends Component {
             batteryWorkStatusKey: '',
             switchWorkStatusKey: '',
             connectWorkStatusKey: '',
-            dateRange: dayToMoment(7),
+            dateRange: dayToMoment(1),
         };
     }
 
