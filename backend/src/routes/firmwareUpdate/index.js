@@ -80,6 +80,7 @@ class Index extends React.Component {
                     loading={loading}
                     new={this.add}
                     keys={selectedRowKeys}
+                    select={this.select}
                     firmwareUpdate={firmwareUpdate}
                     query={this.queryChange}
                     dispatch={dispatch}

@@ -97,11 +97,11 @@ class IndexFilter extends Component {
 
     delete = () => {
         const { keys, dispatch } = this.props;
-        console.log(keys)
         dispatch({
             type: "firmwareUpdate/remove",
             payload: keys,
             callback: () => {
+                this.props.select([])
                 this.setState({ modalVisible: false });
             }
         })
@@ -161,7 +161,7 @@ class IndexFilter extends Component {
                     /> */}
 
                     <div style={{ float: "left" }}>
-                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.search() })}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.props.select([]); this.search() })}>
                             {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
                         </RadioGroup>
                     </div>

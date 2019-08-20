@@ -72,8 +72,8 @@ class IndexFilter extends Component {
             [key]: keyWord,
             type: workStatusKey,
             random: reload === 1 ? Math.random() : undefined,
-            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD') : '',
-            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD') : '',
+            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
 
         };
     }
