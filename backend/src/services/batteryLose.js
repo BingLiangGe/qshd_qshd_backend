@@ -15,6 +15,7 @@ export const api = {
     uploadImg: '/refund/refundLossApply/fileUpload',
     removeImg: '/refund/refundLossApply/updateStatus',
     getApplyImgs: '/refund/refundLossApply/applyImg',
+    getApplyDetail: '/refund/refundLossApply/lossRecordapply',
 };
 
 export const defaultData = {

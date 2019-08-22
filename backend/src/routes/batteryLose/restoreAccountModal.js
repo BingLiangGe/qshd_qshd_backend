@@ -160,7 +160,11 @@ class RestoreAccountModal extends Component {
                                     ]
                                 })(
                                     // <Input style={styles.inputCss} disabled={true} />
-                                    <div style={{ overflowWrap: "break-word" }}>{currentItem.depositComapanyOrderNos[currentItem.depositComapanyOrderNos.length - 1] === "," ? currentItem.depositComapanyOrderNos.substr(0, currentItem.depositComapanyOrderNos.length - 1) : currentItem.depositComapanyOrderNos}</div>
+                                    <div style={{ overflowWrap: "break-word" }}>{
+                                        currentItem.depositComapanyOrderNos ?
+                                            currentItem.depositComapanyOrderNos[currentItem.depositComapanyOrderNos.length - 1] === "," ? currentItem.depositComapanyOrderNos.substr(0, currentItem.depositComapanyOrderNos.length - 1) : currentItem.depositComapanyOrderNos
+                                            : null
+                                    }</div>
                                 )
                             }
                         </FormItem>
@@ -408,16 +412,27 @@ class RestoreAccountModal extends Component {
         )
     }
 
+    renderRemainderDayInfo = (t) => {
+        if (!t) return ""
+        const newT = JSON.parse(t)
+        let str = []
+        Object.keys(newT).forEach((item, index) => {
+            str.push(<div>{`${item}: ${newT[item]}`}</div>)
+        })
+        return <div style={{ textAlign: "left" }}>{str}</div>
+    }
+
     render() {
         const { currentItem, hideModal, loading, dataObj: { applyImgs } } = this.props
         const { pageType, depositCompanyOrderNos, readonly } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
-
+        console.log(currentItem.remainderDayInfo);
+        console.log("-------------------")
         return (
             <div>
                 {
-                    currentItem && (
+                    currentItem ? (
                         <Modal
                             title={<div>
                                 <p><b>{`${pageType === 1 ? "申请" : readonly ? "查看" : "审批"}恢复`}</b></p>
@@ -438,7 +453,29 @@ class RestoreAccountModal extends Component {
                         >
                             {
                                 pageType === 1 ?
-                                    this.renderApply()
+                                    <div>
+                                        <div>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>逾期天数: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.overdueDay !== null ? currentItem.overdueDay : "0"}</b> 天</Col>
+                                            </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>逾期金额: </span></Col>
+                                                <Col span={14}><b style={{ paddingLeft: "5px" }}>{currentItem.overdueFee !== null ? Number(currentItem.overdueFee).toFixed(2) : "0.00"}</b> 元</Col>
+                                            </Row>
+                                            {
+                                                currentItem.remainderDayInfo ?
+                                                    <Row>
+                                                        <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>可补偿天数明细: </span></Col>
+                                                        <Col span={14}>{this.renderRemainderDayInfo(currentItem.remainderDayInfo)}</Col>
+                                                    </Row>
+                                                    : null
+                                            }
+                                        </div>
+                                        <div>
+                                            {this.renderApply()}
+                                        </div>
+                                    </div>
                                     :
                                     <div>
                                         <div>
@@ -490,6 +527,8 @@ class RestoreAccountModal extends Component {
                             }
                         </Modal>
                     )
+                        :
+                        null
                 }
             </div>
         )

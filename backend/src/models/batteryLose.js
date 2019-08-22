@@ -8,7 +8,7 @@ import batteryLose, { defaultData } from '../services/batteryLose';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
 import { message } from "antd"
-const { query, apply, applylist, audit, getApplyImgs } = batteryLose;
+const { query, apply, applylist, audit, getApplyImgs, getApplyDetail } = batteryLose;
 
 export default modelExtend(pageModel, {
     namespace: 'batteryLose',
@@ -63,6 +63,12 @@ export default modelExtend(pageModel, {
                         tableDisplay: display
                     },
                 });
+            }
+        },
+        *getApplyDetail({ payload, resolve }, { call, put, select }) {
+            const data = yield call(getApplyDetail, payload);
+            if (isSuccess(data)) {
+                resolve && resolve(data.data)
             }
         },
         *applylist({ payload }, { call, put, select }) {

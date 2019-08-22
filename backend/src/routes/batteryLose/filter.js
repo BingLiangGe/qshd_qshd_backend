@@ -115,13 +115,22 @@ class IndexFilter extends Component {
     }
 
     showRestoreModal = () => {
-        const { keys, modalToggle, batteryLose: { list } } = this.props
+        const { keys, modalToggle, batteryLose: { list }, dispatch } = this.props
         if (!keys.length) {
             message.warning("请先选择订单!")
             return
         }
         const record = list.filter(_ => _.id === keys[0])[0]
-        modalToggle({ args: record, pageType: 1 })
+        new Promise(resolve => {
+            dispatch({
+                type: "batteryLose/getApplyDetail",
+                payload: record.orderNo,
+                resolve
+            })
+        }).then(res => {
+            modalToggle({ args: res, pageType: 1 })
+        })
+
     }
 
     render() {

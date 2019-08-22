@@ -71,19 +71,19 @@ export const columns = [
         key: 'depositComapanyOrderNos',
         render: (t, r) => t !== null ? r.money : "0",
     },
-    {
-        title: '可补偿天数明细',
-        dataIndex: 'remainderDayInfo',
-        key: 'remainderDayInfo',
-        render: t => {
-            const newT = JSON.parse(t)
-            let str = []
-            Object.keys(newT).forEach((item, index) => {
-                str.push(<div>{`${item}: ${newT[item]}`}</div>)
-            })
-            return <div style={{ textAlign: "left" }}>{str}</div>
-        }
-    },
+    // {
+    //     title: '可补偿天数明细',
+    //     dataIndex: 'remainderDayInfo',
+    //     key: 'remainderDayInfo',
+    //     render: t => {
+    //         const newT = JSON.parse(t)
+    //         let str = []
+    //         Object.keys(newT).forEach((item, index) => {
+    //             str.push(<div>{`${item}: ${newT[item]}`}</div>)
+    //         })
+    //         return <div style={{ textAlign: "left" }}>{str}</div>
+    //     }
+    // },
     {
         title: '恢复审批状态',
         dataIndex: 'auditStatus',
