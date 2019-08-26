@@ -87,6 +87,8 @@ export const workParameter = [
     { name: '工控板备用电池电压', value: "backup_bat_voltage_industrial_control_panel" },
     { name: '消防水箱', value: "water_tanks" },
     { name: '烟感触发', value: "smoke_enable" },
+    { name: '放电MOS错误', value: "check_error_BMS_Fang" },
+    { name: '充电MOS错误', value: "check_error_BMS_Chong" },
 ];
 
 class IndexFilter extends Component {
