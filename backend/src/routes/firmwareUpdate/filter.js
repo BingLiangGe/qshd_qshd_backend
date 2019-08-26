@@ -92,7 +92,7 @@ class IndexFilter extends Component {
                             {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
                         </RadioGroup>
                     </Col>
-                    <Col xs={24} sm={12} md={6} lg={6}>
+                    <Col xs={24} sm={12} md={6} lg={6} style={{ textAlign: window.innerWidth > 999 ? "right" : "left" }}>
                         <PermissionControl url="/device/cabinet/ota/package/create">
                             <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加</Button>
                         </PermissionControl>
