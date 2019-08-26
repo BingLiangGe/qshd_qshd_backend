@@ -43,7 +43,9 @@ export const columns = [
                             r.parameter === "backup_bat_voltage_industrial_control_panel" ? "工控板备用电池电压" :
                                 r.parameter === "water_tanks" ? "消防水箱" :
                                     r.parameter === "smoke_enable" ? "烟感触发" :
-                                        "---"
+                                        r.parameter === "check_error_BMS_Fang" ? "放电MOS错误" :
+                                            r.parameter === "check_error_BMS_Chong" ? "充电MOS错误" :
+                                                "---"
         }{r.req ? "大于" : "小于"}<b>{t}</b></div> : "---",
     },
     {

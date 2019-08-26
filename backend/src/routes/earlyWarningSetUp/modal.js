@@ -282,6 +282,8 @@ class MyModal extends React.Component {
                                     <Option value="backup_bat_voltage_industrial_control_panel">工控板备用电池电压</Option>
                                     <Option value="water_tanks">消防水箱</Option>
                                     <Option value="smoke_enable">烟感触发</Option>
+                                    <Option value="check_error_BMS_Fang">放电MOS错误</Option>
+                                    <Option value="check_error_BMS_Chong">充电MOS错误</Option>
                                 </Select>
                             )
                         }

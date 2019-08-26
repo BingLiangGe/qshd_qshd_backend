@@ -31,7 +31,9 @@ export const columns = [
                             t === "backup_bat_voltage_industrial_control_panel" ? "工控板备用电池电压" :
                                 t === "water_tanks" ? "消防水箱" :
                                     t === "smoke_enable" ? "烟感触发" :
-                                        (t || "---")
+                                        t === "check_error_BMS_Fang" ? "放电MOS错误" :
+                                            t === "check_error_BMS_Chong" ? "充电MOS错误" :
+                                                (t || "---")
     },
     {
         title: '预警设备',
