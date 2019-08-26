@@ -2,9 +2,9 @@
  * 押金列表
  */
 import createModel from './base';
-import { queryDepositList, queryDepositDetail, refund ,lossBattery} from '../services/deposit';
+import { queryDepositList, queryDepositDetail, refund, lossBattery } from '../services/deposit';
 import { isSuccess } from '../configs/error';
-import { message ,Modal} from 'antd';
+import { message, Modal } from 'antd';
 
 const defaultDepositDetailState = {
     item: {},
@@ -44,7 +44,7 @@ export default createModel({
                         tableDisplay: res.display,
                         pagination: {
                             current: Number(res.data.current) || 1,
-                            size: Number(res.data.size) || 10,
+                            size: Number(res.data.size) || 20,
                             total: res.data.total
                         }
                     },
@@ -71,7 +71,7 @@ export default createModel({
                     });
                 }
             } else {
-                message.error('请选择押金');
+                message.warning('请选择押金');
             }
         },
         *sureRefund({ payload = {} }, { select, put, call }) {
@@ -92,45 +92,45 @@ export default createModel({
             }
         },
         *lose({ payload = {} }, { select, put, call }) {
-          const state = yield select(({ deposit }) => deposit);
-          if (state.selectedRowKeys.length > 0) {
-            const res = yield call(queryDepositDetail, state.selectedRowKeys[0]);
-            // alert(res.data.money);
-            if (isSuccess(res)) {
-              yield put({
-                type: 'querySuccess',
-                payload: {
-                  modalVisible2: true,
-                  item: res.data
-                },
-              });
+            const state = yield select(({ deposit }) => deposit);
+            if (state.selectedRowKeys.length > 0) {
+                const res = yield call(queryDepositDetail, state.selectedRowKeys[0]);
+                // alert(res.data.money);
+                if (isSuccess(res)) {
+                    yield put({
+                        type: 'querySuccess',
+                        payload: {
+                            modalVisible2: true,
+                            item: res.data
+                        },
+                    });
+                }
+            } else {
+                message.error('请选择一行数据');
             }
-          } else {
-            message.error('请选择一行数据');
-          }
         },
         *withdrawing({ payload = {} }, { select, put, call }) {
-          const state = yield select(({ deposit }) => deposit);
-          const res = yield call(lossBattery, state.item.userId);
-          if(isSuccess(res)){
-              // message.success("扣除用户:"+state.item.nickName+" 押金:"+ res.data.money + " 月租金额:"+ ,10);
-              yield put({
-                type: 'querySuccess',
-                payload: {
-                  modalVisible2:false,
-                }
-              })
-              Modal.success({
-                title: '清除成功',
-                content: (
-                  <div>
-                    <p>扣除用户押金:{res.data.money}</p>
-                    <p>扣除用户月租金额:{res.data.fee}</p>
-                  </div>
-                ),
-                onOk(){},
-              })
-          }
+            const state = yield select(({ deposit }) => deposit);
+            const res = yield call(lossBattery, state.item.userId);
+            if (isSuccess(res)) {
+                // message.success("扣除用户:"+state.item.nickName+" 押金:"+ res.data.money + " 月租金额:"+ ,10);
+                yield put({
+                    type: 'querySuccess',
+                    payload: {
+                        modalVisible2: false,
+                    }
+                })
+                Modal.success({
+                    title: '清除成功',
+                    content: (
+                        <div>
+                            <p>扣除用户押金:{res.data.money}</p>
+                            <p>扣除用户月租金额:{res.data.fee}</p>
+                        </div>
+                    ),
+                    onOk() { },
+                })
+            }
         }
     },
 

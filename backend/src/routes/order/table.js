@@ -19,6 +19,7 @@ import { onSetItemDecorator } from "../../components/export";
 import { tableDecorator } from "../../components/tableDecorator";
 import { isBoliweiVersion } from "../../components/permissionControl";
 import { isSuccess } from "../../configs/error";
+import { tableScrollWidth } from "@/configs/config"
 
 const TextArea = Input.TextArea;
 
@@ -343,13 +344,13 @@ class OrderTable extends Component {
         const modalTitle = refundVisible.idx === 1 ? "结束订单" : "恢复订单"
         const inputErrorMessage = `请输入${refundVisible.idx === 1 ? "结束订单" : "恢复订单"}原因`
         const loadingModal = loading.effects[`order/${refundVisible.idx === 1 ? "finish" : "recovery"}`]
+        const newColumns = this.getColumns(this.showColumns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(
-                        this.showColumns.filter(c => !notShow.includes(c.key))
-                    )}
+                    columns={newColumns}
                     // columns={this.showColumns.filter(c => !notShow.includes(c.key))}
                     pagination={getPagination({
                         current,

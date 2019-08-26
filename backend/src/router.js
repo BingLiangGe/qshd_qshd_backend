@@ -568,6 +568,7 @@ const Routers = ({ history, app }) => {
                         pathChange = false;
                         require.ensure([], require => {
                             registerModel(app, require('./models/wxList'));
+                            registerModel(app, require('./models/order'));
                             if (!pathChange) {
                                 cb(null, require('./routes/wxBlackList/detail'));
                             }

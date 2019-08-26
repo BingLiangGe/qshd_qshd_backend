@@ -3,12 +3,13 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
+import { Button, Row, Col, Modal, message } from 'antd';
 import Export from '../../components/export';
 import { columns } from './table';
 import PermissionControl from '../../components/permissionControl';
 import DateRange, { dayToMoment } from '../../components/dateRange';
 import FilterBottons from "@/components/FilterBottons"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 const styles = {
     main: {
@@ -46,7 +47,6 @@ const styles = {
 
 export const options = [
     { name: '规则SNO', value: 'otaRuleSno' },
-    { name: '固件ID', value: 'packageId' },
 ];
 
 export const workStatus = [
@@ -61,6 +61,7 @@ class RulesFilter extends Component {
         super(props, context);
         this.state = {
             key: 'otaRuleSno',
+            keyWord: '',
             workStatusKey: '',
             dateRange: dayToMoment(0),
         };
@@ -91,7 +92,6 @@ class RulesFilter extends Component {
 
     delete = () => {
         const { keys, dispatch } = this.props;
-        console.log(keys)
         dispatch({
             type: "firmwareUpdate/deleteRule",
             payload: keys,
@@ -122,52 +122,41 @@ class RulesFilter extends Component {
         const { key, workStatusKey, keyWord, modalVisible, dateRange } = this.state;
         const { keys, exportTitle, firmwareUpdate: { tableDisplay }, loading } = this.props;
         return (
-            <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
-
-                    <DateRange
-                        defaultRange={[1, 7, 30, 0]}
-                        value={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-
-                    <div style={styles.dr}>
-                        <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
-                            {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div>
-
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div style={styles.rd}>
-                    {/* <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        tableDisplay={tableDisplay}
-                        ids={keys}
-                    /> */}
-                    <PermissionControl url="/device/cabinet/otarule/create">
-                        <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加规则</Button>
-                    </PermissionControl>
-                    <PermissionControl url="/device/cabinet/otarule/deleted">
-                        <Button
-                            onClick={this.openModal}
-                            icon="delete"
-                            className="opt-but"
-                            loading={loading.effects["firmwareUpdate/deleteRule"]}
-                        >
-                            删除规则
+            <div className="filterPageMain">
+                <FillterComponent
+                    searchInput={{
+                        options,
+                        key,
+                    }}
+                    searchDateRange={{}}
+                    searchButtons={{ searchCallBack: this.props.query }}
+                    workStatusList={[
+                        {
+                            key: "otaRuleType",
+                            options: workStatus,
+                            initKey: "",
+                        },
+                    ]}
+                />
+                <Row type="flex" justify="end">
+                    <Col>
+                        <PermissionControl url="/device/cabinet/otarule/create">
+                            <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加规则</Button>
+                        </PermissionControl>
+                    </Col>
+                    <Col>
+                        <PermissionControl url="/device/cabinet/otarule/deleted">
+                            <Button
+                                onClick={this.openModal}
+                                icon="delete"
+                                className="opt-but"
+                                loading={loading.effects["firmwareUpdate/deleteRule"]}
+                            >
+                                删除规则
 						</Button>
-                    </PermissionControl>
-                </div>
+                        </PermissionControl>
+                    </Col>
+                </Row>
                 <Modal
                     title="删除选项"
                     visible={modalVisible}

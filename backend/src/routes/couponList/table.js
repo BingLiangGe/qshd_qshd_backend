@@ -14,6 +14,7 @@ import "./index.less"
 import InputEnterTags from "../../components/InputEnterTags"
 import feedback from '../../models/feedback';
 import PopconfirmCustom from "@/components/PopconfirmCustom"
+import { tableScrollWidth } from "@/configs/config"
 
 export const styles = {
     divTitle: {
@@ -225,11 +226,13 @@ class IndexTable extends Component {
             selectedRowKeys
         } : null;
         const grantLoading = loading.effects["couponList/grant"]
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

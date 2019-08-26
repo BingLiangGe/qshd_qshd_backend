@@ -22,7 +22,7 @@ class Detail extends React.Component {
 	}
 
 	render() {
-		const { detailData } = this.props.wxList;
+        const { detailData } = this.props.wxList;
 		return (
 			<div className="content-inner">
 				<BaseForm detailData={detailData} />

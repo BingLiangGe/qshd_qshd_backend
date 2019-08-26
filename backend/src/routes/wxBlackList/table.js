@@ -9,6 +9,7 @@ import { Link } from 'dva/router';
 import { defaultData } from '../../services/wxList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -69,7 +70,7 @@ export const columns = [
         render: t => {
             const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
             return (
-                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
+                <Tooltip title={t}>
                     <span>{text}</span>
                 </Tooltip>
             )
@@ -164,13 +165,14 @@ class WxListTable extends Component {
         };
 
         const { loading } = this.props;
-
+        const newColumns = this.getColumns(this.columns)
         return (
             <div>
                 <Table
                     rowSelection={rowSelection}
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={wxList.list}
-                    columns={this.getColumns(this.columns)}
+                    columns={newColumns}
                     pagination={getPagination({
                         current: wxList.pagination.current ? wxList.pagination.current : 1,
                         onChange: this.pageChange,

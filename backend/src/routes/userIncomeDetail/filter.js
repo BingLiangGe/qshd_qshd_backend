@@ -3,46 +3,12 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
-import Export from '../../components/export';
 import { columns } from './table';
-import ProvinceSelect from '../../components/provinceSelect';
 import DateRange, { dayToMoment } from "../../components/dateRange";
-import FilterBottons from "@/components/FilterBottons"
+import ProvinceSelect from '../../components/provinceSelect';
+import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 
-const styles = {
-    main: {
-        margin: '1em 0',
-        marginBottom: '3.7em'
-    },
-    select: {
-        width: '10em'
-    },
-    input: {
-        width: '16em',
-        margin: '0 1em'
-    },
-    dr: {
-        display: 'inline-block',
-        paddingLeft: '1em',
-        paddingRight: '1em',
-    },
-    but: {
-        marginRight: '1em'
-    },
-    s: {
-        float: 'right'
-    },
-    rd: {
-        float: 'right',
-        paddingTop: '10px',
-        paddingRight: '1em'
-    },
-    searchBox: {
-        padding: '10px',
-        borderRadius: '6px'
-    }
-};
 
 export const options = [
     { name: '用户ID', value: 'userId' },
@@ -61,85 +27,36 @@ class IndexFilter extends Component {
         super(props, context);
         this.state = {
             key: 'userId',
-            workStatusKey: '',
             dateRange: dayToMoment(30),
-            city: "",
         };
-    }
-
-    getQueryData(reload) {
-        const { key, keyWord, workStatusKey, dateRange, city } = this.state;
-        return {
-            [key]: keyWord,
-            random: reload === 1 ? Math.random() : undefined,
-            city,
-            startTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-        };
-    }
-
-    search = (reload) => {
-        // 收集参数，调用上层
-        let data = this.getQueryData(reload);
-        this.props.query(data);
-    }
-
-    reset = () => {
-        // 清理参数，调用上层
-        this.setState({
-            key: 'userId',
-            keyWord: undefined,
-            workStatusKey: '',
-            dateRange: dayToMoment(30),
-            city: ""
-        }, this.search);
-        this.area.setState({ value: [] })
-    }
-
-    dateChange = dateRange => {
-        this.setState({ dateRange });
-    }
-
-    areaChange = v => {
-        console.log(v[1])
-        this.setState({
-            city: v[1]
-        });
     }
 
     render() {
-        const { key, workStatusKey, keyWord, modalVisible, dateRange } = this.state;
+        const { key, dateRange } = this.state;
         const { keys, exportTitle, userIncomeDetail: { tableDisplay } } = this.props;
         return (
-            <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
-                    <DateRange
-                        defaultRange={[1, 7, 30, 0]}
-                        value={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-                    <div style={styles.dr}>
-                        <ProvinceSelect placeholder="请选择所属省市区" onChange={this.areaChange} ref={d => this.area = d} />
-                    </div>
-
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div style={styles.rd}>
-                    <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        tableDisplay={tableDisplay}
-                        ids={keys}
-                    />
-                </div>
+            <div className="filterPageMain">
+                <FillterComponent
+                    searchInput={{
+                        options,
+                        key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                    }}
+                    searchDateRange={{
+                        dateRange,
+                    }}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        beginParamName: "startTime"
+                    }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "provinceSelector",
+                            initKey: "",
+                        },
+                    ]}
+                />
             </div>
         );
     }

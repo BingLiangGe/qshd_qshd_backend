@@ -9,6 +9,7 @@ import { defaultData } from '../../services/employeeList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { browserHistory } from 'react-router'
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -155,13 +156,14 @@ class WxListTable extends Component {
                 this.props.select(selectedRows);
             },
         };
-
+        const newColumns = this.getColumns(this.columns)
         return (
             <div>
                 <Table
                     rowSelection={rowSelection}
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={employeeList.list}
-                    columns={this.getColumns(this.columns)}
+                    columns={newColumns}
                     pagination={getPagination({
                         current: employeeList.pagination.current ? employeeList.pagination.current : 1,
                         onChange: this.pageChange,

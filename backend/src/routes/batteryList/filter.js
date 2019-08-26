@@ -62,19 +62,17 @@ class Filter extends Component {
         this.state = {
             key: 'barCode',
             onlineStatus: '',
-            cityListStatus: '',
             keyWord: '',
             activateStatus: ''
         };
     }
 
     getQueryData(reload) {
-        const { key, keyWord, onlineStatus, cityListStatus, activateStatus } = this.state;
+        const { key, keyWord, onlineStatus, activateStatus } = this.state;
         return {
             keyword: keyWord || undefined,
             search: key || undefined,
             onlineStatus,
-            city: cityListStatus,
             activateStatus: activateStatus,
             random: reload === 1 ? Math.random() : undefined,
         };
@@ -90,10 +88,6 @@ class Filter extends Component {
 
     workStatusKeyChange = key => {
         this.setState({ onlineStatus: key });
-    }
-
-    cityListChange = key => {
-        this.setState({ cityListStatus: key });
     }
     changeRadio = e => {
         this.setState({ activateStatus: e.target.value }, this.search);
@@ -119,7 +113,6 @@ class Filter extends Component {
             key: 'barCode',
             keyWord: '',
             onlineStatus: '',
-            cityListStatus: '',
             activateStatus: '',
         }, this.search);
     }
@@ -130,8 +123,8 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, onlineStatus, cityListStatus, keyWord, importVisible, activateStatus } = this.state;
-        const { keys, exportTitle, batteryList: { tableDisplay, cityList }, dispatch } = this.props;
+        const { key, onlineStatus, keyWord, importVisible, activateStatus } = this.state;
+        const { keys, exportTitle, batteryList: { tableDisplay }, dispatch } = this.props;
         return (
             <div style={styles.main}>
                 <div style={styles.searchBox}>
@@ -143,11 +136,6 @@ class Filter extends Component {
                     <div style={styles.dr}>
                         <Select style={styles.select} value={onlineStatus} onChange={this.workStatusKeyChange}>
                             {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div>
-                    <div style={styles.dr}>
-                        <Select style={styles.select} value={cityListStatus} onChange={this.cityListChange}>
-                            {cityList.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
                     </div>
 

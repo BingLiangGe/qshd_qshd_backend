@@ -9,6 +9,8 @@ import Export from '../../components/export';
 import { columns } from './table';
 import StreetSelect from '../../components/areaSelect';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -60,7 +62,6 @@ export const blwOptions = [
     { name: '用户呢称', value: 'userName' },
     { name: '设备MAC', value: 'deviceMac' },
     { name: '租借地点', value: 'leaseLocation' },
-    { name: '用户ID', value: 'userId' }
 ];
 
 export const timeTypeOptions = [
@@ -127,11 +128,11 @@ class Filter extends Component {
     }
 
     timeTypeChange = key => {
-        this.setState({ timeTypeKey: key });
+        this.setState({ timeTypeKey: key, keyWord: '' });
     }
 
     changeRadio = e => {
-        this.setState({ status: e.target.value }, this.search);
+        this.setState({ status: e.target.value }, () => { this.fillterComponentRef.search(1) });
     }
 
     search = (reload) => {
@@ -156,52 +157,50 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, timeTypeKey, keyWord, dateRange } = this.state;
-        const { importKeyWord, exportTitle } = this.props;
+        const { key, status, dateRange } = this.state;
+        const { importKeyWord, exportTitle, tableDisplay, keys } = this.props;
         return (
-            <div style={styles.main}>
-                <div>
-                    <Select style={styles.select} value={key} onChange={this.keyChange}>
-                        {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
-
-                    <div style={{ ...styles.dr, ...styles.but, width: "13em" }}>
-                        <StreetSelect
-                            ref={d => this.area = d}
-                            placeholder="请选择所属行政区"
-                        />
-                    </div>
-
-                    <DateRange
-                        defaultRange={[1, 7, 30]}
-                        value={dateRange}
-                        style={{ ...styles.dr, ...styles.but }}
-                        onChange={this.dateChange}
-                    />
-
-                    <div style={styles.dr}>
-                        <Select style={styles.select} value={timeTypeKey} onChange={this.timeTypeChange}>
-                            {timeTypeOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div>
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
+            <div className="filterPageMain">
+                <FillterComponent
+                    ref={ref => this.fillterComponentRef = ref}
+                    searchInput={{
+                        options: blwOptions,
+                        key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                    }}
+                    searchDateRange={{
+                        dateRange,
+                        defaultRange: [1, 7, 30],
+                    }}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        resetCallBack: (state) => { this.setState({ status: "" }) },
+                    }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "streetSelector",
+                            initKey: "",
+                        },
+                        {
+                            key: "customSelector",
+                            options: timeTypeOptions,
+                            initKey: "",
+                            getParams: (content) => {
+                                return {
+                                    rentalTimeMin: Number(content.split("-")[0]) || "",
+                                    entalTimeMax: Number(content.split("-")[1]) || "",
+                                }
+                            }
+                        },
+                    ]}
+                    otherParams={{ status }}
+                />
                 {importKeyWord ? null : (
-                    <div style={styles.rd}>
+                    <div>
                         <RadioGroup value={this.state.status} onChange={this.changeRadio}>
                             {sels.map(v => <RadioButton value={v.value} >{v.name}</RadioButton>)}
                         </RadioGroup>
-                        <div style={styles.s}>
-                            <Export
-                                columns={columns}
-                                title={exportTitle}
-                                queryData={this.getQueryData()}
-                            // ids={123}
-                            />
-                        </div>
                     </div>
                 )}
             </div>

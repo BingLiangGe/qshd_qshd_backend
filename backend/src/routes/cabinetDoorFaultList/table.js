@@ -12,8 +12,7 @@ import { tableDecorator } from '../../components/tableDecorator';
 import moment from 'moment';
 import { connect } from "dva";
 import ReasonModal from '../../components/reasonModal';
-const FormItem = Form.Item;
-const TextArea = Input.TextArea;
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -214,11 +213,13 @@ class IndexTable extends Component {
             loadingModal = refundItem ? loading.effects[loadingStr] : false
         }
 
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

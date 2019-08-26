@@ -42,7 +42,6 @@ class Index extends React.Component {
 		const { queryData } = this.state;
 		const { cabinetDoorFaultList, loading, dispatch } = this.props;
 		const { selectedRowKeys } = cabinetDoorFaultList;
-		console.log(selectedRowKeys)
 
 		return (
 			<div className="content-inner">

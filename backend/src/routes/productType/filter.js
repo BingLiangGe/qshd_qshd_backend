@@ -3,7 +3,7 @@
  */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Button, Modal, Input, message } from 'antd';
+import { Button, Modal, Input, message, Row, Col } from 'antd';
 import { defaultData } from '../../services/productType';
 import Export from '../../components/export';
 import { columns } from './table';
@@ -17,9 +17,6 @@ const styles = {
     },
     but: {
         marginLeft: '1em'
-    },
-    input: {
-        width: '30%'
     },
     s: {
         float: 'right'
@@ -74,12 +71,14 @@ class Filter extends Component {
         const { exportTitle, keys } = this.props;
         return (
             <div>
-                <div>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
-                    <div style={styles.s}>
+                <Row>
+                    <Col xs={24} sm={10} md={6} lg={6}>
+                        <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                    </Col>
+                    <Col xs={24} sm={14} md={18} lg={18} style={window.innerWidth <= 768 ? { textAlign: "left", marginTop: "1em" } : { textAlign: "right" }}>
                         <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
+                    </Col>
+                </Row>
                 <div style={styles.bv}>
                     <Export
                         columns={columns}
@@ -109,7 +108,7 @@ class Filter extends Component {
                 >
                     确定要删除选中的品类吗？
 				</Modal>
-            </div>
+            </div >
         );
     }
 }

@@ -6,6 +6,7 @@ import moment from 'moment';
 import { timeToDes } from '../../utils/util';
 import { isBoliweiVersion } from '../../components/permissionControl';
 import { api as apiPaths } from '../../services/order';
+import { tableScrollWidth } from "@/configs/config"
 
 require('./modal.less');
 
@@ -63,39 +64,39 @@ class MyModal extends React.Component {
 
             >
                 <Row gutter={16}>
-                    <Col span={4} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6} >
                         <FormItem label="订单号" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <span>{data.orderNo || '---'}</span>
                         </FormItem>
                     </Col>
-                    <Col span={4} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6} >
                         <FormItem label="用户昵称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <Link to={`/wxList/${data.id}`}><span title="点击跳转到用户详情">{data.userName || '---'}</span></Link>
                         </FormItem>
                     </Col>
-                    <Col span={5} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6} >
                         <FormItem label="下单时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <span>{data.orderTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
                         </FormItem>
                     </Col>
-                    <Col span={4} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6} >
                         <FormItem label="订单状态" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <span>{data.orderStatus || '---'}</span>
                         </FormItem>
                     </Col>
                 </Row>
                 <Row gutter={16}>
-                    <Col span={5} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6}>
                         <FormItem label="租借时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <span>{data.rentalTime ? moment(data.orderTime).format('YYYY-MM-DD HH:mm:ss') : '---'}</span>
                         </FormItem>
                     </Col>
-                    <Col span={4} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6}>
                         <FormItem label="租借地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <Link to={`/batteryStation/${data.sno}`}><span title="点击跳转到充电站详情">{data.leaseLocation || '---'}</span></Link>
                         </FormItem>
                     </Col>
-                    <Col span={4} offset={1}>
+                    <Col xs={12} sm={6} md={6} lg={6}>
                         <FormItem label="电池条码" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                             <span>{data.barCode || '---'}</span>
                         </FormItem>
@@ -104,33 +105,33 @@ class MyModal extends React.Component {
                 <Row gutter={16}>
                     {isBoliwei ? [
 
-                        <Col span={4} offset={1}>
+                        <Col xs={12} sm={6} md={6} lg={6}>
                             <FormItem label="归还地点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                 <span>{data.returnPlace || '---'}</span>
                             </FormItem>
                         </Col>,
-                        <Col span={5} offset={1}>
+                        <Col xs={12} sm={6} md={6} lg={6}>
                             <FormItem label="归还时间" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                 <span>{data.returnTime || '---'}</span>
                             </FormItem>
                         </Col>
                     ] : [
-                            <Col span={4} offset={1}>
+                            <Col xs={12} sm={6} md={6} lg={6}>
                                 <FormItem label="设备MAC" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                     <span>{data.deviceMac || '---'}</span>
                                 </FormItem>
                             </Col>,
-                            <Col span={4} offset={1}>
+                            <Col xs={12} sm={6} md={6} lg={6}>
                                 <FormItem label="投放点" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                     <span>{data.deviceLaunchArea || '---'}</span>
                                 </FormItem>
                             </Col>,
-                            <Col span={4} offset={1}>
+                            <Col xs={12} sm={6} md={6} lg={6}>
                                 <FormItem label="收费名称" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                     <span>{data.serviceMode || '---'}</span>
                                 </FormItem>
                             </Col>,
-                            <Col span={4} offset={1}>
+                            <Col xs={12} sm={6} md={6} lg={6}>
                                 <FormItem label="收费详情" labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
                                     <span>{data.servicetype || '---'}</span>
                                 </FormItem>
@@ -143,6 +144,7 @@ class MyModal extends React.Component {
                     <Col span={24} offset={1}>
                         <FormItem label="操作流程" style={{ width: "90%" }}>
                             <Table
+                                scroll={tableScrollWidth(optColumns.length)}
                                 dataSource={data.orderCommandDtos}
                                 columns={optColumns}
                                 pagination={false}

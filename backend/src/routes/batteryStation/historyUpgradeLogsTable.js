@@ -11,6 +11,7 @@ import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
 import PermissionControl from '../../components/permissionControl';
+import { tableScrollWidth } from "@/configs/config"
 
 
 const columns = [
@@ -80,11 +81,13 @@ class RulesTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={historyUpgradeLogsList}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     onChange={(pagination, filters, sorter) => { this.fieldQuery(sorter) }}
                     pagination={getPagination({
                         current,

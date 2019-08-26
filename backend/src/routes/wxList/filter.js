@@ -1,6 +1,6 @@
 
 import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message, Form } from 'antd';
+import { Button, Modal, message, Row, Col, Form } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { api } from '../../services/wxList';
@@ -8,9 +8,12 @@ import { columns } from './table';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
 import { api as apiPath } from '../../services/feedback';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 import RemarksValidator from "../../components/remarksValidator"
 
 const FormItem = Form.Item;
+
 
 export const styles = {
     main: {
@@ -182,51 +185,45 @@ class Filter extends Component {
         const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
         const loadingFlag = loading.effects["wxList/moveIn"]
         return (
-            <div style={styles.main}>
-                <div>
-                    <Select style={styles.select1} value={key} onChange={this.keyChange}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input
-                        onPressEnter={this.search}
-                        placeholder={isRelease ? '输入关键字' : '请输入用户账号'}
-                        style={styles.input}
-                        value={keyWord}
-                        onChange={this.change}
-                    />
-                    <Select style={styles.select} value={key1} onChange={this.keyChange1}>
-                        {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <Select style={styles.select} value={key2} onChange={this.keyChange2}>
-                        {options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <DateRange
-                        defaultRange={[7, 30, 0]}
-                        defaultValue={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div>
-                    <h3 style={styles.tie}>用户列表</h3>
-                    <div style={styles.bv}>
-                        <Export
-                            tableDisplay={tableDisplay}
-                            columns={columns}
-                            title={exportTitle}
-                            queryData={this.getQueryData()}
-                            ids={keys}
-                        />
+            <div className="filterPageMain">
+                <FillterComponent
+                    searchInput={{
+                        options,
+                        key,
+                        placeholder: isRelease ? '输入关键字' : '请输入用户账号',
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                    }}
+                    searchDateRange={{
+                        defaultRange: [7, 30, 0],
+                    }}
+                    searchButtons={{ searchCallBack: this.props.query, beginParamName: "startTime" }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "gender",
+                            options: options1,
+                            initKey: "",
+                        },
+                        {
+                            key: "hasMobile",
+                            options: options2,
+                            initKey: "",
+                        },
+                    ]}
+                    otherParams={{ status: 1 }}
+                />
+                <Row type="flex" justify="space-between">
+                    <Col>
+                        <h2>用户列表</h2>
+                    </Col>
+                    <Col>
                         <Pc url={api.movein}>
                             {
                                 !this.state.agentFlag ? <Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button> : null
                             }
                         </Pc>
-                    </div>
-                </div>
+                    </Col>
+                </Row>
                 <Modal
                     title="移入黑名单"
                     visible={modalVisible}

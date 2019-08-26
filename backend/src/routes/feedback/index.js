@@ -10,33 +10,33 @@ import { defaultData } from '../../services/feedback';
 
 @shouldComponentUpdate
 class Feedback extends React.Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			queryData: {
-				origin: 1
-			}
-		};
-	}
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            queryData: {
+                origin: 1
+            }
+        };
+    }
 
-	queryChange = (queryData) => {
-		this.setState({ queryData: { ...this.state.queryData, ...queryData } });
-	}
+    queryChange = (queryData) => {
+        this.setState({ queryData });
+    }
 
-	render() {
-		const { queryData } = this.state;
+    render() {
+        const { queryData } = this.state;
 
-		return (
-			<div className="content-inner">
-				<Filter
-					query={this.queryChange}
-				/>
-				<Table queryData={queryData} />
-			</div>
-		);
-	}
+        return (
+            <div className="content-inner">
+                <Filter
+                    query={this.queryChange}
+                />
+                <Table queryData={queryData} />
+            </div>
+        );
+    }
 }
 
 export default connect(
-	({ feedback }) => ({ feedback })
+    ({ feedback }) => ({ feedback })
 )(Feedback);

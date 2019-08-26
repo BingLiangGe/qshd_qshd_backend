@@ -1,6 +1,6 @@
 
 import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message } from 'antd';
+import { Button, Input, Modal, Select, message, Row, Col } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import Pc from '../../components/permissionControl';
@@ -8,6 +8,7 @@ import { api } from '../../services/enterpriseOperationRecord';
 import { columns } from './table';
 import { options } from '../Doorfailure/filter';
 import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
 const ButtonGroup = Button.Group;
 
 export const styles = {
@@ -53,7 +54,14 @@ export const styles = {
         paddingBottom: '10px',
         paddingTop: '20px',
         display: 'inline-block'
-    }
+    },
+    marginBottom1em: {
+        marginBottom: "0.8em",
+    },
+    searchArg: {
+        width: '100%',
+        padding: "0 1em",
+    },
 };
 
 export const options1 = [
@@ -199,32 +207,46 @@ class Filter extends Component {
         const btnGroupTrigger = JSON.stringify(payTypeIds) === "[4,6,8,10,13]"
         const optionsAll = btnGroupTrigger ? options2 : options3
         return (
-            <div style={styles.main}>
-                <div>
-                    <Select style={styles.select} value={key1} onChange={this.keyChange1}>
-                        {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <Input
-                        onPressEnter={this.search}
-                        placeholder={'输入关键字'}
-                        style={styles.input}
-                        value={keyWord}
-                        onChange={this.change}
-                    />
-                    <Select style={styles.select} value={key2} onChange={this.keyChange2}>
-                        {optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <DateRange
-                        defaultRange={[1, 7, 30, 0]}
-                        defaultValue={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-                    <div style={styles.s}>
+            <div className="filterPageMain">
+                <Row style={styles.searchBox} gutter={8}>
+                    <Col xs={24} sm={10} md={10} lg={6} style={styles.marginBottom1em}>
+                        <Row gutter={8}>
+                            <Col span={9}>
+                                <Select style={styles.select} value={key1} onChange={this.keyChange1}>
+                                    {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+                                </Select>
+                            </Col>
+                            <Col span={15}>
+                                <Input
+                                    onPressEnter={this.search}
+                                    placeholder={'输入关键字'}
+                                    style={styles.input}
+                                    value={keyWord}
+                                    onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key1 === "userID" }) }) }}
+                                />
+                            </Col>
+                        </Row>
+                    </Col>
+                    <Col xs={24} sm={14} md={14} lg={10} style={styles.marginBottom1em}>
+                        <DateRange
+                            defaultRange={[1, 7, 30, 0]}
+                            defaultValue={dateRange}
+                            onChange={this.dateChange}
+                        />
+                    </Col>
+                    <Col xs={24} sm={24} md={12} lg={8} style={{ ...styles.marginBottom1em, textAlign: window.innerWidth >= 1200 || window.innerWidth >= 768 ? "right" : "left" }}>
                         <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
+                    </Col>
 
+
+                </Row>
+                <Row style={styles.searchArg} type="flex" justify="space-between">
+                    <Col xs={12} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
+                        <Select value={key2} onChange={this.keyChange2} style={{ width: "150px" }}>
+                            {optionsAll.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
+                        </Select>
+                    </Col>
+                </Row>
                 <div>
                     <div style={styles.tie}>
                         <ButtonGroup>

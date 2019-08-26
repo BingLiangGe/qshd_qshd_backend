@@ -9,6 +9,7 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import {getAlarmStatus, getfaultRecordType} from '../../utils/util';
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
   {
@@ -41,7 +42,7 @@ export const columns = [
     title: '设置原因',
     dataIndex: 'reason',
     key: 'reason',
-    width: 350,
+    width: "20%",
     render: text => {
         return (
             <div>{text || "---"}</div>
@@ -80,11 +81,13 @@ class IndexTable extends Component {
 			onChange: this.onChange,
 			selectedRowKeys
 		} : null;
-		return (
-			<div>
-				<Table
-					dataSource={list}
-					columns={this.columns}
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
+        return (
+            <div>
+                <Table
+                    scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={newColumns}
 					pagination={getPagination({
 						current,
 						onChange: this.pageChange,

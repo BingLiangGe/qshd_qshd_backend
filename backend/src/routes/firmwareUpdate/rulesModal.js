@@ -126,6 +126,7 @@ class RulesModal extends React.Component {
                     rules: [{ required: true, message: '请选择开始结束时间' }],
                 })(
                     <RangePicker
+                        style={{ width: "100%" }}
                         showTime={{ format: 'HH:mm:ss' }}
                         format="YYYY-MM-DD HH:mm:ss"
                         placeholder={['请选择开始时间', '请选择结束时间']}

@@ -263,3 +263,14 @@ export function getUrlkey(url) {
     }
     return params;
 }
+
+export function keyInputChange(e, { int = false }) {
+    let val = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
+    if (int) {
+        val = val.replace(/\D/ig, "")
+    }
+    if (val.length > 10) {
+        val = val.substr(0, 10)
+    }
+    return val
+}

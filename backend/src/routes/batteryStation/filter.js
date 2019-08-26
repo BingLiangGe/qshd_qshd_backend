@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message, Form } from 'antd';
+import { Button, Input, Select, Modal, message, Form, Row, Col } from 'antd';
 import Export from '../../components/export';
 import ImportPage from './importModal';
 import { columns } from './table';
@@ -29,7 +29,6 @@ const styles = {
         display: 'inline-block',
         paddingLeft: '1em',
         paddingRight: '1em',
-        borderLeft: '1px solid #ccc'
     },
     but: {
         marginRight: '1em'
@@ -44,21 +43,27 @@ const styles = {
     },
     ld: {
         float: 'right',
-        padding: '10px',
+        padding: '1em',
+        paddingBottom: "0",
     },
     searchBox: {
         padding: '10px',
-        borderRadius: '6px'
+        borderRadius: '6px',
+        paddingBottom: "0"
     },
     rightBorder: {
         display: "inline-block",
-        marginRight: "20px",
-        padding: "0 10px",
-        borderRight: "1px solid #ccc",
+        marginRight: "1em",
+        padding: "0 1em",
+        borderRight: "inset",
+        marginBottom: "1em",
     },
     marginLeft: {
         marginLeft: "10px"
     },
+    marginBottom1em: {
+        marginBottom: "1em"
+    }
 };
 
 export const options = [
@@ -549,26 +554,31 @@ class Filter extends Component {
         const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch, loading, form: { getFieldDecorator } } = this.props;
         return (
             <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={this.keyChange}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
-
-                    <div style={styles.dr} >
-                        <Select style={styles.select} value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
-                            {onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div>
-
-                    <div style={styles.dr}>
-                        <AreaSelect ref={d => this.area = d} placeholder="选择地区" />
-                    </div>
-
-                    <div style={styles.s}>
+                <Row style={styles.searchBox}>
+                    <Col xs={24} sm={24} md={24} lg={16} style={styles.marginBottom1em}>
+                        <Row>
+                            <Col xs={24} sm={12} md={12} lg={12}>
+                                <Select style={{ ...styles.marginBottom1em }} value={key} onChange={this.keyChange}>
+                                    {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                </Select>
+                                <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                            </Col>
+                            <Col xs={24} sm={12} md={12} lg={12} style={styles.marginBottom1em}>
+                                <Row type="flex" gutter={10}>
+                                    <Col><Select value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
+                                        {onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                    </Select></Col>
+                                    <Col>
+                                        <AreaSelect ref={d => this.area = d} placeholder="选择地区" />
+                                    </Col>
+                                </Row>
+                            </Col>
+                        </Row>
+                    </Col>
+                    <Col xs={24} sm={24} md={24} lg={8} style={{ ...styles.marginBottom1em, textAlign: "right" }}>
                         <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
+                    </Col>
+                </Row>
                 <div style={styles.rd}>
                     {
                         !this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord} onChange={this.changePassword} /> : null
@@ -610,7 +620,7 @@ class Filter extends Component {
                             <Button icon="sync" className="opt-but" loading={sendSyncUtcLoading} onClick={this.sendSyncUtc}>同步时间</Button>
                         </Pc>
                     </div>
-                    <div style={{ ...styles.rightBorder, marginRight: "0" }}>
+                    <div style={{ ...styles.rightBorder, marginRight: "0", borderRight: "none" }}>
                         <Pc url={api.cabinetBorrowValue}>
                             <Button icon="switcher" className="opt-but" onClick={() => this.showBorrow(1)}>下发全部电池电量阈值</Button>
                         </Pc>
@@ -625,12 +635,14 @@ class Filter extends Component {
                             <Button icon="search" className="opt-but" loading={searchIccidLoading} onClick={this.searchIccid}>查询iccid</Button>
                         </Pc>
                     </div>
-                    <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange} style={{ width: "100px" }}>
-                        {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    {
-                        !this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
-                    }
+                    <div style={styles.rightBorder}>
+                        <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange} style={{ width: "100px" }}>
+                            {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        </Select>
+                        {
+                            !this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft} onClick={this.rebootDevice}>远程重启设备</Button> : null
+                        }
+                    </div>
                     <div style={styles.dr}>
                         <ExportMultiple exportList={exportList} btnName="导出用户时长" />
                     </div>

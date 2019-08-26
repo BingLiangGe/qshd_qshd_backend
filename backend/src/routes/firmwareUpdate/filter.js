@@ -3,33 +3,15 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message, Radio } from 'antd';
-import Export from '../../components/export';
-import { columns } from './table';
+import { Button, Modal, message, Radio, Row, Col } from 'antd';
 import PermissionControl from '../../components/permissionControl';
-import DateRange, { dayToMoment } from '../../components/dateRange';
-import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
 const styles = {
-    main: {
-        margin: '1em 0',
-        marginBottom: '3.7em'
-    },
-    select: {
-        width: '10em'
-    },
-    input: {
-        width: '16em',
-        margin: '0 1em'
-    },
-    dr: {
-        display: 'inline-block',
-        paddingLeft: '1em',
-        paddingRight: '1em',
-    },
     but: {
         marginRight: '1em'
     },
@@ -41,10 +23,6 @@ const styles = {
         paddingTop: '10px',
         paddingRight: '1em'
     },
-    searchBox: {
-        padding: '10px',
-        borderRadius: '6px'
-    }
 };
 
 export const options = [
@@ -68,21 +46,6 @@ class IndexFilter extends Component {
         this.state = {
             key: 'id',
             workStatusKey: '',
-            dateRange: dayToMoment(0),
-        };
-    }
-
-    dateChange = dateRange => {
-        this.setState({ dateRange });
-    }
-
-    getQueryData(reload) {
-        const { key, keyWord, workStatusKey, dateRange } = this.state;
-        return {
-            [key]: keyWord,
-            type: workStatusKey,
-            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined,
         };
     }
 
@@ -107,61 +70,48 @@ class IndexFilter extends Component {
         })
     }
 
-    search = (reload) => {
-        // 收集参数，调用上层
-        const data = this.getQueryData(reload);
-        this.props.query(data);
-    }
-
-    reset = () => {
-        // 清理参数，调用上层
-        this.setState({
-            key: 'id',
-            keyWord: undefined,
-            workStatusKey: '',
-            dateRange: dayToMoment(0),
-        }, this.search);
-    }
-
     render() {
-        const { key, workStatusKey, keyWord, modalVisible, dateRange } = this.state;
+        const { key, workStatusKey, modalVisible } = this.state;
         const { keys, exportTitle, firmwareUpdate: { tableDisplay }, loading } = this.props;
         return (
-            <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
-
-                    <DateRange
-                        defaultRange={[1, 7, 30, 0]}
-                        value={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-
-                    {/* <div style={styles.dr}>
-                        <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
-                            {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div> */}
-
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div style={{ ...styles.rd, width: "100%" }}>
-                    {/* <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        tableDisplay={tableDisplay}
-                        ids={keys}
-                    /> */}
+            <div className="filterPageMain">
+                <FillterComponent
+                    ref={ref => this.fillterComponentRef = ref}
+                    searchInput={{
+                        options,
+                        key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "id" }) }) }
+                    }}
+                    searchDateRange={{}}
+                    searchButtons={{ searchCallBack: this.props.query, resetCallBack: () => { this.setState({ workStatusKey: '' }) } }}
+                    otherParams={{ type: workStatusKey }}
+                />
+                <Row>
+                    <Col xs={24} sm={24} md={18} lg={18}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.props.select([]); this.fillterComponentRef.search(1) })}>
+                            {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
+                        </RadioGroup>
+                    </Col>
+                    <Col xs={24} sm={12} md={6} lg={6} style={{ textAlign: window.innerWidth > 999 ? "right" : "left" }}>
+                        <PermissionControl url="/device/cabinet/ota/package/create">
+                            <Button onClick={this.props.new} style={styles.but} icon="plus" className="opt-but">添加</Button>
+                        </PermissionControl>
+                        <PermissionControl url="/device/cabinet/ota/package/delete">
+                            <Button
+                                onClick={this.openModal}
+                                icon="delete"
+                                className="opt-but"
+                                loading={loading.effects["firmwareUpdate/remove"]}
+                            >
+                                删除
+						</Button>
+                        </PermissionControl>
+                    </Col>
+                </Row>
+                {/* <div style={{ ...styles.rd, width: "100%" }}>
 
                     <div style={{ float: "left" }}>
-                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.props.select([]); this.search() })}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => {  this.props.select([]); this.fillterComponentRef.search() })}>
                             {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
                         </RadioGroup>
                     </div>
@@ -180,7 +130,7 @@ class IndexFilter extends Component {
 						</Button>
                         </PermissionControl>
                     </div>
-                </div>
+                </div> */}
                 <Modal
                     title="删除选项"
                     visible={modalVisible}

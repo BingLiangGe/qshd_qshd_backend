@@ -8,6 +8,7 @@ import { Link } from 'dva/router';
 import { defaultData } from '../../services/wxList';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     /*	{
@@ -243,13 +244,14 @@ class WxListTable extends Component {
                 this.props.select(selectedRowKeys);
             },
         };
-        console.log(this.columns.length)
+        const newColumns = this.getColumns(this.columns)
         return (
             <div>
                 <Table
                     rowSelection={rowSelection}
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={wxList.list}
-                    columns={this.getColumns(this.columns)}
+                    columns={newColumns}
                     pagination={getPagination({
                         current: wxList.pagination.current ? wxList.pagination.current : 1,
                         onChange: this.pageChange,

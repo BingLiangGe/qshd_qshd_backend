@@ -14,6 +14,7 @@ import { api } from '../../services/miniAppAannouncement';
 import s from '../login/index.less';
 import AddModal from "./addModal";
 import PopconfirmCustom from "@/components/PopconfirmCustom"
+import { tableScrollWidth } from "@/configs/config"
 
 const FormItem = Form.Item;
 
@@ -357,12 +358,14 @@ class miniAppAannouncementTable extends Component {
                 this.props.select(selectedRowKeys);
             },
         };
+        const newColumns = this.columns
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     // rowSelection={rowSelection}
                     dataSource={miniAppAannouncement.list}
-                    columns={this.columns}
+                    columns={newColumns}
                     pagination={getPagination({
                         current: miniAppAannouncement.pagination.current ? miniAppAannouncement.pagination.current : 1,
                         onChange: this.pageChange,

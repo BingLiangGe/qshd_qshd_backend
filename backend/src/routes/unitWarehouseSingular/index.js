@@ -28,7 +28,6 @@ class Index extends React.Component {
         })
     }
 
-
     queryChange = queryData => {
         this.setState({ queryData });
     }

@@ -2,13 +2,10 @@
 import React, { Component } from 'react';
 import { Link } from 'dva/router';
 import { Button, Input, Modal, Select, message } from 'antd';
-import AreaSelect from '../../components/areaSelect';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
 import { api as agentApi } from '../../services/accountDetails';
 import { connect } from 'dva';
-import Export from '../../components/export';
-import { columns } from './table';
-import FilterBottons from "@/components/FilterBottons"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 const styles = {
     main: {
@@ -62,7 +59,7 @@ const styles = {
 };
 
 
-const agentNameList = [
+const options = [
     { name: '企业名称', value: 'companyName' },
     { name: '负责人名称', value: 'companyUsername' },
     { name: '负责人电话', value: 'companyMobile' }
@@ -73,7 +70,7 @@ class Filter extends Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            key1: 'companyName',
+            key: 'companyName',
             key2: '',
             keyWord: '',
             isReleaseVersion: false,
@@ -98,7 +95,7 @@ class Filter extends Component {
         this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
     }
     keyChange1 = key => {
-        this.setState({ key1: key });
+        this.setState({ key: key });
     }
     keyChange2 = key => {
         this.setState({ key2: key });
@@ -106,10 +103,10 @@ class Filter extends Component {
 
     search = () => {
         const { query, user: { permissions } } = this.props;
-        const { key1, keyWord, key2 } = this.state;
+        const { key, keyWord, key2 } = this.state;
         const isRelease = isReleaseVersion(permissions, agentApi.querybase);
         let queryData = {
-            [key1]: keyWord,
+            [key]: keyWord,
             status: key2,
         };
         console.dir(this.area.getValue())
@@ -125,11 +122,11 @@ class Filter extends Component {
     }
 
     getQueryData() {
-        const { key1, keyWord, key2 } = this.state;
+        const { key, keyWord, key2 } = this.state;
         const labels = this.area ? this.area.getValue() : [];
         const [province, city, area] = labels;
         const queryData = {
-            [key1]: keyWord,
+            [key]: keyWord,
             status: key2,
             province, city, area
         };
@@ -145,7 +142,7 @@ class Filter extends Component {
         if (isRelease) {
             this.area.setValue([], '', () => {
                 this.setState({
-                    key1: '企业名称',
+                    key: '企业名称',
                     keyWord: '',
                     key2: '',
                 }, this.search);
@@ -153,48 +150,68 @@ class Filter extends Component {
             return;
         }
         this.setState({
-            key1: '企业名称',
+            key: '企业名称',
             keyWord: '',
             key2: '',
         }, this.search);
     }
 
     render() {
-        const { key1, key2, keyWord, modalVisible, } = this.state;
+        const { key, key2, keyWord, modalVisible, } = this.state;
         const { user: { permissions = [] }, exportTitle, keys, tableDisplay } = this.props;
         const isRelease = isReleaseVersion(permissions, agentApi.querybase);
         return (
-            <div style={styles.main}>
-                <div>
-                    <Select style={styles.select} value={key1} onChange={this.keyChange1}>
-                        {agentNameList.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
-                    <div style={styles.div}>
-                        <AreaSelect placeholder="请选择所属省市区" ref={d => this.area = d} />
-                    </div>
-
-                    <div style={{ ...styles.s, marginLeft: "1em" }}>
-                        <Link to="/accountDetails/add"><Button icon="sync">添加</Button>	</Link>
-                    </div>
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} />
-                    </div>
-
+            <div className="filterPageMain">
+                <FillterComponent
+                    searchInput={{
+                        options,
+                        key,
+                    }}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                    }}
+                    workStatusList={[
+                        {
+                            key: "streetSelector",
+                            initKey: "",
+                        },
+                    ]}
+                />
+                <div style={{ textAlign: "right" }}>
+                    <Link to="/accountDetails/add"><Button icon="sync">添加</Button></Link>
                 </div>
-                <div>
-                    <h3 style={styles.tie}>企业账户列表</h3>
-                    <div style={styles.bv}>
-                        <Export
-                            columns={columns}
-                            title={exportTitle}
-                            queryData={this.getQueryData()}
-                            ids={keys}
-                            tableDisplay={tableDisplay}
-                        />
-                    </div>
-                </div>
-            </div >
+            </div>
+            // <div style={styles.main}>
+            //     <div>
+            //         <Select style={styles.select} value={key} onChange={this.keyChange1}>
+            //             {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+            //         </Select>
+            //         <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+            //         <div style={styles.div}>
+            //             <AreaSelect placeholder="请选择所属省市区" ref={d => this.area = d} />
+            //         </div>
+
+            //         <div style={{ ...styles.s, marginLeft: "1em" }}>
+            //             <Link to="/accountDetails/add"><Button icon="sync">添加</Button>	</Link>
+            //         </div>
+            //         <div style={styles.s}>
+            //             <FilterBottons search={this.search} />
+            //         </div>
+
+            //     </div>
+            //     <div>
+            //         <h3 style={styles.tie}>企业账户列表</h3>
+            //         <div style={styles.bv}>
+            //             <Export
+            //                 columns={columns}
+            //                 title={exportTitle}
+            //                 queryData={this.getQueryData()}
+            //                 ids={keys}
+            //                 tableDisplay={tableDisplay}
+            //             />
+            //         </div>
+            //     </div>
+            // </div >
         );
     }
 }
