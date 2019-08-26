@@ -71,8 +71,8 @@ class Filter extends Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            keyName: blwOptions[0].value,
-            keyValue: '',
+            key: blwOptions[0].value,
+            keyWord: '',
             status: '1',
             dateRange: []
         };
@@ -82,12 +82,12 @@ class Filter extends Component {
         this.search();
     }
 
-    keyNameChange = keyName => {
-        this.setState({ keyName, keyValue: "" });
+    keyChange = key => {
+        this.setState({ key, keyWord: "" });
     }
 
-    keyValueChange = e => {
-        this.setState({ keyValue: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+    keyWordChange = e => {
+        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
     }
 
     dateChange = dateRange => {
@@ -99,10 +99,10 @@ class Filter extends Component {
     }
 
     getQueryData = () => {
-        const { keyName, keyValue, dateRange, status } = this.state;
+        const { key, keyWord, dateRange, status } = this.state;
         return {
             status,
-            [keyName]: keyValue !== '' ? keyValue : undefined,
+            [key]: keyWord !== '' ? keyWord : undefined,
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
             end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
         };
@@ -124,23 +124,23 @@ class Filter extends Component {
 
     reset = () => {
         this.setState({
-            keyName: blwOptions[0].value,
-            keyValue: '',
+            key: blwOptions[0].value,
+            keyWord: '',
             status: '1',
             dateRange: []
         }, this.search);
     }
 
     render() {
-        const { keyName, keyValue, dateRange } = this.state;
+        const { key, keyWord, dateRange } = this.state;
         const { exportTitle } = this.props;
         return (
             <div style={styles.main}>
                 <div>
-                    <Select style={styles.select} value={keyName} onChange={this.keyNameChange}>
+                    <Select style={styles.select} value={key} onChange={this.keyChange}>
                         {blwOptions.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyValue} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
+                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key === "userId" }) }) }} />
                     <DateRange
                         defaultRange={[1, 7, 30, 0]}
                         value={dateRange}
