@@ -9,6 +9,7 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from 'moment';
+import { tableScrollWidth } from "@/configs/config"
 
 export const columnsCar = [
     {
@@ -124,11 +125,13 @@ class DeviceTable extends Component {
             selectedRowKeys
         } : null;
         const showColumns = (this.props.status ? columnsDetail : columnsCar).map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+        const newColumns = this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

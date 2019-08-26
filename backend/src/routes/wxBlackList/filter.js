@@ -7,8 +7,8 @@ import /*WxFilter,*/ { styles, /*options1, options2*/ } from '../wxList/filter';
 import { isReleaseVersion } from "../../components/permissionControl";
 import { api as apiPath } from "../../services/feedback";
 import DateRange, { dayToMoment } from "../../components/dateRange";
-import FilterBottons from "@/components/FilterBottons"
 import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 
 export const options = [
@@ -34,9 +34,6 @@ class Filter extends Component {
         super(props, context);
         this.state = {
             key: 'userId',
-            key1: '',
-            key2: '',
-            keyWord: '',
             dateRange: dayToMoment(0),
             agentFlag: true
         };
@@ -69,73 +66,48 @@ class Filter extends Component {
         else message.warning('请选择要移出黑名单的用户');
     }
 
-	/*reset = () => {
-		// 清理参数，调用上层
-		this.setState({
-			key1: '',
-			key2: '',
-			key3: 'userId',
-			keyWord: '',
-			dateRange: []
-		}, this.search);
-	}*/
-
-    reset = () => {
-        const { keyWord, key1, key2, dateRange } = this.state;
-        // 清理参数，调用上层
-        this.setState({
-            key1: '',
-            key2: '',
-            keyWord: '',
-            dateRange: dayToMoment(0)
-        });
-        this.props.query({
-            nickname: '',
-            gender: '',
-            hasMobile: '',
-            begin: '',
-            end: '',
-            status: 2
-        });
-    }
-
-    search = () => {
-        // 收集参数，调用上层
-        this.props.query(this.getQueryData());
-    }
-
-    change = e => {
-        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-    }
-
-    keyChange = key => {
-        this.setState({ key, keyWord: '' });
-    }
-
-    keyChange1 = key => {
-        this.setState({ key1: key });
-    }
-    keyChange2 = key => {
-        this.setState({ key2: key });
-    }
-
     delete = () => {
         const { keys } = this.props;
         this.setState({ modalVisible: false });
         this.props.delete(keys);
     }
 
-    dateChange = dateRange => {
-        this.setState({ dateRange });
-    }
-
     render() {
-        const { key, key1, key2, keyWord, dateRange, modalVisible } = this.state;
+        const { key, dateRange, modalVisible } = this.state;
         const { keys, exportTitle, tableDisplay } = this.props;
         const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
         return (
-            <div style={styles.main}>
-                <div>
+            <div className="filterPageMain">
+                <FillterComponent
+                    searchInput={{
+                        options,
+                        key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                    }}
+                    searchDateRange={{
+                        dateRange,
+                        defaultRange: [7, 30, 0],
+                    }}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        beginParamName: "startTime",
+                    }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "gender",
+                            options: options1,
+                            initKey: "",
+                        },
+                        {
+                            key: "hasMobile",
+                            options: options2,
+                            initKey: "",
+                        },
+                    ]}
+                    otherParams={{ status: 2 }}
+                />
+                {/* <div>
                     <Select style={styles.select1} value={key} onChange={this.keyChange}>
                         {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                     </Select>
@@ -161,16 +133,16 @@ class Filter extends Component {
                     <div style={styles.s}>
                         <FilterBottons search={this.search} reset={this.reset} />
                     </div>
-                </div>
+                </div> */}
                 <div>
                     <h3 style={styles.tie}>黑名单用户列表</h3>
                     <div style={styles.bv}>
-                        <Export
+                        {/* <Export
                             columns={columns}
                             title={exportTitle}
                             queryData={this.getQueryData()}
                             ids={keys}
-                        />
+                        /> */}
                         <Button type="primary" onClick={this.openModal} icon="close" className="opt-but">移出黑名单</Button>
                     </div>
                 </div>

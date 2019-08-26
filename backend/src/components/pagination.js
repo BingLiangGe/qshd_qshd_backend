@@ -4,6 +4,7 @@
 
 export default function getPagination(obj) {
 	const base = {
+        simple: window.innerWidth < 450,
 		defaultCurrent: 1,
 		showTotal: total => `总共 ${total} 项`,
 		showSizeChanger: true,

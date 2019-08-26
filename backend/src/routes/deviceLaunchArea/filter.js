@@ -2,7 +2,7 @@
  * 搜索和重置
  */
 import React, { Component } from 'react';
-import { Button, Input, Modal, message, Radio } from 'antd';
+import { Button, Input, Modal, message, Radio, Row, Col } from 'antd';
 import OperatorModal from '../device/operatorModal';
 import { defaultData, assign } from '../../services/deviceLaunchArea';
 import Export from '../../components/export';
@@ -13,6 +13,9 @@ const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
 
 const styles = {
+    marginBottom1em: {
+        marginBottom: "1em"
+    },
     main: {
         margin: '1em 0'
     },
@@ -21,7 +24,7 @@ const styles = {
         marginTop: '1em'
     },
     input: {
-        width: '30%'
+        width: '15em'
     },
     but: {
         marginRight: '1em'
@@ -95,35 +98,41 @@ class Filter extends Component {
         const { keyWord, modalVisible, operatorVisible, selfOperating } = this.state;
         const { keys, exportTitle } = this.props;
         return (
-            <div style={styles.main}>
-                <div>
-                    <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
-                    <div style={styles.s}>
+            <div className="filterPageMain">
+                <Row type="flex" justify="space-between">
+                    <Col style={styles.marginBottom1em}>
+                        <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                    </Col>
+                    <Col style={styles.marginBottom1em}>
                         <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div style={styles.bv}>
-                    <RadioGroup defaultValue={selfOperating} style={styles.l} onChange={e => this.setState({ selfOperating: e.target.value }, this.search2)}>
-                        <RadioButton value="z">自运营</RadioButton>
-                        <RadioButton value="d">代运营</RadioButton>
-                    </RadioGroup>
-                    <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        ids={keys}
-                    />
-                    <Button
-                        type="primary"
-                        style={styles.but}
-                        onClick={this.props.add}
-                        icon="plus"
-                        className="opt-but"
-                    >
-                        添加
+                    </Col>
+                </Row>
+                <Row type="flex" justify="space-between">
+                    <Col>
+                        <RadioGroup defaultValue={selfOperating} style={styles.l} onChange={e => this.setState({ selfOperating: e.target.value }, this.search2)}>
+                            <RadioButton value="z">自运营</RadioButton>
+                            <RadioButton value="d">代运营</RadioButton>
+                        </RadioGroup>
+                    </Col>
+                    <Col>
+                        <Export
+                            columns={columns}
+                            title={exportTitle}
+                            queryData={this.getQueryData()}
+                            ids={keys}
+                        />
+                        <Button
+                            type="primary"
+                            style={styles.but}
+                            onClick={this.props.add}
+                            icon="plus"
+                            className="opt-but"
+                        >
+                            添加
 					</Button>
-                    <Button onClick={this.openModal} icon="delete" className="opt-but" >删除</Button>
-                </div>
+                        <Button onClick={this.openModal} icon="delete" className="opt-but" >删除</Button>
+                    </Col>
+                </Row>
                 <Modal
                     title="删除选中的投放点"
                     visible={modalVisible}

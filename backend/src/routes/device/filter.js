@@ -206,7 +206,7 @@ class Filter extends Component {
                         <FilterBottons search={this.search} reset={this.reset} />
                     </div>
                 </div>
-                <div style={styles.rd}>
+                <div style={{ textAlign: "right" }}>
                     <Pc url={apiPaths.assignDeviceBatch}>
                         <Button style={styles.but} onClick={() => this.batch(false)} icon="pay-circle-o" className="opt-but">收费</Button>
                     </Pc>

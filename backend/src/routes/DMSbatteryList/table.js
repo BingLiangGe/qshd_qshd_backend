@@ -10,6 +10,7 @@ import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import { getDeviceStatus } from '../../utils/util';
 import moment from "moment";
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     // {
@@ -165,11 +166,13 @@ class DeviceTable extends Component {
                 { ...c, render: (text, record) => this.renderOpt(text, record) }
                 : c
         );
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

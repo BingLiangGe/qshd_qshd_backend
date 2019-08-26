@@ -62,9 +62,9 @@ class Detail extends Component {
 
     renderCol(label, value, renderItem) {
         return (
-            <Col span={8} style={styles.col}>
+            <Col xs={12} sm={8} md={8} lg={8} style={styles.col}>
                 <p style={styles.label}>{label}：</p>
-                <p style={styles.p}>{renderItem ? renderItem(value) : (value || "---")}</p>
+                <p style={styles.p} className="overflow_wrap">{renderItem ? renderItem(value) : (value || "---")}</p>
             </Col>
         );
     }
@@ -124,7 +124,7 @@ class Detail extends Component {
                 <Button style={styles.back} onClick={() => window.history.back()}>返回列表</Button>
             </div>
         );
-        
+
         return (
             <div className="content-inner">
                 <Card
@@ -157,7 +157,7 @@ class Detail extends Component {
                     title="推送规则"
                     bodyStyle={styles.container}
                 >
-                    <div style={styles.tabs}>
+                    <div>   {/*style={styles.tabs}> */}
                         <RulesFilter
                             loading={loading}
                             new={this.add}
@@ -168,6 +168,7 @@ class Detail extends Component {
                             exportTitle={'firmwareRulesExport'}
                         />
                         <RulesTable
+                            style={styles.tabs}
                             select={this.select}
                             firmwareUpdate={firmwareUpdate}
                             selectedRowKeys={selectedRowKeys}

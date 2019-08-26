@@ -42,7 +42,6 @@ class Order extends React.Component {
                     loading={loading}
                     queryChange={this.queryChange}
                     dispatch={dispatch}
-                    tableDisplay={order.tableDisplay}
                     permissions={permissions}
                     order={order}
                     exportTitle="orderBaseExport"

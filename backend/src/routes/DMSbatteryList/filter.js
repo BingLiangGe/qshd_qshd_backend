@@ -6,7 +6,7 @@ import Pc from "../../components/permissionControl";
 import DMSbatteryList, { api } from '../../services/DMSbatteryList';
 import DateRange, { dayToMoment } from "../../components/dateRange";
 import NewBarCodeScanning from "../../components/NewBarCodeScanning";
-import FilterBottons from "@/components/FilterBottons"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -15,37 +15,11 @@ const { TextArea } = Input;
 const { template } = DMSbatteryList
 
 const styles = {
-    main: {
-        margin: '1em 0',
-        marginBottom: '1em'
-    },
-    select: {
-        width: '10em'
-    },
-    input: {
-        width: '16em',
-        margin: '0 1em'
-    },
-    dr: {
-        display: 'inline-block',
-        paddingLeft: '1em',
-        paddingRight: '1em',
-    },
-    but: {
-        marginRight: '1em'
-    },
-    s: {
-        float: 'right'
-    },
     rd: {
         padding: '10px',
         paddingTop: '10px',
         marginTop: "25px",
         paddingRight: '1em'
-    },
-    searchBox: {
-        padding: '10px',
-        borderRadius: '6px'
     },
     radioStyle: {
         display: 'block',
@@ -71,28 +45,9 @@ class Filter extends Component {
         super(props, context);
         this.state = {
             key: 'barCode',
-            keyWord: '',
-            dateRange: dayToMoment(0),
             refundValue: "",
             refundSelectValue: "",
         };
-    }
-
-    getQueryData(reload) {
-        const { key, keyWord } = this.state;
-        const { DMSbatteryList: { activateStatus } } = this.props
-        return {
-            [key]: keyWord || undefined,
-            random: reload === 1 ? Math.random() : undefined,
-        };
-    }
-
-    change = e => {
-        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-    }
-
-    keyChange = key => {
-        this.setState({ key, keyWord: '' });
     }
 
     changeRadio = e => {
@@ -102,7 +57,7 @@ class Filter extends Component {
                 activateStatus: e.target.value
             }
         })
-        this.setState({ activateStatus: e.target.value }, this.search);
+        this.setState({ activateStatus: e.target.value }, () => { this.search(1) });
     }
 
     initRadio = () => {
@@ -115,22 +70,6 @@ class Filter extends Component {
         this.setState({ activateStatus: true });
     }
 
-    search = (reload) => {
-        // 收集参数，调用上层
-        const data = this.getQueryData(reload);
-        const { dateRange } = this.state;
-        const { DMSbatteryList: { activateStatus } } = this.props
-        data.isCancellation = activateStatus;
-        if (!activateStatus) {
-            data.showcancelTime = true
-        } else {
-            data.showcancelTime = false
-        }
-        data.startTime = dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : ''
-        data.endTime = dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
-        this.props.query(data);
-    }
-
     reset = () => {
         this.props.dispatch({
             type: "DMSbatteryList/set",
@@ -138,18 +77,10 @@ class Filter extends Component {
                 activateStatus: true
             }
         })
-        // 清理参数，调用上层
-        this.setState({
-            key: 'barCode',
-            keyWord: '',
-            activateStatus: true,
-            dateRange: dayToMoment(0),
-        }, this.search);
     }
 
-    onCancel = (e) => {
-        this.setState({ importVisible: false });
-        if (e) this.search();
+    search = (reload) => {
+        this.fillterComponentRef && this.fillterComponentRef.search(reload)
     }
 
     refund = () => {
@@ -204,31 +135,26 @@ class Filter extends Component {
 
 
     render() {
-        const { key, keyWord, importVisible, dateRange, refundValue, refundSelectValue } = this.state;
+        const { key, refundValue, refundSelectValue } = this.state;
         const { keys, exportTitle, dispatch, isAdmin, terminal, loading, DMSbatteryList } = this.props;
         const { modalVisible, activateStatus } = DMSbatteryList
-
         return (
-            <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={this.keyChange}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input onPressEnter={this.search} placeholder={key === 'location' ? '输入经纬度：latitude,longitude' : '输入关键字'} style={styles.input} value={keyWord} onChange={this.change} />
-
-                    <div style={styles.dr}>
-                        <DateRange
-                            defaultRange={[1, 7, 30, 0]}
-                            value={dateRange}
-                            onChange={range => this.setState({ dateRange: range })}
-                            style={{ display: 'inline' }}
-                        />
-                    </div>
-
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
+            <div className="filterPageMain">
+                <FillterComponent
+                    ref={ref => this.fillterComponentRef = ref}
+                    searchInput={{
+                        options,
+                        key,
+                        placeholder: key === 'location' ? '输入经纬度：latitude,longitude' : '输入关键字'
+                    }}
+                    searchDateRange={{}}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        resetCallBack: (state) => { this.reset() },
+                        beginParamName: "startTime"
+                    }}
+                    otherParams={{ showcancelTime: !activateStatus, isCancellation: activateStatus }}
+                />
                 <div style={styles.rd} className="flex flex_justify_between">
                     {/* <Pc url={apiPaths.query}> */}
                     <RadioGroup value={activateStatus} onChange={this.changeRadio}>
@@ -277,7 +203,7 @@ class Filter extends Component {
                     ]}
                 >
                     <div>
-                        <RadioGroup onChange={this.onChangeRefund} value={refundSelectValue}>
+                        <RadioGroup onChange={this.onChangeRefund} value={refundSelectValue} style={{ width: "100%" }}>
                             {
                                 refundArr.map((item, index) => {
                                     return <Radio style={styles.radioStyle} value={index + 1}>{item}</Radio>
@@ -287,7 +213,7 @@ class Filter extends Component {
                                 其它:
           						{refundSelectValue === 4 ?
                                     <TextArea
-                                        style={{ width: "300px", marginLeft: "10px" }}
+                                        style={{ width: "60%", marginLeft: "10px" }}
                                         autosize={true}
                                         value={refundValue}
                                         onChange={this.changeRefundValue}

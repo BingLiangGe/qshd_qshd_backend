@@ -10,6 +10,7 @@ import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment"
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -129,11 +130,13 @@ class DetailTable extends Component {
     render() {
         const { batteryLose: { applyList, applyPagination }, notShow = [], loading, ...props } = this.props;
         const { current } = this.state;
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={applyList}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

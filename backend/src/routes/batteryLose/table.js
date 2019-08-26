@@ -9,6 +9,7 @@ import { defaultData } from '../../services/batteryLose';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     // {
@@ -133,11 +134,13 @@ class DeviceTable extends Component {
             }),
         } : null;
         const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+        const newColumns = this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

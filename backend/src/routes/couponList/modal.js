@@ -27,6 +27,7 @@ const styles = {
         float: "left",
     },
     countsSpan: {
+        maxWidth: "20%",
         position: "absolute",
         bottom: "0",
         transform: "translateX(20%)",
@@ -134,7 +135,7 @@ class Sample extends Component {
             if (err) {
                 errorFlag = true
             }
-            
+
             if (errorFlag) {
                 return
             }
@@ -394,7 +395,7 @@ class Sample extends Component {
                                                 { required: true, message: '请选择发放条件!' },
                                             ]
                                         })(
-                                            <Select disabled={disabledFlag} placeholder="请选择发放条件" onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag} placeholder="请选择发放条件" onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
                                                 <Option value={1}>老带新</Option>
                                                 <Option value={2}>客服奖励</Option>
                                                 <Option value={3}>用户领取</Option>
@@ -525,6 +526,7 @@ class Sample extends Component {
                                                 <Radio value={0}>
                                                     <span>固定日期: </span>
                                                     <RangePicker
+                                                        style={{ width: "70%" }}
                                                         disabled={validDayRadioVal !== 0}
                                                         disabledDate={this.disabledDate}
                                                         onChange={date => { this.setState({ fixedDate: date }); this.clearValidDayError(); }}
@@ -583,7 +585,7 @@ class Sample extends Component {
                                                 { validator: this.handleConfirmremarks }
                                             ],
                                         })(
-                                            <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                            <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px", maxWidth: "80%" }} placeholder="请输入优惠券使用说明内容" />
                                         )}
                                         <span style={styles.countsSpan}>{inputCounts}/200</span>
                                     </Form.Item>
@@ -623,7 +625,7 @@ class Sample extends Component {
                                                 { required: couponTypeStatus === 1, message: '请选择地区范围!', },
                                             ]
                                         })(
-                                            <Select disabled={disabledFlag} placeholder="请选择地区范围" onChange={(val) => this.handleSelectChange(val, "city")}>
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag} placeholder="请选择地区范围" onChange={(val) => this.handleSelectChange(val, "city")}>
                                                 {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                                             </Select>
                                         )}

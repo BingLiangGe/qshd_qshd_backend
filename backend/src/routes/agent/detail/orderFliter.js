@@ -137,10 +137,10 @@ class DeviceFilter extends Filter {
         ]
         return (
             <div style={styles.searchBox}>
-                <Select style={styles.select} value={key} onChange={key => this.setState({ key })}>
+                <Select style={{ ...styles.select, marginBottom: "1em" }} value={key} onChange={key => this.setState({ key })}>
                     {(isRelease ? options2 : options2).map(o => <Option value={o.value}>{o.name}</Option>)}
                 </Select>
-                <Input onPressEnter={this.search} placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
+                <Input onPressEnter={this.search} placeholder="输入关键字" style={{ ...styles.input, marginBottom: "1em" }} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
 
                 {/*<div style={styles.dr}>*/}
                 {/*<Select style={styles.select} value={workStatusKey} onChange={workStatusKey => this.setState({ workStatusKey })}>*/}
@@ -154,7 +154,7 @@ class DeviceFilter extends Filter {
                 {/*</Select>*/}
                 {/*</div>*/}
 
-                <div style={styles.s}>
+                <div style={{ textAlign: "right" }}>
                     {/*<Button onClick={this.showDeleteDevice} style={styles.but} icon="sync">解除绑定</Button>*/}
                     {/*<Button onClick={this.showAddDevice} style={styles.but} icon="sync">绑定柜子</Button>*/}
                     <FilterBottons search={this.search} reset={this.reset} />

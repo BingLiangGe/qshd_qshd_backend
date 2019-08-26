@@ -1,17 +1,12 @@
 
 import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message, Form } from 'antd';
-import DateRange from '../../components/dateRange';
-import Export from '../../components/export';
-import Pc from '../../components/permissionControl';
-import { api } from '../../services/employeeList';
-import { columns } from './table';
+import { Button, Input, Modal, Select, message, Form, Row, Col } from 'antd';
 import axios from 'axios'
 import { config } from '../../configs';
 const { appKey } = config;
 import { getVersion } from '../../utils/request';
 const { TextArea } = Input;
-import FilterBottons from "@/components/FilterBottons"
+import FillterComponent from "@/components/pages/FillterComponent"
 
 let APIV1 = '';
 if (process.env.NODE_ENV !== 'production') {
@@ -108,7 +103,7 @@ class Filter extends Component {
     constructor(props, context) {
         super(props, context);
         this.state = {
-            key1: 'nickname',
+            key: 'nickname',
             key2: '',
             key3: 'userId',
             keyWord: '',
@@ -124,24 +119,6 @@ class Filter extends Component {
             modal5Visible: false,
             modal6Visible: false,
         };
-    }
-
-    getQueryData() {
-        const { keyWord, key1, key2, dateRange } = this.state;
-        let queryData = {
-            // nickname: keyWord || undefined,
-            // gender: key1 || undefined,
-            // hasMobile: key2 === '' ? undefined : key2,
-            begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
-            end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
-        }
-        if (this.state.keyWord && this.state.keyWord != '') {
-            queryData[this.state.key1] = this.state.keyWord
-        }
-
-        queryData.status = key2
-
-        return queryData;
     }
 
     delete = () => {
@@ -218,52 +195,16 @@ class Filter extends Component {
     openModal = () => {
         this.setState({ modalVisible: true })
     }
-
-    dateChange = dateRange => {
-        this.setState({ dateRange });
-    }
-    change2 = e => {
-        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
-    }
     change = e => {
         this.setState({ keyWord1: e.target.value });
     }
     changeRemark = e => {
         this.setState({ keyWord2: e.target.value });
     }
-    keyChange1 = key => {
-        this.setState({ key1: key, keyWord: "" });
-    }
-    keyChange2 = key => {
-        this.setState({ key2: key });
-    }
     keyChange3 = key => {
         this.setState({ key3: key });
     }
 
-    search = () => {
-        // 收集参数，调用上层
-        this.props.query(this.getQueryData());
-    }
-
-
-    reset = () => {
-        const { keyWord, key1, key2, dateRange } = this.state;
-        // 清理参数，调用上层
-        this.setState({
-            key1: 'nickname',
-            key2: '',
-            keyWord: '',
-            dateRange: ['', '']
-        });
-        this.props.query({
-            nickname: '',
-            // gender: '',
-            // hasMobile: '',
-            begin: '',
-            end: '',
-        });
-    }
     rentPay = () => {
         const { form: { validateFields } } = this.props
         validateFields((err, values) => {
@@ -284,7 +225,7 @@ class Filter extends Component {
                 if (res.data.code == 200) {
                     message.success("代缴租金成功")
                     this.setState({ modal5Visible: false })
-                    this.props.query(this.getQueryData());
+                    this.search(1)
                     this.props.deleteRows();
                 } else {
                     message.error(res.data.message)
@@ -293,8 +234,8 @@ class Filter extends Component {
         })
     }
 
-    depositPay3 = () => {
-
+    search = (reload) => {
+        this.fillterComponentRef && this.fillterComponentRef.search(reload)
     }
 
     depositPay2 = () => {
@@ -317,7 +258,7 @@ class Filter extends Component {
             if (res.data.code == 200) {
                 message.success("归还押金成功")
                 this.setState({ modal4Visible: false })
-                this.props.query(this.getQueryData());
+                this.search(1)
                 this.props.deleteRows();
             } else {
                 message.error(res.data.message)
@@ -338,7 +279,7 @@ class Filter extends Component {
             if (res.data.code == 200) {
                 message.success("代缴押金成功")
                 this.setState({ modal3Visible: false })
-                this.props.query(this.getQueryData());
+                this.search(1)
                 this.props.deleteRows();
             } else {
                 message.error(res.data.message)
@@ -373,7 +314,7 @@ class Filter extends Component {
             if (res.data.code == 200) {
                 message.success(modal2Visible === 2 ? "退租成功" : "删除员工成功")
                 this.setState({ modal2Visible: 0 })
-                query(this.getQueryData());
+                this.search(1)
                 deleteRows();
             } else {
                 message.error(res.data.message)
@@ -401,7 +342,7 @@ class Filter extends Component {
             if (res.data.code == 200) {
                 message.success("添加员工成功")
                 this.setState({ keyWord1: '', keyWord2: '', modalVisible: false })
-                this.props.query(this.getQueryData());
+                this.search(1)
                 this.props.deleteRows();
             } else {
                 message.error(res.data.message)
@@ -411,71 +352,56 @@ class Filter extends Component {
     }
 
     render() {
-        const { key1, key2, key3, keyWord, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
+        const { key, key2, key3, keyWord, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
         const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props;
 
         return (
-            <div style={styles.main}>
+            <div className="filterPageMain">
+                <FillterComponent
+                    ref={ref => this.fillterComponentRef = ref}
+                    searchInput={{
+                        options1,
+                        key,
+                    }}
+                    searchDateRange={{}}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        beginParamName: "begin",
+                        endParamName: "end"
+                    }}
+                    workStatusList={[
+                        {
+                            key: "status",
+                            options: options2,
+                            initKey: "",
+                        },
+                    ]}
+                />
                 <div>
-                    <Select style={styles.select} value={key1} onChange={this.keyChange1}>
-                        {options1.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <Input
-                        onPressEnter={this.search}
-                        placeholder={'输入关键字'}
-                        style={styles.input}
-                        value={keyWord}
-                        onChange={this.change2}
-                    />
-
-                    <DateRange
-                        defaultRange={[1, 7, 30, 0]}
-                        defaultValue={dateRange}
-                        style={styles.dr}
-                        onChange={this.dateChange}
-                    />
-                    <Select style={styles.select} value={key2} onChange={this.keyChange2}>
-                        {options2.map(o => <Option value={o.value} key={o.name}>{o.name}</Option>)}
-                    </Select>
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div>
-                    <h3 style={styles.tie}>企业员工列表</h3>
-                    <div style={styles.bv}>
-                        {/*<Export*/}
-                        {/*tableDisplay={tableDisplay}*/}
-                        {/*columns={columns}*/}
-                        {/*title={exportTitle}*/}
-                        {/*queryData={this.getQueryData()}*/}
-                        {/*ids={keys}*/}
-                        {/*/>*/}
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
-                        }
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button> : null
-                        }
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
-                        }
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
-                        }
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
-                        }
-                        {
-                            window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
-                        }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
+                    }
 
 
 
-                        {/*<Pc url={api.movein}>*/}
-                        {/*<Button onClick={this.openModal} icon="plus" className="opt-but">移入黑名单</Button>*/}
-                        {/*</Pc>*/}
-                    </div>
+                    {/*<Pc url={api.movein}>*/}
+                    {/*<Button onClick={this.openModal} icon="plus" className="opt-but">移入黑名单</Button>*/}
+                    {/*</Pc>*/}
                 </div>
                 <Modal
                     title="添加员工"
@@ -583,7 +509,7 @@ class Filter extends Component {
                     </Form>
                 </Modal>
 
-            </div>
+            </div >
         );
     }
 }

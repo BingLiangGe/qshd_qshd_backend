@@ -9,6 +9,7 @@ import getPagination from '../../components/pagination';
 import { tableDecorator } from '../../components/tableDecorator';
 import Pc from '@/components/permissionControl';
 import PopconfirmCustom from "@/components/PopconfirmCustom"
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -94,12 +95,13 @@ class RecordTable extends Component {
         const { batteryStation: { monthList, pagination }, notShow = [], loading, ...props } = this.props;
         const { current } = this.state;
         const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+        const newColumns = this.columns
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={monthList}
-                    // columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
-                    columns={this.columns}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

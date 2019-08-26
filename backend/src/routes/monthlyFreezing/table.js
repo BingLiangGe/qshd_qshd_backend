@@ -12,6 +12,7 @@ import { tableDecorator } from '../../components/tableDecorator';
 import moment from 'moment';
 import Pc from '@/components/permissionControl';
 import PopconfirmCustom from "@/components/PopconfirmCustom"
+import { tableScrollWidth } from "@/configs/config"
 
 export const columnsIndex = [
     {
@@ -174,11 +175,13 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

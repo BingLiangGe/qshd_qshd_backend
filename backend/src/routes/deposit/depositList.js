@@ -6,10 +6,12 @@ import { Link } from 'dva/router';
 import { Form, Row, Col, Table, Modal } from 'antd';
 import Filter from './depositFilter';
 import { connect } from 'dva';
+import { tableDecorator } from '../../components/tableDecorator';
 import getPagination from '../../components/pagination';
 import { onSetItemDecorator } from '../../components/export';
 import { queryDepositDetail } from "../../services/deposit";
 import moment from "moment"
+import { tableScrollWidth } from "@/configs/config"
 
 const FormItem = Form.Item;
 
@@ -96,7 +98,7 @@ export let columns = [
         render: t => t || "---",
     }
 ];
-
+@tableDecorator
 @onSetItemDecorator
 class DepositList extends Component {
     constructor(props, context) {
@@ -107,40 +109,16 @@ class DepositList extends Component {
             modalVisible3: false,
             queryData: {}
         };
+        this.queryApi = "deposit/queryDepositList"
         columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
-    }
-    onShowSizeChange = (current, size) => {
-        const { dispatch } = this.props;
-        const { queryData } = this.state
-        dispatch({
-            type: 'deposit/queryDepositList',
-            payload: {
-                current,
-                size,
-                query: { ...queryData }
-            }
-        });
     }
 
     renderOpt = (text, record) => (
         <Link to={`/depositList/${record.chargeOrderNo}`}>详情</Link>
     )
 
-    pageChange = (current, size) => {
-        const { dispatch } = this.props;
-        const { queryData } = this.state
-        dispatch({
-            type: 'deposit/queryDepositList',
-            payload: {
-                current,
-                size,
-                query: { ...queryData }
-            }
-        });
-    }
-
     render() {
-        const { list, pagination, selectedRowKeys, item, modalVisible, modalVisible2, modalVisible3 } = this.props.deposit;
+        const { list, pagination, selectedRowKeys, item, modalVisible, modalVisible2, modalVisible3, tableDisplay } = this.props.deposit;
         const { dispatch, loading, user } = this.props;
         const { queryData } = this.state
         const { status } = queryData
@@ -190,17 +168,19 @@ class DepositList extends Component {
                         });
                     }}
                     exportTitle="depositListExport"
+                    tableDisplay={tableDisplay}
+                    keys={[]}
                 />
                 <Table
                     rowSelection={rowSelection}
+                    scroll={tableScrollWidth(this.columns.length)}
                     columns={this.columns}
                     dataSource={list}
                     pagination={getPagination({
                         current: pagination.current,
-                        total: pagination.total,
-                        pageSize: pagination.size,
                         onChange: this.pageChange,
-                        onShowSizeChange: this.onShowSizeChange
+                        total: pagination.total,
+                        onShowSizeChange: this.pagesizgeChange
                     })}
                     loading={loading.effects['deposit/queryDepositList']}
                     rowKey="chargeOrderNo"

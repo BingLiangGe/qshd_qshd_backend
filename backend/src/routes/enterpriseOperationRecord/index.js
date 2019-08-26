@@ -2,7 +2,7 @@
  * 消息列表
  */
 import React from 'react';
-import { message } from 'antd';
+import { message, Row, Col } from 'antd';
 import { connect } from 'dva';
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
 import Table from './table';
@@ -109,12 +109,12 @@ class EnterpriseOperationRecord extends React.Component {
                     display: 'inline-block'
                 }}>
                     账号信息</h3><div style={{ float: 'right', paddingTop: '20px' }}></div></div>
-                <div style={{ textAlign: 'center', margin: "30px 0 60px" }}>
-                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>余额: </span><span style={{ fontSize: "28px" }}>{this.state.balance}</span></div>
-                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>不可退余额: </span><span style={{ fontSize: "28px" }}>{this.state.irreversibleBalance}</span></div>
-                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>保证金: </span><span style={{ fontSize: "28px" }}>{this.state.moneyfrozen}</span></div>
-                    <div style={{ fontSize: '18px', width: '25%', display: 'inline-block' }}><span style={{ color: "#aaa" }}>免押人数: </span><span style={{ fontSize: "28px" }}>{this.state.moneytotal}</span></div>
-                </div>
+                <Row style={{ textAlign: 'center', margin: "30px 0 60px" }}>
+                    <Col xs={12} sm={8} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span style={{ color: "#aaa" }}>余额: </span><span style={{ fontSize: "28px" }}>{this.state.balance}</span></Col>
+                    <Col xs={12} sm={8} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span style={{ color: "#aaa" }}>不可退余额: </span><span style={{ fontSize: "28px" }}>{this.state.irreversibleBalance}</span></Col>
+                    <Col xs={12} sm={8} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span style={{ color: "#aaa" }}>保证金: </span><span style={{ fontSize: "28px" }}>{this.state.moneyfrozen}</span></Col>
+                    <Col xs={12} sm={8} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span style={{ color: "#aaa" }}>免押人数: </span><span style={{ fontSize: "28px" }}>{this.state.moneytotal}</span></Col>
+                </Row>
                 <Filter
                     payTypeIds={payTypeIds}
                     dispatch={dispatch}

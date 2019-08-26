@@ -18,7 +18,7 @@ const styles = {
         fontWeight: "bold",
     },
     warnContent: {
-        marginLeft: "20px",
+        marginLeft: "0.7em",
     },
 }
 @shouldComponentUpdate

@@ -32,7 +32,7 @@ class Detailheader extends Component {
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>身份证号码</div>
-                    <div>{detailMsg.cardNo || "---"}</div>
+                    <div className="overflow_wrap">{detailMsg.cardNo || "---"}</div>
                 </Col>
                 <Col style={styles.boxCol} span={8}>
                     <div style={styles.title}>手机号</div>

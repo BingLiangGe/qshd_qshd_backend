@@ -223,7 +223,7 @@ class Export extends Component {
                             icon="bars"
                             className="opt-but"
                             onClick={() => this.setState({ titleModal: true })}
-                            style={styles.but}
+                        // style={styles.but}
                         >
                             自定义
 						</Button>}
@@ -233,7 +233,7 @@ class Export extends Component {
                         onOk={this.saveTitle}
                         onCancel={() => this.setState({ titleModal: false, selectedKeys: this.saveKeys })}
                     >
-                        {(tableDisplay ? getColumns(columns, tableDisplay) : columns).filter(c => c.dataIndex && c.dataIndex !== 'opt' && c.dataIndex !== 'index').map(c => (
+                        {(tableDisplay && tableDisplay.length ? getColumns(columns, tableDisplay) : columns).filter(c => c.dataIndex && c.dataIndex !== 'opt' && c.dataIndex !== 'index').map(c => (
                             <Checkbox onChange={() => this.select(c.dataIndex)} checked={selectedKeys.includes(c.dataIndex)}>
                                 {c.title}
                             </Checkbox>

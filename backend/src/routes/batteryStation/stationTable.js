@@ -12,6 +12,7 @@ import Pc from '@/components/permissionControl';
 import { api } from '../../services/cardCoupons';
 import ReasonModal from '../../components/reasonModal';
 import PopconfirmCustom from "@/components/PopconfirmCustom"
+import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
@@ -257,11 +258,13 @@ class StationTable extends Component {
         const loadingModal = loading.effects["batteryStation/setCabinet"]
         const lockPositionLoadingModal = loading.effects["batteryStation/setCabinetDoorAndChargeEnableStatus"]
 
+        const newColumns = this.columns
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={doorList}
-                    columns={this.columns}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

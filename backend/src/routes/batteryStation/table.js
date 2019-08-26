@@ -10,6 +10,7 @@ import { tableDecorator } from '../../components/tableDecorator';
 import { getOnlineStatus } from '../../utils/util';
 import services, { defaultData } from '../../services/batteryStation';
 import { isSuccess } from '../../configs/error';
+import { tableScrollWidth } from "@/configs/config"
 
 const { confirm } = Modal;
 
@@ -155,11 +156,13 @@ class DeviceTable extends Component {
             selectedRowKeys
         } : null;
         const showColumns = columns.map(c => c.key === 'opt' ? { ...c, render: (text, record) => this.renderOpt(text, record) } : c);
+        const newColumns = this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(showColumns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,

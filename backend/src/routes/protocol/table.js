@@ -12,6 +12,7 @@ import { tableDecorator } from '../../components/tableDecorator';
 import moment from "moment";
 import RichText from "../../components/richText";
 import classess from "./index.less"
+import { tableScrollWidth } from "@/configs/config"
 
 const styles = {
     marginR: {
@@ -113,11 +114,13 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys
         } : null;
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
                 <Table
+                    scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
-                    columns={this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))}
+                    columns={newColumns}
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,
@@ -136,8 +139,8 @@ class IndexTable extends Component {
                             visible={showInfoDetail}
                             maskClosable={false}
                             width="80%"
-                            style={{top: "10%", height: "80%"}}
-                            bodyStyle={{height: "100%"}}
+                            style={{ top: "10%", height: "80%" }}
+                            bodyStyle={{ height: "100%" }}
                             onCancel={() => this.setState({ showInfoDetail: false, protocolInfo: null })}
                             footer={[
                                 <Button key="back" onClick={() => this.setState({ showInfoDetail: false, protocolInfo: null })}>取消</Button>,
