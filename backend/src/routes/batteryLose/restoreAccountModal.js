@@ -142,7 +142,7 @@ class RestoreAccountModal extends Component {
                             ]
                         })(
                             // <Input style={styles.inputCss} disabled={true} />
-                            <div style={{ overflowWrap: "break-word" }}>{currentItem.orderNos[currentItem.orderNos.length - 1] === "," ? currentItem.orderNos.substr(0, currentItem.orderNos.length - 1) : currentItem.orderNos}</div>
+                            <div style={{ overflowWrap: "break-word" }}>{currentItem.orderNos && currentItem.orderNos[currentItem.orderNos.length - 1] === "," ? currentItem.orderNos.substr(0, currentItem.orderNos.length - 1) : currentItem.orderNos}</div>
                         )
                     }
                 </FormItem>
