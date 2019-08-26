@@ -3,44 +3,13 @@
  */
 
 import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message } from 'antd';
+import { Button, Modal, message, Row, Col } from 'antd';
+import Pc from "../../components/permissionControl";
 import Export from '../../components/export';
 import { columns } from './table';
-import FilterBottons from "@/components/FilterBottons"
+import { keyInputChange } from "@/utils/util"
+import FillterComponent from "@/components/pages/FillterComponent"
 
-const styles = {
-    main: {
-        margin: '1em 0',
-        marginBottom: '3.7em'
-    },
-    select: {
-        width: '10em'
-    },
-    input: {
-        width: '16em',
-        margin: '0 1em'
-    },
-    dr: {
-        display: 'inline-block',
-        paddingLeft: '1em',
-        paddingRight: '1em',
-    },
-    but: {
-        marginRight: '1em'
-    },
-    s: {
-        float: 'right'
-    },
-    rd: {
-        float: 'right',
-        paddingTop: '10px',
-        paddingRight: '1em'
-    },
-    searchBox: {
-        padding: '10px',
-        borderRadius: '6px'
-    }
-};
 
 export const options = [
     { name: '电池条码', value: 'barCode' },
@@ -60,7 +29,6 @@ class IndexFilter extends Component {
         super(props, context);
         this.state = {
             key: 'barCode',
-            workStatusKey: '',
         };
     }
 
@@ -88,68 +56,113 @@ class IndexFilter extends Component {
         // this.props.delete(keys);
     }
 
-    search = (reload) => {
-        // 收集参数，调用上层
-        const data = this.getQueryData(reload);
-        this.props.query(data);
-    }
-
-    reset = () => {
-        // 清理参数，调用上层
-        this.setState({
-            key: 'barCode',
-            keyWord: undefined,
-            workStatusKey: '',
-        }, this.search);
+    search = (reload, params) => {
+        // 重新获取数据
+        this.fillterComponentRef && this.fillterComponentRef.search(reload, params)
     }
 
     render() {
-        const { key, workStatusKey, keyWord, modalVisible } = this.state;
+        const { key, workStatusKey, modalVisible } = this.state;
         const { keys, exportTitle, appNamEapp: { tableDisplay } } = this.props;
         return (
-            <div style={styles.main}>
-                <div style={styles.searchBox}>
-                    <Select style={styles.select} value={key} onChange={v => this.setState({ key: v, keyWord: undefined })}>
-                        {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                    </Select>
-                    <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })} />
-
-                    <div style={styles.dr}>
-                        <Select style={styles.select} value={workStatusKey} onChange={v => this.setState({ workStatusKey: v })}>
-                            {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                    </div>
-
-                    <div style={styles.s}>
-                        <FilterBottons search={this.search} reset={this.reset} />
-                    </div>
-                </div>
-                <div style={styles.rd}>
-                    <Export
-                        columns={columns}
-                        title={exportTitle}
-                        queryData={this.getQueryData()}
-                        tableDisplay={tableDisplay}
-                        ids={keys}
-                    />
-                    <Button
-                        type="primary"
-                        style={styles.but}
-                        onClick={this.props.add}
-                        icon="plus"
-                        className="opt-but"
-                    >
-                        添加
-					</Button>
-                    <Button
-                        icon="close"
-                        type="primary"
-                        className="opt-but"
-                        onClick={this.openModal}
-                    >
-                        删除
-					</Button>
-                </div>
+            <div className="filterPageMain">
+                {/* <FillterComponent
+                    ref={ref => this.fillterComponentRef = ref}
+                    headerContainer={{
+                        title: "xxx列表",
+                        url: "/wxList",
+                        btnName: "返回列表"
+                    }}
+                    searchInput={{
+                        options,
+                        key,
+                        placeholder: "请输入信息",
+                        onSelectChange: (e, that) => { },
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                    }}
+                    searchDateRange={{
+                        dateRange,
+                        defaultRange,
+                        dateChange: (e, that) => { }
+                    }}
+                    searchButtons={{
+                        searchCallBack: this.props.query,
+                        resetCallBack: (state) => { },
+                        beginParamName: "begin",
+                        endParamName: "end"
+                    }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "msgStatus",
+                            options: workStatus,
+                            initKey: "",
+                        },
+                        {
+                            key: "warningType",
+                            options: cityMsg,
+                            initKey: "",
+                        },
+                        {
+                            key: "provinceSelector",
+                            initKey: "",
+                        },
+                        {
+                            key: "streetSelector",
+                            initKey: "",
+                        },
+                        {
+                            key: "customSelector",
+                            options: timeTypeOptions,
+                            initKey: "",
+                            getParams: (content) => {
+                                return {
+                                    rentalTimeMin: Number(content.split("-")[0]) || "",
+                                    entalTimeMax: Number(content.split("-")[1]) || "",
+                                }
+                            }
+                        },
+                    ]}
+                    otherParams={{ type: workStatusKey }}
+                >
+                    <div>text</div>
+                </FillterComponent> */}
+                
+                <Row type="flex" justify="end" gutter={4}>
+                    <Col>
+                        <Export
+                            columns={columns}
+                            title={exportTitle}
+                            queryData={() => { }}
+                            tableDisplay={tableDisplay}
+                            ids={keys}
+                        />
+                    </Col>
+                    <Col>
+                        <Pc url="/sysConfPackage/add">
+                            <Button
+                                type="primary"
+                                onClick={() => { }}
+                                icon="plus"
+                                className="opt-but"
+                            >
+                                添加
+						    </Button>
+                        </Pc>
+                    </Col>
+                    <Col>
+                        <Pc url="/sysConfPackage/add">
+                            <Button
+                                icon="close"
+                                type="primary"
+                                className="opt-but"
+                                onClick={this.openModal}
+                            >
+                                删除
+					        </Button>
+                        </Pc>
+                    </Col>
+                </Row>
                 <Modal
                     title="删除选项"
                     visible={modalVisible}
