@@ -85,10 +85,10 @@ class IndexFilter extends Component {
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query, resetCallBack: () => { this.setState({ workStatusKey: '' }) } }}
                     otherParams={{ type: workStatusKey }}
-                    />
+                />
                 <Row>
                     <Col xs={24} sm={24} md={18} lg={18}>
-                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.fillterComponentRef.search(1) })}>
+                        <RadioGroup value={workStatusKey} onChange={v => this.setState({ workStatusKey: v.target.value }, () => { this.props.select([]); this.fillterComponentRef.search(1) })}>
                             {workStatus.map(o => <RadioButton value={o.value}>{o.name}</RadioButton>)}
                         </RadioGroup>
                     </Col>

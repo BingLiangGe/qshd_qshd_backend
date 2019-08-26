@@ -1,6 +1,6 @@
 
 import React, { Component } from 'react';
-import { Button, Modal, message, Row, Col } from 'antd';
+import { Button, Modal, message, Row, Col, Form } from 'antd';
 import DateRange from '../../components/dateRange';
 import Export from '../../components/export';
 import { api } from '../../services/wxList';
@@ -10,6 +10,9 @@ import { api as apiPath } from '../../services/feedback';
 import FilterBottons from "@/components/FilterBottons"
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
+import RemarksValidator from "../../components/remarksValidator"
+
+const FormItem = Form.Item;
 
 
 export const styles = {
@@ -78,7 +81,7 @@ export const options2 = [
     { name: '是', value: 1 },
     { name: '否', value: 0 }
 ];
-
+@Form.create()
 class Filter extends Component {
     constructor(props, context) {
         super(props, context);
@@ -113,9 +116,19 @@ class Filter extends Component {
     }
 
     delete = () => {
-        const { keys } = this.props;
-        this.setState({ modalVisible: false });
-        this.props.delete(keys);
+        const { keys, form: { validateFields } } = this.props
+        validateFields((err, values) => {
+            let errorFlag = false
+            if (err) {
+                errorFlag = true
+            }
+            if (errorFlag) {
+                return
+            }
+            values = { ...values, ...{ userIds: keys } }
+            this.setState({ modalVisible: false })
+            this.props.delete(values)
+        });
     }
 
     openModal = () => {
@@ -168,8 +181,9 @@ class Filter extends Component {
 
     render() {
         const { key, key1, key2, keyWord, dateRange, modalVisible } = this.state;
-        const { keys, exportTitle, tableDisplay } = this.props;
+        const { keys, exportTitle, tableDisplay, form, loading } = this.props;
         const isRelease = isReleaseVersion(tableDisplay, apiPath.queryUser);
+        const loadingFlag = loading.effects["wxList/moveIn"]
         return (
             <div className="filterPageMain">
                 <FillterComponent
@@ -216,8 +230,21 @@ class Filter extends Component {
                     onOk={this.delete}
                     onCancel={() => this.setState({ modalVisible: false })}
                 >
-                    确定要将选中的用户移入黑名单？
-				</Modal>
+                    <Form horizontal onSubmit={this.delete}>
+                        <RemarksValidator
+                            name="reason"
+                            message="请填写拉黑原因, 字数最多120位"
+                            label=""
+                            loadingFlag={loadingFlag}
+                            formItemLayout={{
+                                labelCol: { span: 0 },
+                                wrapperCol: { span: 22 },
+                            }}
+                            required={true}
+                            form={form}
+                        />
+                    </Form>
+                </Modal>
             </div>
         );
     }
