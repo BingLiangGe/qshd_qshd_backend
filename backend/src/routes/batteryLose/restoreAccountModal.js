@@ -138,7 +138,7 @@ class RestoreAccountModal extends Component {
                     {
                         getFieldDecorator('orderNos', {
                             rules: [
-                                { required: true, message: "该月卡订单号为空, 不能提交", whitespace: true },
+                                { message: "该月卡订单号为空, 不能提交", whitespace: true },
                             ]
                         })(
                             // <Input style={styles.inputCss} disabled={true} />
@@ -427,8 +427,6 @@ class RestoreAccountModal extends Component {
         const { pageType, depositCompanyOrderNos, readonly } = currentItem
         const loadingFlag = currentItem ? loading.effects[`batteryLose/${pageType === 1 ? "apply" : "audit"
             }`] : false
-        console.log(currentItem.remainderDayInfo);
-        console.log("-------------------")
         return (
             <div>
                 {
@@ -517,7 +515,12 @@ class RestoreAccountModal extends Component {
                                             </Row>
                                             <Row>
                                                 <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请凭证: </span></Col>
-                                                <Col span={14}>{<ViewImages btnName="查看" imgMsg={applyImgs} btnTitle="查看照片" />}</Col>
+                                                {
+                                                    applyImgs.length ?
+                                                        <Col span={14}>{<ViewImages btnName="查看" imgMsg={applyImgs} btnTitle="查看凭证" />}</Col>
+                                                        :
+                                                        <Col span={14}>无申请凭证图片</Col>
+                                                }
                                             </Row>
                                         </div>
                                         <div>

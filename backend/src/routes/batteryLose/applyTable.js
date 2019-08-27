@@ -15,8 +15,8 @@ import { tableScrollWidth } from "@/configs/config"
 export const columns = [
     {
         title: '订单编号',
-        key: 'orderNos',
-        dataIndex: 'orderNos',
+        key: 'orderNo',
+        dataIndex: 'orderNo',
         render: t => {
             const text = t && t.length > 20 ? t.substr(0, 20) + "..." : (t || "---")
             return (
