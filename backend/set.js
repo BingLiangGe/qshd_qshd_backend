@@ -14,7 +14,7 @@ const author = require('os').homedir().split('/').pop();
 
 // 检测是否存在文件夹
 const exists = function () {
-    return new Promise(async(res, rej) => {
+    return new Promise(async (res, rej) => {
         const paths = [];
         try {
             fs.existsSync(routerPath + app) ? null : mkdir(routerPath);
@@ -55,8 +55,8 @@ const writeFile = function (writesArr, files, path, file) {
         (async function () {
             for (let i = 0; i < writesArr.length; i++) {
                 await fs.writeFile(`${path}${file || ''}/${writesArr[i]}`, files[i], (err) => {
-                        if (err) rej(err);
-                    });
+                    if (err) rej(err);
+                });
             }
             res('succ');
         }());
@@ -67,20 +67,21 @@ const writeFile = function (writesArr, files, path, file) {
 const readRouterFile = function (path) {
     return new Promise((res) => {
         let text = fs.readFileSync(path).toString();
-        const router = `{
-            path: '${app}',
-            getComponent(nextState, cb) {
-                pathChange = false;
-                require.ensure([], require => {
-                    registerModel(app, require('./models/${app}'));
-                    if (!pathChange) {
-                        cb(null, require('./routes/${app}'));
-                    }
-                }, '${app}');
-            },
-        },
-        { },`;
-        text = text.replace(/{ },/g, router);
+        const router =
+            `{
+            \t\tpath: '${app}',
+            \t\tgetComponent(nextState, cb) {
+            \t\t\tpathChange = false;
+            \t\t\trequire.ensure([], require => {
+            \t\t\t\tregisterModel(app, require('./models/${app}'));
+            \t\t\t\tif (!pathChange) {
+            \t\t\t\t\tcb(null, require('./routes/${app}'));
+            \t\t\t\t}
+            \t\t\t}, '${app}');
+            \t\t},
+            \t},
+            \t{/***/},`;
+        text = text.replace(/{\/\*\*\*\/},/g, router);
         res(text);
     });
 };
