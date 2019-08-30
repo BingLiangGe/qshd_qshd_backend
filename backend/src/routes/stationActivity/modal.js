@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input, Modal, DatePicker, Select, Button, Row, Col } from 'antd';
+import { Form, Input, Modal, DatePicker, Select, Button, Row, Col, Radio } from 'antd';
 const { RangePicker } = DatePicker
 import moment from 'moment';
 import 'moment/locale/zh-cn';
@@ -26,6 +26,15 @@ const formItemLayout = {
     style: styles.input
 };
 
+export const rebateNumberMsg = [
+    { name: "首次返利", value: 1 },
+    { name: "二次返利", value: 2 },
+    { name: "三次返利", value: 3 },
+    { name: "四次返利", value: 4 },
+    { name: "五次返利", value: 5 },
+    { name: "六次返利", value: 6 },
+]
+
 @Form.create()
 class MyModal extends React.Component {
     constructor(props) {
@@ -40,17 +49,8 @@ class MyModal extends React.Component {
         const { currentItem, form: { getFieldValue, setFields } } = this.props
 
         if (value) value = String(value).replace(/[^0-9.]/g, "")
-        if (value && Number(value) > 100) {
-            value = "100"
-        }
         if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(value)) {
             callback("格式要求: 只能输入大于0的正整数或者两位小数")
-            this.props.form.setFields({
-                totalPrice: {
-                    value: "",
-                    errors: [new Error("请填写单人返利金额")]
-                }
-            })
             return
         }
         let params = { [rule.field]: value }
@@ -129,7 +129,20 @@ class MyModal extends React.Component {
             }
 
             if (errFlag) return
-            values = { ...values, startTime: beginTime, endTime, fullNumber, fullPersonRebate }
+            values = { ...values, startTime: beginTime, endTime }
+            if (fullNumber && fullPersonRebate) {
+                values = { ...values, fullNumber, fullPersonRebate }
+            }
+            if (values.rebateType === 2) {
+                var rebateMoney = ""
+                for (let i = 1; i <= values.rebateNumber; i++) {
+                    rebateMoney += `${values[("rebatePrice" + i)]}`
+                    if (i < values.rebateNumber) {
+                        rebateMoney += ","
+                    }
+                }
+            }
+            values = { ...values, rebateMoney }
             onOk(values)
         })
     }
@@ -177,11 +190,44 @@ class MyModal extends React.Component {
         }
     }
 
+    renderFormItem = () => {
+        const { form: { getFieldDecorator, getFieldValue }, loading } = this.props
+        const loadingFlag = loading.effects[`stationActivity/create`]
+        let itemArr = []
+        rebateNumberMsg.forEach(item => {
+            if (item.value <= getFieldValue("rebateNumber")) {
+                itemArr.push(
+                    <FormItem
+                        {...formItemLayout}
+                        label={item.name}
+                    >
+                        {
+                            getFieldDecorator(`rebatePrice${item.value}`, {
+                                rules: [
+                                    { required: true, message: "单人返利金额", whitespace: true },
+                                    { validator: this.FloatValidator, }
+                                ]
+                            })(<Input
+                                style={styles.inputCss}
+                                placeholder={`请填写${item.name}`}
+                                disabled={loadingFlag}
+                                addonAfter={<div>元</div>}
+                            />)
+                        }
+                    </FormItem>
+                )
+            }
+        })
+        return itemArr
+    }
+
     render() {
         const { fullNumber, fullPersonRebate } = this.state;
-        const { data, handleCancel, loading, stationActivity, form: { getFieldDecorator } } = this.props;
+        const { data, handleCancel, loading, stationActivity, form: { getFieldDecorator, getFieldValue } } = this.props;
         const { cityMsg } = stationActivity
         const loadingFlag = loading.effects[`stationActivity/create`]
+        const rebateVal = getFieldValue("rebateType")
+        const rebateNumberVal = getFieldValue("rebateNumber")
         return (
             <Modal
                 title={'创建活动'}
@@ -249,59 +295,119 @@ class MyModal extends React.Component {
                     </FormItem>
                     <FormItem
                         {...formItemLayout}
-                        label="单人返利金额"
+                        label="返利方式"
                     >
                         {
-                            getFieldDecorator('singlePersonRebate', {
+                            getFieldDecorator('rebateType', {
+                                initialValue: "",
                                 rules: [
-                                    { required: true, message: "单人返利金额", whitespace: true },
-                                    { validator: this.FloatValidator, }
+                                    { required: true, message: "请选择返利方式" }
                                 ]
-                            })(<Input
-                                style={styles.inputCss}
-                                placeholder="请填写单人返利金额"
-                                disabled={loadingFlag}
-                                addonAfter={<div>元</div>}
-                            />)
-                        }
-                    </FormItem>
-                    <FormItem
-                        {...formItemLayout}
-                        label="返利满足人数"
-                    >
-                        {
-                            getFieldDecorator('fullNumber')(
-                                <Row>
-                                    <Col span={2}>
-                                        <div style={{ textAlign: "center" }}>满</div>
-                                    </Col>
-                                    <Col span={10}>
-                                        <Input
-                                            style={styles.inputCss}
-                                            onChange={this.testInt}
-                                            value={fullNumber}
-                                            placeholder="返利满足人数"
-                                            disabled={loadingFlag}
-                                            addonAfter={<div>人</div>}
-                                        />
-                                    </Col>
-                                    <Col span={2}>
-                                        <div style={{ textAlign: "center" }}>返</div>
-                                    </Col>
-                                    <Col span={10}>
-                                        <Input
-                                            style={styles.inputCss}
-                                            onChange={this.testFloat}
-                                            value={fullPersonRebate}
-                                            placeholder="满足后返利金额"
-                                            disabled={!fullNumber || loadingFlag}
-                                            addonAfter={<div>元</div>}
-                                        />
-                                    </Col>
-                                </Row>
+                            })(
+                                <Radio.Group onChange={() => {
+                                    this.setState({ fullNumber: null, fullPersonRebate: null })
+                                }}>
+                                    <Radio value={1}>单次返利</Radio>
+                                    <Radio value={2}>多少返利</Radio>
+                                </Radio.Group>
                             )
                         }
                     </FormItem>
+                    {
+                        rebateVal === 1 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="单人返利金额"
+                            >
+                                {
+                                    getFieldDecorator('singlePersonRebate', {
+                                        rules: [
+                                            { required: true, message: "单人返利金额", whitespace: true },
+                                            { validator: this.FloatValidator, }
+                                        ]
+                                    })(<Input
+                                        style={styles.inputCss}
+                                        placeholder="请填写单人返利金额"
+                                        disabled={loadingFlag}
+                                        addonAfter={<div>元</div>}
+                                    />)
+                                }
+                            </FormItem>
+                            :
+                            null
+                    }
+                    {
+                        rebateVal === 1 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="返利满足人数"
+                            >
+                                {
+                                    getFieldDecorator('fullNumber')(
+                                        <Row>
+                                            <Col span={2}>
+                                                <div style={{ textAlign: "center" }}>满</div>
+                                            </Col>
+                                            <Col span={10}>
+                                                <Input
+                                                    style={styles.inputCss}
+                                                    onChange={this.testInt}
+                                                    value={fullNumber}
+                                                    placeholder="返利满足人数"
+                                                    disabled={loadingFlag}
+                                                    addonAfter={<div>人</div>}
+                                                />
+                                            </Col>
+                                            <Col span={2}>
+                                                <div style={{ textAlign: "center" }}>返</div>
+                                            </Col>
+                                            <Col span={10}>
+                                                <Input
+                                                    style={styles.inputCss}
+                                                    onChange={this.testFloat}
+                                                    value={fullPersonRebate}
+                                                    placeholder="满足后返利金额"
+                                                    disabled={!fullNumber || loadingFlag}
+                                                    addonAfter={<div>元</div>}
+                                                />
+                                            </Col>
+                                        </Row>
+                                    )
+                                }
+                            </FormItem>
+                            :
+                            null
+                    }
+                    {
+                        rebateVal === 2 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="返利次数"
+                            >
+                                {
+                                    getFieldDecorator('rebateNumber', {
+                                        initialValue: "",
+                                        rules: [
+                                            { required: true, message: "请选择返利次数" }
+                                        ]
+                                    })(
+                                        <Select style={styles.select} disabled={loadingFlag} >
+                                            <Option value="">请选择返利次数</Option>
+                                            {rebateNumberMsg.map(o => <Option value={o.value}>{o.value}</Option>)}
+                                        </Select>
+                                    )
+                                }
+                            </FormItem>
+                            :
+                            null
+                    }
+                    {
+                        rebateVal === 2 && rebateNumberVal ?
+                            this.renderFormItem()
+                            :
+                            null
+                    }
+
                 </Form>
             </Modal >
         );

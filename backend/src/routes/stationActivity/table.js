@@ -11,6 +11,15 @@ import { onSetItemDecorator } from '../../components/export';
 import { tableDecorator } from '../../components/tableDecorator';
 import Pc from "../../components/permissionControl";
 import { tableScrollWidth } from "@/configs/config"
+import { rebateNumberMsg } from "./modal"
+
+function randomRgbaColor(min, max) {
+    var r = Math.floor(Math.random() * (max - min) + min);
+    var g = Math.floor(Math.random() * (max - min) + min);
+    var b = Math.floor(Math.random() * (max - min) + min);
+    var alpha = Math.random() * (0.7 - 0.3) + 0.3;
+    return `rgb(${r},${g},${b},${alpha})`;
+}
 
 export const columns = [
     {
@@ -42,6 +51,23 @@ export const columns = [
         key: 'singlePersonRebate',
         dataIndex: 'singlePersonRebate',
         render: t => t || "---"
+    },
+    {
+        title: '返利方式',
+        key: 'rebateMoney',
+        dataIndex: 'rebateMoney',
+        render: t => {
+            if (t) {
+                const arr = t.split(",")
+                let str = []
+                for (let i = 0; i < arr.length; i++) {
+                    str.push(<div style={{ backgroundColor: randomRgbaColor(170, 210) }}>{`${rebateNumberMsg[i].name}: `}&yen;<b style={{fontSize: "1.1em"}}>{arr[i]}</b></div>)
+                }
+                return str
+            } else {
+                return "---"
+            }
+        }
     },
     {
         title: '活动时间',
