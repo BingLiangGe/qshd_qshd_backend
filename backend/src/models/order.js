@@ -1,8 +1,11 @@
 import { query, detail, defaultData, finish, recovery } from '../services/order';
+import batteryStation from '../services/batteryStation';
 import createModel from './base';
 import { isSuccess } from '../configs/error';
 import { lossBattery, queryDepositDetail } from "../services/deposit";
 import { message, Modal } from "antd";
+
+const { queryReason, setCabinet } = batteryStation
 
 export default createModel({
     item: {},
@@ -32,6 +35,11 @@ export default createModel({
                     },
                 });
             }
+
+            yield put({
+                type: "queryReason",
+                payload: {}
+            })
         },
         *detail({ payload }, { call, put }) {
             const data = yield call(detail, payload);
@@ -101,7 +109,29 @@ export default createModel({
                     },
                 })
             }
-        }
+        },
+        *queryReason({ payload }, { call, put }) {
+            const data = yield call(queryReason, 0);
+            if (isSuccess(data)) {
+                yield put({
+                    type: 'set',
+                    payload: {
+                        reasonList: data.data || [],
+                    },
+                });
+            }
+        },
+        *setCabinet({ payload, resolve }, { call, put }) {
+            const res = yield call(setCabinet, payload);
+            if (isSuccess(res)) {
+                if (res.data) {
+                    message.success('操作成功');
+                    resolve && resolve()
+                } else {
+                    message.success('操作失败');
+                }
+            }
+        },
     },
     reducers: {
         querySuccess(state, { payload }) {

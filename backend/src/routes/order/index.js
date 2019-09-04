@@ -31,6 +31,9 @@ class Order extends React.Component {
         return (
             <div className={importKeyWord ? '' : 'content-inner'}>
                 <Filter
+                    order={order}
+                    loading={loading}
+                    dispatch={dispatch}
                     query={this.queryChange}
                     edit={this.edit}
                     importKeyWord={importKeyWord}

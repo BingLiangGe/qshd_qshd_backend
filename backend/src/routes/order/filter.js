@@ -2,7 +2,7 @@
  * 按原型只有一个新建按钮
  */
 import React, { Component } from 'react';
-import { Button, Input, Select, Radio, } from 'antd';
+import { Button, Row, Col, Radio, } from 'antd';
 import DateRange, { dayToMoment } from '../../components/dateRange';
 import { api as apiPaths } from '../../services/order';
 import Export from '../../components/export';
@@ -11,6 +11,7 @@ import StreetSelect from '../../components/areaSelect';
 import FilterBottons from "@/components/FilterBottons"
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
+import ReasonModal from '../../components/reasonModal';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -93,7 +94,10 @@ class Filter extends Component {
             keyWord: '',
             status: '',
             dateRange: dayToMoment(1),
+            refundVisible: false,
         };
+
+        this.closeDoorApi = 'order/setCabinet'
     }
 
     getQueryData(reload) {
@@ -156,9 +160,33 @@ class Filter extends Component {
         })
     }
 
+    modalHandleOk = (stationValue, args) => {
+        const { dispatch } = this.props
+        // const barCode = (refundItem.barCode === "---" || refundItem.barCode === "--" || refundItem.barCode === "") ? "未读到电池条码电池" : refundItem.barCode
+        new Promise((resolve) => {
+            dispatch({
+                type: this.closeDoorApi,
+                payload: {
+                    // barCode,
+                    mac: args.mac,
+                    sno: null,
+                    ctrlType: 1,
+                    doors: args.doors,
+                    reason: stationValue,
+                    refundVisible: false,
+                },
+                resolve
+            });
+        }).then(res => {
+            this.setState({ refundVisible: false })
+        })
+    }
+
     render() {
-        const { key, status, dateRange } = this.state;
-        const { importKeyWord, exportTitle, tableDisplay, keys } = this.props;
+        const { key, status, dateRange, refundVisible } = this.state;
+        const { importKeyWord, exportTitle, tableDisplay, keys, dispatch, order: { reasonList }, loading } = this.props;
+        const reasonMsg = reasonList ? reasonList[0] : []
+
         return (
             <div className="filterPageMain">
                 <FillterComponent
@@ -197,12 +225,32 @@ class Filter extends Component {
                     otherParams={{ status }}
                 />
                 {importKeyWord ? null : (
-                    <div>
-                        <RadioGroup value={this.state.status} onChange={this.changeRadio}>
-                            {sels.map(v => <RadioButton value={v.value} >{v.name}</RadioButton>)}
-                        </RadioGroup>
-                    </div>
+                    <Row type="flex" justify="space-between">
+                        <Col>
+                            <RadioGroup value={this.state.status} onChange={this.changeRadio}>
+                                {sels.map(v => <RadioButton value={v.value} >{v.name}</RadioButton>)}
+                            </RadioGroup>
+                        </Col>
+                        <Col>
+                            <Button onClick={() => this.setState({ refundVisible: true })} className="ant-btn opt-but" style={styles.but}>禁用仓门</Button>
+                        </Col>
+                    </Row>
                 )}
+
+                {
+                    refundVisible ? <ReasonModal
+                        pageType={1} //页面类型
+                        refundVisible={refundVisible} //是否显示隐藏modal
+                        reasonMsg={reasonMsg} //原因列表
+                        modalTitle={"禁用舱门"} //弹窗title
+                        inputErrorMessage={"请输入禁用原因"} //输入框错误提示信息
+                        loadingModal={loading.effects[this.closeDoorApi]} //加载loading
+                        dispatch={dispatch}
+                        modalHandleOk={(stationValue, args) => this.modalHandleOk(stationValue, args)} //确定回调函数
+                        cancel={() => this.setState({ refundVisible: false })} //取消回调函数
+                    />
+                        : null
+                }
             </div>
         );
     }
