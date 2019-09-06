@@ -558,10 +558,16 @@ class Filter extends Component {
                     <Col xs={24} sm={24} md={24} lg={16} style={styles.marginBottom1em}>
                         <Row>
                             <Col xs={24} sm={12} md={12} lg={12}>
-                                <Select style={{ ...styles.marginBottom1em }} value={key} onChange={this.keyChange}>
-                                    {options.map(o => <Option value={o.value}>{o.name}</Option>)}
-                                </Select>
-                                <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                                <Row gutter={8}>
+                                    <Col span={9}>
+                                        <Select style={{ ...styles.marginBottom1em, ...styles.select }} value={key} onChange={this.keyChange}>
+                                            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                        </Select>
+                                    </Col>
+                                    <Col span={25}>
+                                        <Input placeholder="输入关键字" style={styles.input} value={keyWord} onChange={this.change} />
+                                    </Col>
+                                </Row>
                             </Col>
                             <Col xs={24} sm={12} md={12} lg={12} style={styles.marginBottom1em}>
                                 <Row type="flex" gutter={10}>
