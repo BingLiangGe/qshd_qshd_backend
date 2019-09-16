@@ -41,7 +41,7 @@ const styles = {
 
 /**
  * 通用列表页头部搜索组件
- * 
+ *
  * @params headerContainer 最上面的返回按钮, 不传不显示
  * @Params searchInput 左边基础搜索, 不传不显示
  * @Params searchDateRange 中间时间筛选, 不传不显示
@@ -49,7 +49,7 @@ const styles = {
  * @Params exportObj 导出按钮, 不传不显示
  * @Params workStatusList 另外的选择器筛选, 不传不显示
  * @Params children 额外增加的, 不传不显示
- * 
+ *
  /// example start ///
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
@@ -72,16 +72,16 @@ import FillterComponent from "@/components/pages/FillterComponent"
                     onSelectChange: (e, that) => {},
                     onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
                 }}
-                searchDateRange={{ 
+                searchDateRange={{
                     dateRange,
                     defaultRange,
                     dateChange: (e, that) => {}
                 }}
-                searchButtons={{ 
-                    searchCallBack: this.props.query, 
-                    resetCallBack: (state)=> {}, 
-                    beginParamName: "begin", 
-                    endParamName: "end" 
+                searchButtons={{
+                    searchCallBack: this.props.query,
+                    resetCallBack: (state)=> {},
+                    beginParamName: "begin",
+                    endParamName: "end"
                 }}
                 exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                 workStatusList={[
@@ -145,6 +145,7 @@ class FillterComponent extends Component {
     }
 
     componentWillMount() {
+        console.log(this.props)
         this.initState(this.props, 1)
     }
 
@@ -310,6 +311,7 @@ class FillterComponent extends Component {
             dateRange, columns, exportTitle, tableDisplay, ids,
             workStatusList
         } = this.state
+        console.log(key, options)
         return (
             <div>
                 {

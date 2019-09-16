@@ -10,98 +10,99 @@ import { defaultData } from '../../services/employeeList';
 
 @shouldComponentUpdate
 class EmployeeList extends React.Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			queryData: {
-			  status: '',
-      }
-		};
-	}
-
-	componentDidUpdate(prevProps, prevState) {
-		if (prevState.queryData !== this.state.queryData) {
-			this.query();
-		}
-	}
-
-	query() {
-		// 请求数据
-		const { dispatch } = this.props;
-		const { queryData } = this.state;
-		let data = {};
-		data = { ...defaultData.query };
-		data.query = queryData;
-		dispatch({
-			type: 'employeeList/query',
-			payload: data
-		});
-	}
-
-	queryChange = queryData => {
-		this.setState({
-			queryData
-		});
-	}
-	select = keys => {
-		this.setState({
-			keys
-		});
-	}
-	delete = keys => {
-		const { dispatch } = this.props;
-		console.dir(keys)
-		dispatch({
-			type: 'employeeList/moveIn',
-			payload: {
-				userIds: keys
-			}
-		});
-	}
-
-	deleteRows = () => {
-    this.setState({
-      keys:[]
-    })
-	  this.child.deleteRows();
-  }
-  onRef = (ref) => {
-    this.child = ref
-  }
-	render() {
-		let  queryData  = this.state.queryData;
-		const { employeeList, loading } = this.props;
-    let tableDisplay =  []
-    if (this.props.employeeList) {
-      if (this.props.employeeList.tableDisplay) {
-        tableDisplay = this.props.employeeList.tableDisplay
-      }
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            queryData: {
+                status: '',
+            }
+        };
     }
-    if (this.props.companyId) {
-      queryData.companyId =  parseInt(this.props.companyId)
+
+    componentDidUpdate(prevProps, prevState) {
+        if (prevState.queryData !== this.state.queryData) {
+            this.query();
+        }
     }
-		return (
-			<div className="content-inner">
-				<Filter
-          deleteRows={this.deleteRows}
-					query={this.queryChange}
-					keys={this.state.keys}
-					delete={this.delete}
-					exportTitle="userExport"
-					tableDisplay={tableDisplay}
-				/>
-				<Table
-          onRef={this.onRef}
-					select={this.select}
-					query={queryData}
-					loading={loading}
-					exportTitle="userExport"
-				/>
-			</div>
-		);
-	}
+
+    query() {
+        // 请求数据
+        const { dispatch } = this.props;
+        const { queryData } = this.state;
+        let data = {};
+        data = { ...defaultData.query };
+        data.query = queryData;
+        dispatch({
+            type: 'employeeList/query',
+            payload: data
+        });
+    }
+
+    queryChange = queryData => {
+        this.setState({
+            queryData
+        });
+    }
+    select = keys => {
+        this.setState({
+            keys
+        });
+    }
+    delete = keys => {
+        const { dispatch } = this.props;
+        console.dir(keys)
+        dispatch({
+            type: 'employeeList/moveIn',
+            payload: {
+                userIds: keys
+            }
+        });
+    }
+
+    deleteRows = () => {
+        this.setState({
+            keys: []
+        })
+        this.child.deleteRows();
+    }
+    onRef = (ref) => {
+        this.child = ref
+    }
+
+    render() {
+        let queryData = this.state.queryData;
+        const { employeeList, loading } = this.props;
+        let tableDisplay = []
+        if (this.props.employeeList) {
+            if (this.props.employeeList.tableDisplay) {
+                tableDisplay = this.props.employeeList.tableDisplay
+            }
+        }
+        if (this.props.companyId) {
+            queryData.companyId = parseInt(this.props.companyId)
+        }
+        return (
+            <div className="content-inner">
+                <Filter
+                    deleteRows={ this.deleteRows }
+                    query={ this.queryChange }
+                    keys={ this.state.keys }
+                    delete={ this.delete }
+                    exportTitle="userExport"
+                    tableDisplay={ tableDisplay }
+                />
+                <Table
+                    onRef={ this.onRef }
+                    select={ this.select }
+                    query={ queryData }
+                    loading={ loading }
+                    exportTitle="userExport"
+                />
+            </div>
+        );
+    }
 }
 
 export default connect(
-	({ employeeList, loading }) => ({ employeeList, loading })
+    ({ employeeList, loading }) => ({ employeeList, loading })
 )(EmployeeList);

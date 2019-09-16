@@ -1787,7 +1787,43 @@ const Routers = ({ history, app }) => {
                 {
                     path: 'filesimg',
                 },
-                {/***/}, // 作为脚本替换路由识别的字符，不可删
+                {
+            		path: 'integralStrategy',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/integralStrategy'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/integralStrategy'));
+            				}
+            			}, 'integralStrategy');
+            		},
+            	},
+            	{
+            		path: 'integralRecords',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/integralRecords'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/integralRecords'));
+            				}
+            			}, 'integralRecords');
+            		},
+            	},
+            	{
+            		path: 'integralLevel',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/integralLevel'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/integralLevel'));
+            				}
+            			}, 'integralLevel');
+            		},
+            	},
+            	{/***/}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
                     getComponent(nextState, cb) {
