@@ -360,7 +360,7 @@ class Filter extends Component {
                 <FillterComponent
                     ref={ref => this.fillterComponentRef = ref}
                     searchInput={{
-                        options1,
+                        options: options1,
                         key,
                     }}
                     searchDateRange={{}}
