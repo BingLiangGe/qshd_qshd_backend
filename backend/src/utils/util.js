@@ -269,7 +269,7 @@ export function keyInputChange(e, { int = false }) {
     if (int) {
         val = val.replace(/\D/ig, "")
     }
-    if (val.length > 9) {
+    if (int && val.length > 9) {
         val = val.substr(0, 9)
     }
     return val
