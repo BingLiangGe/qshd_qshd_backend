@@ -18,9 +18,9 @@
 
 		@s-db: digitalBoard; // 看板前缀
 
-		@a-db-types: device, user, order, alarm, share, fault; // 看板类型
-		@a-db-bcs: #009688, #0096d4, #7986cb, #e38165, @c-search, #e38165; // 看板背景颜色
-		@a-db-icons: '../assets/iocn_equipment.png', '../assets/iocn_user.png', '../assets/iocn_order.png', '../assets/iocn_fault.png', '../assets/iocn_increase.png', '../assets/iocn_fault.png'; // 看板icon
+		@a-db-types: device, user, order, alarm, share, fault, agent; // 看板类型
+		@a-db-bcs: #009688, #0096d4, #7986cb, #e38165, @c-search, #e38165, #009688; // 看板背景颜色
+		@a-db-icons: '../assets/iocn_equipment.png', '../assets/iocn_user.png', '../assets/iocn_order.png', '../assets/iocn_fault.png', '../assets/iocn_increase.png', '../assets/iocn_fault.png', '../assets/iocn_equipment.png'; // 看板icon
 
 		.thead{
 			background: @c-th;
@@ -150,8 +150,8 @@
 			border-radius: 4px;
 			align-items: center;
 			line-height: 1;
-			font-weight: 100;	
-			margin-bottom: 21px;		
+			font-weight: 100;
+			margin-bottom: 21px;
 			.@{s-db}-img{
 				display: block;
 				width: @iw;
@@ -274,7 +274,7 @@
 			}
 		}
 
-		
+
 		.table-thead{
 			.thead();
 			line-height: 1.2;
