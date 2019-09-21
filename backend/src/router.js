@@ -1823,6 +1823,42 @@ const Routers = ({ history, app }) => {
             			}, 'integralLevel');
             		},
             	},
+            	{
+            		path: 'agentBusinessIncome',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/agentBusinessIncome'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/agentBusinessIncome'));
+            				}
+            			}, 'agentBusinessIncome');
+            		},
+            	},
+            	{
+            		path: 'agentBusinessIncome/:month',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/agentBusinessIncome'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/agentBusinessIncome/monthIndex'));
+            				}
+            			}, 'agentBusinessIncome');
+            		},
+            	},
+            	{
+            		path: 'agentBusinessIncome/:month/:day',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/agentBusinessIncome'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/agentBusinessIncome/dayIndex'));
+            				}
+            			}, 'agentBusinessIncome');
+            		},
+            	},
             	{/***/}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
