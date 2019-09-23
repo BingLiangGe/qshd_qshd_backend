@@ -7,10 +7,12 @@ import { Button, message, Row, Col } from 'antd';
 import Pc from "../../components/permissionControl";
 import { api } from "../../services/batteryLose";
 import FillterComponent from "@/components/pages/FillterComponent"
+import { keyInputChange } from "../../utils/util"
 
 
 export const options = [
     { name: '订单号', value: 'orderNo' },
+    { name: '用户ID', value: 'userId' },
     { name: '用户昵称', value: 'userName' },
     { name: '电池SN码', value: 'sno' },
 ];
@@ -58,6 +60,7 @@ class IndexFilter extends Component {
                     searchInput={{
                         options,
                         key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
                     }}
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query }}
