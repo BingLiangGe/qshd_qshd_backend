@@ -145,18 +145,16 @@ class FillterComponent extends Component {
     }
 
     componentWillMount() {
-        console.log(this.props)
         this.initState(this.props, 1)
     }
 
     componentWillReceiveProps(nextProps) {
-        // console.log(nextProps);
         const { otherParams } = this.state
         if (((typeof otherParams === "object" && !Object.keys(otherParams).length) && (typeof nextProps.otherParams === "object" && Object.keys(nextProps.otherParams).length))
             || !_.isEqual(nextProps.otherParams, this.props.otherParams)) {
             this.setState({
                 otherParams: nextProps.otherParams
-            }, () => { console.log(this.state.otherParams) })
+            })
         }
         // if (!_.isEqual(nextProps, this.props)) {
         //     this.initState(nextProps)
@@ -184,7 +182,7 @@ class FillterComponent extends Component {
             }
             this.initStateParam = obj
         }
-        this.setState(obj, () => { console.log(this.state) })
+        this.setState(obj)
     }
 
     onSelectChange = v => this.setState({ key: v, keyWord: undefined })
@@ -257,7 +255,6 @@ class FillterComponent extends Component {
     }
 
     search = (reload, params) => {
-        console.log(reload, params);
         const data = this.getQueryData(reload, params);
         this.props.searchButtons.searchCallBack(data);
     }
@@ -311,7 +308,6 @@ class FillterComponent extends Component {
             dateRange, columns, exportTitle, tableDisplay, ids,
             workStatusList
         } = this.state
-        console.log(key, options)
         return (
             <div>
                 {

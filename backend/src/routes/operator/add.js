@@ -100,7 +100,7 @@ class OperatorAdd extends Component {
 									isEnable: 1,
 									roleIds: []
 								}}
-								roles={roles}
+								roles={roles.filter(_=> _.roleName === "运营商")}
 								ref={d => d ? this.form = d : null}
 							/> :
 							<FormItem label="绑定已有账号" required help={userError} validateStatus={userError ? 'error' : null}>

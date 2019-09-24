@@ -68,6 +68,7 @@ class BaseForm extends Component {
 		const { item = {}, roles, form: { getFieldDecorator }, mode } = this.props;
 		const { recorded } = this.state;
 		const ext = item.ext || {};
+        const newRoles = roles && roles.length === 1 ? roles[0].id : (item.roleIds && item.roleIds.length ? item.roleIds[0] : null)
 		return (
 			<Form layout="horizontal">
 				<Row gutter={16}>
@@ -103,7 +104,7 @@ class BaseForm extends Component {
 					</FormItem></Col>
 					<Col span={12}><FormItem label="所属角色" hasFeedback {...formItemLayout}>
 						{getFieldDecorator('roleIds', {
-							initialValue: item.roleIds[0],
+							initialValue: newRoles,
 							rules: [
 								{
 									required: true,
