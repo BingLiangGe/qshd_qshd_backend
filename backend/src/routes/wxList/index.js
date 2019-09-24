@@ -42,19 +42,23 @@ class WxList extends React.Component {
         let data = {};
         data = { ...defaultData.query };
         data.query = queryData;
-        if (this.props.app.agentFlag != 10) {
-            if (this.props.app.agentFlag) {
-                dispatch({
-                    type: 'wxList/queryAgent',
-                    payload: data
-                });
-            } else {
-                dispatch({
-                    type: 'wxList/query',
-                    payload: data
-                });
-            }
-        }
+        // if (this.props.app.agentFlag != 10) {
+        //     if (this.props.app.agentFlag) {
+        //         dispatch({
+        //             type: 'wxList/queryAgent',
+        //             payload: data
+        //         });
+        //     } else {
+        //         dispatch({
+        //             type: 'wxList/query',
+        //             payload: data
+        //         });
+        //     }
+        // }
+        dispatch({
+            type: 'wxList/query',
+            payload: data
+        });
     }
 
     queryChange = queryData => {
