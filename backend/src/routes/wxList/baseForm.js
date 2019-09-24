@@ -85,7 +85,7 @@ const oldMsg = [
         render: t => t !== null ? t : "---"
     },
     {
-        title: '屏幕分辨率',
+        title: '屏幕尺寸',
         dataIndex: 'mScreen',
         key: 'mScreen',
         render: t => t !== null ? t : "---"
