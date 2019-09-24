@@ -203,20 +203,24 @@ class WxListTable extends Component {
         const { queryData } = this.state;
         const data = { ...queryData };
         data.query = query;
-        if (this.props.agentFlag != 10) {
-            if (this.props.agentFlag) {
-                console.dir('ssss')
-                dispatch({
-                    type: 'wxList/queryAgent',
-                    payload: data
-                });
-            } else {
-                dispatch({
-                    type: 'wxList/query',
-                    payload: data
-                });
-            }
-        }
+        // if (this.props.agentFlag != 10) {
+        //     if (this.props.agentFlag) {
+        //         console.dir('ssss')
+        //         dispatch({
+        //             type: 'wxList/queryAgent',
+        //             payload: data
+        //         });
+        //     } else {
+        //         dispatch({
+        //             type: 'wxList/query',
+        //             payload: data
+        //         });
+        //     }
+        // }
+        dispatch({
+            type: 'wxList/query',
+            payload: data
+        });
     }
 
     pageChange = current => {
