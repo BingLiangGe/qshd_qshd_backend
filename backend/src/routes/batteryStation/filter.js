@@ -183,21 +183,11 @@ class Filter extends Component {
             onlineStatusKey: '',
             deviceStatusKey: '',
             keyWord: '',
-            agentFlag: true,
             searchIccidLoading: false, //查询iccid按钮loading
             sendSyncUtcLoading: false, //同步时间按钮loading
             cabinetBorrowValueFlag: false, //下发电池电量阈值弹窗开关
             borrowRange: "75-95" //电量阈值范围
         }
-    }
-
-    componentDidMount() {
-        if (this.props.agentFlag != 10) {
-            this.setState({
-                agentFlag: this.props.agentFlag
-            })
-        }
-
     }
 
     getQueryData(reload) {
@@ -582,30 +572,25 @@ class Filter extends Component {
                     </Col>
                 </Row>
                 <div style={styles.rd}>
-                    {
-                        !this.state.agentFlag ? <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord}
-                                                       onChange={this.changePassword}/> : null
-                    }
-                    {
-                        !this.state.agentFlag ? <Button icon="switcher" className="opt-but"
-                                                        onClick={this.sendPwdAll}>全部下发柜子密码</Button> : null
-                    }
-                    {
-                        !this.state.agentFlag ?
-                            <Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button> : null
-                    }
-                    {
-                        !this.state.agentFlag ?
-                            <Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button> : null
-                    }
-                    {
-                        !this.state.agentFlag ?
-                            <Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button> : null
-                    }
-                    {
-                        !this.state.agentFlag ? <Button icon="upload" className="opt-but" style={styles.but}
-                                                        onClick={() => this.setState({ importVisible: true })}>导入</Button> : null
-                    }
+                    <Pc url={api.sendPassword}>
+                        <span>
+                            <Input placeholder="输入下发柜子密码" style={styles.input} value={pwdkeyWord}
+                                   onChange={this.changePassword}/>
+                            <Button icon="switcher" className="opt-but"
+                                    onClick={this.sendPwdAll}>全部下发柜子密码</Button>
+                            <Button icon="qrcode" className="opt-but" onClick={this.sendPwd}>下发柜子密码</Button>
+                        </span>
+                    </Pc>
+                    <Pc url={api.sendQrcode}>
+                        <span>
+                            <Button icon="switcher" className="opt-but" onClick={this.sendAll}>全部下发二维码</Button>
+                            <Button icon="qrcode" className="opt-but" onClick={this.sendCode}>下发二维码</Button>
+                        </span>
+                    </Pc>
+                    <Pc url={api.importDevice}>
+                        <Button icon="upload" className="opt-but" style={styles.but}
+                                onClick={() => this.setState({ importVisible: true })}>导入</Button>
+                    </Pc>
 
                     <Export
                         columns={columns}
@@ -615,11 +600,9 @@ class Filter extends Component {
                         ids={keys}
                     />
 
-
-                    {
-                        !this.state.agentFlag ?
-                            <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button> : null
-                    }
+                    <Pc url={api.deleteDevice}>
+                        <Button icon="delete" className="opt-but" onClick={this.showDelete}>删除</Button>
+                    </Pc>
 
                 </div>
                 <div className="clear"></div>
@@ -649,14 +632,16 @@ class Filter extends Component {
                         </Pc>
                     </div>
                     <div style={styles.rightBorder}>
-                        <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}
-                                style={{ width: "100px" }}>
-                            {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
-                        </Select>
-                        {
-                            !this.state.agentFlag ? <Button icon="sync" className="opt-but" style={styles.marginLeft}
-                                                            onClick={this.rebootDevice}>远程重启设备</Button> : null
-                        }
+                        <Pc url={api.rebootDevice}>
+                            <div>
+                                <Select value={deviceStatusKey} onChange={this.deviceStatusKeyChange}
+                                        style={{ width: "100px" }}>
+                                    {deviceStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                </Select>
+                                <Button icon="sync" className="opt-but" style={styles.marginLeft}
+                                        onClick={this.rebootDevice}>远程重启设备</Button>
+                            </div>
+                        </Pc>
                     </div>
                     <div style={styles.dr}>
                         <ExportMultiple exportList={exportList} btnName="导出用户时长"/>
