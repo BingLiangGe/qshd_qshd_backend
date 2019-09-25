@@ -44,6 +44,7 @@ class Index extends React.Component {
                     agentBusinessIncome={agentBusinessIncome}
                     query={this.queryChange}
                     dispatch={dispatch}
+                    queryParams={queryData}
                     exportTitle={'agentBusinessIncomeExport'}
                 />
                 <Table

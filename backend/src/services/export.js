@@ -36,6 +36,8 @@ export const api = {
     userDurationStatisticsExport: '/device/deviceWaitTime/export',
     monthlyAccountDetailExport: '/capital/flow/export',
     unitWarehouseSingularExport: '/device/door/log/export',
+    agentBusinessIncomeExport: '/agent/bill/export',
+    agentBusinessIncomeDayExport: '/agent/bill/detail/export',
 };
 
 makeApi(api);

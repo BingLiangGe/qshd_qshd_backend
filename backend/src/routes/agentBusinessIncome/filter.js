@@ -32,23 +32,34 @@ class IndexFilter extends Component {
 
     render() {
         const { key, workStatusKey, modalVisible } = this.state
-        const { keys, exportTitle, agentBusinessIncome: { tableDisplay, queryData } } = this.props
+        const { keys, exportTitle, agentBusinessIncome: { tableDisplay, queryData }, queryParams } = this.props
         return (
             <div className="filterPageMain">
                 <Row type="flex" justify="space-around">
                     <Col>
                         <Row>
                             <Col style={styles.filterTitle}>上月总收入</Col>
-                            <Col style={styles.filterContent}>&yen; {queryData && queryData.lastMonth ? queryData.lastMonth : 0}</Col>
+                            <Col
+                                style={styles.filterContent}>&yen; {queryData && queryData.lastMonth ? queryData.lastMonth : 0}</Col>
                         </Row>
                     </Col>
                     <Col>
                         <Row>
                             <Col style={styles.filterTitle}>本月总收入</Col>
-                            <Col style={styles.filterContent}>&yen; {queryData && queryData.thisMonth ? queryData.thisMonth : 0}</Col>
+                            <Col
+                                style={styles.filterContent}>&yen; {queryData && queryData.thisMonth ? queryData.thisMonth : 0}</Col>
                         </Row>
                     </Col>
                 </Row>
+                <div style={{ textAlign: "right" }}>
+                    <Export
+                        columns={columns}
+                        title={exportTitle}
+                        queryData={queryParams}
+                        tableDisplay={tableDisplay}
+                        ids={keys}
+                    />
+                </div>
             </div>
         )
     }

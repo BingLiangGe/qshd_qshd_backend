@@ -3,6 +3,7 @@ import { connect } from 'dva'
 import FillterComponent from "@/components/pages/FillterComponent"
 import { keyInputChange } from "@/utils/util"
 import moment from "moment"
+import { columns } from "./dayTable"
 
 
 const options = [
@@ -21,7 +22,7 @@ class Filter extends Component {
 
     render() {
         const { key } = this.state
-        const { params } = this.props
+        const { params, keys, exportTitle, agentBusinessIncome: { dayTableDisplay } } = this.props
         const day = params && params.day ? moment(params.day, "YYYY-MM-DD").format("YYYY年MM月DD日") : ""
         return (
             <div className="filterPageMain">
@@ -37,6 +38,7 @@ class Filter extends Component {
                     searchButtons={{
                         searchCallBack: this.props.query
                     }}
+                    exportObj={{ columns, exportTitle, dayTableDisplay, ids: keys }}
                     otherParams={{ time: this.props.params.day }}
                 />
             </div>

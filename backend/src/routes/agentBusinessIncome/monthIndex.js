@@ -5,8 +5,9 @@
 import React from 'react'
 import { connect } from 'dva'
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
-import Table from './monthTable'
+import Table, { columns } from './monthTable'
 import moment from "moment"
+import Export from "../../components/export"
 
 @shouldComponentUpdate
 class Index extends React.Component {
@@ -36,12 +37,21 @@ class Index extends React.Component {
     render() {
         const { queryData } = this.state
         const { agentBusinessIncome, loading, dispatch, params } = this.props
-        const { monthSelectedRowKeys } = agentBusinessIncome
+        const { monthSelectedRowKeys, monthTableDisplay } = agentBusinessIncome
         const month = params && params.month ? moment(params.month, "YYYY-MM-DD").format("YYYY年MM月") : ""
 
         return (
             <div className="content-inner">
-                <p style={{paddingBottom: "2em", fontSize: "1.1em"}}>{month}收入数据</p>
+                <p>{month}收入数据</p>
+                <div style={{ textAlign: "right", paddingBottom: "1em", fontSize: "1.1em" }}>
+                    <Export
+                        columns={columns}
+                        title={"agentBusinessIncomeExport"}
+                        queryData={queryData}
+                        tableDisplay={monthTableDisplay}
+                        ids={monthSelectedRowKeys}
+                    />
+                </div>
                 <Table
                     select={this.select}
                     agentBusinessIncome={agentBusinessIncome}
@@ -49,7 +59,7 @@ class Index extends React.Component {
                     queryData={queryData}
                     loading={loading}
                     dispatch={dispatch}
-                    exportTitle={'agentBusinessIncomeMonthExport'}
+                    exportTitle={'agentBusinessIncomeExport'}
                 />
             </div>
         )
