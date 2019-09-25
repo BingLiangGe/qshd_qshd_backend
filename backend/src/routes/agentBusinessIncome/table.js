@@ -21,8 +21,8 @@ export const columns = [
     },
     {
         title: '收入',
-        key: 'income',
-        dataIndex: 'income',
+        key: 'netIncome',
+        dataIndex: 'netIncome',
         render: t => t !== null ? t : "---"
     },
     {
