@@ -522,6 +522,10 @@ class RestoreAccountModal extends Component {
                                                         <Col span={14}>无申请凭证图片</Col>
                                                 }
                                             </Row>
+                                            <Row>
+                                                <Col span={6} style={{ textAlign: "right", paddingRight: "8px", marginBottom: "10px" }}><span style={{ color: "#333" }}>申请原因: </span></Col>
+                                                <Col span={14}>{currentItem.refundReason || "---"}</Col>
+                                            </Row>
                                         </div>
                                         <div>
                                             {this.renderAudit()}
