@@ -48,10 +48,10 @@ export const columns = [
     },
     {
         title: '积分变化',
-        key: 'status',
-        dataIndex: 'status',
-        render: t => t === 0 ? "正常" : t === 1 ? "失效" : null
-    },
+        key: 'change',
+        dataIndex: 'change',
+        render: t => t || "---"
+    }
     // {
     //     title: '操作',
     //     key: 'opt'
@@ -77,7 +77,7 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Link to={ `/integralRecords/${ record.sno }` }>详情</Link>
+            <Link to={`/integralRecords/${record.sno}`}>详情</Link>
         </div>
     )
 
@@ -92,18 +92,18 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={ tableScrollWidth(newColumns.length) }
-                    dataSource={ list }
-                    columns={ newColumns }
-                    pagination={ getPagination({
+                    scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={newColumns}
+                    pagination={getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    }) }
-                    rowSelection={ rowSelection }
-                    loading={ loading.effects[this.queryApi] }
-                    { ...props }
+                    })}
+                    rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
                     rowKey="id"
                 />
             </div>
