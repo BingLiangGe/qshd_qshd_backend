@@ -50,7 +50,7 @@ export const columns = [
         title: '积分变化',
         key: 'change',
         dataIndex: 'change',
-        render: t => t || "---"
+        render: t => t !== null ? t : "---"
     }
     // {
     //     title: '操作',
