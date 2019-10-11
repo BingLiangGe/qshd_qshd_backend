@@ -28,7 +28,8 @@ export const workStatus = [
     { name: '超租', value: 8 },
     { name: '丢失', value: 9 },
     { name: '黑名单', value: 10 },
-    { name: '积分过期', value: 11 }
+    { name: '积分过期', value: 11 },
+    { name: '退租', value: 12 }
 ]
 
 class IndexFilter extends Component {
@@ -62,7 +63,7 @@ class IndexFilter extends Component {
                     }}
                     searchButtons={{
                         searchCallBack: this.props.query,
-                        beginParamName: "startTime",
+                        beginParamName: "startTime"
                     }}
                     workStatusList={[
                         {
