@@ -29,7 +29,9 @@ export const workStatus = [
     { name: '丢失', value: 9 },
     { name: '黑名单', value: 10 },
     { name: '积分过期', value: 11 },
-    { name: '退租', value: 12 }
+    { name: '退租金', value: 12 },
+    { name: '手动黑名单', value: 13 },
+    { name: '退押金', value: 14 },
 ]
 
 class IndexFilter extends Component {
