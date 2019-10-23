@@ -259,7 +259,7 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('noticeContent', {
                                             rules: [
-                                                { required: true, message: '请输入公告标题!', whitespace: true },
+                                                { required: true, message: '请输入公告内容!', whitespace: true },
                                                 { validator: this.handleConfirmNoticeContent }
                                             ],
                                         })(
