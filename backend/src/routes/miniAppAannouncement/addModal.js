@@ -4,7 +4,7 @@
  */
 
 import React, { Component } from 'react'
-import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, message, Radio } from 'antd'
+import { Modal, Form, DatePicker, TimePicker, Button, Spin, Input, message, Radio } from 'antd'
 // import message from '../routes/message';
 const FormItem = Form.Item
 const { TextArea } = Input
@@ -78,6 +78,9 @@ class Sample extends Component {
     }
 
     handleCancel = () => {
+        const { loading, ctrlType } = this.props
+        const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice"}`]
+        if (loadingFlag) return
         this.setState({ visible: false })
     }
 
@@ -177,6 +180,7 @@ class Sample extends Component {
         const noticeContent = record && record.noticeDetail ? record.noticeDetail : null
 
         const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice"}`]
+        console.log(loadingFlag)
         return (
             <div>
                 {
@@ -190,7 +194,6 @@ class Sample extends Component {
                         <Modal
                             width="80%"
                             style={{ top: "10%", height: "80%", borderRadius: "4px" }}
-                            maskClosable={true}
                             keyboard={false}
                             visible={visible}
                             maskClosable={false}
@@ -202,7 +205,7 @@ class Sample extends Component {
                                 // <Button key="submit" type="primary" loading={loading} onClick={this.handleOk}>提交</Button>
                             ]}
                         >
-                            <div>
+                            <Spin tip="正在提交..." spinning={!!loadingFlag}>
                                 <Form onSubmit={this.handleSubmit}>
 
                                     <Form.Item
@@ -287,7 +290,7 @@ class Sample extends Component {
                                 <Button type="primary" htmlType="submit">Submit</Button>
                             </Form.Item> */}
                                 </Form>
-                            </div>
+                            </Spin>
                         </Modal>
                         : null
                 }
