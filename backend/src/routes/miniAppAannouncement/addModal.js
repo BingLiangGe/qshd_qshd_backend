@@ -3,56 +3,57 @@
  * author: Peng
  */
 
-import React, { Component } from 'react';
-import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, message, Radio } from 'antd';
+import React, { Component } from 'react'
+import { Modal, Form, DatePicker, TimePicker, Button, Select, Input, message, Radio } from 'antd'
 // import message from '../routes/message';
-const FormItem = Form.Item;
-const { TextArea } = Input;
-const RadioGroup = Radio.Group;
-import moment from 'moment';
+const FormItem = Form.Item
+const { TextArea } = Input
+const RadioGroup = Radio.Group
+import moment from 'moment'
 import RichText from "../../components/richText"
 
 const styles = {
     marginBottom: {
         height: "70px",
         overflow: "hidden",
-        margin: 0,
+        margin: 0
     },
     input: {
-        marginBottom: '10px',
+        marginBottom: '10px'
     },
     fl: {
-        float: "left",
+        float: "left"
     },
     countsSpan: {
         position: "absolute",
         bottom: "0",
         right: "5px",
-        color: "#999",
-    },
+        color: "#999"
+    }
 }
 const formItemLayout = {
     labelCol: {
-        span: 5,
+        span: 5
     },
     wrapperCol: {
-        span: 19,
+        span: 19
     },
     style: styles.input
-};
+}
 
-let code = '';
+let code = ''
 let lastTime,
     nextTime,
     lastCode,
-    nextCode;
+    nextCode
+
 @Form.create()
 class Sample extends Component {
     constructor(props) {
-        super(props);
+        super(props)
         this.state = {
             visible: false,
-            inputCounts: 0,//内容输入个数
+            inputCounts: 0//内容输入个数
         }
     }
 
@@ -60,7 +61,7 @@ class Sample extends Component {
         const { ctrlType, record } = this.props
         const { visible } = this.state
         this.setState({
-            visible: true,
+            visible: true
         }, () => {
             if (ctrlType === 2 && this.state.visible) {
                 this.props.form.setFieldsValue({
@@ -69,23 +70,23 @@ class Sample extends Component {
                     noticeTitle: record.title,
                     noticeContent: record.noticeDetail,
                     expiredType: record.expiredType,
-                    displayType: record.displayType,
+                    displayType: record.displayType
                 })
                 this.setState({ inputCounts: record.noticeDetail.length })
             }
-        });
+        })
     }
 
     handleCancel = () => {
-        this.setState({ visible: false });
+        this.setState({ visible: false })
     }
 
     handleSubmit = (e) => {
-        e.preventDefault();
+        e.preventDefault()
         const { dispatch, ctrlType, queryData } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
             if (err) {
-                return;
+                return
             }
             const startTime = fieldsValue.startTime.format('YYYY-MM-DD HH:mm:ss')
             const endTime = fieldsValue.endTime.format('YYYY-MM-DD HH:mm:ss')
@@ -101,17 +102,17 @@ class Sample extends Component {
             }
             new Promise((resolve, reject) => {
                 ctrlType === 1 ? dispatch({
-                    type: "miniAppAannouncement/addNotice",
-                    payload: {
-                        releaseTime: startTime,
-                        endTime,
-                        title: noticeTitle,
-                        noticeDetail: noticeContent,
-                        expiredType,
-                        displayType,
-                    },
-                    resolve
-                }) :
+                        type: "miniAppAannouncement/addNotice",
+                        payload: {
+                            releaseTime: startTime,
+                            endTime,
+                            title: noticeTitle,
+                            noticeDetail: noticeContent,
+                            expiredType,
+                            displayType
+                        },
+                        resolve
+                    }) :
                     dispatch({
                         type: "miniAppAannouncement/editNotice",
                         payload: {
@@ -121,15 +122,15 @@ class Sample extends Component {
                             title: noticeTitle,
                             noticeDetail: noticeContent,
                             expiredType,
-                            displayType,
+                            displayType
                         },
                         resolve,
                         queryData
                     })
             }).then(() => {
-                this.setState({ visible: false });
+                this.setState({ visible: false })
             })
-        });
+        })
     }
 
     handleConfirmNoticeTitle = (rule, value, callback) => {
@@ -137,7 +138,7 @@ class Sample extends Component {
             callback()
             return
         }
-        const val = value.replace(/(^\s*)|(\s*$)/g, "");
+        const val = value.replace(/(^\s*)|(\s*$)/g, "")
         if (val.length > 60) {
             callback("标题长度最长60位!")
             this.props.form.setFieldsValue({ noticeTitle: val.substr(0, 60) })
@@ -150,7 +151,7 @@ class Sample extends Component {
             callback()
             return
         }
-        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        let val = value.replace(/(^\s*)|(\s*$)/g, "")
         if (val.length > 200) {
             val = val.substr(0, 200)
         }
@@ -167,15 +168,15 @@ class Sample extends Component {
     render() {
         let { inputCounts, visible } = this.state
         const { ctrlType, loading, record } = this.props
-        const { getFieldDecorator } = this.props.form;
+        const { getFieldDecorator } = this.props.form
         const titleName = ctrlType === 2 ? "编辑公告" : "添加公告"
         const config = {
-            rules: [{ type: 'object', required: true, message: '请选择时间!' }],
-        };
+            rules: [{ type: 'object', required: true, message: '请选择时间!' }]
+        }
 
         const noticeContent = record && record.noticeDetail ? record.noticeDetail : null
 
-        const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice" }`]
+        const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice"}`]
         return (
             <div>
                 {
@@ -192,6 +193,7 @@ class Sample extends Component {
                             maskClosable={true}
                             keyboard={false}
                             visible={visible}
+                            maskClosable={false}
                             title={`${titleName}`}
                             onOk={this.handleSubmit}
                             onCancel={this.handleCancel}
@@ -208,7 +210,8 @@ class Sample extends Component {
                                         label="开始时间"
                                     >
                                         {getFieldDecorator('startTime', config)(
-                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={loadingFlag}/>
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }}
+                                                        disabled={loadingFlag}/>
                                         )}
                                     </Form.Item>
                                     <Form.Item
@@ -216,7 +219,8 @@ class Sample extends Component {
                                         label="结束时间"
                                     >
                                         {getFieldDecorator('endTime', config)(
-                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }} disabled={loadingFlag}/>
+                                            <DatePicker showTime format="YYYY-MM-DD HH:mm:ss" style={{ width: "100%" }}
+                                                        disabled={loadingFlag}/>
                                         )}
                                     </Form.Item>
                                     <Form.Item
@@ -224,7 +228,7 @@ class Sample extends Component {
                                         label="过期类型"
                                     >
                                         {getFieldDecorator('expiredType', {
-                                            rules: [{ required: true, message: '请选择过期类型!' }],
+                                            rules: [{ required: true, message: '请选择过期类型!' }]
                                         })(
                                             <RadioGroup disabled={loadingFlag}>
                                                 <Radio value={0}>过期后在小程序展示</Radio>
@@ -237,7 +241,7 @@ class Sample extends Component {
                                         label="是否首页显示"
                                     >
                                         {getFieldDecorator('displayType', {
-                                            rules: [{ required: true, message: '请选择是否首页显示!' }],
+                                            rules: [{ required: true, message: '请选择是否首页显示!' }]
                                         })(
                                             <RadioGroup disabled={loadingFlag}>
                                                 <Radio value={0}>是</Radio>
@@ -253,7 +257,7 @@ class Sample extends Component {
                                             rules: [
                                                 { required: true, message: '请输入公告标题!', whitespace: true },
                                                 { validator: this.handleConfirmNoticeTitle }
-                                            ],
+                                            ]
                                         })(
                                             <Input placeholder="请输入公告标题" disabled={loadingFlag}/>
                                         )}
@@ -264,11 +268,11 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('noticeContent', {
                                             rules: [
-                                                { required: true, message: '请输入公告内容!', whitespace: true },
+                                                { required: true, message: '请输入公告内容!', whitespace: true }
                                                 // { validator: this.handleConfirmNoticeContent }
-                                            ],
+                                            ]
                                         })(
-                                            <RichText changeInfo={this.changeInfo} protocolInfo={noticeContent} />
+                                            <RichText changeInfo={this.changeInfo} protocolInfo={noticeContent}/>
                                         )}
                                         {/*<TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />*/}
                                         {/*<span style={styles.countsSpan}>{inputCounts}/200</span>*/}
@@ -284,7 +288,7 @@ class Sample extends Component {
                             </Form.Item> */}
                                 </Form>
                             </div>
-                        </Modal >
+                        </Modal>
                         : null
                 }
             </div>
@@ -293,4 +297,4 @@ class Sample extends Component {
     }
 }
 
-export default Form.create()(Sample);
+export default Form.create()(Sample)
