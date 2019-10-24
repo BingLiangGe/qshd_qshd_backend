@@ -1,24 +1,25 @@
-import makeApi from './index';
+import makeApi from './index'
 
 export const defaultData = {
-  current: 1,
-  size: 20,
-  query: {
-    
-  }
-};
+    current: 1,
+    size: 20,
+    query: {}
+}
 
 export const api = {
-  //query: '/user/page',POST /company/companyWalletChargeOrder/companyRecordList
-  query: '/company/companyWalletUseRecord/companyRecordList',
-};
+    //query: '/user/page',POST /company/companyWalletChargeOrder/companyRecordList
+    query: '/company/companyWalletUseRecord/companyRecordList',
+    queryFinance: '/company/companyWalletUseRecord/financeCompanyRecordList'
+}
 
-const services = makeApi(api);
+const services = makeApi(api)
 const {
-  query,
-} = services;
+    query,
+    queryFinance
+} = services
 
 export {
-  query,
-};
-export default services;
+    query,
+    queryFinance
+}
+export default services

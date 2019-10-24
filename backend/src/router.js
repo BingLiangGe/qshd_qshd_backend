@@ -1412,6 +1412,18 @@ const Routers = ({ history, app }) => {
                     },
                 },
                 {
+                    path: 'enterpriseOperationRecordFinance', // 财务专用
+                    getComponent(nextState, cb) {
+                        pathChange = false;
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/enterpriseOperationRecord'));
+                            if (!pathChange) {
+                                cb(null, require('./routes/enterpriseOperationRecord'));
+                            }
+                        }, 'enterpriseOperationRecord');
+                    },
+                },
+                {
                     path: 'financialRecords',
                     getComponent(nextState, cb) {
                         pathChange = false;
