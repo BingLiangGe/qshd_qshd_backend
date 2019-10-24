@@ -10,6 +10,7 @@ const FormItem = Form.Item;
 const { TextArea } = Input;
 const RadioGroup = Radio.Group;
 import moment from 'moment';
+import RichText from "../../components/richText"
 
 const styles = {
     marginBottom: {
@@ -31,6 +32,12 @@ const styles = {
     },
 }
 const formItemLayout = {
+    labelCol: {
+        span: 5,
+    },
+    wrapperCol: {
+        span: 19,
+    },
     style: styles.input
 };
 
@@ -131,9 +138,9 @@ class Sample extends Component {
             return
         }
         const val = value.replace(/(^\s*)|(\s*$)/g, "");
-        if (val.length > 12) {
-            callback("标题长度最长12位!")
-            this.props.form.setFieldsValue({ noticeTitle: val.substr(0, 12) })
+        if (val.length > 60) {
+            callback("标题长度最长60位!")
+            this.props.form.setFieldsValue({ noticeTitle: val.substr(0, 60) })
         }
         callback()
     }
@@ -152,24 +159,21 @@ class Sample extends Component {
         callback()
     }
 
+    changeInfo = (noticeContent) => {
+        const { form: { setFieldsValue } } = this.props
+        setFieldsValue({ noticeContent })
+    }
+
     render() {
         let { inputCounts, visible } = this.state
-        const { ctrlType, loading } = this.props
+        const { ctrlType, loading, record } = this.props
         const { getFieldDecorator } = this.props.form;
         const titleName = ctrlType === 2 ? "编辑公告" : "添加公告"
         const config = {
             rules: [{ type: 'object', required: true, message: '请选择时间!' }],
         };
-        const formItemLayout = {
-            labelCol: {
-                xs: { span: 24 },
-                sm: { span: 8 },
-            },
-            wrapperCol: {
-                xs: { span: 26 },
-                sm: { span: 12 },
-            },
-        };
+
+        const noticeContent = record && record.noticeDetail ? record.noticeDetail : null
 
         const loadingFlag = loading.effects[`miniAppAannouncement/${ctrlType === 2 ? "editNotice" : "addNotice" }`]
         return (
@@ -183,7 +187,8 @@ class Sample extends Component {
 
                     visible ?
                         <Modal
-                            width="600"
+                            width="80%"
+                            style={{ top: "10%", height: "80%", borderRadius: "4px" }}
                             maskClosable={true}
                             keyboard={false}
                             visible={visible}
@@ -260,12 +265,13 @@ class Sample extends Component {
                                         {getFieldDecorator('noticeContent', {
                                             rules: [
                                                 { required: true, message: '请输入公告内容!', whitespace: true },
-                                                { validator: this.handleConfirmNoticeContent }
+                                                // { validator: this.handleConfirmNoticeContent }
                                             ],
                                         })(
-                                            <TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />
+                                            <RichText changeInfo={this.changeInfo} protocolInfo={noticeContent} />
                                         )}
-                                        <span style={styles.countsSpan}>{inputCounts}/200</span>
+                                        {/*<TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />*/}
+                                        {/*<span style={styles.countsSpan}>{inputCounts}/200</span>*/}
                                     </Form.Item>
 
                                     {/* <Form.Item
