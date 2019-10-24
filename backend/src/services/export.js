@@ -41,6 +41,7 @@ export const api = {
     rentListExport: '/rent/list/export',
     stationMasterListExport: '/stationmaster/list/export',
     stationCashOutExport: '/stationmaster/extract/export',
+    enterpriseExport: '/company/companyWalletUseRecord/export',
 };
 
 makeApi(api);

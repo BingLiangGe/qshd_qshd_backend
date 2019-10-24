@@ -104,10 +104,11 @@ class EnterpriseOperationRecord extends React.Component {
     render() {
         const { queryData } = this.state
         const { enterpriseOperationRecord: { tableDisplay, payTypeIds }, loading, dispatch, route: { path } } = this.props
+        const isFinance = path === "enterpriseOperationRecordFinance"
         return (
             <div className="content-inner">
                 {
-                    path !== "enterpriseOperationRecordFinance" ?
+                    !isFinance ?
                         <div>
                             <div><h3 style={{
                                 fontSize: '14px',
@@ -148,6 +149,7 @@ class EnterpriseOperationRecord extends React.Component {
                 />
                 <Table
                     select={this.select}
+                    isFinance={isFinance}
                     query={queryData}
                     loading={loading}
                     exportTitle="enterpriseExport"

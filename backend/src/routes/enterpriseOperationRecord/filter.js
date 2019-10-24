@@ -1,15 +1,15 @@
-
-import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message, Row, Col } from 'antd';
-import DateRange from '../../components/dateRange';
-import Export from '../../components/export';
-import Pc from '../../components/permissionControl';
-import { api } from '../../services/enterpriseOperationRecord';
-import { columns } from './table';
-import { options } from '../Doorfailure/filter';
+import React, { Component } from 'react'
+import { Button, Input, Modal, Select, message, Row, Col } from 'antd'
+import DateRange from '../../components/dateRange'
+import Export from '../../components/export'
+import Pc from '../../components/permissionControl'
+import { api } from '../../services/enterpriseOperationRecord'
+import { columns } from './table'
+import { options } from '../Doorfailure/filter'
 import FilterBottons from "@/components/FilterBottons"
 import { keyInputChange } from "@/utils/util"
-const ButtonGroup = Button.Group;
+
+const ButtonGroup = Button.Group
 
 export const styles = {
     main: {
@@ -28,7 +28,7 @@ export const styles = {
         display: 'inline-block',
         width: '200px',
         borderLeft: '1px solid #ccc',
-        paddingLeft: '10px',
+        paddingLeft: '10px'
     },
     input: {
         width: '10em',
@@ -56,20 +56,20 @@ export const styles = {
         display: 'inline-block'
     },
     marginBottom1em: {
-        marginBottom: "0.8em",
+        marginBottom: "0.8em"
     },
     searchArg: {
         width: '100%',
-        padding: "0 1em",
-    },
-};
+        padding: "0 1em"
+    }
+}
 
 export const options1 = [
     { name: '流水号', value: 'tradeNo' },
     { name: '用户昵称', value: 'nickName' },
     { name: '用户ID', value: 'userID' },
-    { name: '手机号码', value: 'mobile' },
-];
+    { name: '手机号码', value: 'mobile' }
+]
 export const options2 = [
     { name: '操作类型', value: '' },
     { name: '租金代缴', value: 4 },
@@ -77,8 +77,8 @@ export const options2 = [
     { name: '余额充值', value: 8 },
     { name: '余额充值撤销', value: 10 },
     // { name: '财务撤销租金', value: 10 },
-    { name: '电池找回租金退回', value: 13 },
-];
+    { name: '电池找回租金退回', value: 13 }
+]
 
 export const options3 = [
     { name: '操作类型', value: '' },
@@ -94,26 +94,26 @@ export const options3 = [
     { name: '保证金充值', value: 9 },
     // { name: '余额充值撤销', value: 10 },
     { name: '保证金充值撤销', value: 11 },
-    { name: '电池找回保证金退回', value: 12 },
-];
+    { name: '电池找回保证金退回', value: 12 }
+]
 
 class Filter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             key1: 'tradeNo',
             key2: '',
             keyWord: '',
             dateRange: []
-        };
+        }
     }
 
     getQueryData() {
-        const { keyWord, key1, key2, dateRange } = this.state;
+        const { keyWord, key1, key2, dateRange } = this.state
         let queryData = {
             begin: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : undefined,
             end: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : undefined
-        };
+        }
         if (this.state.keyWord && this.state.keyWord != '') {
             queryData[this.state.key1] = this.state.keyWord
         }
@@ -124,29 +124,29 @@ class Filter extends Component {
     }
 
     delete = () => {
-        const { keys } = this.props;
-        this.setState({ modalVisible: false });
-        this.props.delete(keys);
+        const { keys } = this.props
+        this.setState({ modalVisible: false })
+        this.props.delete(keys)
     }
 
     openModal = () => {
-        const { keys } = this.props;
-        if (keys && keys.length) this.setState({ modalVisible: true });
-        else message.warning('请选择要移入黑名单的用户');
+        const { keys } = this.props
+        if (keys && keys.length) this.setState({ modalVisible: true })
+        else message.warning('请选择要移入黑名单的用户')
     }
 
     dateChange = dateRange => {
-        this.setState({ dateRange });
+        this.setState({ dateRange })
     }
 
     change = e => {
-        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })
     }
     keyChange1 = key => {
-        this.setState({ key1: key });
+        this.setState({ key1: key })
     }
     keyChange2 = key => {
-        this.setState({ key2: key });
+        this.setState({ key2: key })
     }
 
     search = () => {
@@ -159,26 +159,26 @@ class Filter extends Component {
                 return
             }
         }
-        this.props.query(this.getQueryData());
+        this.props.query(this.getQueryData())
     }
 
 
     reset = () => {
-        const { keyWord, key1, key2, dateRange } = this.state;
+        const { keyWord, key1, key2, dateRange } = this.state
         // 清理参数，调用上层
         this.setState({
             key1: 'tradeNo',
             key2: '',
             keyWord: '',
             dateRange: ['', '']
-        });
+        })
         this.props.query({
             nickname: '',
             gender: '',
             hasMobile: '',
             begin: '',
-            end: '',
-        });
+            end: ''
+        })
     }
 
     onButtonClick = (type) => {
@@ -198,12 +198,12 @@ class Filter extends Component {
                 payLoad: {},
                 payTypeIds: arr
             })
-        });
+        })
     }
 
     render() {
-        const { key1, key2, keyWord, dateRange, modalVisible } = this.state;
-        const { keys, exportTitle, payTypeIds, tableDisplay } = this.props;
+        const { key1, key2, keyWord, dateRange, modalVisible } = this.state
+        const { keys, exportTitle, payTypeIds, tableDisplay } = this.props
         const btnGroupTrigger = JSON.stringify(payTypeIds) === "[4,6,8,10,13]"
         const optionsAll = btnGroupTrigger ? options2 : options3
         return (
@@ -222,7 +222,9 @@ class Filter extends Component {
                                     placeholder={'输入关键字'}
                                     style={styles.input}
                                     value={keyWord}
-                                    onChange={(e) => { this.setState({ keyWord: keyInputChange(e, { int: this.state.key1 === "userID" }) }) }}
+                                    onChange={(e) => {
+                                        this.setState({ keyWord: keyInputChange(e, { int: this.state.key1 === "userID" }) })
+                                    }}
                                 />
                             </Col>
                         </Row>
@@ -234,8 +236,11 @@ class Filter extends Component {
                             onChange={this.dateChange}
                         />
                     </Col>
-                    <Col xs={24} sm={24} md={12} lg={8} style={{ ...styles.marginBottom1em, textAlign: window.innerWidth >= 1200 || window.innerWidth >= 768 ? "right" : "left" }}>
-                        <FilterBottons search={this.search} reset={this.reset} />
+                    <Col xs={24} sm={24} md={12} lg={8} style={{
+                        ...styles.marginBottom1em,
+                        textAlign: window.innerWidth >= 1200 || window.innerWidth >= 768 ? "right" : "left"
+                    }}>
+                        <FilterBottons search={this.search} reset={this.reset}/>
                     </Col>
 
 
@@ -261,13 +266,13 @@ class Filter extends Component {
                         </ButtonGroup>
                     </div>
                     <div style={styles.bv}>
-                        {/* <Export
-							tableDisplay={tableDisplay}
-							columns={columns}
-							title={exportTitle}
-							queryData={this.getQueryData()}
-							ids={keys}
-						/> */}
+                        <Export
+                            tableDisplay={tableDisplay}
+                            columns={columns}
+                            title={exportTitle}
+                            queryData={this.getQueryData()}
+                            ids={keys}
+                        />
                         {/*<Pc url={api.movein}>*/}
                         {/*<Button onClick={this.openModal} icon="close" className="opt-but">移入黑名单</Button>*/}
                         {/*</Pc>*/}
@@ -281,14 +286,12 @@ class Filter extends Component {
                     onCancel={() => this.setState({ modalVisible: false })}
                 >
                     确定要将选中的用户移入黑名单？
-				</Modal>
+                </Modal>
             </div>
-        );
+        )
     }
 }
 
-Filter.propTypes = {
+Filter.propTypes = {}
 
-};
-
-export default Filter;
+export default Filter
