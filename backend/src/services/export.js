@@ -38,6 +38,9 @@ export const api = {
     unitWarehouseSingularExport: '/device/door/log/export',
     agentBusinessIncomeExport: '/agent/bill/export',
     agentBusinessIncomeDayExport: '/agent/bill/detail/export',
+    rentListExport: '/rent/list/export',
+    stationMasterListExport: '/stationmaster/list/export',
+    stationCashOutExport: '/stationmaster/extract/export',
 };
 
 makeApi(api);

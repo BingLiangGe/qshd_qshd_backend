@@ -4,6 +4,7 @@
 
 import React, { Component } from 'react';
 import FillterComponent from "@/components/pages/FillterComponent"
+import { columns } from "./table"
 
 
 export const options = [
@@ -30,6 +31,7 @@ class IndexFilter extends Component {
                     }}
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query }}
+                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                 />
             </div>
         );

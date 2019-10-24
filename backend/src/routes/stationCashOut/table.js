@@ -2,14 +2,14 @@
  * Created by C:\Users\admin on 2019/06/10.
  */
 
-import React, { Component } from 'react';
-import { Table, Modal, message, Input } from 'antd';
-import { Link } from 'dva/router';
-import { defaultData, api } from '../../services/stationCashOut';
-import Pc from "../../components/permissionControl";
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
+import React, { Component } from 'react'
+import { Table, Modal, message, Input } from 'antd'
+import { Link } from 'dva/router'
+import { defaultData, api } from '../../services/stationCashOut'
+import Pc from "../../components/permissionControl"
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
 import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
@@ -17,80 +17,80 @@ export const columns = [
         title: '姓名',
         key: 'name',
         dataIndex: 'name',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '开户行',
         key: 'openingBank',
         dataIndex: 'openingBank',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '银行卡号',
         key: 'bankCardNumber',
         dataIndex: 'bankCardNumber',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '身份证号码',
         key: 'cardNo',
         dataIndex: 'cardNo',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '提现金额',
         key: 'preTaxMoney',
         dataIndex: 'preTaxMoney',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '税后金额',
         key: 'afterTaxMoney',
         dataIndex: 'afterTaxMoney',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '申请时间',
         key: 'applyTime',
         dataIndex: 'applyTime',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '处理时间',
         key: 'operationTime',
         dataIndex: 'operationTime',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '状态',
         key: 'status',
         dataIndex: 'status',
-        render: t => t === 1 ? "待处理" : t === 2 ? "已处理" : t === 3 ? "已拒绝" : "---",
+        render: t => t || "---"
     },
     {
         title: '操作',
-        key: 'opt',
+        key: 'opt'
     }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
             current: 1, size: 20,
             rejectVisible: false,
-            rejectValue: "",
-        };
-        this.queryApi = 'stationCashOut/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+            rejectValue: ""
+        }
+        this.queryApi = 'stationCashOut/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     showConfirm = (id) => {
         const { loading } = this.props
@@ -103,8 +103,9 @@ class IndexTable extends Component {
             onOk: () => {
                 this.submitReject({ id, status: 1 })
             },
-            onCancel() { },
-        });
+            onCancel() {
+            }
+        })
     }
 
     submitReject = (arg) => {
@@ -113,7 +114,7 @@ class IndexTable extends Component {
             dispatch({
                 type: "stationCashOut/operate",
                 payload: arg,
-                resolve,
+                resolve
             })
         }).then(res => {
             if (res) {
@@ -153,12 +154,12 @@ class IndexTable extends Component {
     }
 
     render() {
-        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current, rejectVisible, rejectValue } = this.state;
+        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current, rejectVisible, rejectValue } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const loadingFlag = loading.effects["stationCashOut/operate"]
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
@@ -202,9 +203,9 @@ class IndexTable extends Component {
                 }
 
             </div>
-        );
+        )
     }
 }
 
-export default IndexTable;
+export default IndexTable
 
