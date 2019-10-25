@@ -38,7 +38,7 @@ class IndexFilter extends Component {
                         }
                     }}
                     searchDateRange={{}}
-                    searchButtons={{ searchCallBack: this.props.query }}
+                    searchButtons={{ searchCallBack: this.props.query, beginParamName: "startTime" }}
                     exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                 />
             </div>
