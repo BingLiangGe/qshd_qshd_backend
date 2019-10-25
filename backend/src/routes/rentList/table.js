@@ -50,11 +50,13 @@ export const columns = [
     {
         title: '缴费城市',
         key: 'payCity',
+        dataIndex: 'payCity',
         render: v => `${v.province}/${v.city}`
     },
     {
         title: '时长',
         key: 'useTime',
+        dataIndex: 'useTime',
         render: v => `${v.num}${v.unit}`
     },
     // {
