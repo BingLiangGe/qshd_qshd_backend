@@ -2,85 +2,85 @@
  * Created by lcchen on 2018/08/20.
  */
 
-import React, { Component } from 'react';
-import { Table } from 'antd';
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/rentList';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
+import React, { Component } from 'react'
+import { Table } from 'antd'
+import { Link } from 'dva/router'
+import { defaultData } from '../../services/rentList'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
 import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
         title: '订单号',
         key: 'orderNo',
-        dataIndex: 'orderNo',
+        dataIndex: 'orderNo'
     },
     {
         title: '订单状态',
         key: 'statusDesc',
-        dataIndex: 'statusDesc',
+        dataIndex: 'statusDesc'
     },
     {
         title: '用户ID',
         key: 'userId',
-        dataIndex: 'userId',
+        dataIndex: 'userId'
     },
     {
         title: '用户名称',
         key: 'userName',
-        dataIndex: 'userName',
+        dataIndex: 'userName'
     },
     {
         title: '到期时间',
         key: 'validTime',
-        dataIndex: 'validTime',
+        dataIndex: 'validTime'
     },
     {
         title: '支付时间',
         key: 'payTime',
-        dataIndex: 'payTime',
+        dataIndex: 'payTime'
     },
     {
         title: '前一张订单号',
         key: 'preOrderNo',
-        dataIndex: 'preOrderNo',
+        dataIndex: 'preOrderNo'
     },
     {
         title: '缴费城市',
-        key: 'payCity',
-        dataIndex: 'payCity',
-        render: v => `${v.province}/${v.city}`
+        key: 'city',
+        dataIndex: 'city',
+        render: t => t || "---"
     },
     {
         title: '时长',
-        key: 'useTime',
-        dataIndex: 'useTime',
-        render: v => `${v.num}${v.unit}`
-    },
+        key: 'num',
+        dataIndex: 'num',
+        render: t => t || "---"
+    }
     // {
     // 	title: '操作',
     // 	key: 'opt',
     // }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
-            current: 1, size: 20,
-        };
-        this.queryApi = 'rentList/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+            current: 1, size: 20
+        }
+        this.queryApi = 'rentList/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     renderOpt = (text, record) => (
         <div>
@@ -89,12 +89,12 @@ class IndexTable extends Component {
     )
 
     render() {
-        const { select, selectedRowKeys, rentList: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current } = this.state;
+        const { select, selectedRowKeys, rentList: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
@@ -114,9 +114,9 @@ class IndexTable extends Component {
                     rowKey="id"
                 />
             </div>
-        );
+        )
     }
 }
 
-export default IndexTable;
+export default IndexTable
 
