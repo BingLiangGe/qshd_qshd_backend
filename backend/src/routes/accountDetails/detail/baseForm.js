@@ -121,15 +121,20 @@ const columns = [
         dataIndex: 'depositUserNum'
     },
     {
-        title: '单次扣除保证金金额(4818电池)',
-        key: 'depositLoseOneEight',
-        dataIndex: 'depositLoseOneEight'
+        title: '单次扣除保证金金额',
+        key: 'loseDeduction',
+        dataIndex: 'loseDeduction'
     },
-    {
-        title: '单次扣除保证金金额(4814电池)',
-        key: 'depositLoseOneFour',
-        dataIndex: 'depositLoseOneFour'
-    },
+    // {
+    //     title: '单次扣除保证金金额(4818电池)',
+    //     key: 'depositLoseOneEight',
+    //     dataIndex: 'depositLoseOneEight'
+    // },
+    // {
+    //     title: '单次扣除保证金金额(4814电池)',
+    //     key: 'depositLoseOneFour',
+    //     dataIndex: 'depositLoseOneFour'
+    // },
 
 ]
 
