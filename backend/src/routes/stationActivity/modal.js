@@ -308,7 +308,7 @@ class MyModal extends React.Component {
                                     this.setState({ fullNumber: null, fullPersonRebate: null })
                                 }}>
                                     <Radio value={1}>单次返利</Radio>
-                                    <Radio value={2}>多少返利</Radio>
+                                    <Radio value={2}>多次返利</Radio>
                                 </Radio.Group>
                             )
                         }
