@@ -59,7 +59,7 @@ export const columns = [
         title: '状态',
         key: 'status',
         dataIndex: 'status',
-        render: t => t === 0 ? "待审核" : t === 1 ? "已通过" : t === 2 ? "已拒绝" : "---",
+        render: t => t || "---"// t === 0 ? "待审核" : t === 1 ? "已通过" : t === 2 ? "已拒绝" : "---",
     },
     {
         title: '操作',
@@ -112,7 +112,7 @@ class IndexTable extends Component {
     }
 
     renderOpt = (text, record) => (
-        record.status === 0 ?
+        record.status === "待审核" ?
             <div>
                 <span style={{ marginRight: "10px" }}>
                     <Pc url={api.approval}>

@@ -48,7 +48,7 @@ export const columns = [
         title: '返利金额',
         key: 'rebate',
         dataIndex: 'rebate',
-        render: t => t || "---",
+        render: t => t !== null ? t + "元" : "---",
     },
     {
         title: '照片',
