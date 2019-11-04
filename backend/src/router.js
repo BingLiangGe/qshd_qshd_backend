@@ -1871,6 +1871,30 @@ const Routers = ({ history, app }) => {
             			}, 'agentBusinessIncome');
             		},
             	},
+            	{
+            		path: 'doubleElevenLuckDrawRecordList',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/doubleElevenLuckDrawRecordList'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/doubleElevenLuckDrawRecordList'));
+            				}
+            			}, 'doubleElevenLuckDrawRecordList');
+            		},
+            	},
+            	{
+            		path: 'doubleElevenPayRecordList',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/doubleElevenPayRecordList'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/doubleElevenPayRecordList'));
+            				}
+            			}, 'doubleElevenPayRecordList');
+            		},
+            	},
             	{/***/}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',

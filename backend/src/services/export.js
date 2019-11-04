@@ -42,6 +42,7 @@ export const api = {
     stationMasterListExport: '/stationmaster/list/export',
     stationCashOutExport: '/stationmaster/extract/export',
     enterpriseExport: '/company/companyWalletUseRecord/export',
+    doubleElevenLuckDrawRecordListExport: '/activity/activityLotteryRecord/export',
 };
 
 makeApi(api);
