@@ -3,78 +3,93 @@
  * author: Peng
  */
 
-import React, { Component } from 'react';
-import { Modal, Form, DatePicker, Tooltip, Button, Select, Input, InputNumber, Icon, Radio, Row, Col } from 'antd';
+import React, { Component } from 'react'
+import {
+    Modal,
+    Form,
+    DatePicker,
+    Tooltip,
+    Button,
+    Select,
+    Input,
+    InputNumber,
+    Icon,
+    Radio,
+    Row,
+    Col,
+    Checkbox
+} from 'antd'
 // import message from '../routes/message';
 import { numberExp } from "@/utils/regExp"
-import moment from 'moment';
-import "./index.less";
-const { RangePicker } = DatePicker;
-const FormItem = Form.Item;
-const { TextArea } = Input;
-const RadioGroup = Radio.Group;
+import moment from 'moment'
+import "./index.less"
+
+const { RangePicker } = DatePicker
+const FormItem = Form.Item
+const { TextArea } = Input
+const RadioGroup = Radio.Group
 
 const styles = {
     marginBottom: {
         height: "70px",
         overflow: "hidden",
-        margin: 0,
+        margin: 0
     },
     input: {
-        marginBottom: '10px',
+        marginBottom: '10px'
     },
     fl: {
-        float: "left",
+        float: "left"
     },
     countsSpan: {
         maxWidth: "20%",
         position: "absolute",
         bottom: "0",
         transform: "translateX(20%)",
-        color: "#999",
-    },
+        color: "#999"
+    }
 }
 const formItemLayout = {
     style: styles.input
-};
+}
 
 
 let workStatus = [
-    { name: '不限', value: '' },
-];
+    { name: '不限', value: '' }
+]
 
-let code = '';
+let code = ''
 let lastTime,
     nextTime,
     lastCode,
-    nextCode;
+    nextCode
 
 class Sample extends Component {
     constructor(props) {
-        super(props);
+        super(props)
         this.state = {
-            keyWord: [
-            ],//输入数据
-            inputCounts: 0,//使用说明内容输入个数
-            couponTitleCounts: 0,//优惠券标题输入个数
+            keyWord: [], //输入数据
+            inputCounts: 0, //使用说明内容输入个数
+            couponTitleCounts: 0, //优惠券标题输入个数
             couponTitleTotalCounts: 15,//优惠券标题输入总数
-            couponNumberCounts: 0,//优惠券数量输入个数
-            couponNumberTotalCounts: 1000000,//优惠券数量输入总数
-            couponTypeStatus: 1,//优惠券种类 1 = 天数券, 2 = 现金券
-            giveDuration: "",//赠送多少时长
-            satisfy: "",//满足多少钱
-            subtract: "",//减去多少钱
-            validDay: "",//领取后有效时长
+            couponNumberCounts: 0, //优惠券数量输入个数
+            couponNumberTotalCounts: 1000000, //优惠券数量输入总数
+            couponTypeStatus: 1, //优惠券种类 1 = 天数券, 2 = 现金券
+            giveDuration: "", //赠送多少时长
+            satisfy: "", //满足多少钱
+            subtract: "", //减去多少钱
+            validDay: "", //领取后有效时长
             validDayRadioVal: 0,//使用有效期单选框值
-            fixedDate: "",//固定日期
+            fixedDate: "", //固定日期
+            isrefundValue: true // true能退款, false不能退款
         }
     }
 
     handleSubmit = (e) => {
-        e.preventDefault();
+        e.preventDefault()
         const { dispatch, ctrlType, queryData, form: { setFields } } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
-            const { fixedDate, validDay, subtract, giveDuration, satisfy, couponTypeStatus } = this.state
+            const { fixedDate, validDay, subtract, isrefundValue, giveDuration, satisfy, couponTypeStatus } = this.state
             const startTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[0] ? fixedDate[0].format('YYYY-MM-DD HH:mm') : "") : ""
             const endTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[1] ? fixedDate[1].format('YYYY-MM-DD HH:mm') : "") : ""
             const grantStartTime = fieldsValue.paymentTime && fieldsValue.paymentTime[0] ? fieldsValue.paymentTime[0].format('YYYY-MM-DD HH:mm:ss') : ""
@@ -106,7 +121,7 @@ class Sample extends Component {
             }
             if (
                 couponTypeStatus === 2 && ((!subtract || !satisfy) ||
-                    (!this.regExpPrice(subtract)) || (!this.regExpPrice(satisfy))) ||
+                (!this.regExpPrice(subtract)) || (!this.regExpPrice(satisfy))) ||
                 (subtract > 1000000 || satisfy > 1000000)
             ) {
                 setFields({
@@ -154,8 +169,13 @@ class Sample extends Component {
                 grantEndTime,
                 remarks: fieldsValue.remarks,
                 peopleLimitNumber: fieldsValue.peopleLimitNumber,
-                city: fieldsValue.city,
+                city: fieldsValue.city
             }
+
+            if (couponTypeStatus === 2) {
+                data["isrefund"] = isrefundValue
+            }
+
             // const startC = moment(startTime).valueOf()
             // const endC = moment(endTime).valueOf()
             // if (startC >= endC) {
@@ -166,7 +186,7 @@ class Sample extends Component {
                 type: "couponList/addCoupon",
                 payload: data
             })
-        });
+        })
     }
 
     handleConfirmCouponTitle = (rule, value, callback) => {
@@ -175,7 +195,7 @@ class Sample extends Component {
             return
         }
         const { couponTitleTotalCounts } = this.state
-        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        let val = value.replace(/(^\s*)|(\s*$)/g, "")
         if (Number(val.length) > (couponTitleTotalCounts)) {
             val = val.substr(0, couponTitleTotalCounts)
             callback("长度不能大于" + couponTitleTotalCounts)
@@ -194,8 +214,8 @@ class Sample extends Component {
         const { form: { getFieldValue } } = this.props
         const { couponNumberTotalCounts } = this.state
         const peopleLimitNumber = Number(getFieldValue("peopleLimitNumber"))
-        let val = String(value).replace(/(^\s*)|(\s*$)/g, "");
-        val = val.replace(/^[^1-9]|[^0-9]*/g, "");
+        let val = String(value).replace(/(^\s*)|(\s*$)/g, "")
+        val = val.replace(/^[^1-9]|[^0-9]*/g, "")
         let newVal = val
         if (Number(val) >= couponNumberTotalCounts) {
             newVal = couponNumberTotalCounts
@@ -222,7 +242,7 @@ class Sample extends Component {
             callback()
             return
         }
-        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        let val = value.replace(/(^\s*)|(\s*$)/g, "")
         if (val.length > 200) {
             val = val.substr(0, 200)
         }
@@ -238,14 +258,14 @@ class Sample extends Component {
         }
         const { form: { getFieldValue } } = this.props
         const couponNumber = Number(getFieldValue("couponNumber"))
-        let val = String(value).replace(/(^\s*)|(\s*$)/g, "");
+        let val = String(value).replace(/(^\s*)|(\s*$)/g, "")
         val = val.replace(/[^0-9]*/g, "")
         if (Number(val) > couponNumber) {
             val = couponNumber
         }
         this.props.form.setFields({
             peopleLimitNumber: {
-                value: Number(val),
+                value: Number(val)
             }
         })
         callback()
@@ -258,7 +278,7 @@ class Sample extends Component {
         this.props.form.setFieldsValue({
             giveDuration: "",
             satisfy: "",
-            subtract: "",
+            subtract: ""
         })
         this.props.form.setFields({
             city: {
@@ -269,7 +289,7 @@ class Sample extends Component {
 
     disabledDate = (current) => {
         // Can not select days before today and yesterday
-        return current && current < moment(new Date()).add(-1, 'days');
+        return current && current < moment(new Date()).add(-1, 'days')
     }
 
     validDayRadioChange = (e) => {
@@ -278,7 +298,7 @@ class Sample extends Component {
         this.setState({
             validDayRadioVal: tar,
             fixedDate: "",
-            validDay: "",
+            validDay: ""
         })
         if (tar === -1) {
             setFieldsValue({ validDay: tar })
@@ -288,7 +308,7 @@ class Sample extends Component {
     handleSelectChange = (value, name) => {
         this.props.form.setFieldsValue({
             [name]: value
-        });
+        })
     }
 
     clearValidDayError = () => {
@@ -309,6 +329,10 @@ class Sample extends Component {
         return newVal
     }
 
+    isrefundChange = (e) => {
+        this.setState({ isrefundValue: e.target.checked })
+    }
+
     render() {
         let {
             inputCounts,
@@ -322,28 +346,29 @@ class Sample extends Component {
             subtract,
             validDay,
             validDayRadioVal,
+            isrefundValue
         } = this.state
         const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
-        const { getFieldDecorator, setFields, getFieldValue } = this.props.form;
+        const { getFieldDecorator, setFields, getFieldValue } = this.props.form
         const ctrlType = currentItem && currentItem.id ? 2 : 1
         const titleName = ctrlType === 2 ? "编辑优惠券" : "添加优惠券"
         const config = {
-            rules: [{ type: 'object', required: true, message: '请选择时间!' }],
-        };
+            rules: [{ type: 'object', required: true, message: '请选择时间!' }]
+        }
         const disabledFlag = loading.effects['couponList/addCoupon']
         const formItemLayout = {
             labelCol: {
                 xs: { span: 24 },
-                sm: { span: 8 },
+                sm: { span: 8 }
             },
             wrapperCol: {
                 xs: { span: 26 },
-                sm: { span: 12 },
-            },
-        };
+                sm: { span: 12 }
+            }
+        }
 
         if (cityMsg && cityMsg.length) {
-            workStatus = [...workStatus, ...cityMsg];
+            workStatus = [...workStatus, ...cityMsg]
         }
 
         return (
@@ -375,14 +400,15 @@ class Sample extends Component {
                                             rules: [
                                                 { required: true, message: '请输入优惠券名称!', whitespace: true },
                                                 { validator: this.handleConfirmCouponTitle }
-                                            ],
+                                            ]
                                         })(
-                                            <Input placeholder="请输入优惠券名称" disabled={disabledFlag} className="couponTitleCss" style={{ width: "100%" }} addonAfter={
+                                            <Input placeholder="请输入优惠券名称" disabled={disabledFlag}
+                                                   className="couponTitleCss" style={{ width: "100%" }} addonAfter={
                                                 <div style={{ backgroundColor: "transparent" }}>
                                                     <span className="currentCountsCss">{couponTitleCounts}</span>
                                                     <span className="totalCountsCss">/{couponTitleTotalCounts}</span>
                                                 </div>
-                                            } />
+                                            }/>
                                         )}
                                     </Form.Item>
 
@@ -392,10 +418,12 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('grantCondition', {
                                             rules: [
-                                                { required: true, message: '请选择发放条件!' },
+                                                { required: true, message: '请选择发放条件!' }
                                             ]
                                         })(
-                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag} placeholder="请选择发放条件" onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag}
+                                                    placeholder="请选择发放条件"
+                                                    onChange={(val) => this.handleSelectChange(val, "grantCondition")}>
                                                 <Option value={1}>老带新</Option>
                                                 <Option value={2}>客服奖励</Option>
                                                 <Option value={3}>用户领取</Option>
@@ -410,12 +438,13 @@ class Sample extends Component {
                                         {getFieldDecorator('type', {
                                             initialValue: 1,
                                             rules: [
-                                                { required: true, message: '请选择券种类!' },
+                                                { required: true, message: '请选择券种类!' }
                                             ]
                                         })(
                                             <Row>
                                                 <Col span={6}>
-                                                    <Select disabled={disabledFlag} value={couponTypeStatus} onChange={this.couponTypeChange}>
+                                                    <Select disabled={disabledFlag} value={couponTypeStatus}
+                                                            onChange={this.couponTypeChange}>
                                                         <Option value={1}>天数券</Option>
                                                         <Option value={2}>现金券</Option>
                                                     </Select>
@@ -440,7 +469,10 @@ class Sample extends Component {
                                                                                 }
                                                                             })
                                                                         }}
-                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                        style={{
+                                                                            display: "inline-block",
+                                                                            width: "100px"
+                                                                        }}
                                                                     />
                                                                     <span> 天</span>
                                                                 </Col> :
@@ -459,7 +491,10 @@ class Sample extends Component {
                                                                                 }
                                                                             })
                                                                         }}
-                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                        style={{
+                                                                            display: "inline-block",
+                                                                            width: "100px"
+                                                                        }}
                                                                     />
                                                                     <span> 元, </span>
                                                                     <span> 抵扣 </span>
@@ -475,9 +510,17 @@ class Sample extends Component {
                                                                                 }
                                                                             })
                                                                         }}
-                                                                        style={{ display: "inline-block", width: "100px" }}
+                                                                        style={{
+                                                                            display: "inline-block",
+                                                                            width: "100px"
+                                                                        }}
                                                                     />
                                                                     <span> 元</span>
+                                                                    <div>
+                                                                        <Checkbox
+                                                                            onChange={this.isrefundChange}
+                                                                            checked={isrefundValue}>能否退款</Checkbox>
+                                                                    </div>
                                                                 </Col>
                                                         }
                                                     </Row>
@@ -496,7 +539,7 @@ class Sample extends Component {
                                                     rules: [
                                                         { required: true, message: '请输入优惠券数量!' },
                                                         { validator: this.handleConfirmCouponNumber }
-                                                    ],
+                                                    ]
                                                 })(
                                                     <Input
                                                         disabled={disabledFlag}
@@ -505,10 +548,12 @@ class Sample extends Component {
                                                         style={{ width: "100%" }}
                                                         addonAfter={
                                                             <div style={{ backgroundColor: "transparent" }}>
-                                                                <span className="currentCountsCss">{couponNumberCounts}</span>
-                                                                <span className="totalCountsCss">/{couponNumberTotalCounts}</span>
+                                                                <span
+                                                                    className="currentCountsCss">{couponNumberCounts}</span>
+                                                                <span
+                                                                    className="totalCountsCss">/{couponNumberTotalCounts}</span>
                                                             </div>
-                                                        } />
+                                                        }/>
                                                 )}
                                             </Form.Item>
                                             : null
@@ -520,7 +565,7 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('validDay', {
                                             initialValue: validDayRadioVal,
-                                            rules: [{ required: true, message: '请正确选择使用有效期!' }],
+                                            rules: [{ required: true, message: '请正确选择使用有效期!' }]
                                         })(
                                             <RadioGroup disabled={disabledFlag} onChange={this.validDayRadioChange}>
                                                 <Radio value={0}>
@@ -529,14 +574,17 @@ class Sample extends Component {
                                                         style={{ width: "70%" }}
                                                         disabled={validDayRadioVal !== 0}
                                                         disabledDate={this.disabledDate}
-                                                        onChange={date => { this.setState({ fixedDate: date }); this.clearValidDayError(); }}
+                                                        onChange={date => {
+                                                            this.setState({ fixedDate: date })
+                                                            this.clearValidDayError()
+                                                        }}
                                                         showTime={{
                                                             hideDisabledOptions: true,
-                                                            defaultValue: [moment('00:00:00', 'HH:mm'), moment('11:59:59', 'HH:mm')],
+                                                            defaultValue: [moment('00:00:00', 'HH:mm'), moment('11:59:59', 'HH:mm')]
                                                         }}
                                                         format="YYYY-MM-DD HH:mm"
                                                     />
-                                                </Radio><br />
+                                                </Radio><br/>
                                                 <Radio value={1}>
                                                     <span>领取后, 有效时长: </span>
                                                     <InputNumber
@@ -544,13 +592,13 @@ class Sample extends Component {
                                                         min={1}
                                                         value={validDay}
                                                         onChange={val => {
-                                                            this.setState({ validDay: this.substrDay(val) });
-                                                            this.clearValidDayError();
+                                                            this.setState({ validDay: this.substrDay(val) })
+                                                            this.clearValidDayError()
                                                         }}
                                                         style={{ display: "inline-block", width: "100px" }}
                                                     />
                                                     <span> 天</span>
-                                                </Radio><br />
+                                                </Radio><br/>
                                                 <Radio value={-1}>永久</Radio>
                                             </RadioGroup>
                                         )}
@@ -561,14 +609,14 @@ class Sample extends Component {
                                         label="发放时间"
                                     >
                                         {getFieldDecorator('paymentTime', {
-                                            rules: [{ required: true, message: '请选择发放开始结束时间!' }],
+                                            rules: [{ required: true, message: '请选择发放开始结束时间!' }]
                                         })(
                                             <RangePicker
                                                 disabled={disabledFlag}
                                                 disabledDate={this.disabledDate}
                                                 showTime={{
                                                     hideDisabledOptions: true,
-                                                    defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')],
+                                                    defaultValue: [moment('00:00:00', 'HH:mm:ss'), moment('11:59:59', 'HH:mm:ss')]
                                                 }}
                                                 format="YYYY-MM-DD HH:mm:ss"
                                             />
@@ -583,9 +631,11 @@ class Sample extends Component {
                                             rules: [
                                                 { required: true, message: '请输入优惠券使用说明内容!', whitespace: true },
                                                 { validator: this.handleConfirmremarks }
-                                            ],
+                                            ]
                                         })(
-                                            <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px", maxWidth: "80%" }} placeholder="请输入优惠券使用说明内容" />
+                                            <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }}
+                                                      style={{ paddingBottom: "25px", maxWidth: "80%" }}
+                                                      placeholder="请输入优惠券使用说明内容"/>
                                         )}
                                         <span style={styles.countsSpan}>{inputCounts}/200</span>
                                     </Form.Item>
@@ -595,8 +645,9 @@ class Sample extends Component {
                                         label={(
                                             <span>
                                                 每人限领&nbsp;
-                                                <Tooltip title={<div><span style={{ color: "#f04134" }}> 0 </span>为不限制领取张数</div>}>
-                                                    <Icon type="question-circle-o" />
+                                                <Tooltip title={<div><span style={{ color: "#f04134" }}> 0 </span>为不限制领取张数
+                                                </div>}>
+                                                    <Icon type="question-circle-o"/>
                                                 </Tooltip>
                                             </span>
                                         )}
@@ -605,7 +656,7 @@ class Sample extends Component {
                                             rules: [
                                                 { required: true, message: '请输入限领张数!' },
                                                 { validator: this.handleConfirmPeopleLimitNumber }
-                                            ],
+                                            ]
                                         })(
                                             <InputNumber
                                                 disabled={disabledFlag}
@@ -622,10 +673,12 @@ class Sample extends Component {
                                         {getFieldDecorator('city', {
                                             initialValue: "",
                                             rules: [
-                                                { required: couponTypeStatus === 1, message: '请选择地区范围!', },
+                                                { required: couponTypeStatus === 1, message: '请选择地区范围!' }
                                             ]
                                         })(
-                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag} placeholder="请选择地区范围" onChange={(val) => this.handleSelectChange(val, "city")}>
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag}
+                                                    placeholder="请选择地区范围"
+                                                    onChange={(val) => this.handleSelectChange(val, "city")}>
                                                 {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                                             </Select>
                                         )}
@@ -633,7 +686,7 @@ class Sample extends Component {
 
                                 </Form>
                             </div>
-                        </Modal >
+                        </Modal>
                         : null
                 }
             </div>
@@ -642,4 +695,4 @@ class Sample extends Component {
     }
 }
 
-export default Form.create()(Sample);
+export default Form.create()(Sample)
