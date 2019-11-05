@@ -6,7 +6,7 @@
 import makeApi from './index';
 
 export const api = {
-	query: '/list',
+	query: '/wallet/userWalletChargeOrder/activityPaymentRecord',
 	detail: '/detail',
 };
 

@@ -10,6 +10,7 @@ import getPagination from '../../components/pagination'
 import { onSetItemDecorator } from '../../components/export'
 import { tableDecorator } from '../../components/tableDecorator'
 import { tableScrollWidth } from "@/configs/config"
+import _ from "lodash"
 import { isSuccess } from "../../configs/error"
 
 
@@ -37,9 +38,15 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
-        title: '姓名',
-        key: 'addressee',
-        dataIndex: 'addressee',
+        title: '用户名称',
+        key: 'nickName',
+        dataIndex: 'nickName',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '手机号',
+        key: 'mobile',
+        dataIndex: 'mobile',
         render: t => t !== null ? t : "---"
     },
     {
@@ -51,7 +58,7 @@ export const columns = [
     {
         title: '抽奖时间',
         key: 'lckyDrawTime',
-        dataIndex: ' lckyDrawTime',
+        dataIndex: 'lckyDrawTime',
         render: t => t !== null ? t : "---"
     },
     {
@@ -93,6 +100,16 @@ class IndexTable extends Component {
                 : c)
     }
 
+    componentDidUpdate(prevProps, prevState, snapshot) {
+        const { editItem } = this.state
+        if (!_.isEqual(prevState.editItem, editItem)) {
+            if (editItem) {
+                const { form: { setFieldsValue } } = this.props
+                setFieldsValue({ logisticsNumber: editItem.content })
+            }
+        }
+    }
+
     onChange = selectedRowKeys => {
         this.props.select(selectedRowKeys)
     }
@@ -105,12 +122,18 @@ class IndexTable extends Component {
     renderLogisticsNumber = (text, record) => (
         <div>
             <span>{text}</span>
-            <Button style={styles.smallBtn} onClick={() => this.setState({ editItem: record.userId })}>编辑</Button>
+            <Button style={styles.smallBtn} onClick={() => this.setState({
+                editItem: {
+                    userId: record.userId,
+                    content: record.logisticsNumber
+                }
+            })}>编辑</Button>
         </div>
     )
 
     handleBorrowValue = (rule, value, callback) => {
         if (value) value = String(value).replace(/[^a-zA-Z0-9]/g, "")
+        value = value.substr(0, 30)
         this.props.form.setFieldsValue({ [rule.field]: value })
         callback()
     }
@@ -123,7 +146,7 @@ class IndexTable extends Component {
             if (err) {
                 return
             }
-            values.userId = editItem
+            values.userId = editItem.userId
             new Promise((resolve, reject) => {
                 dispatch({
                     type: this.editApi,
@@ -195,7 +218,7 @@ class IndexTable extends Component {
                                             { validator: this.handleBorrowValue }
                                         ]
                                     })(
-                                        <Input placeholder="请输入物流单号"/>
+                                        <Input placeholder="请输入物流单号" onPressEnter={this.cabinetBorrowValue}/>
                                     )}
                                 </Form.Item>
                             </Form>

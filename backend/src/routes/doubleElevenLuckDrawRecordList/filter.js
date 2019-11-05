@@ -18,7 +18,7 @@ const { template, upload } = doubleElevenLuckDrawRecordList
 
 export const options = [
     { name: '抽奖编号', value: 'id' },
-    { name: '用户名称', value: 'userName' },
+    { name: '用户名称', value: 'nickName' },
     { name: '用户ID', value: 'userId' },
     { name: '手机号', value: 'mobile' },
 ]

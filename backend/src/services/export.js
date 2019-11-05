@@ -1,8 +1,8 @@
 /** 导出相关的接口 */
-import axios from 'axios';
-import { getVersion } from '../utils/request';
-import config from '../configs/config';
-import makeApi from './index';
+import axios from 'axios'
+import { getVersion } from '../utils/request'
+import config from '../configs/config'
+import makeApi from './index'
 
 export const api = {
     productCategoryExport: '/product/productCategory/export',
@@ -43,11 +43,12 @@ export const api = {
     stationCashOutExport: '/stationmaster/extract/export',
     enterpriseExport: '/company/companyWalletUseRecord/export',
     doubleElevenLuckDrawRecordListExport: '/activity/activityLotteryRecord/export',
-};
+    doubleElevenPayRecordListExport: '/wallet/userWalletChargeOrder/activityPaymentRecord/export'
+}
 
-makeApi(api);
+makeApi(api)
 
-const services = {};
+const services = {}
 for (const k in api) {
     services[k] = function (data, onDownloadProgress) {
         return axios.post(api[k], {
@@ -55,26 +56,26 @@ for (const k in api) {
             data,
             version: getVersion(api[k])
         }, {
-                responseType: 'blob',
-                onDownloadProgress,
-                headers: {
-                    Version: getVersion(api[k])
-                }
-            });
-    };
+            responseType: 'blob',
+            onDownloadProgress,
+            headers: {
+                Version: getVersion(api[k])
+            }
+        })
+    }
 }
 
 
 const {
     login,
     logout,
-    query,
-} = services;
+    query
+} = services
 
 export {
     login,
     logout,
-    query,
-};
+    query
+}
 
-export default services;
+export default services
