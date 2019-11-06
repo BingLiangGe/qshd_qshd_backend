@@ -168,10 +168,10 @@ class BaseForm extends Component {
     handleOk = () => {
         const { visibleModal, modalVal, discountType } = this.state
         const { dispatch, agentId } = this.props
-        if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(modalVal)) {
-            message.warning("格式要求: 只能输入大于0的正整数或者两位小数")
-            return
-        }
+        // if (!/^[1-9]+\d*(\.\d{1,2})?$|^0\.([1-9]|\d[1-9])$/.test(modalVal)) {
+        //     message.warning("格式要求: 只能输入大于0的正整数或者两位小数")
+        //     return
+        // }
         new Promise(resolve => {
             dispatch({
                 type: "accountDetails/addMoney",
