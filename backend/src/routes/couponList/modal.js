@@ -81,7 +81,7 @@ class Sample extends Component {
             validDay: "", //领取后有效时长
             validDayRadioVal: 0,//使用有效期单选框值
             fixedDate: "", //固定日期
-            isrefundValue: true // true能退款, false不能退款
+            isrefundValue: false // true能退款, false不能退款
         }
     }
 
@@ -519,7 +519,7 @@ class Sample extends Component {
                                                                     <div>
                                                                         <Checkbox
                                                                             onChange={this.isrefundChange}
-                                                                            checked={isrefundValue}>能否退款</Checkbox>
+                                                                            checked={isrefundValue}>允许退款</Checkbox>
                                                                     </div>
                                                                 </Col>
                                                         }

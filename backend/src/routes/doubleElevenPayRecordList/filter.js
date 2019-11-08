@@ -20,8 +20,8 @@ export const options = [
 
 export const workStatus = [
     { name: '支付类型', value: '' },
-    { name: '大神卡', value: 7 },
-    { name: '99元现金券', value: 9 }
+    { name: '单王卡', value: 4 },
+    { name: '99元现金券', value: 6 }
 ]
 
 class IndexFilter extends Component {
@@ -47,7 +47,7 @@ class IndexFilter extends Component {
                         }
                     }}
                     searchButtons={{
-                        searchCallBack: this.props.query,
+                        searchCallBack: this.props.query
                     }}
                     exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                     workStatusList={[
