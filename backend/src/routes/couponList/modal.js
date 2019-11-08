@@ -524,7 +524,7 @@ class Sample extends Component {
                                                                         <div>
                                                                             <Checkbox
                                                                                 onChange={this.isrefundChange}
-                                                                                checked={isrefundValue}>允许退款</Checkbox>
+                                                                                checked={isrefundValue}>允许退款（勾选则用户使用该券后，可以自行申请退款，取消勾选则用户使用该券后，对应订单不可进行退款操作）</Checkbox>
                                                                         </div>
                                                                     </Col>
                                                                     : null
