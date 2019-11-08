@@ -74,7 +74,7 @@ class Sample extends Component {
             couponTitleTotalCounts: 15,//优惠券标题输入总数
             couponNumberCounts: 0, //优惠券数量输入个数
             couponNumberTotalCounts: 1000000, //优惠券数量输入总数
-            couponTypeStatus: 1, //优惠券种类 1 = 天数券, 2 = 现金券
+            couponTypeStatus: "", //优惠券种类 1 = 天数券, 2 = 现金券
             giveDuration: "", //赠送多少时长
             satisfy: "", //满足多少钱
             subtract: "", //减去多少钱
@@ -159,7 +159,7 @@ class Sample extends Component {
                 name: fieldsValue.name,
                 grantCondition: fieldsValue.grantCondition,
                 type: couponTypeStatus,
-                num: fieldsValue.type,
+                num: couponTypeStatus === 1 ? giveDuration : couponTypeStatus === 2 ? subtract : 0,
                 freeFlag: satisfy,
                 couponNumber: fieldsValue.couponNumber,
                 validDay: fieldsValue.validDay !== -1 ? validDay : "-1",
@@ -283,6 +283,9 @@ class Sample extends Component {
         this.props.form.setFields({
             city: {
                 errors: null
+            },
+            type: {
+                value: null
             }
         })
     }
@@ -436,7 +439,7 @@ class Sample extends Component {
                                         label="券种类"
                                     >
                                         {getFieldDecorator('type', {
-                                            initialValue: 1,
+                                            initialValue: "",
                                             rules: [
                                                 { required: true, message: '请选择券种类!' }
                                             ]
@@ -445,6 +448,7 @@ class Sample extends Component {
                                                 <Col span={6}>
                                                     <Select disabled={disabledFlag} value={couponTypeStatus}
                                                             onChange={this.couponTypeChange}>
+                                                        <Option value="">选择券种类</Option>
                                                         <Option value={1}>天数券</Option>
                                                         <Option value={2}>现金券</Option>
                                                     </Select>
@@ -476,52 +480,54 @@ class Sample extends Component {
                                                                     />
                                                                     <span> 天</span>
                                                                 </Col> :
-                                                                <Col>
-                                                                    <span style={{ color: "#f04134" }}>*</span>
-                                                                    <span> 订单满: </span>
-                                                                    <InputNumber
-                                                                        disabled={disabledFlag}
-                                                                        min={0.01}
-                                                                        value={satisfy}
-                                                                        onChange={val => {
-                                                                            this.setState({ satisfy: val })
-                                                                            setFields({
-                                                                                type: {
-                                                                                    value: subtract
-                                                                                }
-                                                                            })
-                                                                        }}
-                                                                        style={{
-                                                                            display: "inline-block",
-                                                                            width: "100px"
-                                                                        }}
-                                                                    />
-                                                                    <span> 元, </span>
-                                                                    <span> 抵扣 </span>
-                                                                    <InputNumber
-                                                                        disabled={disabledFlag}
-                                                                        min={0.01}
-                                                                        value={subtract}
-                                                                        onChange={val => {
-                                                                            this.setState({ subtract: val })
-                                                                            setFields({
-                                                                                type: {
-                                                                                    value: val
-                                                                                }
-                                                                            })
-                                                                        }}
-                                                                        style={{
-                                                                            display: "inline-block",
-                                                                            width: "100px"
-                                                                        }}
-                                                                    />
-                                                                    <span> 元</span>
-                                                                    <div>
-                                                                        <Checkbox
-                                                                            onChange={this.isrefundChange}
-                                                                            checked={isrefundValue}>允许退款</Checkbox>
-                                                                    </div>
-                                                                </Col>
+                                                                couponTypeStatus === 2 ?
+                                                                    <Col>
+                                                                        <span style={{ color: "#f04134" }}>*</span>
+                                                                        <span> 订单满: </span>
+                                                                        <InputNumber
+                                                                            disabled={disabledFlag}
+                                                                            min={0.01}
+                                                                            value={satisfy}
+                                                                            onChange={val => {
+                                                                                this.setState({ satisfy: val })
+                                                                                setFields({
+                                                                                    type: {
+                                                                                        value: subtract
+                                                                                    }
+                                                                                })
+                                                                            }}
+                                                                            style={{
+                                                                                display: "inline-block",
+                                                                                width: "100px"
+                                                                            }}
+                                                                        />
+                                                                        <span> 元, </span>
+                                                                        <span> 抵扣 </span>
+                                                                        <InputNumber
+                                                                            disabled={disabledFlag}
+                                                                            min={0.01}
+                                                                            value={subtract}
+                                                                            onChange={val => {
+                                                                                this.setState({ subtract: val })
+                                                                                setFields({
+                                                                                    type: {
+                                                                                        value: val
+                                                                                    }
+                                                                                })
+                                                                            }}
+                                                                            style={{
+                                                                                display: "inline-block",
+                                                                                width: "100px"
+                                                                            }}
+                                                                        />
+                                                                        <span> 元</span>
+                                                                        <div>
+                                                                            <Checkbox
+                                                                                onChange={this.isrefundChange}
+                                                                                checked={isrefundValue}>允许退款</Checkbox>
+                                                                        </div>
+                                                                    </Col>
+                                                                    : null
                                                         }
                                                     </Row>
                                                 </Col>
