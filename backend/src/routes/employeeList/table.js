@@ -1,17 +1,22 @@
 /**
  * 订单表格
  */
-import React, { Component } from 'react';
-import { Table } from 'antd';
-import { connect } from 'dva';
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/employeeList';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
+import React, { Component } from 'react'
+import { Table } from 'antd'
+import { connect } from 'dva'
+import { Link } from 'dva/router'
+import { defaultData } from '../../services/employeeList'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
 import { browserHistory } from 'react-router'
 import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
+    {
+        title: '员工ID',
+        dataIndex: 'userID',
+        key: 'userID'
+    },
     {
         title: '员工昵称',
         dataIndex: 'nickName',
@@ -33,7 +38,7 @@ export const columns = [
     {
         title: '电话',
         dataIndex: 'mobile',
-        key: 'mobile',
+        key: 'mobile'
     },
     {
         title: '入企时间',
@@ -61,12 +66,12 @@ export const columns = [
         title: '操作',
         key: 'opt'
     }
-];
+]
 
 @onSetItemDecorator
 class WxListTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             queryData: { ...defaultData.query },
             selectedRowKeys: [],
@@ -76,66 +81,68 @@ class WxListTable extends Component {
                     total: 0
                 }
             }
-        };
-        this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt });
+        }
+        this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt })
     }
 
     componentDidMount() {
         this.props.onRef(this)
-        this.query();
+        this.query()
     }
 
     componentWillReceiveProps(nextProps) {
         if (nextProps.employeeList) {
-            this.setState({ employeeList: nextProps.employeeList });
+            this.setState({ employeeList: nextProps.employeeList })
         }
         if (nextProps.employeeList.isMoveIn) {
-            this.props.dispatch({ type: 'employeeList/querySuccess', payload: { isMoveIn: false } });
-            this.query();
+            this.props.dispatch({ type: 'employeeList/querySuccess', payload: { isMoveIn: false } })
+            this.query()
         }
     }
 
     componentDidUpdate(prevProps, prevState) {
         if (prevState.queryData !== this.state.queryData) {
-            this.query();
+            this.query()
         }
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     onShowSizeChange = (current, size) => {
-        const { queryData } = this.state;
+        const { queryData } = this.state
         this.setState({
             queryData: { ...queryData, current: 1, size }
-        });
+        })
     }
 
     query() {
         // 请求数据
-        const { dispatch, query } = this.props;
-        const { queryData } = this.state;
-        const data = { ...queryData };
-        data.query = query;
+        const { dispatch, query } = this.props
+        const { queryData } = this.state
+        const data = { ...queryData }
+        data.query = query
         dispatch({
             type: 'employeeList/query',
             payload: data
-        });
+        })
     }
 
     pageChange = current => {
-        const { queryData } = this.state;
+        const { queryData } = this.state
         this.setState({
             queryData: { ...queryData, current }
-        });
+        })
     }
     goDetails = (res) => {
         window.sessionStorage.setItem('employeeList', JSON.stringify(res))
         browserHistory.push('/employeeList/' + res.userID)
     }
     renderOpt = (text, record) => {
-        return <a onClick={() => { this.goDetails(record) }} >详情</a>;
+        return <a onClick={() => {
+            this.goDetails(record)
+        }}>详情</a>
     }
 
     deleteRows = () => {
@@ -145,17 +152,17 @@ class WxListTable extends Component {
     }
 
     render() {
-        const { employeeList, selectedRowKeys } = this.state;
-        const { loading } = this.props;
+        const { employeeList, selectedRowKeys } = this.state
+        const { loading } = this.props
         const rowSelection = {
             selectedRowKeys,
             type: 'radio',
             hideDefaultSelections: 'true',
             onChange: (selectedRowKeys, selectedRows) => {
-                this.setState({ selectedRowKeys });
-                this.props.select(selectedRows);
-            },
-        };
+                this.setState({ selectedRowKeys })
+                this.props.select(selectedRows)
+            }
+        }
         const newColumns = this.getColumns(this.columns)
         return (
             <div>
@@ -174,15 +181,13 @@ class WxListTable extends Component {
                     rowKey="id"
                 />
             </div>
-        );
+        )
     }
 }
 
-WxListTable.propTypes = {
-
-};
+WxListTable.propTypes = {}
 
 export default connect(
     ({ employeeList, loading }) => ({ employeeList, loading })
-)(WxListTable);
+)(WxListTable)
 
