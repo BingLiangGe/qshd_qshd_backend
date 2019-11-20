@@ -1,16 +1,17 @@
-
-import React, { Component } from 'react';
-import { Button, Input, Modal, Select, message, Form, Row, Col } from 'antd';
+import React, { Component } from 'react'
+import { Button, Input, Modal, Select, message, Form, Row, Col } from 'antd'
 import axios from 'axios'
-import { config } from '../../configs';
-const { appKey } = config;
-import { getVersion } from '../../utils/request';
-const { TextArea } = Input;
+import { config } from '../../configs'
+
+const { appKey } = config
+import { getVersion } from '../../utils/request'
+
+const { TextArea } = Input
 import FillterComponent from "@/components/pages/FillterComponent"
 
-let APIV1 = '';
+let APIV1 = ''
 if (process.env.NODE_ENV !== 'production') {
-    APIV1 = '/api/v1';
+    APIV1 = '/api/v1'
 }
 
 export const styles = {
@@ -31,7 +32,7 @@ export const styles = {
         display: 'inline-block',
         width: '200px',
         borderLeft: '1px solid #ccc',
-        paddingLeft: '10px',
+        paddingLeft: '10px'
     },
     input: {
         width: '10em',
@@ -62,46 +63,46 @@ export const styles = {
     },
     remarkTitle: {
         display: "inline-block",
-        width: "5em",
+        width: "5em"
     },
     remarkInput: {
         display: "inline-block",
-        width: "15em",
+        width: "15em"
     }
-};
+}
 
 const formItemLayout = {
     labelCol: {
-        span: 8,
+        span: 8
     },
     wrapperCol: {
-        span: 12,
-    },
-};
+        span: 12
+    }
+}
 
 export const options1 = [
     { name: '员工昵称', value: 'nickname' },
     { name: '员工电话', value: 'mobile' },
     { name: '员工ID', value: 'userId' },
-    { name: '备注', value: 'remark' },
-];
+    { name: '备注', value: 'remark' }
+]
 
 export const options2 = [
     { name: '所有员工', value: '' },
     { name: '无押金', value: 0 },
     { name: '自费', value: 1 },
     { name: '押金代缴', value: 2 }
-];
+]
 
 export const options3 = [
     { name: '员工ID', value: 'userId' },
-    { name: '手机号', value: 'userMobile' },
-];
+    { name: '手机号', value: 'userMobile' }
+]
 
 @Form.create()
 class Filter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             key: 'nickname',
             key2: '',
@@ -118,17 +119,18 @@ class Filter extends Component {
             modal4Visible: false,
             modal5Visible: false,
             modal6Visible: false,
-        };
+            modalLoading: false
+        }
     }
 
     delete = () => {
-        const { keys } = this.props;
-        this.setState({ modalVisible: false });
-        this.props.delete(keys);
+        const { keys } = this.props
+        this.setState({ modalVisible: false })
+        this.props.delete(keys)
     }
     closeModal = () => {
 
-        const { keys } = this.props;
+        const { keys } = this.props
         if (keys && keys.length) {
             if (keys.length == 1) {
                 this.setState({ modal2Visible: 1 })
@@ -140,7 +142,7 @@ class Filter extends Component {
         }
     }
     payModal = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         if (keys && keys.length) {
             if (keys.length == 1) {
                 this.setState({ modal4Visible: true })
@@ -152,7 +154,7 @@ class Filter extends Component {
         }
     }
     retreat = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         if (keys && keys.length) {
             this.setState({ modal2Visible: 2 })
         } else {
@@ -160,7 +162,7 @@ class Filter extends Component {
         }
     }
     rentModal = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         const _this = this
         if (keys && keys.length) {
             if (keys.length == 1) {
@@ -170,8 +172,9 @@ class Filter extends Component {
                     onOk() {
                         _this.setState({ modal5Visible: true })
                     },
-                    onCancel() { },
-                });
+                    onCancel() {
+                    }
+                })
             } else {
                 message.warning('请选择单个用户')
             }
@@ -180,7 +183,7 @@ class Filter extends Component {
         }
     }
     backModal = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         if (keys && keys.length) {
             if (keys.length == 1) {
                 this.setState({ modal3Visible: true })
@@ -196,19 +199,21 @@ class Filter extends Component {
         this.setState({ modalVisible: true })
     }
     change = e => {
-        this.setState({ keyWord1: e.target.value });
+        this.setState({ keyWord1: e.target.value })
     }
     changeRemark = e => {
-        this.setState({ keyWord2: e.target.value });
+        this.setState({ keyWord2: e.target.value })
     }
     keyChange3 = key => {
-        this.setState({ key3: key });
+        this.setState({ key3: key })
     }
 
     rentPay = () => {
+        this.setState({ modalLoading: true })
         const { form: { validateFields } } = this.props
         validateFields((err, values) => {
             if (err) {
+                this.setState({ modalLoading: false })
                 return
             }
             axios.post(APIV1 + '/company/companyUser/payuserWalletRent', {
@@ -226,10 +231,11 @@ class Filter extends Component {
                     message.success("代缴租金成功")
                     this.setState({ modal5Visible: false })
                     this.search(1)
-                    this.props.deleteRows();
+                    this.props.deleteRows()
                 } else {
                     message.error(res.data.message)
                 }
+                this.setState({ modalLoading: false })
             })
         })
     }
@@ -243,7 +249,7 @@ class Filter extends Component {
             message.error('非代缴员工无法退还')
             return
         }
-
+        this.setState({ modalLoading: true })
         axios.post(APIV1 + '/company/companyUser/remanCompanyuser', {
             appKey,
             data: {
@@ -259,13 +265,15 @@ class Filter extends Component {
                 message.success("归还押金成功")
                 this.setState({ modal4Visible: false })
                 this.search(1)
-                this.props.deleteRows();
+                this.props.deleteRows()
             } else {
                 message.error(res.data.message)
             }
+            this.setState({ modalLoading: false })
         })
     }
     depositPay = () => {
+        this.setState({ modalLoading: true })
         axios.post(APIV1 + '/company/companyUser/payuserWallet', {
             appKey,
             data: {
@@ -280,17 +288,19 @@ class Filter extends Component {
                 message.success("代缴押金成功")
                 this.setState({ modal3Visible: false })
                 this.search(1)
-                this.props.deleteRows();
+                this.props.deleteRows()
             } else {
                 message.error(res.data.message)
             }
+            this.setState({ modalLoading: false })
         })
     }
 
     deletePerson = () => {
+        this.setState({ modalLoading: true })
         const { modal2Visible } = this.state
         const { keys, query, deleteRows } = this.props
-        let url, queryData;
+        let url, queryData
         if (modal2Visible === 1) {
             url = "/company/companyUser/delete"
             queryData = {
@@ -315,18 +325,26 @@ class Filter extends Component {
                 message.success(modal2Visible === 2 ? "退租成功" : "删除员工成功")
                 this.setState({ modal2Visible: 0 })
                 this.search(1)
-                deleteRows();
+                deleteRows()
             } else {
                 message.error(res.data.message)
             }
+            this.setState({ modalLoading: false })
         })
     }
 
     addEmployee = () => {
+        this.setState({ modalLoading: true })
         const { key3, keyWord1, keyWord2 } = this.state
         let reg = /^(13[0-9]|14[5-9]|15[012356789]|166|17[0-8]|18[0-9]|19[8-9])[0-9]{8}$/
+        if (!keyWord1) {
+            message.warning('请填写内容')
+            this.setState({ modalLoading: false })
+            return
+        }
         if (key3 === "userMobile" && !reg.test(keyWord1)) {
-            message.warning('请选择正确的手机号');
+            message.warning('请选择正确的手机号')
+            this.setState({ modalLoading: false })
             return
         }
         axios.post(APIV1 + '/company/companyUser/add', {
@@ -334,7 +352,7 @@ class Filter extends Component {
             data: {
                 //"companyId": 0,
                 [key3]: keyWord1,
-                remark: keyWord2,
+                remark: keyWord2
                 // companyUserId:12164
             },
             version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
@@ -343,17 +361,18 @@ class Filter extends Component {
                 message.success("添加员工成功")
                 this.setState({ keyWord1: '', keyWord2: '', modalVisible: false })
                 this.search(1)
-                this.props.deleteRows();
+                this.props.deleteRows()
             } else {
                 message.error(res.data.message)
             }
+            this.setState({ modalLoading: false })
         })
 
     }
 
     render() {
-        const { key, key2, key3, keyWord, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state;
-        const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props;
+        const { key, key2, key3, modalLoading, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state
+        const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props
 
         return (
             <div className="filterPageMain">
@@ -361,7 +380,7 @@ class Filter extends Component {
                     ref={ref => this.fillterComponentRef = ref}
                     searchInput={{
                         options: options1,
-                        key,
+                        key
                     }}
                     searchDateRange={{}}
                     searchButtons={{
@@ -373,30 +392,35 @@ class Filter extends Component {
                         {
                             key: "status",
                             options: options2,
-                            initKey: "",
-                        },
+                            initKey: ""
+                        }
                     ]}
                 />
                 <div>
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.openModal} icon="plus" className="opt-but">添加员工</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.closeModal} icon="minus" className="opt-but">剔除员工</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.retreat} icon="minus" className="opt-but">员工退租</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.backModal} icon="plus" className="opt-but">代缴押金</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ? <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
                     }
-
 
 
                     {/*<Pc url={api.movein}>*/}
@@ -407,6 +431,7 @@ class Filter extends Component {
                     title="添加员工"
                     visible={modalVisible} style={{ textAlign: 'center' }}
                     onOk={this.addEmployee}
+                    confirmLoading={modalLoading}
                     onCancel={() => this.setState({ modalVisible: false })}
                 >
                     <div>
@@ -437,6 +462,7 @@ class Filter extends Component {
                             title={modal2Visible === 2 ? "员工退租" : "删除员工"}
                             visible={modal2Visible} style={{ textAlign: 'center' }}
                             onOk={this.deletePerson}
+                            confirmLoading={modalLoading}
                             onCancel={() => this.setState({ modal2Visible: 0 })}
                         >
                             {
@@ -462,20 +488,24 @@ class Filter extends Component {
                     title="押金归还"
                     visible={modal4Visible} style={{ textAlign: 'center' }}
                     onOk={this.depositPay2}
+                    confirmLoading={modalLoading}
                     onCancel={() => this.setState({ modal4Visible: false })}
                 >
                     {
-                        this.props.keys ? <p>押金归还确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
+                        this.props.keys ?
+                            <p>押金归还确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
                     }
                 </Modal>
                 <Modal
                     title="押金代缴"
                     visible={modal3Visible} style={{ textAlign: 'center' }}
                     onOk={this.depositPay}
+                    confirmLoading={modalLoading}
                     onCancel={() => this.setState({ modal3Visible: false })}
                 >
                     {
-                        this.props.keys ? <p>押金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
+                        this.props.keys ?
+                            <p>押金代缴确认 :{this.props.keys.length >= 1 ? this.props.keys[0].nickName : null}</p> : null
                     }
                 </Modal>
 
@@ -483,7 +513,7 @@ class Filter extends Component {
                     title="租金代缴"
                     visible={modal5Visible}
                     onOk={this.rentPay}
-                    confirmLoading={false}
+                    confirmLoading={modalLoading}
                     onCancel={() => this.setState({ modal5Visible: false })}
                 >
                     <Form horizontal onSubmit={this.okHandler}>
@@ -509,13 +539,11 @@ class Filter extends Component {
                     </Form>
                 </Modal>
 
-            </div >
-        );
+            </div>
+        )
     }
 }
 
-Filter.propTypes = {
+Filter.propTypes = {}
 
-};
-
-export default Filter;
+export default Filter
