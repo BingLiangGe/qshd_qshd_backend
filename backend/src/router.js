@@ -1895,6 +1895,30 @@ const Routers = ({ history, app }) => {
             			}, 'doubleElevenPayRecordList');
             		},
             	},
+            	{
+            		path: 'operationAssets',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/operationAssets'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/operationAssets'));
+            				}
+            			}, 'operationAssets');
+            		},
+            	},
+            	{
+            		path: 'operationAssetsOptRecords',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/faultRecord'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/operationAssetsOptRecords'));
+            				}
+            			}, 'operationAssetsOptRecords');
+            		},
+            	},
             	{/***/}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',

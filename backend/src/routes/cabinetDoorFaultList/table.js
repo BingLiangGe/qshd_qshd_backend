@@ -22,7 +22,7 @@ export const columns = [
         render: (text, record) => text || "---"
     },
     {
-        title: '仓门编号',
+        title: '舱门编号',
         key: 'serial',
         dataIndex: 'serial',
         render: (text, record) => text || "---"

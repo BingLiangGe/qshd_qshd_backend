@@ -18,7 +18,7 @@ export const columns = [
     key: 'name',
   },
   {
-    title: '仓门号',
+    title: '舱门号',
     dataIndex: 'serial',
     key: 'serial',
   },

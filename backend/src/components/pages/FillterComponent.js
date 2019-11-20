@@ -5,13 +5,13 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import { Input, Select, Row, Col, Button } from "antd"
-import { Link } from 'dva/router';
-import DateRange, { dayToMoment } from "../dateRange";
+import { Link } from 'dva/router'
+import DateRange, { dayToMoment } from "../dateRange"
 import FilterBottons from "../FilterBottons"
-import _ from 'lodash';
-import StreetSelect from '../areaSelect';
-import ProvinceSelect from '../provinceSelect';
-import Export from '../export';
+import _ from 'lodash'
+import StreetSelect from '../areaSelect'
+import ProvinceSelect from '../provinceSelect'
+import Export from '../export'
 
 const styles = {
     searchBox: {
@@ -25,18 +25,18 @@ const styles = {
     dr: {
         display: 'inline-block',
         paddingLeft: '1em',
-        paddingRight: '1em',
+        paddingRight: '1em'
     },
     s: {
-        textAlign: "right",
+        textAlign: "right"
     },
     marginBottom1em: {
-        marginBottom: "0.8em",
+        marginBottom: "0.8em"
     },
     searchArg: {
         width: '100%',
-        padding: "0 1em",
-    },
+        padding: "0 1em"
+    }
 }
 
 /**
@@ -51,12 +51,12 @@ const styles = {
  * @Params children 额外增加的, 不传不显示
  *
  /// example start ///
-import { keyInputChange } from "@/utils/util"
-import FillterComponent from "@/components/pages/FillterComponent"
+ import { keyInputChange } from "@/utils/util"
+ import FillterComponent from "@/components/pages/FillterComponent"
 
 
  <div className="filterPageMain">
-    {
+ {
         cityMsg && (cityMsg.length > 1) ?
             <FillterComponent
                 ref={ref => this.fillterComponentRef = ref}
@@ -140,7 +140,7 @@ class FillterComponent extends Component {
             exportTitle: "",
             tableDisplay: "",
             ids: [],
-            otherParams: {},
+            otherParams: {}
         }
     }
 
@@ -170,7 +170,7 @@ class FillterComponent extends Component {
             ...searchButtons,
             ...exportObj,
             workStatusList,
-            otherParams,
+            otherParams
         }
         if (mounte) {
             if (workStatusList && workStatusList.length) {
@@ -180,8 +180,13 @@ class FillterComponent extends Component {
                     }
                 })
             }
-            this.initStateParam = obj
         }
+        if (searchInput.keyWord) {
+            const key = Object.keys(searchInput.keyWord)[0]
+            const keyWord = Object.values(searchInput.keyWord)[0]
+            obj = { ...obj, key, keyWord }
+        }
+        this.initStateParam = Object.assign({}, obj, { key: searchInput.key, keyWord: "" })
         this.setState(obj)
     }
 
@@ -192,12 +197,12 @@ class FillterComponent extends Component {
     dateChange = dateRange => this.setState({ dateRange })
 
     getQueryData(reload, params) {
-        const { key, keyWord, dateRange, otherParams } = this.state;
+        const { key, keyWord, dateRange, otherParams } = this.state
         const { workStatusList, searchDateRange, searchButtons } = this.props
         let msg = {
-            random: reload === 1 ? Math.random() : undefined,
+            random: reload === 1 ? Math.random() : undefined
 
-        };
+        }
         if (keyWord && keyWord.length) {
             msg = { ...msg, [key]: keyWord }
         }
@@ -206,7 +211,7 @@ class FillterComponent extends Component {
                 msg = {
                     ...msg, ...{
                         [searchButtons.beginParamName || "beginTime"]: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-                        [searchButtons.endParamName || "endTime"]: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
+                        [searchButtons.endParamName || "endTime"]: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
                     }
                 }
             }
@@ -230,14 +235,12 @@ class FillterComponent extends Component {
                             const city = values.length > 1 && values[1]
                             msg = { ...msg, province, city }
                         }
-                    }
-                    else if (item.key === "customSelector") {
+                    } else if (item.key === "customSelector") {
                         const customParams = item.getParams instanceof Function && item.getParams(this.state[item.key])
                         if (customParams instanceof Object) {
                             msg = { ...msg, ...customParams }
                         }
-                    }
-                    else {
+                    } else {
                         msg[item.key] = this.state[item.key]
                     }
                 }
@@ -255,8 +258,8 @@ class FillterComponent extends Component {
     }
 
     search = (reload, params) => {
-        const data = this.getQueryData(reload, params);
-        this.props.searchButtons.searchCallBack(data);
+        const data = this.getQueryData(reload, params)
+        this.props.searchButtons.searchCallBack(data)
     }
 
     reset = () => {
@@ -324,9 +327,11 @@ class FillterComponent extends Component {
                                     <Col>
                                         {
                                             headerContainer.url ?
-                                                <Link to={headerContainer.url}><Button>{headerContainer.btnName || "返回列表"}</Button></Link>
+                                                <Link
+                                                    to={headerContainer.url}><Button>{headerContainer.btnName || "返回列表"}</Button></Link>
                                                 :
-                                                <Button style={styles.back} onClick={() => window.history.back()}>{headerContainer.btnName || "返回列表"}</Button>
+                                                <Button style={styles.back}
+                                                        onClick={() => window.history.back()}>{headerContainer.btnName || "返回列表"}</Button>
                                         }
                                     </Col>
                                     : null
@@ -336,12 +341,14 @@ class FillterComponent extends Component {
                         : null
                 }
                 <Row style={styles.searchBox} gutter={8}>
-                    <Col xs={24} sm={10} md={10} lg={6} style={options && options.length ? styles.marginBottom1em : null}>
+                    <Col xs={24} sm={10} md={10} lg={6}
+                         style={options && options.length ? styles.marginBottom1em : null}>
                         {
                             options && options.length ?
                                 <Row gutter={8}>
                                     <Col span={9}>
-                                        <Select style={styles.select} value={key} onChange={(v) => typeof searchInput.onSelectChange === "function" ? searchInput.onSelectChange(v, this) : this.onSelectChange(v)}>
+                                        <Select style={styles.select} value={key}
+                                                onChange={(v) => typeof searchInput.onSelectChange === "function" ? searchInput.onSelectChange(v, this) : this.onSelectChange(v)}>
                                             {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                                         </Select>
                                     </Col>
@@ -358,7 +365,8 @@ class FillterComponent extends Component {
                         }
                     </Col>
 
-                    <Col xs={searchDateRange ? 24 : 0} sm={searchDateRange ? 14 : 0} md={14} lg={10} style={searchDateRange ? styles.marginBottom1em : null}>
+                    <Col xs={searchDateRange ? 24 : 0} sm={searchDateRange ? 14 : 0} md={14} lg={10}
+                         style={searchDateRange ? styles.marginBottom1em : null}>
                         {
                             searchDateRange ?
                                 <DateRange
@@ -372,7 +380,10 @@ class FillterComponent extends Component {
                         }
                     </Col>
 
-                    <Col xs={24} sm={searchDateRange ? 24 : 14} md={12} lg={8} style={{ ...styles.marginBottom1em, textAlign: window.innerWidth >= 1200 || (!searchDateRange && window.innerWidth >= 768) ? "right" : "left" }}>
+                    <Col xs={24} sm={searchDateRange ? 24 : 14} md={12} lg={8} style={{
+                        ...styles.marginBottom1em,
+                        textAlign: window.innerWidth >= 1200 || (!searchDateRange && window.innerWidth >= 768) ? "right" : "left"
+                    }}>
                         {
                             searchButtons ?
                                 <FilterBottons
@@ -404,8 +415,7 @@ class FillterComponent extends Component {
                                                         />
                                                     </Col>
                                                 )
-                                            }
-                                            else if (item.key === "provinceSelector") {
+                                            } else if (item.key === "provinceSelector") {
                                                 return (
                                                     <Col xs={10} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
                                                         <ProvinceSelect
@@ -414,16 +424,20 @@ class FillterComponent extends Component {
                                                         />
                                                     </Col>
                                                 )
-                                            }
-                                            else {
+                                            } else {
                                                 return (
                                                     <Col xs={8} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
-                                                        <Select style={styles.select} value={this.state[item.key]} onChange={v => this.setState({ [item.key]: v })}>
+                                                        <Select style={styles.select} value={this.state[item.key]}
+                                                                onChange={v => this.setState({ [item.key]: v })}>
                                                             {(item.options || []).map(o =>
                                                                 <Option
                                                                     value={o.value}
                                                                     title={o.name}
-                                                                    style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                                                                    style={{
+                                                                        overflow: "hidden",
+                                                                        textOverflow: "ellipsis",
+                                                                        whiteSpace: "nowrap"
+                                                                    }}
                                                                 >{o.name}</Option>
                                                             )}
                                                         </Select>
@@ -439,7 +453,10 @@ class FillterComponent extends Component {
 
                     {
                         columns.length && exportTitle ?
-                            <Col xs={24} sm={24} md={8} lg={5} style={{ ...styles.marginBottom1em, textAlign: window.innerWidth >= 992 && workStatusList && workStatusList.length ? "right" : "left" }}>
+                            <Col xs={24} sm={24} md={8} lg={5} style={{
+                                ...styles.marginBottom1em,
+                                textAlign: window.innerWidth >= 992 && workStatusList && workStatusList.length ? "right" : "left"
+                            }}>
                                 <Export
                                     columns={columns}
                                     title={exportTitle}
@@ -453,13 +470,11 @@ class FillterComponent extends Component {
 
                 </Row>
                 {children}
-            </div >
+            </div>
         )
     }
 }
 
-FillterComponent.propTypes = {
-
-}
+FillterComponent.propTypes = {}
 
 export default FillterComponent

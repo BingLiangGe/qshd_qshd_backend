@@ -232,7 +232,7 @@ class Filter extends Component {
                             </RadioGroup>
                         </Col>
                         <Col>
-                            <Button onClick={() => this.setState({ refundVisible: true })} className="ant-btn opt-but" style={styles.but}>禁用仓门</Button>
+                            <Button onClick={() => this.setState({ refundVisible: true })} className="ant-btn opt-but" style={styles.but}>禁用舱门</Button>
                         </Col>
                     </Row>
                 )}
