@@ -8,7 +8,6 @@ import FillterComponent from "@/components/pages/FillterComponent"
 
 export const options = [
     { name: "姓名", value: "dmsUserName" },
-    { name: "手机", value: "mobile" },
     { name: '站点名称', value: 'name' },
     { name: '用户名', value: 'userName' },
     { name: '当前位置', value: 'location' }
