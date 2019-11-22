@@ -154,7 +154,6 @@ class Sample extends Component {
             if (errorFlag) {
                 return
             }
-
             const data = {
                 name: fieldsValue.name,
                 grantCondition: fieldsValue.grantCondition,
@@ -171,6 +170,10 @@ class Sample extends Component {
                 peopleLimitNumber: fieldsValue.peopleLimitNumber,
                 city: fieldsValue.city
             }
+
+            if (fieldsValue.customized) data.customized = fieldsValue.customized
+            if (fieldsValue.invitationValidDay) data.invitationValidDay = fieldsValue.invitationValidDay
+            if (fieldsValue.invitationRebateDay) data.invitationRebateDay = fieldsValue.invitationRebateDay
 
             if (couponTypeStatus === 2) {
                 data["isrefund"] = isrefundValue
@@ -256,15 +259,18 @@ class Sample extends Component {
             callback()
             return
         }
+        const fieldName = rule["field"]
         const { form: { getFieldValue } } = this.props
-        const couponNumber = Number(getFieldValue("couponNumber"))
         let val = String(value).replace(/(^\s*)|(\s*$)/g, "")
         val = val.replace(/[^0-9]*/g, "")
-        if (Number(val) > couponNumber) {
-            val = couponNumber
+        if (fieldName === "peopleLimitNumber") {
+            const couponNumber = Number(getFieldValue("couponNumber"))
+            if (Number(val) > couponNumber || !couponNumber) {
+                val = couponNumber || 0
+            }
         }
         this.props.form.setFields({
-            peopleLimitNumber: {
+            [fieldName]: {
                 value: Number(val)
             }
         })
@@ -535,6 +541,102 @@ class Sample extends Component {
                                         )}
 
                                     </Form.Item>
+                                    {
+                                        getFieldValue("grantCondition") === 1 ?
+                                            <FormItem
+                                                {...formItemLayout}
+                                                label="定制活动"
+                                            >
+                                                {
+                                                    getFieldDecorator("customized", {
+                                                        initialValue: 0,
+                                                        rules: [
+                                                            { required: true }
+                                                        ]
+                                                    })(
+                                                        <Radio.Group>
+                                                            <Radio value={0}>非定制</Radio>
+                                                            <Radio value={1}>广州定制</Radio>
+                                                        </Radio.Group>
+                                                    )
+                                                }
+                                            </FormItem>
+                                            : null
+                                    }
+                                    {
+                                        getFieldValue("customized") === 1 ?
+                                            <Form.Item
+                                                {...formItemLayout}
+                                                label={(
+                                                    <span>
+                                                邀请有效天数&nbsp;
+                                                        <Tooltip
+                                                            title={
+                                                                <div>
+                                                                    被邀请之后在邀请有效时间内购买月卡有效，否则失效；<span
+                                                                    style={{ color: "#f04134" }}>0 </span>表示在活动时间内有效，其它值表示在n天内有效
+                                                                </div>
+                                                            }>
+                                                    <Icon type="question-circle-o"/>
+                                                </Tooltip>
+                                            </span>
+                                                )}
+                                            >
+                                                {getFieldDecorator('invitationValidDay', {
+                                                    rules: [
+                                                        { required: true, message: '请输入邀请有效天数!' },
+                                                        { validator: this.handleConfirmPeopleLimitNumber }
+                                                    ]
+                                                })(
+                                                    <div>
+                                                        <InputNumber
+                                                            disabled={disabledFlag}
+                                                            min={0}
+                                                            style={{ display: "inline-block", width: "100px" }}
+                                                        />
+                                                        天
+                                                    </div>
+                                                )}
+                                            </Form.Item>
+                                            : null
+                                    }
+                                    {
+                                        getFieldValue("customized") === 1 ?
+                                            <Form.Item
+                                                {...formItemLayout}
+                                                label={(
+                                                    <span>
+                                                生效等待天数&nbsp;
+                                                        <Tooltip
+                                                            title={
+                                                                <div>
+                                                                    活动时间内，邀请用户购买月卡后，多长时间内生效；<span
+                                                                    style={{ color: "#f04134" }}>0 </span>表示购买月卡后即有效，其它值表示被邀请人购买月卡后n天有效
+                                                                </div>
+                                                            }>
+                                                    <Icon type="question-circle-o"/>
+                                                </Tooltip>
+                                            </span>
+                                                )}
+                                            >
+                                                {getFieldDecorator('invitationRebateDay', {
+                                                    rules: [
+                                                        { required: true, message: '请输入生效等待天数!' },
+                                                        { validator: this.handleConfirmPeopleLimitNumber }
+                                                    ]
+                                                })(
+                                                    <div>
+                                                        <InputNumber
+                                                            disabled={disabledFlag}
+                                                            min={0}
+                                                            style={{ display: "inline-block", width: "100px" }}
+                                                        />
+                                                        天
+                                                    </div>
+                                                )}
+                                            </Form.Item>
+                                            : null
+                                    }
                                     {
                                         getFieldValue("grantCondition") !== 3 ?
                                             <Form.Item

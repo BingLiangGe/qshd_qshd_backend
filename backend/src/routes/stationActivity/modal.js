@@ -1,30 +1,32 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { Form, Input, Modal, DatePicker, Select, Button, Row, Col, Radio } from 'antd';
-const { RangePicker } = DatePicker
-import moment from 'moment';
-import 'moment/locale/zh-cn';
-moment.locale('zh-cn');
+import React from 'react'
+import PropTypes from 'prop-types'
+import { Form, Input, Modal, DatePicker, Select, Button, Row, Col, Radio } from 'antd'
 
-const FormItem = Form.Item;
+const { RangePicker } = DatePicker
+import moment from 'moment'
+import 'moment/locale/zh-cn'
+
+moment.locale('zh-cn')
+
+const FormItem = Form.Item
 
 const styles = {
     input: {
-        marginBottom: '10px',
+        marginBottom: '10px'
     }
-};
+}
 
-const dateFormat = 'YYYY-MM-DD HH:mm:ss';
+const dateFormat = 'YYYY-MM-DD HH:mm:ss'
 
 const formItemLayout = {
     labelCol: {
-        span: 6,
+        span: 6
     },
     wrapperCol: {
-        span: 14,
+        span: 14
     },
     style: styles.input
-};
+}
 
 export const rebateNumberMsg = [
     { name: "首次返利", value: 1 },
@@ -32,7 +34,7 @@ export const rebateNumberMsg = [
     { name: "三次返利", value: 3 },
     { name: "四次返利", value: 4 },
     { name: "五次返利", value: 5 },
-    { name: "六次返利", value: 6 },
+    { name: "六次返利", value: 6 }
 ]
 
 @Form.create()
@@ -41,7 +43,7 @@ class MyModal extends React.Component {
         super(props)
         this.state = {
             fullNumber: null,
-            fullPersonRebate: null,
+            fullPersonRebate: null
         }
     }
 
@@ -100,7 +102,7 @@ class MyModal extends React.Component {
     }
 
     okHandler = () => {
-        const { onOk, form: { setFields }, currentItem } = this.props;
+        const { onOk, form: { setFields }, currentItem } = this.props
         const { fullNumber, fullPersonRebate } = this.state
         this.props.form.validateFields((err, values) => {
             const beginTime = values.time && values.time[0] ? values.time[0].format('YYYY-MM-DD HH:mm:ss') : ''
@@ -149,7 +151,7 @@ class MyModal extends React.Component {
 
     disabledDate = (current) => {
         // Can not select days before today and today
-        return current && current < moment().startOf('day').subtract(0, 'days');
+        return current && current < moment().startOf('day').subtract(0, 'days')
     }
 
     disabledRangeTime = (_, type) => {
@@ -159,18 +161,18 @@ class MyModal extends React.Component {
             const time = getFieldValue("time")
             if (time && time[0] && moment(time[0].format("YYYY-MM-DD")).valueOf() <= moment(moment().format("YYYY-MM-DD")).valueOf()) {
                 return {
-                    disabledHours: () => this.range(0, nowHours),
-                };
+                    disabledHours: () => this.range(0, nowHours)
+                }
             }
         }
     }
 
     range = (start, end) => {
-        const result = [];
+        const result = []
         for (let i = start; i < end; i++) {
-            result.push(i);
+            result.push(i)
         }
-        return result;
+        return result
     }
 
     onOpenChange = (status) => {
@@ -205,7 +207,7 @@ class MyModal extends React.Component {
                             getFieldDecorator(`rebatePrice${item.value}`, {
                                 rules: [
                                     { required: true, message: "单人返利金额", whitespace: true },
-                                    { validator: this.FloatValidator, }
+                                    { validator: this.FloatValidator }
                                 ]
                             })(<Input
                                 style={styles.inputCss}
@@ -222,8 +224,8 @@ class MyModal extends React.Component {
     }
 
     render() {
-        const { fullNumber, fullPersonRebate } = this.state;
-        const { data, handleCancel, loading, stationActivity, form: { getFieldDecorator, getFieldValue } } = this.props;
+        const { fullNumber, fullPersonRebate } = this.state
+        const { data, handleCancel, loading, stationActivity, form: { getFieldDecorator, getFieldValue } } = this.props
         const { cityMsg } = stationActivity
         const loadingFlag = loading.effects[`stationActivity/create`]
         const rebateVal = getFieldValue("rebateType")
@@ -233,12 +235,16 @@ class MyModal extends React.Component {
                 title={'创建活动'}
                 visible={data}
                 onOk={this.okHandler}
-                onCancel={() => { handleCancel(); }}
+                onCancel={() => {
+                    handleCancel()
+                }}
                 footer={[
-                    <Button key="back" onClick={() => { handleCancel(); }}>取消</Button>,
+                    <Button key="back" onClick={() => {
+                        handleCancel()
+                    }}>取消</Button>,
                     <Button key="submit" type="primary" loading={loadingFlag} onClick={this.okHandler}>
                         提交
-					</Button>
+                    </Button>
                 ]}
             >
                 <Form horizontal onSubmit={this.okHandler}>
@@ -249,9 +255,9 @@ class MyModal extends React.Component {
                         {
                             getFieldDecorator('name', {
                                 rules: [
-                                    { required: true, message: "请填写活动名称, 位数最多10位", whitespace: true, max: 10 },
+                                    { required: true, message: "请填写活动名称, 位数最多10位", whitespace: true, max: 10 }
                                 ]
-                            })(<Input style={styles.inputCss} placeholder="请填写活动名称" disabled={loadingFlag} />)
+                            })(<Input style={styles.inputCss} placeholder="请填写活动名称" disabled={loadingFlag}/>)
                         }
                     </FormItem>
                     <FormItem
@@ -261,7 +267,7 @@ class MyModal extends React.Component {
                         {
                             getFieldDecorator('time', {
                                 rules: [
-                                    { required: true, message: "请选择活动时间" },
+                                    { required: true, message: "请选择活动时间" }
                                 ]
                             })(
                                 <RangePicker
@@ -323,7 +329,7 @@ class MyModal extends React.Component {
                                     getFieldDecorator('singlePersonRebate', {
                                         rules: [
                                             { required: true, message: "单人返利金额", whitespace: true },
-                                            { validator: this.FloatValidator, }
+                                            { validator: this.FloatValidator }
                                         ]
                                     })(<Input
                                         style={styles.inputCss}
@@ -379,6 +385,29 @@ class MyModal extends React.Component {
                             null
                     }
                     {
+                        rebateVal === 1 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="定制活动"
+                            >
+                                {
+                                    getFieldDecorator("customized", {
+                                        initialValue: 0,
+                                        rules: [
+                                            { required: true }
+                                        ]
+                                    })(
+                                        <Radio.Group>
+                                            <Radio value={0}>非定制</Radio>
+                                            <Radio value={1}>广州定制</Radio>
+                                        </Radio.Group>
+                                    )
+                                }
+                            </FormItem>
+                            :
+                            null
+                    }
+                    {
                         rebateVal === 2 ?
                             <FormItem
                                 {...formItemLayout}
@@ -391,7 +420,7 @@ class MyModal extends React.Component {
                                             { required: true, message: "请选择返利次数" }
                                         ]
                                     })(
-                                        <Select style={styles.select} disabled={loadingFlag} >
+                                        <Select style={styles.select} disabled={loadingFlag}>
                                             <Option value="">请选择返利次数</Option>
                                             {rebateNumberMsg.map(o => <Option value={o.value}>{o.value}</Option>)}
                                         </Select>
@@ -409,15 +438,15 @@ class MyModal extends React.Component {
                     }
 
                 </Form>
-            </Modal >
-        );
+            </Modal>
+        )
     }
 }
 
 MyModal.propTypes = {
     data: PropTypes.object,
     onOk: PropTypes.func,
-    handleCancel: PropTypes.func,
-};
+    handleCancel: PropTypes.func
+}
 
-export default MyModal;
+export default MyModal
