@@ -7,7 +7,7 @@ import makeApi from './index';
 
 export const api = {
 	query: '/device/door/log/list',
-	detail: '/detail',
+    getDoorVersion: '/device/door/log/getDoorVersion',
 };
 
 export const defaultData = {

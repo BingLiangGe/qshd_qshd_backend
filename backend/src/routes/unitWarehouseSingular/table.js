@@ -43,6 +43,12 @@ export const columns = [
         render: t => t === 0 ? "启用" : t === 1 ? "禁用" : "---",
     },
     {
+        title: '舱门版本',
+        key: 'ver',
+        dataIndex: 'ver',
+        render: t => t || "---",
+    },
+    {
         title: '操作时间',
         key: 'ctime',
         dataIndex: 'ctime',
@@ -130,7 +136,7 @@ class IndexTable extends Component {
                     // rowSelection={rowSelection}
                     loading={loading.effects[this.queryApi]}
                     {...props}
-                    rowKey="id"
+                    rowKey="index"
                 />
             </div>
         );
