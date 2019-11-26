@@ -181,12 +181,12 @@ class FillterComponent extends Component {
                 })
             }
         }
-        if (searchInput.keyWord) {
+        if (searchInput && searchInput.keyWord) {
             const key = Object.keys(searchInput.keyWord)[0]
             const keyWord = Object.values(searchInput.keyWord)[0]
             obj = { ...obj, key, keyWord }
         }
-        this.initStateParam = Object.assign({}, obj, { key: searchInput.key, keyWord: "" })
+        this.initStateParam = Object.assign({}, obj, { key: searchInput ? searchInput.key : null, keyWord: "" })
         this.setState(obj)
     }
 
