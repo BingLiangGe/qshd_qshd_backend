@@ -556,7 +556,7 @@ class Sample extends Component {
                                                     })(
                                                         <Radio.Group>
                                                             <Radio value={0}>非定制</Radio>
-                                                            <Radio value={1}>广州定制</Radio>
+                                                            <Radio value={1}>定制</Radio>
                                                         </Radio.Group>
                                                     )
                                                 }
