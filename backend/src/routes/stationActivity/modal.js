@@ -347,7 +347,7 @@ class MyModal extends React.Component {
                         rebateVal === 1 ?
                             <FormItem
                                 {...formItemLayout}
-                                label="返利满足人数"
+                                label="满返条件"
                             >
                                 {
                                     getFieldDecorator('fullNumber')(
