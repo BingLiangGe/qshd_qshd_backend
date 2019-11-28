@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, DatePicker, Select, Button, Row, Col, Radio } from 'antd'
+import { Form, Input, Modal, DatePicker, Select, Button, Row, Col, Radio, Tooltip, Icon } from 'antd'
 
 const { RangePicker } = DatePicker
 import moment from 'moment'
@@ -234,6 +234,7 @@ class MyModal extends React.Component {
             <Modal
                 title={'创建活动'}
                 visible={data}
+                maskClosable={false}
                 onOk={this.okHandler}
                 onCancel={() => {
                     handleCancel()
@@ -388,7 +389,27 @@ class MyModal extends React.Component {
                         rebateVal === 1 ?
                             <FormItem
                                 {...formItemLayout}
-                                label="定制活动"
+                                label={
+                                    <span>
+                                                定制活动&nbsp;
+                                        <Tooltip
+                                            title={
+                                                <div>
+                                                    <div><b>非定制</b>：站长邀请新用户后，新用户15天内买月卡，使用10天后生效返利；</div>
+                                                    <div style={{
+                                                        margin: "5px 0",
+                                                        backgroundColor: "#999",
+                                                        height: "1px",
+                                                        width: "100%"
+                                                    }}/>
+                                                    <div><b>定制</b>：站长邀请新用户后，在活动时间内买月卡，使用10天后生效返利；</div>
+                                                </div>
+                                            }
+                                        >
+                                                    <Icon type="question-circle-o"/>
+                                                </Tooltip>
+                                            </span>
+                                }
                             >
                                 {
                                     getFieldDecorator("customized", {
