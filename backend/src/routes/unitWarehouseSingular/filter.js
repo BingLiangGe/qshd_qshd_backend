@@ -10,7 +10,8 @@ import FillterComponent from "@/components/pages/FillterComponent"
 
 export const options = [
     { name: '换电柜名称', value: 'name' },
-    { name: '柜子mac', value: 'mac' }
+    { name: '柜子mac', value: 'mac' },
+    { name: '柜子版本', value: 'version' }
 ]
 
 export const workStatus = [
