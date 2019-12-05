@@ -2,24 +2,24 @@
  * Created by lcchen on 2018/07/10.
  */
 
-import React, { Component } from 'react';
-import { Button, Input, Select, Modal, message, Row, Col } from 'antd';
-import Export from '../../components/export';
-import { columns } from './table';
+import React, { Component } from 'react'
+import { Button, Input, Select, Modal, message, Row, Col } from 'antd'
+import Export from '../../components/export'
+import { columns } from './table'
 import FilterBottons from "@/components/FilterBottons"
 
 const styles = {
     marginBottom1em: {
         marginBottom: "1em"
     }
-};
+}
 
 class IndexFilter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
-            workStatusKey: '',
-        };
+            workStatusKey: ''
+        }
     }
 
     add = () => {
@@ -28,40 +28,42 @@ class IndexFilter extends Component {
             payload: {
                 detail: {}
             }
-        });
+        })
     }
 
     openModal = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         if (keys && keys.length) {
-            this.setState({ modalVisible: true });
+            this.setState({ modalVisible: true })
         } else {
-            message.warn('请选择要删除的选项');
+            message.warn('请选择要删除的选项')
         }
     }
 
     delete = () => {
-        const { keys } = this.props;
+        const { keys } = this.props
         this.props.dispatch({
             type: 'feeStandard/remove',
             payload: keys,
             success: () => {
-                this.setState({ modalVisible: false });
+                this.setState({ modalVisible: false })
             }
-        });
+        })
     }
 
     render() {
-        const { keyWord, modalVisible } = this.state;
-        const { keys, exportTitle, feeStandard: { tableDisplay } } = this.props;
+        const { keyWord, modalVisible } = this.state
+        const { keys, exportTitle, feeStandard: { tableDisplay }, loading } = this.props
+        const loadingFlag = loading.effects['feeStandard/remove']
         return (
             <div className="filterPageMain">
                 <Row style={styles.searchBox} type="flex" justify="space-between">
                     <Col style={styles.marginBottom1em}>
-                        <Input onPressEnter={this.search} placeholder="输入收费名称关键字" style={styles.input} value={keyWord} onChange={e => this.setState({ keyWord: e.target.value })} />
+                        <Input onPressEnter={this.search} placeholder="输入收费名称关键字" style={styles.input} value={keyWord}
+                               onChange={e => this.setState({ keyWord: e.target.value })}/>
                     </Col>
                     <Col style={styles.marginBottom1em}>
-                        <FilterBottons search={this.search} reset={this.reset} />
+                        <FilterBottons search={this.search} reset={this.reset}/>
                     </Col>
                 </Row>
                 <Row type="flex" justify="end">
@@ -74,7 +76,7 @@ class IndexFilter extends Component {
                             className="opt-but"
                         >
                             添加
-					</Button>
+                        </Button>
                     </Col>
                     <Col style={styles.marginBottom1em}>
                         <Button
@@ -84,20 +86,22 @@ class IndexFilter extends Component {
                             onClick={this.openModal}
                         >
                             删除
-					</Button>
+                        </Button>
                     </Col>
                 </Row>
                 <Modal
                     title="删除选项"
                     visible={modalVisible}
+                    confirmLoading={loadingFlag}
+                    maskClosable={false}
                     onOk={this.delete}
                     onCancel={() => this.setState({ modalVisible: false })}
                 >
                     确定要删除所选的选项吗？
-				</Modal>
+                </Modal>
             </div>
-        );
+        )
     }
 }
 
-export default IndexFilter;
+export default IndexFilter

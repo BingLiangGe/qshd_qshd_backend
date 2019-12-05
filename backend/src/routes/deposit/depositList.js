@@ -1,53 +1,59 @@
 /**
  * 订单列表
  */
-import React, { Component } from 'react';
-import { Link } from 'dva/router';
-import { Form, Row, Col, Table, Modal } from 'antd';
-import Filter from './depositFilter';
-import { connect } from 'dva';
-import { tableDecorator } from '../../components/tableDecorator';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { queryDepositDetail } from "../../services/deposit";
+import React, { Component } from 'react'
+import { Link } from 'dva/router'
+import { Form, Row, Col, Table, Modal } from 'antd'
+import Filter from './depositFilter'
+import { connect } from 'dva'
+import { tableDecorator } from '../../components/tableDecorator'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { queryDepositDetail } from "../../services/deposit"
 import moment from "moment"
 import { tableScrollWidth } from "@/configs/config"
 
-const FormItem = Form.Item;
+const FormItem = Form.Item
 
 const formItemLayout = {
     labelCol: {
-        span: 10,
+        span: 10
     },
     wrapperCol: {
-        span: 14,
-    },
-};
+        span: 14
+    }
+}
 
 export let columns = [
     {
         title: '押金单号',
         dataIndex: 'chargeOrderNo',
         key: 'chargeOrderNo',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '用户ID',
         dataIndex: 'userId',
         key: 'userId',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '用户昵称',
         dataIndex: 'nickName',
         key: 'nickName',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '押金金额',
         dataIndex: 'money',
         key: 'money',
-        render: t => t || "---",
+        render: t => t || "---"
+    },
+    {
+        title: '服务类型',
+        dataIndex: 'serviceType',
+        key: 'serviceType',
+        render: t => t || "---"
     },
     {
         title: '手机号码',
@@ -58,25 +64,25 @@ export let columns = [
         title: '支付时间',
         dataIndex: 'payTime',
         key: 'payTime',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '支付方式',
         dataIndex: 'payType',
         key: 'payType',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '押金状态',
         dataIndex: 'statusDesc',
         key: 'statusDesc',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '失败原因',
         dataIndex: 'remake',
         key: 'remake',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '退款时间',
@@ -88,27 +94,28 @@ export let columns = [
         title: '退款状态',
         dataIndex: 'resultCode',
         key: 'resultCode',
-        render: t => t === "SUCCESS" ? "成功" : t === "FAIL" ? "失败" : "---",
+        render: t => t === "SUCCESS" ? "成功" : t === "FAIL" ? "失败" : "---"
     },
     {
         title: '退款原因',
         width: '15%',
         dataIndex: 'reason',
         key: 'reason',
-        render: t => t || "---",
+        render: t => t || "---"
     }
-];
+]
+
 @tableDecorator
 @onSetItemDecorator
 class DepositList extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             modalVisible: false,
             modalVisible2: false,
             modalVisible3: false,
             queryData: {}
-        };
+        }
         this.queryApi = "deposit/queryDepositList"
         columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
@@ -118,8 +125,8 @@ class DepositList extends Component {
     )
 
     render() {
-        const { list, pagination, selectedRowKeys, item, modalVisible, modalVisible2, modalVisible3, tableDisplay } = this.props.deposit;
-        const { dispatch, loading, user } = this.props;
+        const { list, pagination, selectedRowKeys, item, modalVisible, modalVisible2, modalVisible3, tableDisplay } = this.props.deposit
+        const { dispatch, loading, user } = this.props
         const { queryData } = this.state
         const { status } = queryData
         if (status === "1") {
@@ -141,9 +148,9 @@ class DepositList extends Component {
                 dispatch({
                     type: 'deposit/selectChange',
                     payload: { selectedRowKeys }
-                });
+                })
             }
-        };
+        }
         return (
             <div>
                 <Filter
@@ -154,18 +161,18 @@ class DepositList extends Component {
                         dispatch({
                             type: 'deposit/queryDepositList',
                             payload: { current: 1, query: { ...queryData } }
-                        });
+                        })
                     }}
                     user={user}
                     refund={() => {
                         dispatch({
                             type: 'deposit/refund'
-                        });
+                        })
                     }}
                     lose={() => {
                         dispatch({
                             type: 'deposit/lose'
-                        });
+                        })
                     }}
                     exportTitle="depositListExport"
                     tableDisplay={tableDisplay}
@@ -237,7 +244,7 @@ class DepositList extends Component {
                     onOk={() => dispatch({
                         type: 'deposit/withdrawing',
                         payload: {
-                            modalVisible2: false,
+                            modalVisible2: false
                         }
                     })}
                     onCancel={() => dispatch({
@@ -257,7 +264,7 @@ class DepositList extends Component {
                     onOk={() => dispatch({
                         // type: 'deposit/withdrawing',
                         payload: {
-                            modalVisible3: false,
+                            modalVisible3: false
                         }
                     })}
                     // onCancel={() => dispatch({
@@ -273,10 +280,10 @@ class DepositList extends Component {
                     <p>清除月租:{item.fee}</p>
                 </Modal>
             </div>
-        );
+        )
     }
 }
 
 export default connect(
     ({ deposit, loading, app }) => ({ deposit, loading, user: app.user, tableDisplay: deposit.tableDisplay })
-)(DepositList);
+)(DepositList)
