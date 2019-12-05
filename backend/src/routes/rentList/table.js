@@ -28,6 +28,12 @@ export const columns = [
         dataIndex: 'userId'
     },
     {
+        title: '服务类型',
+        dataIndex: 'serviceType',
+        key: 'serviceType',
+        render: t => t || "---"
+    },
+    {
         title: '用户名称',
         key: 'userName',
         dataIndex: 'userName'

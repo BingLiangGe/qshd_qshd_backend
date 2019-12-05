@@ -15,6 +15,12 @@ export const options = [
     // { name: '用户手机号', value: 'userMobile' },
 ]
 
+export const workStatus = [
+    { name: '服务类型', value: '' },
+    { name: '单电', value: 0 },
+    { name: '双电', value: 1 }
+]
+
 
 class IndexFilter extends Component {
     constructor(props, context) {
@@ -40,6 +46,13 @@ class IndexFilter extends Component {
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query, beginParamName: "startTime" }}
                     exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
+                    workStatusList={[
+                        {
+                            key: "serviceType",
+                            options: workStatus,
+                            initKey: ""
+                        }
+                    ]}
                 />
             </div>
         )
