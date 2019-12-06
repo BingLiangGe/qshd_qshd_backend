@@ -1896,6 +1896,18 @@ const Routers = ({ history, app }) => {
             		},
             	},
             	{
+            		path: 'doubleTwelvePayRecordList',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/doubleTwelvePayRecordList'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/doubleTwelvePayRecordList'));
+            				}
+            			}, 'doubleTwelvePayRecordList');
+            		},
+            	},
+            	{
             		path: 'operationAssets',
             		getComponent(nextState, cb) {
             			pathChange = false;
