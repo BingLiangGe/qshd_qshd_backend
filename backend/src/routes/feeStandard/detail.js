@@ -99,7 +99,7 @@ class Detail extends React.Component {
         if (err) return
         const newError = {}
         for (const k in d) {
-            if (!d[k] && k !== 'discountType') newError[k] = `${keys[k]}为必填项`
+            if (!d[k] && k !== 'discountType' && k !== "serviceType") newError[k] = `${keys[k]}为必填项`
         }
         if (newError.province || newError.city) {
             delete newError.province
