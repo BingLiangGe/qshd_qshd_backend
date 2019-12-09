@@ -37,6 +37,7 @@ export const api = {
     monthlyAccountDetailExport: '/capital/flow/export',
     unitWarehouseSingularExport: '/device/door/log/export',
     agentBusinessIncomeExport: '/agent/bill/export',
+    agentBusinessIncomeMonthExport: '/agent/bill/export',
     agentBusinessIncomeDayExport: '/agent/bill/detail/export',
     rentListExport: '/rent/list/export',
     stationMasterListExport: '/stationmaster/list/export',

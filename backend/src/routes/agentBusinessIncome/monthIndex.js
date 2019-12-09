@@ -46,7 +46,7 @@ class Index extends React.Component {
                 <div style={{ textAlign: "right", paddingBottom: "1em", fontSize: "1.1em" }}>
                     <Export
                         columns={columns}
-                        title={"agentBusinessIncomeExport"}
+                        title={"agentBusinessIncomeMonthExport"}
                         queryData={queryData}
                         tableDisplay={monthTableDisplay}
                         ids={monthSelectedRowKeys}
@@ -59,7 +59,7 @@ class Index extends React.Component {
                     queryData={queryData}
                     loading={loading}
                     dispatch={dispatch}
-                    exportTitle={'agentBusinessIncomeExport'}
+                    exportTitle={'agentBusinessIncomeMonthExport'}
                 />
             </div>
         )
