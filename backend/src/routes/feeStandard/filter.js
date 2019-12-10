@@ -51,6 +51,27 @@ class IndexFilter extends Component {
         })
     }
 
+    getQueryData(reload) {
+        const { keyWord } = this.state
+        return {
+            name: keyWord,
+            random: reload === 1 ? Math.random() : undefined
+        }
+    }
+
+    search = (reload) => {
+        // 收集参数，调用上层
+        const data = this.getQueryData(reload)
+        this.props.query(data)
+    }
+
+    reset = () => {
+        // 清理参数，调用上层
+        this.setState({
+            keyWord: undefined
+        }, this.search)
+    }
+
     render() {
         const { keyWord, modalVisible } = this.state
         const { keys, exportTitle, feeStandard: { tableDisplay }, loading } = this.props

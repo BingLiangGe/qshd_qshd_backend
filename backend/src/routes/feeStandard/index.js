@@ -42,6 +42,7 @@ class Index extends React.Component {
         const { queryData } = this.state
         const { feeStandard, loading, dispatch } = this.props
         const { selectedRowKeys } = feeStandard
+        const confirmLoading = loading.effects[feeStandard.detail && feeStandard.detail.id ? "feeStandard/edit" : "feeStandard/add"]
 
         return (
             <div className="content-inner">
@@ -64,6 +65,7 @@ class Index extends React.Component {
                 />
                 <Detail
                     dispatch={dispatch}
+                    confirmLoading={confirmLoading}
                     detail={feeStandard.detail}
                     onOk={this.onOk}
                     loading={loading}
