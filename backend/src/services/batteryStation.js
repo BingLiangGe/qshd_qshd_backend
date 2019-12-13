@@ -30,6 +30,9 @@ export const api = {
     setAllcabinetBorrowValue: "/device/cabinet/setAllcabinetBorrowValue",
     setCabinetDoorAndChargeEnableStatus: "/device/cabinet/setCabinetDoorAndChargeEnableStatus",
     historyUpgradeLogsList: "/device/cabinet/updateHistoryList",
+    siteImgsList: "/device/deviceImage/list",
+    addAndEditSiteImgs: "/device/deviceImage/add",
+    deleteSiteImgs: "/device/deviceImage/deleted",
 };
 
 export const defaultData = {

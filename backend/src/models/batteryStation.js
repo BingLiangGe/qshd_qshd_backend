@@ -1,9 +1,15 @@
-import modelExtend from 'dva-model-extend';
-import { message } from 'antd';
-import batteryStation, { defaultData } from '../services/batteryStation';
-import { pageModel } from './common';
-import { isSuccess } from '../configs/error';
-const { query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList, devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo, setAllcabinetBorrowValue, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus, historyUpgradeLogsList } = batteryStation;
+import modelExtend from 'dva-model-extend'
+import { message } from 'antd'
+import batteryStation, { defaultData } from '../services/batteryStation'
+import { pageModel } from './common'
+import { isSuccess } from '../configs/error'
+
+const {
+    query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList,
+    devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo,
+    setAllcabinetBorrowValue, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus, historyUpgradeLogsList,
+    siteImgsList, addAndEditSiteImgs, deleteSiteImgs
+} = batteryStation
 
 export default modelExtend(pageModel, {
     namespace: 'batteryStation',
@@ -13,11 +19,13 @@ export default modelExtend(pageModel, {
         tableDisplay: [],
         tableDisplayWaitTimeList: [],
         tableDisplayHistoryUpgradeLogsList: [],
+        tableDisplaySiteImgsList: [],
         selectedRowKeys: [],
         detailData: {},
         doorList: [],
         waitTimeList: [],
         historyUpgradeLogsList: [],
+        siteImgsList: [],
         lastDoorInfoList: [],
         refundVisible: false,
         lockPositionVisible: false,
@@ -41,27 +49,36 @@ export default modelExtend(pageModel, {
             size: 20,
             total: 0
         },
+        paginationSiteImgsList: {
+            current: 1,
+            size: 20,
+            total: 0
+        },
         TabsKey: "1",
+        siteImgsCurrentItem: null
     },
 
     subscriptions: {
         setup({ dispatch, history }) {
-            history.listen(location => { });
-        },
+            history.listen(location => {
+            })
+        }
     },
 
     effects: {
 
-        *query({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(query, payload);
+        * query({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(query, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'querySuccess',
                     payload: {
@@ -69,38 +86,42 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         tableDisplay: display
-                    },
-                });
+                    }
+                })
             }
         },
-        *lastDoorInfo({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(lastDoorInfo, payload);
+        * lastDoorInfo({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(lastDoorInfo, payload)
             if (isSuccess(data)) {
                 yield put({
                     type: 'set',
                     payload: {
-                        lastDoorInfoList: data.data || [],
-                    },
-                });
+                        lastDoorInfoList: data.data || []
+                    }
+                })
             }
         },
-        *waitTimeList({ payload }, { call, put, select }) {
+        * waitTimeList({ payload }, { call, put, select }) {
             const sno = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
             payload.orderByField = "start_time"
             payload.query.sno = sno
-            const data = yield call(waitTimeList, payload);
+            const data = yield call(waitTimeList, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -108,26 +129,28 @@ export default modelExtend(pageModel, {
                         paginationWaitTimeList: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         tableDisplayWaitTimeList: display
-                    },
-                });
+                    }
+                })
             }
         },
-        *historyUpgradeLogsList({ payload }, { call, put, select }) {
+        * historyUpgradeLogsList({ payload }, { call, put, select }) {
             const sno = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
             payload.orderByField = "start_time"
             payload.query.cabinet_sno = sno
-            const data = yield call(historyUpgradeLogsList, payload);
+            const data = yield call(historyUpgradeLogsList, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -135,63 +158,112 @@ export default modelExtend(pageModel, {
                         paginationHistoryUpgradeLogsList: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         tableDisplayHistoryUpgradeLogsList: display
-                    },
-                });
+                    }
+                })
             }
         },
-        *update({ payload }, { call, select, put }) {
-            const res = yield call(update, payload);
-            if (isSuccess(res)) {
-                message.success('更新成功');
-                const bsState = yield select(state => state.batteryStation);
-                yield put({ type: 'detail', payload: bsState.detailData.sno });
-                return;
+        * siteImgsList({ payload }, { call, put, select }) {
+            const sno = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
             }
-        },
-        *detail({ payload }, { call, put }) {
-            const res = yield call(detail, payload);
-            if (isSuccess(res)) {
-                const resultData = res.data;
+            payload.orderByField = "start_time"
+            payload.query.cabinet_sno = sno
+            const data = yield call(siteImgsList, payload)
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
-                        detailData: resultData,
+                        siteImgsList: records,
+                        paginationSiteImgsList: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total
+                        },
+                        tableDisplaySiteImgsList: display
                     }
-                });
+                })
             }
         },
-        *delete({ payload }, { call, put }) {
-            const res = yield call(deleteDevice, payload);
-            const hasSuccess = res.data && res.data.includes('成功');
+        * addAndEditSiteImgs({ payload }, { call, select, put }) {
+            const res = yield call(addAndEditSiteImgs, payload)
             if (isSuccess(res)) {
-                message[hasSuccess ? 'success' : 'error'](res.data);
+                message.success('操作成功')
+                const bsState = yield select(state => state.batteryStation)
+                yield put({ type: 'detail', payload: bsState.detailData.sno })
+                return
+            }
+        },
+        * deleteSiteImgs({ payload }, { call, select, put }) {
+            const res = yield call(deleteSiteImgs, payload)
+            if (isSuccess(res)) {
+                message.success('删除成功')
+                const bsState = yield select(state => state.batteryStation)
+                yield put({ type: 'detail', payload: bsState.detailData.sno })
+                return
+            }
+        },
+        * update({ payload }, { call, select, put }) {
+            const res = yield call(update, payload)
+            if (isSuccess(res)) {
+                message.success('更新成功')
+                const bsState = yield select(state => state.batteryStation)
+                yield put({ type: 'detail', payload: bsState.detailData.sno })
+                return
+            }
+        },
+        * detail({ payload }, { call, put }) {
+            const res = yield call(detail, payload)
+            if (isSuccess(res)) {
+                const resultData = res.data
+                yield put({
+                    type: 'set',
+                    payload: {
+                        detailData: resultData
+                    }
+                })
+            }
+        },
+        * delete({ payload }, { call, put }) {
+            const res = yield call(deleteDevice, payload)
+            const hasSuccess = res.data && res.data.includes('成功')
+            if (isSuccess(res)) {
+                message[hasSuccess ? 'success' : 'error'](res.data)
                 if (hasSuccess) {
                     yield put({
                         type: 'query',
-                        payload: { ...defaultData },
-                    });
+                        payload: { ...defaultData }
+                    })
                     yield put({
                         type: 'updateState',
                         payload: {
-                            selectedRowKeys: [],
-                        },
-                    });
+                            selectedRowKeys: []
+                        }
+                    })
                 }
             }
         },
-        *queryDoors({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(doorList, payload);
+        * queryDoors({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(doorList, payload)
             if (isSuccess(data)) {
-                const { data: resultData } = data;
-                const records = resultData && resultData.records ? resultData.records : [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData } = data
+                const records = resultData && resultData.records ? resultData.records : []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -199,31 +271,31 @@ export default modelExtend(pageModel, {
                         doorListPagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         refundVisible: false,
-                        lockPositionVisible: false,
-                    },
-                });
+                        lockPositionVisible: false
+                    }
+                })
                 yield put({
                     type: "queryReason",
                     payload: {}
                 })
             }
         },
-        *queryReason({ payload }, { call, put }) {
-            const data = yield call(queryReason, 0);
+        * queryReason({ payload }, { call, put }) {
+            const data = yield call(queryReason, 0)
             if (isSuccess(data)) {
                 yield put({
                     type: 'set',
                     payload: {
-                        reasonList: data.data || [],
-                    },
-                });
+                        reasonList: data.data || []
+                    }
+                })
             }
         },
-        *setCabinet({ payload }, { call, put }) {
-            const res = yield call(setCabinet, payload);
+        * setCabinet({ payload }, { call, put }) {
+            const res = yield call(setCabinet, payload)
             if (isSuccess(res)) {
                 if (res.data) {
                     yield put({
@@ -231,20 +303,20 @@ export default modelExtend(pageModel, {
                         payload: {
                             "pages": 1,
                             "query": {
-                                "sno": payload.sno,
+                                "sno": payload.sno
                             },
                             "size": 20,
-                            "total": 0,
-                        },
-                    });
-                    message.success('操作成功');
+                            "total": 0
+                        }
+                    })
+                    message.success('操作成功')
                 } else {
-                    message.error('操作失败');
+                    message.error('操作失败')
                 }
             }
         },
-        *setCabinetDoorAndChargeEnableStatus({ payload }, { call, put }) {
-            const res = yield call(setCabinetDoorAndChargeEnableStatus, payload);
+        * setCabinetDoorAndChargeEnableStatus({ payload }, { call, put }) {
+            const res = yield call(setCabinetDoorAndChargeEnableStatus, payload)
             if (isSuccess(res)) {
                 if (res.data) {
                     yield put({
@@ -252,20 +324,20 @@ export default modelExtend(pageModel, {
                         payload: {
                             "pages": 1,
                             "query": {
-                                "sno": payload.sno,
+                                "sno": payload.sno
                             },
                             "size": 20,
-                            "total": 0,
-                        },
-                    });
-                    message.success('操作成功');
+                            "total": 0
+                        }
+                    })
+                    message.success('操作成功')
                 } else {
-                    message.error('操作失败');
+                    message.error('操作失败')
                 }
             }
         },
-        *openDoor({ payload }, { call, put }) {
-            const res = yield call(openDoor, payload);
+        * openDoor({ payload }, { call, put }) {
+            const res = yield call(openDoor, payload)
             if (isSuccess(res)) {
                 if (res.data) {
                     yield put({
@@ -273,28 +345,30 @@ export default modelExtend(pageModel, {
                         payload: {
                             "pages": 1,
                             "query": {
-                                "sno": payload.sno,
+                                "sno": payload.sno
                             },
                             "size": 20,
-                            "total": 0,
-                        },
-                    });
-                    message.success('开启空仓成功');
+                            "total": 0
+                        }
+                    })
+                    message.success('开启空仓成功')
                 } else {
-                    message.success('开启空仓失败');
+                    message.success('开启空仓失败')
                 }
             }
         },
-        *monthList({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(monthList, payload);
+        * monthList({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(monthList, payload)
             if (data) {
-                const { data: resultData } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -302,22 +376,24 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
-                        },
-                    },
-                });
+                            total: resultData.total
+                        }
+                    }
+                })
             }
         },
-        *devicePassworldNotes({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
-            const data = yield call(devicePassworldNotes, payload);
+        * devicePassworldNotes({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData, list: {} }
+            }
+            const data = yield call(devicePassworldNotes, payload)
             if (data) {
-                const { data: resultData } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -325,22 +401,24 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
-                        },
-                    },
-                });
+                            total: resultData.total
+                        }
+                    }
+                })
             }
         },
-        *cabinetRebootList({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData, list: {} }; }
-            const data = yield call(cabinetRebootList, payload);
+        * cabinetRebootList({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData, list: {} }
+            }
+            const data = yield call(cabinetRebootList, payload)
             if (data) {
-                const { data: resultData } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -348,22 +426,24 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
-                        },
-                    },
-                });
+                            total: resultData.total
+                        }
+                    }
+                })
             }
         },
-        *dayList({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(dayList, payload);
+        * dayList({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(dayList, payload)
             if (data) {
-                const { data: resultData } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -371,19 +451,21 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
-                        },
-                    },
-                });
+                            total: resultData.total
+                        }
+                    }
+                })
             }
         },
-        *settlement({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(settlement, payload);
+        * settlement({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(settlement, payload)
             // const data = yield call(monthList,settlement);
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData || [];
+                const { data: resultData, display } = data
+                const records = resultData || []
                 // const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
                 // records.forEach((item, index) => {
                 //   item.index = startIndex + index + 1;
@@ -397,23 +479,26 @@ export default modelExtend(pageModel, {
                         //     pageSize: Number(resultData.size) || 20,
                         //     total: resultData.total,
                         // }
-                    },
-                });
+                    }
+                })
             }
         },
-        *setAllcabinetBorrowValue({ payload, resolve }, { call, put }) {
-            const data = yield call(setAllcabinetBorrowValue, payload);
+        * setAllcabinetBorrowValue({ payload, resolve }, { call, put }) {
+            const data = yield call(setAllcabinetBorrowValue, payload)
             resolve && resolve(data)
         },
-        *cabinetBorrowValue({ payload, resolve }, { call, put }) {
-            const data = yield call(cabinetBorrowValue, payload);
+        * cabinetBorrowValue({ payload, resolve }, { call, put }) {
+            const data = yield call(cabinetBorrowValue, payload)
             resolve && resolve(data)
-        },
+        }
     },
 
     reducers: {
         set(state, { payload }) {
-            return { ...state, ...payload };
+            return { ...state, ...payload }
         },
-    },
-});
+        edit(state, { payload }) {
+            return { ...state, siteImgsCurrentItem: payload }
+        }
+    }
+})

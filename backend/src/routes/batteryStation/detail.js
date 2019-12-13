@@ -11,6 +11,7 @@ import DevicePasswordRecording from './devicePasswordRecording';
 import CabinetRebootList from './cabinetRebootList';
 import WaitTimeList from './waitTimeList';
 import HistoryUpgradeLogs from './historyUpgradeLogs';
+import SiteImgs from './siteImgs';
 import DeviceTable from "../device/table";
 require('./detailGrid.less');
 const TabPane = Tabs.TabPane;
@@ -107,6 +108,9 @@ class Detail extends Component {
                             </TabPane>
                             <TabPane tab="历史升级记录" key="7" style={styles.tabsPanel}>
                                 <HistoryUpgradeLogs batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
+                            </TabPane>
+                            <TabPane tab="站点图片" key="8" style={styles.tabsPanel}>
+                                <SiteImgs batteryStation={batteryStation} queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch} loading={loading} />
                             </TabPane>
 
 
