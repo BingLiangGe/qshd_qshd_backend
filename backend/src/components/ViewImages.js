@@ -1,6 +1,6 @@
 import React, { Component, PropTypes } from 'react'
-import Viewer from 'react-viewer';
-import 'react-viewer/dist/index.css';
+import Viewer from 'react-viewer'
+import 'react-viewer/dist/index.css'
 
 /**
  * @params btnName: 按钮名称, 不传则不显示按钮, PropTypes.string.isRequired,
@@ -11,20 +11,24 @@ class ViewImages extends Component {
     constructor(props) {
         super(props)
         this.state = {
-            visible: false,
+            visible: false
         }
     }
 
     render() {
-        const { btnName, btnTitle, imgMsg } = this.props
+        const { btnName, btnTitle, imgMsg, style = {} } = this.props
         const { visible } = this.state
 
         return (
-            <div>
-                {btnName && <a onClick={() => { this.setState({ visible: !visible }); }} title={btnTitle || ""}>{btnName}</a>}
+            <div style={{ ...style }}>
+                {btnName && <a onClick={() => {
+                    this.setState({ visible: !visible })
+                }} title={btnTitle || ""}>{btnName}</a>}
                 <Viewer
                     visible={visible}
-                    onClose={() => { this.setState({ visible: false }); }}
+                    onClose={() => {
+                        this.setState({ visible: false })
+                    }}
                     images={
                         imgMsg instanceof Array ?
                             imgMsg.map(item => {
@@ -44,8 +48,8 @@ ViewImages.propTypes = {
     btnTitle: PropTypes.string,
     imgMsg: PropTypes.oneOfType([
         PropTypes.string.isRequired,
-        PropTypes.array.isRequired,
-    ]),
+        PropTypes.array.isRequired
+    ])
 }
 
 export default ViewImages

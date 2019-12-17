@@ -171,7 +171,7 @@ export default modelExtend(pageModel, {
                 payload = { ...defaultData }
             }
             payload.orderByField = "start_time"
-            payload.query.cabinet_sno = sno
+            payload.query.sno = sno
             const data = yield call(siteImgsList, payload)
             if (isSuccess(data)) {
                 const { data: resultData, display } = data
@@ -194,22 +194,26 @@ export default modelExtend(pageModel, {
                 })
             }
         },
-        * addAndEditSiteImgs({ payload }, { call, select, put }) {
+        * addAndEditSiteImgs({ payload, resolve }, { call, select, put }) {
+            const bsState = yield select(state => state.batteryStation)
+            payload.sno = bsState.detailData.sno
+            if (bsState.siteImgsCurrentItem.id) {
+                payload.id = bsState.siteImgsCurrentItem.id
+            }
             const res = yield call(addAndEditSiteImgs, payload)
             if (isSuccess(res)) {
                 message.success('操作成功')
-                const bsState = yield select(state => state.batteryStation)
-                yield put({ type: 'detail', payload: bsState.detailData.sno })
-                return
+                yield put({
+                    type: "edit",
+                    payload: null
+                })
+                resolve && resolve(res)
             }
         },
-        * deleteSiteImgs({ payload }, { call, select, put }) {
+        * deleteSiteImgs({ payload, resolve }, { call, select, put }) {
             const res = yield call(deleteSiteImgs, payload)
             if (isSuccess(res)) {
-                message.success('删除成功')
-                const bsState = yield select(state => state.batteryStation)
-                yield put({ type: 'detail', payload: bsState.detailData.sno })
-                return
+                resolve && resolve(res)
             }
         },
         * update({ payload }, { call, select, put }) {

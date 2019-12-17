@@ -1,6 +1,6 @@
-import axios from 'axios';
-import { getVersion } from '../utils/request';
-import makeApi from './index';
+import axios from 'axios'
+import { getVersion } from '../utils/request'
+import makeApi from './index'
 
 export const api = {
     query: '/device/cabinet/list',
@@ -32,19 +32,19 @@ export const api = {
     historyUpgradeLogsList: "/device/cabinet/updateHistoryList",
     siteImgsList: "/device/deviceImage/list",
     addAndEditSiteImgs: "/device/deviceImage/add",
-    deleteSiteImgs: "/device/deviceImage/deleted",
-};
+    deleteSiteImgs: "/device/deviceImage/deleted"
+}
 
 export const defaultData = {
     query: {
         size: 20,
         current: 1,
         asc: false,
-        orderByField: 'utime',
+        orderByField: 'utime'
     }
-};
+}
 
-const services = makeApi(api);
+const services = makeApi(api)
 
 // 下载模版
 services.downloadTem = function downloadTem(onDownloadProgress) {
@@ -55,21 +55,40 @@ services.downloadTem = function downloadTem(onDownloadProgress) {
             Authorization: window.localStorage.getItem('access_token'),
             Version: getVersion(api.exportQrcode)
         }
-    });
-};
+    })
+}
 
 // 导入设备
 services.importDevice = async function importDevice(file, onDownloadProgress) {
-    const data = new FormData();
-    data.append('file', file, file.name);
+    const data = new FormData()
+    data.append('file', file, file.name)
     const res = await axios.post(api.importDevice, data, {
         onDownloadProgress,
         headers: {
             Authorization: window.localStorage.getItem('access_token'),
             Version: getVersion(api.exportQrcode)
         }
-    });
-    return res.data;
-};
+    })
+    return res.data
+}
 
-export default services;
+// 添加/编辑站点图片接口
+services.addAndEditSiteImgs = async (data, onDownloadProgress) => {
+    const params = new FormData()
+    Object.keys(data).forEach(key => {
+        if (key === 'file') {
+            params.append(key, data[key], data[key].name)
+        } else {
+            params.append(key, data[key])
+        }
+    })
+    const res = await axios.post(api.addAndEditSiteImgs, params, {
+        onDownloadProgress,
+        headers: {
+            Authorization: window.localStorage.getItem('access_token')
+        }
+    })
+    return res.data
+}
+
+export default services

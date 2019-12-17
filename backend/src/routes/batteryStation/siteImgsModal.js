@@ -1,5 +1,6 @@
 import React, { Component } from 'react'
 import { Form, Input, Modal, Upload, Icon, Button } from 'antd'
+import _ from "lodash"
 
 const FormItem = Form.Item
 const TextArea = Input.TextArea
@@ -15,14 +16,16 @@ const styles = {
 export default class SiteImgsModal extends Component {
 
     state = {
-        file: ''
+        multipartfile: '',
+        fileList: [] // 预览图片
     }
 
     componentWillReceiveProps(nextProps) {
-        if (!nextProps.dataObj.siteImgsCurrentItem && this.props.dataObj.siteImgsCurrentItem) {
+        const currentItem = nextProps.dataObj.siteImgsCurrentItem
+        if (!currentItem && this.props.dataObj.siteImgsCurrentItem) {
             this.props.form.resetFields()
             this.setState({
-                file: ''
+                multipartfile: ''
             })
             this.upload.setState({
                 fileList: []
@@ -30,12 +33,33 @@ export default class SiteImgsModal extends Component {
         }
     }
 
+    componentDidMount() {
+        const currentItem = this.props.dataObj.siteImgsCurrentItem
+        if (currentItem.id) {
+            const { form: { setFieldsValue } } = this.props
+            setFieldsValue({
+                imgName: currentItem.imgName,
+                multipartfile: null,
+                describe: currentItem.describe
+            })
+            this.setState({
+                fileList: [{
+                    uid: currentItem.id,
+                    name: currentItem.imgName,
+                    status: 'done',
+                    url: currentItem.url
+                }]
+            })
+        }
+    }
+
     onOk = () => {
-        const { dispatch, form: { validateFieldsAndScroll, onOk } } = this.props
+        const { dispatch, form: { validateFieldsAndScroll }, onOk } = this.props
         validateFieldsAndScroll((err, values) => {
             if (err) {
                 return
             }
+
             onOk && onOk(values)
         })
     }
@@ -45,19 +69,29 @@ export default class SiteImgsModal extends Component {
         onSuccess()
     }
 
+    getBase64 = (img, callback) => {
+        const reader = new FileReader()
+        reader.addEventListener('load', () => callback(reader.result))
+        reader.readAsDataURL(img)
+    }
+
     fileChange = async ({ file, fileList }) => {
+        this.setState({
+            fileList: [file]
+        })
         file.status = 'done'
         await this.setState({
-            file: fileList.length ? file : ''
+            multipartfile: fileList.length ? file : ''
         })
         await this.props.form.setFieldsValue({
-            file: fileList.length ? file.originFileObj : ''
+            multipartfile: fileList.length ? file.originFileObj : ''
         })
     }
 
     render() {
         const { form: { getFieldDecorator }, dataObj, hideModal, loadingFlag, title } = this.props
         const { siteImgsCurrentItem } = dataObj
+        const { fileList } = this.state
         const FormItemCol = {
             labelCol: {
                 span: 6
@@ -66,7 +100,6 @@ export default class SiteImgsModal extends Component {
                 span: 15
             }
         }
-
         return (
             <Modal
                 title={title}
@@ -74,49 +107,57 @@ export default class SiteImgsModal extends Component {
                 confirmLoading={loadingFlag}
                 onOk={this.onOk}
                 onCancel={hideModal}
+                maskClosable={false}
             >
                 <Form>
-                    <FormItem label="APP版本号" {...FormItemCol} style={styles.formItemCss}>
-                        {getFieldDecorator('version', {
+                    <FormItem label="图片名称" {...FormItemCol} style={styles.formItemCss}>
+                        {getFieldDecorator('imgName', {
                             rules: [
                                 {
                                     required: true,
-                                    message: '请输入APP版本号'
+                                    message: '请输入图片名称'
                                 }
                             ]
                         })(<Input/>)}
                     </FormItem>
-                    <FormItem label="APP安装包" {...FormItemCol} style={styles.formItemCss}>
-                        {getFieldDecorator('file', {
+                    <FormItem label="图片" {...FormItemCol} style={styles.formItemCss}>
+                        {getFieldDecorator('multipartfile', {
                             rules: [
                                 {
-                                    required: true,
-                                    message: '请选择APP安装包'
+                                    required: !siteImgsCurrentItem.id,
+                                    message: '请选择图片'
                                 }
                             ]
                         })(
                             <Upload
                                 ref={node => this.upload = node}
-                                listType="text"
+                                listType="picture"
                                 customRequest={this.selApk}
                                 onChange={this.fileChange}
+                                accept=".png"
+                                fileList={fileList}
+                                onRemove={false}
                             >
-                                {!this.state.file && <Button icon="upload">选择文件</Button>}
+                                <div>
+                                    <Button icon="upload">选择文件</Button>
+                                </div>
+                                {/*{*/}
+                                {/*    imageUrl && <img src={imageUrl} alt="avatar" style={{ width: '100%' }}/>*/}
+                                {/*}*/}
                             </Upload>
                         )}
                     </FormItem>
-                    <FormItem label="更新说明" {...FormItemCol} style={styles.formItemCss}>
-                        {getFieldDecorator('description', {
+                    <FormItem label="说明" {...FormItemCol} style={styles.formItemCss}>
+                        {getFieldDecorator('describe', {
                             rules: [
                                 {
-                                    required: true,
-                                    message: '请输入更新说明'
+                                    message: '请输入说明'
                                 }
                             ]
                         })(<TextArea style={{ resize: 'none' }} rows={4}/>)}
                     </FormItem>
-                    <input style={{ display: 'none' }} type="file" onChange={this.inputChange}
-                           ref={n => this.input = n}/>
+                    {/*<input style={{ display: 'none' }} type="file" onChange={this.inputChange}*/}
+                    {/*       ref={n => this.input = n}/>*/}
                 </Form>
             </Modal>
         )

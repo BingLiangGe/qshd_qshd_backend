@@ -52,7 +52,7 @@ class SiteImgs extends Component {
     }
 
     onOk = (val) => {
-        const { dispatch, batteryLose: { currentItem } } = this.props
+        const { dispatch, batteryStation: { siteImgsCurrentItem } } = this.props
         new Promise((resolve) => {
             dispatch({
                 type: `batteryStation/addAndEditSiteImgs`,
@@ -62,7 +62,6 @@ class SiteImgs extends Component {
         }).then(res => {
             const { queryData } = this.state
             this.setState({ queryData: { ...queryData, random: Math.random() } })
-            this.select([])
         })
 
     }
@@ -82,6 +81,7 @@ class SiteImgs extends Component {
                     </Pc>
                 </div>
                 <SiteImgsTable
+                    showModal={this.showAddEditModal}
                     batteryStation={batteryStation}
                     queryData={queryData}
                     loading={loading}
