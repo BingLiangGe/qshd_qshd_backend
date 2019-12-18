@@ -113,6 +113,11 @@ class BaseForm extends Component {
 							<span style={{ color: 'red' }}>{detailData.reason}</span>
 						</FormItem>
 					</Col>
+					<Col span={7}>
+						<FormItem label={<span style={{ color: 'red' }}>是否扣除积分 :</span>} labelCol={{ span: 24 }} wrapperCol={{ span: 16 }}>
+							<span style={{ color: 'red' }}>{detailData.laheiIntegral ? "扣除" : "不扣除"}</span>
+						</FormItem>
+					</Col>
 				</Row>
 
 			</div>
