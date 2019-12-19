@@ -44,7 +44,8 @@ export const api = {
     stationCashOutExport: '/stationmaster/extract/export',
     enterpriseExport: '/company/companyWalletUseRecord/export',
     doubleElevenLuckDrawRecordListExport: '/activity/activityLotteryRecord/export',
-    doubleElevenPayRecordListExport: '/wallet/userWalletChargeOrder/activityPaymentRecord/export'
+    doubleElevenPayRecordListExport: '/wallet/userWalletChargeOrder/activityPaymentRecord/export',
+    stationMasterDetailExport: '/station/detailList/export',
 }
 
 makeApi(api)

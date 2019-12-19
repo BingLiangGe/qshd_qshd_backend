@@ -52,7 +52,7 @@ class Detail extends React.Component {
                     stationActivity={stationActivity}
                     query={this.queryChange}
                     dispatch={dispatch}
-                    exportTitle={'stationMasterDetailExport'}
+                    exportTitle={'stationStationActivityExport'}
                 />
                 <DetailTable
                     select={this.select}
@@ -61,7 +61,7 @@ class Detail extends React.Component {
                     queryData={queryData}
                     loading={loading}
                     dispatch={dispatch}
-                    exportTitle={'stationMasterDetailExport'}
+                    exportTitle={'stationStationActivityExport'}
                 />
             </div >
         );
