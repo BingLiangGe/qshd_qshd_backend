@@ -216,13 +216,15 @@ export default modelExtend(pageModel, {
                 resolve && resolve(res)
             }
         },
-        * update({ payload }, { call, select, put }) {
+        * update({ payload, resolve }, { call, select, put }) {
             const res = yield call(update, payload)
             if (isSuccess(res)) {
                 message.success('更新成功')
                 const bsState = yield select(state => state.batteryStation)
                 yield put({ type: 'detail', payload: bsState.detailData.sno })
                 return
+            } else {
+                resolve && resolve(res)
             }
         },
         * detail({ payload }, { call, put }) {

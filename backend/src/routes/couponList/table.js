@@ -2,28 +2,28 @@
  * Created by C:\Users\admin on 2019/04/15.
  */
 
-import React, { Component } from 'react';
-import { Table, Popconfirm, message, Modal, Button, Input, notification } from 'antd';
-import { Link } from 'dva/router';
-import { api, defaultData } from '../../services/couponList';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
-import Pc, { isReleaseVersion } from '@/components/permissionControl';
+import React, { Component } from 'react'
+import { Table, Popconfirm, message, Modal, Button, Input, notification, Radio } from 'antd'
+import { Link } from 'dva/router'
+import { api, defaultData } from '../../services/couponList'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
+import Pc, { isReleaseVersion } from '@/components/permissionControl'
 import "./index.less"
 import InputEnterTags from "../../components/InputEnterTags"
-import feedback from '../../models/feedback';
+import feedback from '../../models/feedback'
 import PopconfirmCustom from "@/components/PopconfirmCustom"
 import { tableScrollWidth } from "@/configs/config"
 
 export const styles = {
     divTitle: {
         fontWeight: "bold",
-        marginBottom: "10px",
+        marginBottom: "10px"
     },
     colorRed: {
         color: "red",
-        marginRight: "2px",
+        marginRight: "2px"
     }
 }
 
@@ -90,32 +90,33 @@ export const columns = [
     },
     {
         title: '操作',
-        key: 'opt',
+        key: 'opt'
     }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
             current: 1, size: 20,
             grantVisible: false,
             tagsValue: [],//发放ID List
             textAreaValue: "",//发放原因
-        };
-        this.queryApi = 'couponList/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+            grantType: 0 // 发放类型
+        }
+        this.queryApi = 'couponList/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     grantCoupon = (couponId) => {
-        const { tagsValue, textAreaValue } = this.state
+        const { tagsValue, textAreaValue, grantType } = this.state
         if (!tagsValue.length) {
             message.warning("请填写发放用户ID")
             return
@@ -130,25 +131,26 @@ class IndexTable extends Component {
                 payload: {
                     couponId,
                     remarks: textAreaValue,
-                    userIds: tagsValue
+                    ids: tagsValue,
+                    grantType
                 },
-                resolve,
+                resolve
             })
         }).then(res => {
             const NodeItem =
                 res ? res.split(";").map(item => {
-                    return item && (
-                        <div>
-                            {item};
-                        </div>
-                    )
-                })
+                        return item && (
+                            <div>
+                                {item};
+                            </div>
+                        )
+                    })
                     : <div>发放成功</div>
             const args = {
                 message: '优惠券发放结果',
-                description: NodeItem,
-            };
-            notification.open(args);
+                description: NodeItem
+            }
+            notification.open(args)
             this.setState({ grantVisible: false })
         })
     }
@@ -176,9 +178,9 @@ class IndexTable extends Component {
                                             type: "couponList/update",
                                             payload: {
                                                 couponId: record.couponId,
-                                                status: record.status === 4 ? 6 : 5,
+                                                status: record.status === 4 ? 6 : 5
                                             },
-                                            resolve,
+                                            resolve
                                         })
                                     }).then(res => {
                                         if (res) {
@@ -219,12 +221,12 @@ class IndexTable extends Component {
     }
 
     render() {
-        const { select, selectedRowKeys, couponList: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current, grantVisible, textAreaValue } = this.state;
+        const { select, selectedRowKeys, couponList: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current, grantVisible, textAreaValue, grantType } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const grantLoading = loading.effects["couponList/grant"]
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
@@ -254,20 +256,31 @@ class IndexTable extends Component {
                             onCancel={this.grantCancel}
                             footer={[
                                 <Button key="back" onClick={this.grantCancel}>取消</Button>,
-                                <Button key="submit" loading={grantLoading} type="primary" onClick={() => this.grantCoupon(grantVisible)}>确认发放</Button>,
+                                <Button key="submit" loading={grantLoading} type="primary"
+                                        onClick={() => this.grantCoupon(grantVisible)}>确认发放</Button>
                             ]}
                         >
                             <div>
-                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>请填写用户ID</div>
+                                <div style={styles.divTitle}>
+                                    <span style={styles.colorRed}>*</span>
+                                    <span style={{ marginRight: "30px" }}>ID</span>
+                                    <Radio.Group onChange={(e) => this.setState({ grantType: e.target.value })}
+                                                 value={grantType}>
+                                        <Radio value={0}>个人</Radio>
+                                        <Radio value={1}>企业</Radio>
+                                    </Radio.Group>
+                                    <p style={{ color: "#BFBFBF", fontSize: "12px" }}>( * 如填写企业ID, 为企业所有用户发放优惠券, 异常账号除外
+                                        )</p>
+                                </div>
                                 <InputEnterTags
                                     setTagsValue={(val) => this.setState({ tagsValue: val })}
                                     regRules={this.regNumber}
                                     requestLoading={grantLoading}
                                 />
-                                <br />
-                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>请填写原因</div>
+                                <br/>
+                                <div style={styles.divTitle}><span style={styles.colorRed}>*</span>说明</div>
                                 <Input.TextArea
-                                    placeholder="请填写原因"
+                                    placeholder="请填写说明"
                                     disabled={grantLoading}
                                     value={textAreaValue}
                                     autosize={true}
@@ -279,9 +292,9 @@ class IndexTable extends Component {
                         : null
                 }
             </div>
-        );
+        )
     }
 }
 
-export default IndexTable;
+export default IndexTable
 
