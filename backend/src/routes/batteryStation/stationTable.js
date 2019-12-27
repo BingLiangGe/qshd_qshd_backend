@@ -1,16 +1,16 @@
 /**
  * 设备表格
  */
-import React, { Component } from 'react';
-import { Table, Button, Spin, Popconfirm, Tooltip } from 'antd';
+import React, { Component } from 'react'
+import { Table, Button, Spin, Popconfirm, Tooltip } from 'antd'
 import { Link } from "dva/router"
-import { defaultData } from '../../services/batteryStation';
-import getPagination from '../../components/pagination';
-import { tableDecorator } from '../../components/tableDecorator';
-import { connect } from "dva";
-import Pc from '@/components/permissionControl';
-import { api } from '../../services/cardCoupons';
-import ReasonModal from '../../components/reasonModal';
+import { defaultData } from '../../services/batteryStation'
+import getPagination from '../../components/pagination'
+import { tableDecorator } from '../../components/tableDecorator'
+import { connect } from "dva"
+import Pc from '@/components/permissionControl'
+import { api } from '../../services/cardCoupons'
+import ReasonModal from '../../components/reasonModal'
 import PopconfirmCustom from "@/components/PopconfirmCustom"
 import { tableScrollWidth } from "@/configs/config"
 
@@ -18,7 +18,7 @@ export const columns = [
     {
         title: '柜门编号',
         dataIndex: 'serial',
-        key: 'serial',
+        key: 'serial'
     },
     // {
     //     title: '柜门状态',
@@ -50,16 +50,34 @@ export const columns = [
     //     render: t => t === 0 ? "启用" : t === 1 ? "禁用" : "---",
     // },
     {
+        title: '舱门锁状态',
+        dataIndex: 'doorLock',
+        key: 'doorLock',
+        render: t => t === 0 ? "已关上" : t === 1 ? "已打开" : "---"
+    },
+    {
+        title: '电池锁状态',
+        dataIndex: 'batteryLock',
+        key: 'batteryLock',
+        render: t => t === 0 ? "已锁上" : t === 1 ? "已打开" : "---"
+    },
+    {
+        title: '行程开关锁状态',
+        dataIndex: 'strokeLock',
+        key: 'strokeLock',
+        render: t => t === 0 ? "已锁上" : t === 1 ? "已打开" : "---"
+    },
+    {
         title: '充电状态',
         dataIndex: 'charge',
         key: 'charge',
-        render: t => t === 1 ? "充电中" : "无充电",
+        render: t => t === 1 ? "充电中" : "无充电"
     },
     {
         title: '使能状态',
         dataIndex: 'chargeEnable',
         key: 'chargeEnable',
-        render: t => t === 1 ? "充电功能开启" : "充电功能关闭",
+        render: t => t === 1 ? "充电功能开启" : "充电功能关闭"
     },
     {
         title: '禁用原因',
@@ -80,13 +98,13 @@ export const columns = [
         //     maskClosable: true
         // })}>查看</a>
         //     : "---"
-        ,
+
     },
     {
         title: '单元仓版本号',
         dataIndex: 'cabinet_door_version',
         key: 'cabinet_door_version',
-        render: t => t || "---",
+        render: t => t || "---"
     },
     {
         title: '操作',
@@ -97,69 +115,70 @@ export const columns = [
         title: '日志',
         dataIndex: 'logs',
         key: 'logs'
-    },
-];
+    }
+]
 
 @connect(({ batteryStation }) => ({ batteryStation }))
 @tableDecorator
 class StationTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
             current: 1,
             size: 20,
             reasonContent: "",
             stationSelectValue: "",
-            stationValue: "",
-        };
-        this.queryApi = 'batteryStation/queryDoors';
+            stationValue: ""
+        }
+        this.queryApi = 'batteryStation/queryDoors'
         this.columns = columns.map(c =>
             c.key === 'opt' ? { ...c, render: this.renderOpt } :
                 c.key === 'logs' ? { ...c, render: this.renderLogs } :
                     c)
     }
+
     onChanges = (record, type) => {
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         this.setState({
             sno: record.cabinetSno,
             mac: record.mac,
             serial: record.serial,
-            ctrlType: record.ctrlType,
+            ctrlType: record.ctrlType
         })
         dispatch({
             type: 'batteryStation/updateState',
             payload:
                 type === 1 ? {
-                    refundVisible: true,
-                    refundItem: record,
-                } :
-                    type === 2 ? {
-                        lockPositionVisible: true,
-                        refundItem: record,
+                        refundVisible: true,
+                        refundItem: record
                     } :
+                    type === 2 ? {
+                            lockPositionVisible: true,
+                            refundItem: record
+                        } :
                         {}
-        });
-    };
+        })
+    }
 
     cancel = (idx) => {
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         dispatch({
             type: 'batteryStation/updateState',
             payload:
                 idx === 1 ? {
-                    refundVisible: false,
-                }
+                        refundVisible: false
+                    }
                     :
                     idx === 2 ? {
-                        lockPositionVisible: false,
-                    }
+                            lockPositionVisible: false
+                        }
                         : {}
-        });
+        })
     }
 
     openDoor = (record) => {
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         dispatch({
             type: 'batteryStation/openDoor',
             payload: {
@@ -168,7 +187,7 @@ class StationTable extends Component {
                 sno: record.cabinetSno,
                 ctrlType: 1
             }
-        });
+        })
     }
 
     renderOpt = (text, record) => (
@@ -198,7 +217,10 @@ class StationTable extends Component {
         const { batteryStation } = this.props
         return (
             <div>
-                <Link to={{ pathname: "/unitCabinOrderLog", query: { mac: record.mac, door: record.serial, cabinetName: batteryStation.detailData.name } }}>详情</Link>
+                <Link to={{
+                    pathname: "/unitCabinOrderLog",
+                    query: { mac: record.mac, door: record.serial, cabinetName: batteryStation.detailData.name }
+                }}>详情</Link>
             </div>
 
         )
@@ -221,9 +243,9 @@ class StationTable extends Component {
                         }
                     ],
                     reason: stationValue,
-                    refundVisible: false,
+                    refundVisible: false
                 }
-            });
+            })
         } else if (type === 2) {
             dispatch({
                 type: 'batteryStation/setCabinetDoorAndChargeEnableStatus',
@@ -238,16 +260,16 @@ class StationTable extends Component {
                         }
                     ],
                     reason: stationValue,
-                    refundVisible: false,
+                    refundVisible: false
                 }
-            });
+            })
         }
 
     }
 
     render() {
-        const { batteryStation, loading, dispatch, ...props } = this.props;
-        const { current, ctrlType, chargeEnable } = this.state;
+        const { batteryStation, loading, dispatch, ...props } = this.props
+        const { current, ctrlType, chargeEnable } = this.state
         const { refundVisible, lockPositionVisible, doorList, doorListPagination, reasonList, refundItem } = batteryStation
 
         const reasonMsg = reasonList ? reasonList[ctrlType] : []
@@ -277,15 +299,15 @@ class StationTable extends Component {
                 />
                 {
                     refundVisible ? <ReasonModal
-                        refundVisible={refundVisible} //是否显示隐藏modal
-                        reasonMsg={reasonMsg} //原因列表
-                        modalTitle={modalTitle} //弹窗title
-                        inputErrorMessage={inputErrorMessage} //输入框错误提示信息
-                        loadingModal={loadingModal} //加载loading
-                        dispatch={dispatch}
-                        modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
-                        cancel={() => this.cancel(1)} //取消回调函数
-                    />
+                            refundVisible={refundVisible} //是否显示隐藏modal
+                            reasonMsg={reasonMsg} //原因列表
+                            modalTitle={modalTitle} //弹窗title
+                            inputErrorMessage={inputErrorMessage} //输入框错误提示信息
+                            loadingModal={loadingModal} //加载loading
+                            dispatch={dispatch}
+                            modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
+                            cancel={() => this.cancel(1)} //取消回调函数
+                        />
                         : null
                 }
                 {
@@ -304,13 +326,11 @@ class StationTable extends Component {
                 }
 
             </div>
-        );
+        )
     }
 }
 
-StationTable.propTypes = {
+StationTable.propTypes = {}
 
-};
-
-export default StationTable;
+export default StationTable
 
