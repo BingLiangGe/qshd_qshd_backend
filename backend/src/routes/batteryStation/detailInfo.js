@@ -270,7 +270,7 @@ class DetailInfo extends Component {
                     <Tooltip
                         title={
                             <div>
-                                <p>专属商家的骑手既能使用专属柜子, 还能使用当前月卡绑定的城市柜子</p>
+                                <p>专属企业的骑手既能使用专属柜子, 还能使用当前月卡绑定的城市柜子</p>
                                 <hr style={{ margin: "5px 0", backgroundColor: "transparent" }}/>
                                 <p>普通骑手无法使用该专属柜子</p>
                             </div>
@@ -296,7 +296,7 @@ class DetailInfo extends Component {
                                 this.setState({ exclusiveValue: val })
                             }}
                             tags={exclusiveValue}
-                            placeholder="专属用户ID或企业ID, 多个可回车或者按分号( ; )隔开"
+                            placeholder="专属企业ID, 多个可回车或者按分号( ; )隔开"
                             regRules={this.mobileTagsReg}
                             submitValidor={this.submitValidor}
                             requestLoading={loadingFlag}
