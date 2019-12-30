@@ -130,7 +130,7 @@ class Filter extends Component {
             if (errorFlag) {
                 return
             }
-            values.isTrue = !values.isTrue
+            values.laheiIntegral = !values.laheiIntegral
             values = { ...values, ...{ userIds: keys } }
             this.setState({ modalVisible: false })
             this.props.delete(values)
@@ -259,7 +259,7 @@ class Filter extends Component {
                                 label=""
                             >
                                 {
-                                    getFieldDecorator("isTrue", {
+                                    getFieldDecorator("laheiIntegral", {
                                         rules: [
                                             { required: false, message: "" }
                                         ]
