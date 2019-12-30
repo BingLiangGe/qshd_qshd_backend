@@ -145,10 +145,20 @@ class DetailInfo extends Component {
         }
     }
 
-    componentWillMount() {
-        const { detailData } = this.state
-        if (detailData !== this.props.batteryStation.detailData) {
-            this.setState({ detailData: this.props.batteryStation.detailData })
+    componentDidMount() {
+        const detailData = this.props.batteryStation.detailData
+        this.changeExclusive(detailData)
+
+        const { longitude, latitude, province, city, area, street } = detailData
+        this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null
+        // this.area ? this.area.setValue([province, city, area, street], "street") : null;
+        this.area ? this.area.setValue([province, city, area], "street") : null
+    }
+
+    componentWillReceiveProps(nextProps) {
+        const { detailData } = nextProps.batteryStation
+        if (!_.isEqual(detailData, this.props.batteryStation.detailData)) {
+            this.changeExclusive(detailData)
             const { longitude, latitude, province, city, area, street } = detailData
             this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null
             // this.area ? this.area.setValue([province, city, area, street], "street") : null;
@@ -156,25 +166,17 @@ class DetailInfo extends Component {
         }
     }
 
-    componentWillReceiveProps(nextProps) {
-        const { detailData } = nextProps.batteryStation
-        if (!_.isEqual(detailData, this.props.batteryStation.detailData)) {
-            this.setState({ detailData, exclusiveChecked: detailData.exclusive })
-            const { longitude, latitude, province, city, area, street } = detailData
-            this.map ? this.map.setData({ value: [longitude, latitude], inputValue: '' }) : null
-            // this.area ? this.area.setValue([province, city, area, street], "street") : null;
-            this.area ? this.area.setValue([province, city, area], "street") : null
-
-            try {
-                const exclusive = nextProps.batteryStation.detailData.exclusive
-                const { exclusiveValue } = this.state
-                if (exclusive && !exclusiveValue) {
-                    const newExclusiveVal = exclusive.split(",")
-                    this.setState({ exclusiveValue: newExclusiveVal })
-                }
-            } catch (e) {
-                console.log(e)
+    changeExclusive = (detailData) => {
+        const exclusive = detailData.exclusive
+        this.setState({ detailData, exclusiveChecked: exclusive })
+        try {
+            const { exclusiveValue } = this.state
+            if (exclusive && !exclusiveValue) {
+                const newExclusiveVal = exclusive.split(",")
+                this.setState({ exclusiveValue: newExclusiveVal })
             }
+        } catch (e) {
+            console.log(e)
         }
     }
 
