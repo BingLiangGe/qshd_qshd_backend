@@ -166,6 +166,20 @@ class DetailInfo extends Component {
         }
     }
 
+    componentWillUnmount() {
+        const { dispatch } = this.props
+        this.setState({
+            exclusiveChecked: false,
+            exclusiveValue: null
+        })
+        dispatch({
+            type: "batteryStation/set",
+            payload: {
+                detailData: {}
+            }
+        })
+    }
+
     changeExclusive = (detailData) => {
         const exclusive = detailData.exclusive
         this.setState({ detailData, exclusiveChecked: exclusive })
