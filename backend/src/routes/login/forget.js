@@ -31,7 +31,7 @@ class Forget extends Component {
 		// 发送验证码
 		const { form: { getFieldsValue } } = this.props;
 		const valueObj = getFieldsValue();
-		if (/^1[34578]\d{9}$/.test(valueObj.mobile)) {
+		if (/^1[3456789]\d{9}$/.test(valueObj.mobile)) {
 			const res = await sendVerificationCode(valueObj.mobile);
 			if (isSuccess(res)) {
 				this.setState({ time: 60 });

@@ -106,7 +106,7 @@ class BaseInfo extends Component {
 								rules: [
 									{
 										required: true,
-										pattern: /^1[34578]\d{9}$/,
+										pattern: /^1[3456789]\d{9}$/,
 										message: '请输入正确的手机号码!',
 									}
 								],

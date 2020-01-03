@@ -138,7 +138,7 @@ class BaseForm extends Component {
     handleOk = (phone) => {
         const { modalVal } = this.state
         const { dispatch, id } = this.props
-        if (!(/^1[34578]\d{9}$/.test(modalVal))) {
+        if (!(/^1[3456789]\d{9}$/.test(modalVal))) {
             message.warning("手机号码有误，请重填")
             return false
         }

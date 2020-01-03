@@ -49,7 +49,7 @@ const validateFun = {
 		return /^[\u4e00-\u9fa5a-zA-Z0-9]{1,20}$/.test(text) ? null : '投放点负责人最多输入20个字符,且不能包含特殊字符';
 	},
 	mobile: text => {
-		return /^1[34578]\d{9}$/.test(text) ? null : '请填写合法手机号';
+		return /^1[3456789]\d{9}$/.test(text) ? null : '请填写合法手机号';
 	},
 	address: text => {
 		return /^[\u4e00-\u9fa5a-zA-Z0-9]+$/.test(text) ? null : '地址不能包含特殊字符';
