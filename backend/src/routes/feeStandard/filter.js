@@ -11,14 +11,24 @@ import FilterBottons from "@/components/FilterBottons"
 const styles = {
     marginBottom1em: {
         marginBottom: "1em"
+    },
+    input: {
+        marginRight: "1em"
     }
 }
+
+export const options = [
+    { name: '渠道名称', value: "" },
+    { name: '骑士换电', value: 0 },
+    { name: '美团', value: 1 }
+]
 
 class IndexFilter extends Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
-            workStatusKey: ''
+            workStatusKey: '',
+            optionsVal: ""
         }
     }
 
@@ -52,9 +62,10 @@ class IndexFilter extends Component {
     }
 
     getQueryData(reload) {
-        const { keyWord } = this.state
+        const { keyWord, optionsVal } = this.state
         return {
             name: keyWord,
+            channel: optionsVal,
             random: reload === 1 ? Math.random() : undefined
         }
     }
@@ -68,20 +79,25 @@ class IndexFilter extends Component {
     reset = () => {
         // 清理参数，调用上层
         this.setState({
-            keyWord: undefined
+            keyWord: undefined,
+            optionsVal: ""
         }, this.search)
     }
 
     render() {
-        const { keyWord, modalVisible } = this.state
+        const { keyWord, modalVisible, optionsVal } = this.state
         const { keys, exportTitle, feeStandard: { tableDisplay }, loading } = this.props
         const loadingFlag = loading.effects['feeStandard/remove']
         return (
             <div className="filterPageMain">
                 <Row style={styles.searchBox} type="flex" justify="space-between">
-                    <Col style={styles.marginBottom1em}>
+                    <Col style={styles.marginBottom1em} className="flex">
                         <Input onPressEnter={this.search} placeholder="输入收费名称关键字" style={styles.input} value={keyWord}
                                onChange={e => this.setState({ keyWord: e.target.value })}/>
+                        <Select style={styles.select} value={optionsVal}
+                                onChange={(val) => this.setState({ optionsVal: val })}>
+                            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+                        </Select>
                     </Col>
                     <Col style={styles.marginBottom1em}>
                         <FilterBottons search={this.search} reset={this.reset}/>
