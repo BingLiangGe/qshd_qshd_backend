@@ -1,11 +1,23 @@
 import React from 'react'
-import { Form, Input, Modal, Radio, message } from 'antd'
+import { Form, Input, Modal, Radio, message, Select, Tooltip, Icon } from 'antd'
 import _ from 'lodash'
 import AddItem from './addItem'
 import ProvinceSelect from '../../components/provinceSelect'
 
+const { Option } = Select
 const FormItem = Form.Item
 const RadioGroup = Radio.Group
+const { TextArea } = Input
+
+const styles = {
+    countsSpan: {
+        maxWidth: "20%",
+        position: "absolute",
+        bottom: "0",
+        transform: "translateX(20%)",
+        color: "#999"
+    }
+}
 
 const formItemLayout = {
     labelCol: {
@@ -18,12 +30,15 @@ const formItemLayout = {
 
 const keys = {
     name: '收费名称',
+    channel: '渠道',
     price: '基础单价',
     deposit: '押金金额',
     area: '收费地区',
     serviceType: '服务类型',
+    purchaseLimit: '每人限购',
     beOverdueFee: '逾期占用价格',
-    beOverdueNub: '逾期宽限天数'
+    beOverdueNub: '逾期宽限天数',
+    costRule: '费用规则'
 }
 
 const validateFun = {
@@ -36,13 +51,17 @@ class Detail extends React.Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
+            channel: _.get(props, 'detail.channel'),
             name: _.get(props, 'detail.name', ''),
             price: _.get(props, 'detail.price', ''),
             deposit: _.get(props, 'detail.deposit', ''),
             discountType: _.get(props, 'detail.discountType', 0),
             serviceType: _.get(props, 'detail.serviceType', 0),
+            purchaseLimit: _.get(props, 'detail.purchaseLimit', 0),
             beOverdueFee: _.get(props, 'detail.beOverdueFee', 0),
             beOverdueNub: _.get(props, 'detail.beOverdueNub', 0),
+            costRule: _.get(props, 'detail.beOverdueNub', ""),
+            inputCounts: 0,
             error: {}
         }
     }
@@ -52,13 +71,16 @@ class Detail extends React.Component {
         const newState = {}
         if (detail !== this.props.detail) {
             detail = detail || {}
+            newState.channel = /[0-9]/g.test(detail.channel) ? detail.channel : ""
             newState.name = detail.name
             newState.price = detail.price
             newState.deposit = detail.deposit
             newState.discountType = detail.discountType
             newState.serviceType = detail.serviceType
+            newState.purchaseLimit = detail.purchaseLimit
             newState.beOverdueFee = detail.beOverdueFee
             newState.beOverdueNub = detail.beOverdueNub
+            newState.costRule = detail.costRule
             newState.error = {}
         }
         this.setState(newState, () => {
@@ -80,13 +102,23 @@ class Detail extends React.Component {
 
     onOk = () => {
         const { onOk, detail } = this.props
-        const { name, price, deposit, discountType = 0, serviceType = 0, beOverdueFee, beOverdueNub, error } = this.state
+        const { channel, name, price, deposit, discountType = 0, serviceType = 0, purchaseLimit, beOverdueFee, beOverdueNub, costRule, error } = this.state
         const areas = this.area ? this.area.getValue('name') : null
         const promotes = this.promote ? this.promote.getRules() : null
         const gives = this.give ? this.give.getRules() : null
         const d = {
-            name, price, deposit, discountType, serviceType, beOverdueFee, beOverdueNub,
-            province: areas[0], city: areas[1]
+            name,
+            channel,
+            price,
+            deposit,
+            discountType,
+            serviceType,
+            purchaseLimit,
+            beOverdueFee,
+            beOverdueNub,
+            costRule,
+            province: areas[0],
+            city: areas[1]
         }
         let err = false
         for (let i in error) {
@@ -99,7 +131,14 @@ class Detail extends React.Component {
         if (err) return
         const newError = {}
         for (const k in d) {
-            if (!d[k] && k !== 'discountType' && k !== "serviceType") newError[k] = `${keys[k]}为必填项`
+            if (!d[k] && k !== 'discountType' && k !== "serviceType") {
+                if (k === "channel") {
+                    if (!/[0-9]/g.test(d[k]))
+                        newError[k] = `${keys[k]}为必选项`
+                } else {
+                    newError[k] = `${keys[k]}为必填项`
+                }
+            }
         }
         if (newError.province || newError.city) {
             delete newError.province
@@ -158,6 +197,12 @@ class Detail extends React.Component {
         state.error.name = validateFun.modeName(state.modeName)
         this.setState(state)
     }
+    channelChange = val => {
+        const { error } = this.state
+        const state = { channel: val, error: { ...error } }
+        state.error.channel = val !== "" ? "" : "渠道为必选项"
+        this.setState(state)
+    }
 
     areaChange = v => {
         const { error } = this.state
@@ -179,6 +224,13 @@ class Detail extends React.Component {
         this.setState({ error: { ...error, price: priceError }, price: val })
     }
 
+    purchaseLimitFeeChange = e => {
+        const { error } = this.state
+        const val = e.target.value.replace(/[^0-9\.]/ig, "")
+        const purchaseLimitError = !/^(0|[1-9][0-9]*)$/.test(val) ? '请输入正确的数字' : null
+        this.setState({ error: { ...error, purchaseLimit: purchaseLimitError }, purchaseLimit: val })
+    }
+
     beOverdueFeeChange = e => {
         const { error } = this.state
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
@@ -198,6 +250,16 @@ class Detail extends React.Component {
         const val = e.target.value.replace(/[^0-9\.]/ig, "")
         const depositError = !/^[0-9]{1,5}([.]\d{1,2})?$/.test(val) ? '请输入合法的数字, 小于10万, 最多两位小数' : null
         this.setState({ error: { ...error, deposit: depositError }, deposit: val })
+    }
+
+    costRuleChange = e => {
+        const { error } = this.state
+        let val = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
+        const costRuleError = !val ? '费用规则不能为空' : null
+        if (val.length > 200) {
+            val = val.substr(0, 200)
+        }
+        this.setState({ error: { ...error, costRule: costRuleError }, costRule: val, inputCounts: val.length })
     }
 
     radioChange = (e) => {
@@ -234,7 +296,7 @@ class Detail extends React.Component {
     }
 
     render() {
-        const { name, price, deposit, discountType = 0, serviceType = 0, beOverdueFee, beOverdueNub, error } = this.state
+        const { channel, name, price, deposit, discountType = 0, serviceType = 0, beOverdueFee, purchaseLimit, beOverdueNub, costRule, inputCounts, error } = this.state
         const { detail, loading } = this.props
         const isDetail = detail && !!detail.id
         const loadingFlag = loading.effects[`feeStandard/${isDetail ? 'edit' : 'add'}`]
@@ -249,6 +311,19 @@ class Detail extends React.Component {
                 // key={!!detail ? 'feeModal' : Math.random()}
             >
                 <Form layout="horizontal">
+                    <FormItem
+                        label="渠道配置"
+                        hasFeedback {...formItemLayout}
+                        help={error.channel}
+                        validateStatus={error.channel ? 'error' : null}
+                        required
+                    >
+                        <Select value={channel} onChange={this.channelChange} style={{ width: '80%' }}>
+                            <Option value="">请选择渠道</Option>
+                            <Option value={0}>骑士换电</Option>
+                            <Option value={1}>美团</Option>
+                        </Select>
+                    </FormItem>
                     <FormItem
                         label="收费名称"
                         hasFeedback {...formItemLayout}
@@ -350,6 +425,33 @@ class Detail extends React.Component {
                     }
 
                     <FormItem
+                        label={(
+                            <span>
+                                每人限购&nbsp;
+                                <Tooltip
+                                    title={
+                                        <div>
+                                            每人限购的数量,
+                                            <div>
+                                                <span
+                                                    style={{ color: "#f04134" }}>0 </span>为不限制数量
+                                            </div>
+                                        </div>
+                                    }>
+                                                    <Icon type="question-circle-o"/>
+                                                </Tooltip>
+                                            </span>
+                        )}
+                        hasFeedback {...formItemLayout}
+                        help={error.purchaseLimit}
+                        validateStatus={error.purchaseLimit ? 'error' : null}
+                        required
+                    >
+                        <Input value={purchaseLimit} onChange={this.purchaseLimitFeeChange} placeholder="请输入每人限购数量"
+                               style={{ width: '80%' }}/> 张/人
+                    </FormItem>
+
+                    <FormItem
                         label="逾期占用价格"
                         hasFeedback {...formItemLayout}
                         help={error.beOverdueFee}
@@ -384,6 +486,22 @@ class Detail extends React.Component {
                             </FormItem>
                         ] : null
                     }
+
+                    <FormItem
+                        label="费用规则"
+                        hasFeedback {...formItemLayout}
+                        help={error.costRule}
+                        validateStatus={error.costRule ? 'error' : null}
+                        required
+                    >
+                        <TextArea
+                            value={costRule}
+                            onChange={this.costRuleChange}
+                            autosize={{ minRows: 4 }}
+                            style={{ paddingBottom: "25px", maxWidth: "80%" }}
+                            placeholder="请输入费用规则"/>
+                        <span style={styles.countsSpan}>{inputCounts}/200</span>
+                    </FormItem>
                 </Form>
             </Modal>
         )

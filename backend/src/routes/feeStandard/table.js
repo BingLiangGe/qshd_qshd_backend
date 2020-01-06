@@ -3,7 +3,7 @@
  */
 
 import React, { Component } from 'react'
-import { Table } from 'antd'
+import { Table, Tooltip } from 'antd'
 import { defaultData } from '../../services/feeStandard'
 import getPagination from '../../components/pagination'
 import { onSetItemDecorator } from '../../components/export'
@@ -29,6 +29,31 @@ export const columns = [
             } else {
                 return t || "---"
             }
+        }
+    },
+    {
+        title: '渠道',
+        key: 'channel',
+        dataIndex: 'channel',
+        render: t => t === 0 ? "骑士换电" : t === 1 ? "美团" : "---"
+    },
+    {
+        title: '每人限购',
+        key: 'purchaseLimit',
+        dataIndex: 'purchaseLimit',
+        render: t => t !== null ? (t === 0 ? "不限制" : (t + "张/天")) : "---"
+    },
+    {
+        title: '费用规则',
+        key: 'costRule',
+        dataIndex: 'costRule',
+        render: t => {
+            const text = t && t.length > 20 ? t.substr(0, 20) + "..." : (t || "---")
+            return (
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
         }
     },
     {
