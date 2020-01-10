@@ -248,6 +248,8 @@ export function getfaultRecordType(type) {
             return '已禁用';
         case 4:
             return '开空仓';
+        case 10:
+            return '密码申请';
         default:
             return '';
     }

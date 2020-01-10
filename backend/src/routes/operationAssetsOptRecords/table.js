@@ -106,12 +106,13 @@ class IndexTable extends Component {
         const { currentItem } = this.state
         const NodeItems = []
         columns.map((RItem, RIndex) => {
-            if (RItem.key !== "opt") {
+            if (RItem.key !== "opt" && RItem.key !== "barCode") {
                 NodeItems.push(
                     <Col>
                         <Row>
                             <Col span={6} style={styles.detailTitle}>{RItem.title}:</Col>
-                            <Col span={18} style={styles.detailContent}>{currentItem[RItem.key] || "---"}</Col>
+                            <Col span={18}
+                                 style={styles.detailContent}>{RItem.key === "type" ? getfaultRecordType(currentItem[RItem.key]) : currentItem[RItem.key] || "---"}</Col>
                         </Row>
                     </Col>
                 )
