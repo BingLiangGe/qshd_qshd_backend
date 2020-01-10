@@ -38,6 +38,11 @@ export default modelExtend(pageModel, {
 			if (JSON.stringify(payload) === '{}') {
 				payload = { searchCount: true, openSort: true, isAsc: false, orderByField: 'utime' };
 			}
+            if(payload.query) {
+                payload = {
+                    searchCount: true, openSort: true, isAsc: false, orderByField: 'utime', query: payload.query
+                }
+            }
 
 			const data = yield call(query, payload);
 			if (data) {
