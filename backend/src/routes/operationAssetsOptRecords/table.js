@@ -3,13 +3,26 @@
  */
 
 import React, { Component } from 'react'
-import { Table } from 'antd'
+import { Button, Modal, Table, Row, Col } from 'antd'
 import { defaultData } from '../../services/faultRecord'
 import getPagination from '../../components/pagination'
 import { onSetItemDecorator } from '../../components/export'
 import { tableDecorator } from '../../components/tableDecorator'
 import { getAlarmStatus, getfaultRecordType } from '../../utils/util'
 import { tableScrollWidth } from "@/configs/config"
+
+export const styles = {
+    detailTitle: {
+        textAlign: "right",
+        fontSize: "1.1em",
+        paddingRight: "1em",
+        marginBottom: "1em"
+    },
+    detailContent: {
+        fontSize: "1.2em",
+        fontWeight: "550"
+    }
+}
 
 export const columns = [
     {
@@ -58,6 +71,10 @@ export const columns = [
                 <div>{text || "---"}</div>
             )
         }
+    },
+    {
+        title: "操作",
+        key: "opt"
     }
 ]
 
@@ -68,7 +85,8 @@ class IndexTable extends Component {
         super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
-            current: 1, size: 20
+            current: 1, size: 20,
+            currentItem: false
         }
         this.queryApi = 'faultRecord/query'
         this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
@@ -80,13 +98,89 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            {/*<Link to={`/faultRecord/${record.sno}`}>详情</Link>*/}
+            <a onClick={() => this.setState({ currentItem: record })}>详情</a>
         </div>
     )
 
+    renderDetail = (columns) => {
+        const { currentItem } = this.state
+        const NodeItems = []
+        columns.map((RItem, RIndex) => {
+            if (RItem.key !== "opt") {
+                NodeItems.push(
+                    <Col>
+                        <Row>
+                            <Col span={6} style={styles.detailTitle}>{RItem.title}:</Col>
+                            <Col span={18} style={styles.detailContent}>{currentItem[RItem.key] || "---"}</Col>
+                        </Row>
+                    </Col>
+                )
+            }
+        })
+        NodeItems.push(
+            <Col>
+                <Row>
+                    <Col span={6} style={styles.detailTitle}>电池条码:</Col>
+                    <Col span={18} style={styles.detailContent}>
+                        <Row>
+                            {this.renderDetailSnoList()}
+                        </Row>
+                    </Col>
+                </Row>
+            </Col>
+        )
+        return NodeItems
+    }
+
+    renderDetailSnoList = () => {
+        const { currentItem } = this.state
+        const { beforeOperationRecordLog, afterOperationRecordLog } = currentItem
+        const snoList = []
+        beforeOperationRecordLog.map(RItem => {
+            const obj = { serial: RItem.serial, beforeSno: RItem.sn }
+            if (afterOperationRecordLog instanceof Array && afterOperationRecordLog.length) {
+                afterOperationRecordLog.map(LItem => {
+                    if (RItem.serial === LItem.serial) {
+                        obj.afterSn = LItem.sn
+                    }
+                })
+            } else {
+                obj.afterSn = null
+            }
+            snoList.push(obj)
+        })
+        const snoColumns = [
+            {
+                title: '舱门',
+                dataIndex: 'serial',
+                key: 'serial',
+                render: t => t || "---"
+            },
+            {
+                title: '操作前',
+                dataIndex: 'beforeSno',
+                key: 'beforeSno',
+                render: t => t || "---"
+            },
+            {
+                title: '操作后',
+                dataIndex: 'afterSno',
+                key: 'afterSno',
+                render: t => t || "---"
+            }
+        ]
+        return (
+            <Table
+                dataSource={snoList}
+                columns={snoColumns}
+                rowKey={snoColumns[0].key}
+            />
+        )
+    }
+
     render() {
         const { select, selectedRowKeys, faultRecord: { list, pagination }, notShow = [], loading, ...props } = this.props
-        const { current } = this.state
+        const { current, currentItem } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
@@ -109,6 +203,25 @@ class IndexTable extends Component {
                     {...props}
                     rowKey="ctime"
                 />
+                {
+                    currentItem ?
+                        <Modal
+                            title="详情"
+                            visible={currentItem}
+                            width={"60%"}
+                            onCancel={() => {
+                                this.setState({ currentItem: false })
+                            }}
+                            footer={false}
+                        >
+                            <Row>
+                                {
+                                    this.renderDetail(newColumns)
+                                }
+                            </Row>
+                        </Modal>
+                        : null
+                }
             </div>
         )
     }
