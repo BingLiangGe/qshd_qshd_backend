@@ -1,0 +1,205 @@
+/**
+ * Created by C:\Users\admin on 2020/01/13.
+ */
+
+import React, { Component } from 'react'
+import { message, Table } from 'antd'
+import { Link } from 'dva/router'
+import { api, defaultData } from '../../services/refundApplication'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
+import { tableScrollWidth } from "@/configs/config"
+import moment from "moment"
+import Pc from '@/components/permissionControl'
+
+export const columns = [
+    {
+        title: '用户ID',
+        key: 'userId',
+        dataIndex: 'userId',
+        render: t => t || "---"
+    },
+    {
+        title: '用户昵称',
+        key: 'userNickname',
+        dataIndex: 'userNickname',
+        render: t => t || "---"
+    },
+    {
+        title: '退款类型',
+        key: 'refundTypeDesc',
+        dataIndex: 'refundTypeDesc',
+        render: t => t || "---"
+    },
+    {
+        title: '退款金额(元)',
+        key: 'refundValue',
+        dataIndex: 'refundValue',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '退款单号',
+        key: 'mtRefundNo',
+        dataIndex: 'mtRefundNo',
+        render: t => t || "---"
+    },
+    {
+        title: '渠道名称',
+        key: 'channel',
+        dataIndex: 'channel',
+        render: t => t || "---"
+    },
+    {
+        title: '城市',
+        key: 'city',
+        dataIndex: 'city',
+        render: t => t || "---"
+    },
+    {
+        title: '申请时间',
+        key: 'ctime',
+        dataIndex: 'ctime',
+        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+    },
+    {
+        title: '户名',
+        key: 'cardName',
+        dataIndex: 'cardName',
+        render: t => t || "---"
+    },
+    {
+        title: '卡号',
+        key: 'cardNum',
+        dataIndex: 'cardNum',
+        render: t => t || "---"
+    },
+    {
+        title: '银行',
+        key: 'cardBank',
+        dataIndex: 'cardBank',
+        render: t => t || "---"
+    },
+    {
+        title: '开户网点',
+        key: 'cardOpenbank',
+        dataIndex: 'cardOpenbank',
+        render: (t, r) => (r.cardPrivnce || "") + "" + (r.cardCity || "") + (t || "")
+    },
+    {
+        title: '状态',
+        key: 'refundStatusDesc',
+        dataIndex: 'refundStatusDesc',
+        render: t => t || "---"
+        // render: t => {
+        //     let str = "未知"
+        //     switch (t) {
+        //         case 10:
+        //             str = "查询"
+        //             break
+        //         case 60:
+        //             str = "已发起"
+        //             break
+        //         case 98:
+        //             str = "线下退款失败"
+        //             break
+        //         case 99:
+        //             str = "退款失败"
+        //             break
+        //         case 100:
+        //             str = "退款成功"
+        //             break
+        //     }
+        //     return str
+        // }
+    },
+    {
+        title: '备注',
+        key: 'remake',
+        dataIndex: 'remake',
+        render: t => t || "---"
+    },
+    {
+        title: '操作',
+        key: 'opt'
+    }
+]
+
+@tableDecorator
+@onSetItemDecorator
+class IndexTable extends Component {
+    constructor(props, context) {
+        super(props, context)
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20
+        }
+        this.queryApi = 'refundApplication/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+    }
+
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys)
+    }
+
+    renderOpt = (text, record) => (
+        <div>
+            {
+                // TODO 正式要改回为1
+                record.refundable === 0 ?
+                    <Pc url={api.approval}>
+                        <a onClick={() => this.modalToggle(record)}>操作</a>
+                    </Pc>
+                    : "---"
+            }
+        </div>
+    )
+
+    modalToggle = (record) => {
+        const { dispatch, modalToggle } = this.props
+        new Promise(resolve => {
+            dispatch({
+                type: "refundApplication/getApplyImgs",
+                payload: {
+                    mtRefundId: record.id
+                },
+                resolve
+            })
+        }).then(res => {
+            console.log(res)
+        })
+        modalToggle({ args: record })
+    }
+
+    render() {
+        const { select, selectedRowKeys, refundApplication: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current } = this.state
+        const rowSelection = select ? {
+            onChange: this.onChange,
+            selectedRowKeys
+        } : null
+        const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
+        return (
+            <div>
+                <Table
+                    scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={newColumns}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: pagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    // rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="id"
+                />
+            </div>
+        )
+    }
+}
+
+export default IndexTable
+

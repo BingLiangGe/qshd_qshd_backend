@@ -1,17 +1,17 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { Router } from 'dva/router';
-import App from './routes/app';
-import Login from './routes/login';
+import React from 'react'
+import PropTypes from 'prop-types'
+import { Router } from 'dva/router'
+import App from './routes/app'
+import Login from './routes/login'
 
 
 const registerModel = (app, model) => {
     if (!(app._models.filter(m => m.namespace === model.namespace).length === 1)) {
-        app.model(model);
+        app.model(model)
     }
-};
+}
 
-let pathChange = false;
+let pathChange = false
 
 const Routers = ({ history, app }) => {
     const routes = [
@@ -23,67 +23,67 @@ const Routers = ({ history, app }) => {
             path: '/',
             component: App,
             getIndexRoute(nextState, cb) {
-                pathChange = false;
+                pathChange = false
                 require.ensure([], require => {
-                    registerModel(app, require('./models/dashboard'));
+                    registerModel(app, require('./models/dashboard'))
                     if (!pathChange) {
-                        cb(null, require('./routes/dashboard'));
+                        cb(null, require('./routes/dashboard'))
                     }
-                }, 'dashboard');
+                }, 'dashboard')
             },
             childRoutes: [
                 {
                     path: 'dashboard',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/dashboard'));
+                            registerModel(app, require('./models/dashboard'))
                             if (!pathChange) {
-                                cb(null, require('./routes/dashboard'));
+                                cb(null, require('./routes/dashboard'))
                             }
-                        }, 'dashboard');
-                    },
+                        }, 'dashboard')
+                    }
                 },
                 {
                     path: 'accountDetails',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/accountDetails'));
+                            registerModel(app, require('./models/accountDetails'))
                             if (!pathChange) {
-                                cb(null, require('./routes/accountDetails'));
+                                cb(null, require('./routes/accountDetails'))
                             }
-                        }, 'accountDetails');
-                    },
+                        }, 'accountDetails')
+                    }
                 },
                 {
                     path: 'accountDetails/add',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/accountDetails'));
-                            registerModel(app, require('./models/shareBenefitRule'));
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/accountDetails'))
+                            registerModel(app, require('./models/shareBenefitRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/accountDetails/add'));
+                                cb(null, require('./routes/accountDetails/add'))
                             }
-                        }, 'accountDetails');
-                    },
+                        }, 'accountDetails')
+                    }
                 },
                 {
                     path: 'accountDetails/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/accountDetails'));
-                            registerModel(app, require('./models/employeeList'));
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/accountDetails'))
+                            registerModel(app, require('./models/employeeList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/accountDetails/detail'));
+                                cb(null, require('./routes/accountDetails/detail'))
                             }
-                        }, 'accountDetails');
+                        }, 'accountDetails')
                     }
                 },
                 // {//企业管理>账号信息管理页面
@@ -101,1858 +101,1871 @@ const Routers = ({ history, app }) => {
                 {
                     path: 'accountMessageDetails/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/accountMessageDetails'));
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/accountMessageDetails'))
                             if (!pathChange) {
-                                cb(null, require('./routes/accountMessageDetails/detail'));
+                                cb(null, require('./routes/accountMessageDetails/detail'))
                             }
-                        }, 'accountMessageDetails');
+                        }, 'accountMessageDetails')
                     }
                 },
                 {
                     path: 'employeeList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/employeeList'));
+                            registerModel(app, require('./models/employeeList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/employeeList'));
+                                cb(null, require('./routes/employeeList'))
                             }
-                        }, 'employeeList');
-                    },
+                        }, 'employeeList')
+                    }
                 },
                 {
                     path: 'employeeList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/employeeList'));
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/employeeList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/employeeList/detail'));
+                                cb(null, require('./routes/employeeList/detail'))
                             }
-                        }, 'employeeList');
+                        }, 'employeeList')
                     }
                 },
                 {
                     path: 'orderList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/order'));
+                                cb(null, require('./routes/order'))
                             }
-                        }, 'order');
-                    },
+                        }, 'order')
+                    }
                 },
                 {
                     path: 'rechargeList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recharge'));
+                            registerModel(app, require('./models/recharge'))
                             if (!pathChange) {
-                                cb(null, require('./routes/recharge'));
+                                cb(null, require('./routes/recharge'))
                             }
-                        }, 'recharge');
-                    },
+                        }, 'recharge')
+                    }
                 },
                 {
                     path: 'messageList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/message'));
+                            registerModel(app, require('./models/message'))
                             if (!pathChange) {
-                                cb(null, require('./routes/message'));
+                                cb(null, require('./routes/message'))
                             }
-                        }, 'message');
-                    },
+                        }, 'message')
+                    }
                 },
                 {
                     path: 'messageList/add',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/message'));
+                            registerModel(app, require('./models/message'))
                             if (!pathChange) {
-                                cb(null, require('./routes/message/add'));
+                                cb(null, require('./routes/message/add'))
                             }
-                        }, 'message');
-                    },
+                        }, 'message')
+                    }
                 },
                 {
                     path: 'deviceList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/device'));
-                            registerModel(app, require('./models/serviceMode'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
+                            registerModel(app, require('./models/device'))
+                            registerModel(app, require('./models/serviceMode'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
                             if (!pathChange) {
-                                cb(null, require('./routes/device'));
+                                cb(null, require('./routes/device'))
                             }
-                        }, 'device');
-                    },
+                        }, 'device')
+                    }
                 },
                 {
                     path: 'datapointList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/datapoint'));
+                            registerModel(app, require('./models/datapoint'))
                             if (!pathChange) {
-                                cb(null, require('./routes/datapoint'));
+                                cb(null, require('./routes/datapoint'))
                             }
-                        }, 'datapoint');
-                    },
+                        }, 'datapoint')
+                    }
                 },
                 {
                     path: 'alarmList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/alarm'));
+                            registerModel(app, require('./models/alarm'))
                             if (!pathChange) {
-                                cb(null, require('./routes/alarm'));
+                                cb(null, require('./routes/alarm'))
                             }
-                        }, 'alarm');
-                    },
+                        }, 'alarm')
+                    }
                 },
                 {
                     path: 'alarmList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/alarm'));
+                            registerModel(app, require('./models/alarm'))
                             if (!pathChange) {
-                                cb(null, require('./routes/alarm/detail'));// 上面已经包含
+                                cb(null, require('./routes/alarm/detail'))// 上面已经包含
                             }
-                        }, 'alarm');
-                    },
+                        }, 'alarm')
+                    }
                 },
                 {
                     path: 'installedRule',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/installedRule'));
+                            registerModel(app, require('./models/installedRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/installedRule'));
+                                cb(null, require('./routes/installedRule'))
                             }
-                        }, 'installedRule');
-                    },
+                        }, 'installedRule')
+                    }
                 },
                 {
                     path: 'installedRule/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/installedRule'));
+                            registerModel(app, require('./models/installedRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/installedRule/detail'));
+                                cb(null, require('./routes/installedRule/detail'))
                             }
-                        }, 'installedRule');
-                    },
+                        }, 'installedRule')
+                    }
                 },
                 {
                     path: 'installOrder',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/installOrder'));
+                            registerModel(app, require('./models/installOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/installOrder'));
+                                cb(null, require('./routes/installOrder'))
                             }
-                        }, 'installOrder');
-                    },
+                        }, 'installOrder')
+                    }
                 },
                 {
                     path: 'installOrder/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/installOrder'));
+                            registerModel(app, require('./models/installOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/installOrder/detail'));
+                                cb(null, require('./routes/installOrder/detail'))
                             }
-                        }, 'installOrder');
-                    },
+                        }, 'installOrder')
+                    }
                 },
                 {
                     path: 'deviceMap',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/app'));
+                            registerModel(app, require('./models/app'))
                             if (!pathChange) {
-                                cb(null, require('./routes/device/map'));
+                                cb(null, require('./routes/device/map'))
                             }
-                        }, 'device');
-                    },
+                        }, 'device')
+                    }
                 },
                 {
                     path: 'deviceList/import',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/device/import'));
+                                cb(null, require('./routes/device/import'))
                             }
-                        }, 'device');
-                    },
+                        }, 'device')
+                    }
                 },
                 {
                     path: 'deviceList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/device'));
-                            registerModel(app, require('./models/order'));
-                            registerModel(app, require('./models/serviceMode'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
+                            registerModel(app, require('./models/device'))
+                            registerModel(app, require('./models/order'))
+                            registerModel(app, require('./models/serviceMode'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
                             if (!pathChange) {
-                                cb(null, require('./routes/device/detail'));// 上面已经包含
+                                cb(null, require('./routes/device/detail'))// 上面已经包含
                             }
-                        }, 'device');
-                    },
+                        }, 'device')
+                    }
                 },
                 {
                     path: 'sysUser',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
+                            registerModel(app, require('./models/sysRole'))
                             if (!pathChange) {
-                                cb(null, require('./routes/sysUser'));
+                                cb(null, require('./routes/sysUser'))
                             }
-                        }, 'sysUser');
-                    },
+                        }, 'sysUser')
+                    }
                 },
                 {
                     path: 'sysRole',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
+                            registerModel(app, require('./models/sysRole'))
                             if (!pathChange) {
-                                cb(null, require('./routes/sysRole'));
+                                cb(null, require('./routes/sysRole'))
                             }
-                        }, 'sysRole');
-                    },
+                        }, 'sysRole')
+                    }
                 },
                 {
                     path: 'sysPermission',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysPermission'));
+                            registerModel(app, require('./models/sysPermission'))
                             if (!pathChange) {
-                                cb(null, require('./routes/sysPermission'));
+                                cb(null, require('./routes/sysPermission'))
                             }
-                        }, 'sysPermission');
-                    },
+                        }, 'sysPermission')
+                    }
                 },
                 {
                     path: 'sysConfig',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysConfig'));
+                            registerModel(app, require('./models/sysConfig'))
                             if (!pathChange) {
-                                cb(null, require('./routes/sysConfig'));
+                                cb(null, require('./routes/sysConfig'))
                             }
-                        }, 'sysConfig');
-                    },
+                        }, 'sysConfig')
+                    }
                 },
                 {
                     path: 'productType',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/productType'));
+                            registerModel(app, require('./models/productType'))
                             if (!pathChange) {
-                                cb(null, require('./routes/productType'));
+                                cb(null, require('./routes/productType'))
                             }
-                        }, 'productType');
-                    },
+                        }, 'productType')
+                    }
                 },
                 {
                     path: 'productType/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/productType/detail'));// 上面已经包含
+                                cb(null, require('./routes/productType/detail'))// 上面已经包含
                             }
-                        }, 'productType');
-                    },
+                        }, 'productType')
+                    }
                 },
                 {
                     path: 'productList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/productList'));
+                                cb(null, require('./routes/productList'))
                             }
-                        }, 'productList');
-                    },
+                        }, 'productList')
+                    }
                 },
                 {
                     path: 'productList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/device'));
+                            registerModel(app, require('./models/device'))
                             if (!pathChange) {
-                                cb(null, require('./routes/productList/detail'));
+                                cb(null, require('./routes/productList/detail'))
                             }
-                        }, 'productList');
-                    },
+                        }, 'productList')
+                    }
                 },
                 {
                     path: 'serviceMode',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/serviceMode'));
+                            registerModel(app, require('./models/serviceMode'))
                             if (!pathChange) {
-                                cb(null, require('./routes/serviceMode'));
+                                cb(null, require('./routes/serviceMode'))
                             }
-                        }, 'serviceMode');
-                    },
+                        }, 'serviceMode')
+                    }
                 },
                 {
                     path: 'feeStandard',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/feeStandard'));
-                            cb(null, require('./routes/feeStandard'));
-                        }, 'feeStandard');
-                    },
+                            registerModel(app, require('./models/feeStandard'))
+                            cb(null, require('./routes/feeStandard'))
+                        }, 'feeStandard')
+                    }
                 },
                 {
                     path: 'deviceLaunchArea',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/deviceLaunchArea'));
+                                cb(null, require('./routes/deviceLaunchArea'))
                             }
-                        }, 'deviceLaunchArea');
-                    },
+                        }, 'deviceLaunchArea')
+                    }
                 },
                 {
                     path: 'deviceLaunchArea/:id/:self',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/device'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/device'))
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/deviceLaunchArea/detail'));
+                                cb(null, require('./routes/deviceLaunchArea/detail'))
                             }
-                        }, 'deviceLaunchArea');
-                    },
+                        }, 'deviceLaunchArea')
+                    }
                 },
                 {
                     path: 'orderAnalysis',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/orderAnalysis'));
+                                cb(null, require('./routes/orderAnalysis'))
                             }
-                        }, 'dashboard');
-                    },
+                        }, 'dashboard')
+                    }
                 },
                 {
                     path: 'userAnalysis',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/userAnalysis'));
+                                cb(null, require('./routes/userAnalysis'))
                             }
-                        }, 'dashboard');
-                    },
+                        }, 'dashboard')
+                    }
                 },
                 {
                     path: 'deviceAnalysis',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/deviceAnalysis'));
+                                cb(null, require('./routes/deviceAnalysis'))
                             }
-                        }, 'dashboard');
-                    },
+                        }, 'dashboard')
+                    }
                 },
                 {
                     path: 'batteryStatistics',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/batteryStatistics'));
                             if (!pathChange) {
-                                cb(null, require('./routes/batteryStatistics'));
+                                cb(null, require('./routes/batteryStatistics'))
                             }
-                        }, 'batteryStatistics');
-                    },
-                },
-                {
-                    path: 'operatorList',
-                    getComponent(nextState, cb) {
-                        require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/operator'));
-                            registerModel(app, require('./models/order'));
-                            cb(null, require('./routes/operator'));
-                        }, 'operator');
-                    },
-                },
-                {
-                    path: 'wxList',
-                    getComponent(nextState, cb) {
-                        pathChange = false;
-                        require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/wxList'));
-                            if (!pathChange) {
-                                cb(null, require('./routes/wxList'));
-                            }
-                        }, 'wxList');
-                    },
-                },
-                {
-                    path: 'wxList/:id',
-                    getComponent(nextState, cb) {
-                        pathChange = false;
-                        require.ensure([], require => {
-                            registerModel(app, require('./models/wxList'));
-                            registerModel(app, require('./models/order'));
-                            registerModel(app, require('./models/recharge'));
-                            if (!pathChange) {
-                                cb(null, require('./routes/wxList/detail'));
-                            }
-                        }, 'wxList');
-                    },
-                },
-                {
-                    path: 'wxBlackList',
-                    getComponent(nextState, cb) {
-                        pathChange = false;
-                        require.ensure([], require => {
-                            registerModel(app, require('./models/wxList'));
-                            registerModel(app, require('./models/recharge'));
-                            if (!pathChange) {
-                                cb(null, require('./routes/wxBlackList'));
-                            }
-                        }, 'wxBlackList');
-                    },
-                },
-                {
-                    path: 'wxBlackList/:id',
-                    getComponent(nextState, cb) {
-                        pathChange = false;
-                        require.ensure([], require => {
-                            registerModel(app, require('./models/wxList'));
-                            registerModel(app, require('./models/order'));
-                            if (!pathChange) {
-                                cb(null, require('./routes/wxBlackList/detail'));
-                            }
-                        }, 'wxBlackList');
+                        }, 'batteryStatistics')
                     }
                 },
                 {
                     path: 'operatorList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/operator'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/operator'))
+                            registerModel(app, require('./models/order'))
+                            cb(null, require('./routes/operator'))
+                        }, 'operator')
+                    }
+                },
+                {
+                    path: 'wxList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/wxList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/operator'));
+                                cb(null, require('./routes/wxList'))
                             }
-                        }, 'operator');
-                    },
+                        }, 'wxList')
+                    }
+                },
+                {
+                    path: 'wxList/:id',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/wxList'))
+                            registerModel(app, require('./models/order'))
+                            registerModel(app, require('./models/recharge'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/wxList/detail'))
+                            }
+                        }, 'wxList')
+                    }
+                },
+                {
+                    path: 'wxBlackList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/wxList'))
+                            registerModel(app, require('./models/recharge'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/wxBlackList'))
+                            }
+                        }, 'wxBlackList')
+                    }
+                },
+                {
+                    path: 'wxBlackList/:id',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/wxList'))
+                            registerModel(app, require('./models/order'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/wxBlackList/detail'))
+                            }
+                        }, 'wxBlackList')
+                    }
+                },
+                {
+                    path: 'operatorList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/operator'))
+                            registerModel(app, require('./models/order'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/operator'))
+                            }
+                        }, 'operator')
+                    }
                 },
                 {
                     path: 'operatorList/add',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/operator'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/operator'))
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/operator/add'));
+                                cb(null, require('./routes/operator/add'))
                             }
-                        }, 'operator');
-                    },
+                        }, 'operator')
+                    }
                 },
                 {
                     path: 'operatorList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/operator'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/operator'))
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/operator/detail'));
+                                cb(null, require('./routes/operator/detail'))
                             }
-                        }, 'operator');
-                    },
+                        }, 'operator')
+                    }
                 },
                 {
                     path: 'shareBenefitRule',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
+                            registerModel(app, require('./models/shareBenefitRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/shareBenefitRule'));
+                                cb(null, require('./routes/shareBenefitRule'))
                             }
-                        }, 'shareBenefitRule');
-                    },
+                        }, 'shareBenefitRule')
+                    }
                 },
                 {
                     path: 'shareBenefitRule/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
+                            registerModel(app, require('./models/shareBenefitRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/shareBenefitRule/detail'));
+                                cb(null, require('./routes/shareBenefitRule/detail'))
                             }
-                        }, 'shareBenefitRule');
-                    },
+                        }, 'shareBenefitRule')
+                    }
                 },
                 {
                     path: 'feedback',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/feedback'));
+                            registerModel(app, require('./models/feedback'))
                             if (!pathChange) {
-                                cb(null, require('./routes/feedback'));
+                                cb(null, require('./routes/feedback'))
                             }
-                        }, 'feedback');
-                    },
+                        }, 'feedback')
+                    }
                 },
                 {
                     path: 'feedback/:id/:mobile',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/feedback/detail'));
+                                cb(null, require('./routes/feedback/detail'))
                             }
-                        }, 'feedback');
-                    },
+                        }, 'feedback')
+                    }
                 },
                 {
                     path: 'billList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/billList'));
+                            registerModel(app, require('./models/billList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/billList'));
+                                cb(null, require('./routes/billList'))
                             }
-                        }, 'billList');
-                    },
+                        }, 'billList')
+                    }
                 },
                 {
                     path: 'billList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/billList'));
-                            registerModel(app, require('./models/order'));
+                            registerModel(app, require('./models/billList'))
+                            registerModel(app, require('./models/order'))
                             if (!pathChange) {
-                                cb(null, require('./routes/billList/detail'));
+                                cb(null, require('./routes/billList/detail'))
                             }
-                        }, 'billList');
-                    },
+                        }, 'billList')
+                    }
                 },
                 {
                     path: 'device-group-controller',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deviceGroup'));
-                            registerModel(app, require('./models/device'));
+                            registerModel(app, require('./models/deviceGroup'))
+                            registerModel(app, require('./models/device'))
                             if (!pathChange) {
-                                cb(null, require('./routes/deviceGroup'));
+                                cb(null, require('./routes/deviceGroup'))
                             }
-                        }, 'deviceGroup');
-                    },
+                        }, 'deviceGroup')
+                    }
                 },
                 {
                     path: 'device-group-controller/add/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deviceGroup'));
-                            registerModel(app, require('./models/device'));
+                            registerModel(app, require('./models/deviceGroup'))
+                            registerModel(app, require('./models/device'))
                             if (!pathChange) {
-                                cb(null, require('./routes/deviceGroup/add'));
+                                cb(null, require('./routes/deviceGroup/add'))
                             }
-                        }, 'deviceGroup');
-                    },
+                        }, 'deviceGroup')
+                    }
                 },
                 {
                     path: 'agentList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/agent'));
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/agent'))
                             if (!pathChange) {
-                                cb(null, require('./routes/agent'));
+                                cb(null, require('./routes/agent'))
                             }
-                        }, 'agent');
-                    },
+                        }, 'agent')
+                    }
                 },
                 {
                     path: 'agentList/add',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/agent'));
-                            registerModel(app, require('./models/shareBenefitRule'));
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/agent'))
+                            registerModel(app, require('./models/shareBenefitRule'))
                             if (!pathChange) {
-                                cb(null, require('./routes/agent/add'));
+                                cb(null, require('./routes/agent/add'))
                             }
-                        }, 'agent');
-                    },
+                        }, 'agent')
+                    }
                 },
                 {
                     path: 'agentList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/shareBenefitRule'));
-                            registerModel(app, require('./models/deviceLaunchArea'));
-                            registerModel(app, require('./models/sysRole'));
-                            registerModel(app, require('./models/agent'));
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            registerModel(app, require('./models/deviceLaunchArea'))
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/agent'))
                             if (!pathChange) {
-                                cb(null, require('./routes/agent/detail'));
+                                cb(null, require('./routes/agent/detail'))
                             }
-                        }, 'agent');
+                        }, 'agent')
                     }
                 },
                 {
                     path: 'cardList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/card/cardList'));
+                            registerModel(app, require('./models/card/cardList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/card'));
+                                cb(null, require('./routes/card'))
                             }
-                        }, 'card');
+                        }, 'card')
                     }
                 },
                 {
                     path: 'cardList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/card/cardDetail'));
+                            registerModel(app, require('./models/card/cardDetail'))
                             if (!pathChange) {
-                                cb(null, require('./routes/card/detail'));
+                                cb(null, require('./routes/card/detail'))
                             }
-                        }, 'card');
+                        }, 'card')
                     }
                 },
                 {
                     path: 'depositList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/deposit'));
+                            registerModel(app, require('./models/deposit'))
                             if (!pathChange) {
-                                cb(null, require('./routes/deposit'));
+                                cb(null, require('./routes/deposit'))
                             }
-                        }, 'deposit');
-                    },
+                        }, 'deposit')
+                    }
                 },
                 {
                     path: 'depositList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/deposit/detail'));
+                                cb(null, require('./routes/deposit/detail'))
                             }
-                        }, 'deposit');
+                        }, 'deposit')
                     }
                 },
                 {
                     path: 'rechargeSettings',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/rechargeSettings'));
+                            registerModel(app, require('./models/rechargeSettings'))
                             if (!pathChange) {
-                                cb(null, require('./routes/rechargeSettings'));
+                                cb(null, require('./routes/rechargeSettings'))
                             }
-                        }, 'rechargeSettings');
-                    },
+                        }, 'rechargeSettings')
+                    }
                 },
                 {
                     path: 'workOrder',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/workOrder'));
+                            registerModel(app, require('./models/workOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/workOrder'));
+                                cb(null, require('./routes/workOrder'))
                             }
-                        }, 'workOrder');
-                    },
+                        }, 'workOrder')
+                    }
                 },
                 {
                     path: 'workOrder/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/workOrder'));
+                            registerModel(app, require('./models/workOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/workOrder/detail'));
+                                cb(null, require('./routes/workOrder/detail'))
                             }
-                        }, 'workOrder');
-                    },
+                        }, 'workOrder')
+                    }
                 },
                 {
                     path: 'appUserList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/rechargeSettings'));
                             if (!pathChange) {
-                                cb(null, require('./routes/appUserList'));
+                                cb(null, require('./routes/appUserList'))
                             }
-                        }, 'appUserList');
-                    },
+                        }, 'appUserList')
+                    }
                 },
                 {
                     path: 'appUserList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/rechargeSettings'));
                             if (!pathChange) {
-                                cb(null, require('./routes/appUserList/detail'));
+                                cb(null, require('./routes/appUserList/detail'))
                             }
-                        }, 'appUserList');
-                    },
+                        }, 'appUserList')
+                    }
                 },
                 {
                     path: 'maintainerList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/maintainerList'));
+                            registerModel(app, require('./models/maintainerList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/maintainerList'));
+                                cb(null, require('./routes/maintainerList'))
                             }
-                        }, 'maintainerList');
-                    },
+                        }, 'maintainerList')
+                    }
                 },
                 {
                     path: 'maintainerList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/maintainerList'));
+                            registerModel(app, require('./models/maintainerList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/maintainerList/detail'));
+                                cb(null, require('./routes/maintainerList/detail'))
                             }
-                        }, 'maintainerList');
-                    },
+                        }, 'maintainerList')
+                    }
                 },
                 {
                     path: 'faultList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/fault'));
+                            registerModel(app, require('./models/fault'))
                             if (!pathChange) {
-                                cb(null, require('./routes/faultList'));
+                                cb(null, require('./routes/faultList'))
                             }
-                        }, 'faultList');
-                    },
+                        }, 'faultList')
+                    }
                 },
                 {
                     path: 'faultList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/fault'));
+                            registerModel(app, require('./models/fault'))
                             if (!pathChange) {
-                                cb(null, require('./routes/faultList/detail'));
+                                cb(null, require('./routes/faultList/detail'))
                             }
-                        }, 'faultList');
-                    },
+                        }, 'faultList')
+                    }
                 },
                 {
                     path: 'appVersion',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/appVersion'));
+                            registerModel(app, require('./models/appVersion'))
                             if (!pathChange) {
-                                cb(null, require('./routes/newsManager/appVersion'));
+                                cb(null, require('./routes/newsManager/appVersion'))
                             }
-                        }, 'appVersion');
-                    },
+                        }, 'appVersion')
+                    }
                 },
                 {
                     path: 'appVersion/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/appVersion'));
+                            registerModel(app, require('./models/appVersion'))
                             if (!pathChange) {
-                                cb(null, require('./routes/newsManager/appVersion/detail'));
+                                cb(null, require('./routes/newsManager/appVersion/detail'))
                             }
-                        }, 'appVersion');
-                    },
+                        }, 'appVersion')
+                    }
                 },
                 {
                     path: 'appAd',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/appAd'));
+                            registerModel(app, require('./models/appAd'))
                             if (!pathChange) {
-                                cb(null, require('./routes/newsManager/appAd'));
+                                cb(null, require('./routes/newsManager/appAd'))
                             }
-                        }, 'appAd');
-                    },
+                        }, 'appAd')
+                    }
                 },
                 {
                     path: 'appAd/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/appAd'));
+                            registerModel(app, require('./models/appAd'))
                             if (!pathChange) {
-                                cb(null, require('./routes/newsManager/appAd/detail'));
+                                cb(null, require('./routes/newsManager/appAd/detail'))
                             }
-                        }, 'appAd');
-                    },
+                        }, 'appAd')
+                    }
                 },
                 {
                     path: 'alarmAnalysis',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/alarmAnalysis'));
+                                cb(null, require('./routes/alarmAnalysis'))
                             }
-                        }, 'dashboard');
-                    },
+                        }, 'dashboard')
+                    }
                 },
                 {
                     path: 'refund',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/refund'));
+                            registerModel(app, require('./models/refund'))
                             if (!pathChange) {
-                                cb(null, require('./routes/refund'));
+                                cb(null, require('./routes/refund'))
                             }
-                        }, 'refund');
-                    },
+                        }, 'refund')
+                    }
                 },
                 {
                     path: 'refund/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/refund'));
+                            registerModel(app, require('./models/refund'))
                             if (!pathChange) {
-                                cb(null, require('./routes/refund/detail'));
+                                cb(null, require('./routes/refund/detail'))
                             }
-                        }, 'refund');
-                    },
+                        }, 'refund')
+                    }
                 },
                 {
                     path: 'refund/:id/:status',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/refund'));
+                            registerModel(app, require('./models/refund'))
                             if (!pathChange) {
-                                cb(null, require('./routes/refund/audit'));
+                                cb(null, require('./routes/refund/audit'))
                             }
-                        }, 'refund');
-                    },
+                        }, 'refund')
+                    }
                 },
                 {
                     path: 'shareBenefitInfo',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/app'));
-                            registerModel(app, require('./models/shareBenefitInfo'));
+                            registerModel(app, require('./models/app'))
+                            registerModel(app, require('./models/shareBenefitInfo'))
                             if (!pathChange) {
-                                cb(null, require('./routes/shareBenefitInfo'));
+                                cb(null, require('./routes/shareBenefitInfo'))
                             }
-                        }, 'shareBenefitInfo');
-                    },
+                        }, 'shareBenefitInfo')
+                    }
                 },
                 {
                     path: 'shareBenefitInfo/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/app'));
-                            registerModel(app, require('./models/shareBenefitInfo'));
+                            registerModel(app, require('./models/app'))
+                            registerModel(app, require('./models/shareBenefitInfo'))
                             if (!pathChange) {
-                                cb(null, require('./routes/shareBenefitInfo/detail'));
+                                cb(null, require('./routes/shareBenefitInfo/detail'))
                             }
-                        }, 'shareBenefitInfo');
-                    },
+                        }, 'shareBenefitInfo')
+                    }
                 },
                 {
                     path: 'ShareBenefitSetting',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/shareBenefitSetting'));
+                                cb(null, require('./routes/shareBenefitSetting'))
                             }
-                        }, 'shareBenefitSetting');
-                    },
+                        }, 'shareBenefitSetting')
+                    }
                 },
                 {
                     path: 'abnormalOrder',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/abnormalOrder'));
+                            registerModel(app, require('./models/abnormalOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/abnormalOrder'));
+                                cb(null, require('./routes/abnormalOrder'))
                             }
-                        }, 'refund');
-                    },
+                        }, 'refund')
+                    }
                 },
                 {
                     path: 'abnormalOrder/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/abnormalOrder'));
+                            registerModel(app, require('./models/abnormalOrder'))
                             if (!pathChange) {
-                                cb(null, require('./routes/abnormalOrder/detail'));
+                                cb(null, require('./routes/abnormalOrder/detail'))
                             }
-                        }, 'refund');
-                    },
+                        }, 'refund')
+                    }
                 },
                 {
                     path: 'setting',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/app'));
+                            registerModel(app, require('./models/app'))
                             if (!pathChange) {
-                                cb(null, require('./routes/setting'));
+                                cb(null, require('./routes/setting'))
                             }
-                        }, 'setting');
-                    },
+                        }, 'setting')
+                    }
                 },
                 {
                     path: 'messageAlarm',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/messageAlarm'));
+                            registerModel(app, require('./models/messageAlarm'))
                             if (!pathChange) {
-                                cb(null, require('./routes/messageAlarm'));
+                                cb(null, require('./routes/messageAlarm'))
                             }
-                        }, 'messageAlarm');
-                    },
+                        }, 'messageAlarm')
+                    }
                 },
                 {
                     path: 'cardCoupons',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/cardCoupons'));
+                            registerModel(app, require('./models/cardCoupons'))
                             if (!pathChange) {
-                                cb(null, require('./routes/cardCoupons'));
+                                cb(null, require('./routes/cardCoupons'))
                             }
-                        }, 'cardCoupons');
-                    },
+                        }, 'cardCoupons')
+                    }
                 },
                 {
                     path: 'cardCoupons/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/cardCoupons'));
+                            registerModel(app, require('./models/cardCoupons'))
                             if (!pathChange) {
-                                cb(null, require('./routes/cardCoupons/detail'));
+                                cb(null, require('./routes/cardCoupons/detail'))
                             }
-                        }, 'cardCoupons');
-                    },
+                        }, 'cardCoupons')
+                    }
                 },
                 {
                     path: 'advertisement',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/advertisementSetting'));
+                                cb(null, require('./routes/advertisementSetting'))
                             }
-                        }, 'advertisement');
-                    },
+                        }, 'advertisement')
+                    }
                 },
                 // boliwei项目特有
                 {
                     path: 'batteryList',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryList'));
-                            cb(null, require('./routes/batteryList'));
-                        }, 'batteryList');
-                    },
+                            registerModel(app, require('./models/batteryList'))
+                            cb(null, require('./routes/batteryList'))
+                        }, 'batteryList')
+                    }
                 },
                 {
                     path: 'batteryList/:id',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryList'));
-                            registerModel(app, require('./models/order'));
-                            cb(null, require('./routes/batteryList/detail'));
-                        }, 'batteryList');
-                    },
+                            registerModel(app, require('./models/batteryList'))
+                            registerModel(app, require('./models/order'))
+                            cb(null, require('./routes/batteryList/detail'))
+                        }, 'batteryList')
+                    }
                 },
                 {
                     path: 'batteryStation',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryStation'));
-                            cb(null, require('./routes/batteryStation'));
-                        }, 'batteryStation');
-                    },
+                            registerModel(app, require('./models/batteryStation'))
+                            cb(null, require('./routes/batteryStation'))
+                        }, 'batteryStation')
+                    }
                 },
                 {
                     path: 'batteryStation/:id',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryStation'));
-                            cb(null, require('./routes/batteryStation/detail'));
-                        }, 'batteryStation');
-                    },
+                            registerModel(app, require('./models/batteryStation'))
+                            cb(null, require('./routes/batteryStation/detail'))
+                        }, 'batteryStation')
+                    }
                 },
                 {
                     path: 'unitCabinOrderLog',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/unitCabinOrderLog'));
-                            cb(null, require('./routes/unitCabinOrderLog'));
-                        }, 'unitCabinOrderLog');
-                    },
+                            registerModel(app, require('./models/unitCabinOrderLog'))
+                            cb(null, require('./routes/unitCabinOrderLog'))
+                        }, 'unitCabinOrderLog')
+                    }
                 },
                 {
                     path: 'recordDay/day/:id/:mac',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recordDay'));
-                            cb(null, require('./routes/recordDay'));
-                        }, 'batteryStation');
-                    },
+                            registerModel(app, require('./models/recordDay'))
+                            cb(null, require('./routes/recordDay'))
+                        }, 'batteryStation')
+                    }
                 },
                 {
                     path: 'rentList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/rentList'));
+                            registerModel(app, require('./models/rentList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/rentList'));
+                                cb(null, require('./routes/rentList'))
                             }
-                        }, 'rentList');
-                    },
+                        }, 'rentList')
+                    }
                 },
                 {
                     path: 'cabinetDoorFaultList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/cabinetDoorFaultList'));
+                            registerModel(app, require('./models/cabinetDoorFaultList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/cabinetDoorFaultList'));
+                                cb(null, require('./routes/cabinetDoorFaultList'))
                             }
-                        }, 'cabinetDoorFaultList');
-                    },
+                        }, 'cabinetDoorFaultList')
+                    }
                 },
                 {
                     path: 'Doorfailure',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/Doorfailure'));
+                            registerModel(app, require('./models/Doorfailure'))
                             if (!pathChange) {
-                                cb(null, require('./routes/Doorfailure'));
+                                cb(null, require('./routes/Doorfailure'))
                             }
-                        }, 'Doorfailure');
-                    },
+                        }, 'Doorfailure')
+                    }
                 },
                 {
                     path: 'batteryLose',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryLose'));
+                            registerModel(app, require('./models/batteryLose'))
                             if (!pathChange) {
-                                cb(null, require('./routes/batteryLose'));
+                                cb(null, require('./routes/batteryLose'))
                             }
-                        }, 'batteryLose');
-                    },
+                        }, 'batteryLose')
+                    }
                 },
                 {
                     path: '/batteryLoseApplayList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/batteryLose'));
+                            registerModel(app, require('./models/batteryLose'))
                             if (!pathChange) {
-                                cb(null, require('./routes/batteryLose/applyList'));
+                                cb(null, require('./routes/batteryLose/applyList'))
                             }
-                        }, 'batteryLose');
-                    },
+                        }, 'batteryLose')
+                    }
                 },
                 {
                     path: 'recordDay',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recordDay'));
+                            registerModel(app, require('./models/recordDay'))
                             if (!pathChange) {
-                                cb(null, require('./routes/recordDay'));
+                                cb(null, require('./routes/recordDay'))
                             }
-                        }, 'recordDay');
-                    },
+                        }, 'recordDay')
+                    }
                 },
                 {
                     path: 'faultRecord',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/faultRecord'));
+                            registerModel(app, require('./models/faultRecord'))
                             if (!pathChange) {
-                                cb(null, require('./routes/faultRecord'));
+                                cb(null, require('./routes/faultRecord'))
                             }
-                        }, 'faultRecord');
-                    },
+                        }, 'faultRecord')
+                    }
                 },
 
                 {
                     path: 'orderStatistics',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/orderStatistics'));
                             if (!pathChange) {
-                                cb(null, require('./routes/orderStatistics'));
+                                cb(null, require('./routes/orderStatistics'))
                             }
-                        }, 'orderStatistics');
-                    },
+                        }, 'orderStatistics')
+                    }
                 },
                 {
                     path: 'cabinetStatistics',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/cabinetStatistics'));
                             if (!pathChange) {
-                                cb(null, require('./routes/cabinetStatistics'));
+                                cb(null, require('./routes/cabinetStatistics'))
                             }
-                        }, 'cabinetStatistics');
-                    },
+                        }, 'cabinetStatistics')
+                    }
                 },
                 {
                     path: 'userStatistics',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             // registerModel(app, require('./models/userStatistics'));
                             if (!pathChange) {
-                                cb(null, require('./routes/userStatistics'));
+                                cb(null, require('./routes/userStatistics'))
                             }
-                        }, 'userStatistics');
-                    },
+                        }, 'userStatistics')
+                    }
                 },
                 {
                     path: 'pinList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/pinList'));
+                            registerModel(app, require('./models/pinList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/pinList'));
+                                cb(null, require('./routes/pinList'))
                             }
-                        }, 'pinList');
-                    },
+                        }, 'pinList')
+                    }
                 },
                 {
                     path: 'vehicleList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/vehicleList'));
+                            registerModel(app, require('./models/vehicleList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/vehicleList'));
+                                cb(null, require('./routes/vehicleList'))
                             }
-                        }, 'vehicleList');
-                    },
+                        }, 'vehicleList')
+                    }
                 },
                 {
                     path: 'vehicleList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/vehicleList'));
-                            cb(null, require('./routes/vehicleList/detail'));
-                        }, 'vehicleList');
-                    },
+                            registerModel(app, require('./models/vehicleList'))
+                            cb(null, require('./routes/vehicleList/detail'))
+                        }, 'vehicleList')
+                    }
                 },
                 {
                     path: 'recordList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recordList'));
+                            registerModel(app, require('./models/recordList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/recordList'));
+                                cb(null, require('./routes/recordList'))
                             }
-                        }, 'recordList');
-                    },
+                        }, 'recordList')
+                    }
                 },
                 {
                     path: 'recordList/:mouth',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recordMouth'));
+                            registerModel(app, require('./models/recordMouth'))
                             if (!pathChange) {
-                                cb(null, require('./routes/recordMouth'));
+                                cb(null, require('./routes/recordMouth'))
                             }
-                        }, 'recordMouth');
-                    },
+                        }, 'recordMouth')
+                    }
                 },
                 {
                     path: 'recordList/:mouth/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/recordMouth'));
+                            registerModel(app, require('./models/recordMouth'))
                             if (!pathChange) {
-                                cb(null, require('./routes/recordMouth/detail'));
+                                cb(null, require('./routes/recordMouth/detail'))
                             }
-                        }, 'recordMouth');
-                    },
+                        }, 'recordMouth')
+                    }
                 },
                 {
                     path: 'monthlyFreezing',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/monthlyFreezing'));
+                            registerModel(app, require('./models/monthlyFreezing'))
                             if (!pathChange) {
-                                cb(null, require('./routes/monthlyFreezing'));
+                                cb(null, require('./routes/monthlyFreezing'))
                             }
-                        }, 'monthlyFreezing');
-                    },
+                        }, 'monthlyFreezing')
+                    }
                 },
                 {
                     path: 'monthlyFreezing/:id',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
-                            registerModel(app, require('./models/monthlyFreezing'));
-                            cb(null, require('./routes/monthlyFreezing/detail'));
-                        }, 'monthlyFreezing');
-                    },
+                            registerModel(app, require('./models/monthlyFreezing'))
+                            cb(null, require('./routes/monthlyFreezing/detail'))
+                        }, 'monthlyFreezing')
+                    }
                 },
                 {
                     path: 'enterpriseOperationRecord',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/enterpriseOperationRecord'));
+                            registerModel(app, require('./models/enterpriseOperationRecord'))
                             if (!pathChange) {
-                                cb(null, require('./routes/enterpriseOperationRecord'));
+                                cb(null, require('./routes/enterpriseOperationRecord'))
                             }
-                        }, 'enterpriseOperationRecord');
-                    },
+                        }, 'enterpriseOperationRecord')
+                    }
                 },
                 {
                     path: 'enterpriseOperationRecordFinance', // 财务专用
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/enterpriseOperationRecord'));
+                            registerModel(app, require('./models/enterpriseOperationRecord'))
                             if (!pathChange) {
-                                cb(null, require('./routes/enterpriseOperationRecord'));
+                                cb(null, require('./routes/enterpriseOperationRecord'))
                             }
-                        }, 'enterpriseOperationRecord');
-                    },
+                        }, 'enterpriseOperationRecord')
+                    }
                 },
                 {
                     path: 'financialRecords',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/financialRecords'));
+                            registerModel(app, require('./models/financialRecords'))
                             if (!pathChange) {
-                                cb(null, require('./routes/financialRecords'));
+                                cb(null, require('./routes/financialRecords'))
                             }
-                        }, 'financialRecords');
-                    },
+                        }, 'financialRecords')
+                    }
                 },
                 {
                     path: 'abnormalBattery',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/abnormalBattery'));
+                            registerModel(app, require('./models/abnormalBattery'))
                             if (!pathChange) {
-                                cb(null, require('./routes/abnormalBattery'));
+                                cb(null, require('./routes/abnormalBattery'))
                             }
-                        }, 'abnormalBattery');
-                    },
+                        }, 'abnormalBattery')
+                    }
                 },
                 {
                     path: 'miniAppAannouncement',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/miniAppAannouncement'));
+                            registerModel(app, require('./models/miniAppAannouncement'))
                             if (!pathChange) {
-                                cb(null, require('./routes/miniAppAannouncement'));
+                                cb(null, require('./routes/miniAppAannouncement'))
                             }
-                        }, 'miniAppAannouncement');
-                    },
+                        }, 'miniAppAannouncement')
+                    }
                 },
                 {
                     path: 'miniAppAannouncement/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/miniAppAannouncement'));
+                            registerModel(app, require('./models/miniAppAannouncement'))
                             if (!pathChange) {
-                                cb(null, require('./routes/miniAppAannouncement/detail'));
+                                cb(null, require('./routes/miniAppAannouncement/detail'))
                             }
-                        }, 'miniAppAannouncement');
-                    },
+                        }, 'miniAppAannouncement')
+                    }
                 },
                 {
                     path: 'couponList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/couponList'));
+                            registerModel(app, require('./models/couponList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/couponList'));
+                                cb(null, require('./routes/couponList'))
                             }
-                        }, 'couponList');
-                    },
+                        }, 'couponList')
+                    }
                 },
                 {
                     path: 'couponList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/couponList'));
+                            registerModel(app, require('./models/couponList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/couponList/detail'));
+                                cb(null, require('./routes/couponList/detail'))
                             }
-                        }, 'couponList');
-                    },
+                        }, 'couponList')
+                    }
                 },
                 {
                     path: 'stationMasterList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationMasterList'));
+                            registerModel(app, require('./models/stationMasterList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationMasterList'));
+                                cb(null, require('./routes/stationMasterList'))
                             }
-                        }, 'stationMasterList');
-                    },
+                        }, 'stationMasterList')
+                    }
                 },
                 {
                     path: 'stationMasterList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationMasterList'));
+                            registerModel(app, require('./models/stationMasterList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationMasterList/detail'));
+                                cb(null, require('./routes/stationMasterList/detail'))
                             }
-                        }, 'stationMasterList');
-                    },
+                        }, 'stationMasterList')
+                    }
                 },
                 {
                     path: 'stationMasterApply',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationMasterApply'));
+                            registerModel(app, require('./models/stationMasterApply'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationMasterApply'));
+                                cb(null, require('./routes/stationMasterApply'))
                             }
-                        }, 'stationMasterApply');
-                    },
+                        }, 'stationMasterApply')
+                    }
                 },
                 {
                     path: 'stationActivity',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationActivity'));
+                            registerModel(app, require('./models/stationActivity'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationActivity'));
+                                cb(null, require('./routes/stationActivity'))
                             }
-                        }, 'stationActivity');
-                    },
+                        }, 'stationActivity')
+                    }
                 },
                 {
                     path: 'stationActivity/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationActivity'));
+                            registerModel(app, require('./models/stationActivity'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationActivity/detail'));
+                                cb(null, require('./routes/stationActivity/detail'))
                             }
-                        }, 'stationActivity');
-                    },
+                        }, 'stationActivity')
+                    }
                 },
                 {
                     path: 'earlyWarningSetUp',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/earlyWarningSetUp'));
+                            registerModel(app, require('./models/earlyWarningSetUp'))
                             if (!pathChange) {
-                                cb(null, require('./routes/earlyWarningSetUp'));
+                                cb(null, require('./routes/earlyWarningSetUp'))
                             }
-                        }, 'earlyWarningSetUp');
-                    },
+                        }, 'earlyWarningSetUp')
+                    }
                 },
                 {
                     path: 'earlyWarningRecord',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/earlyWarningRecord'));
+                            registerModel(app, require('./models/earlyWarningRecord'))
                             if (!pathChange) {
-                                cb(null, require('./routes/earlyWarningRecord'));
+                                cb(null, require('./routes/earlyWarningRecord'))
                             }
-                        }, 'earlyWarningRecord');
-                    },
+                        }, 'earlyWarningRecord')
+                    }
                 },
                 {
                     path: 'stationCashOut',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/stationCashOut'));
+                            registerModel(app, require('./models/stationCashOut'))
                             if (!pathChange) {
-                                cb(null, require('./routes/stationCashOut'));
+                                cb(null, require('./routes/stationCashOut'))
                             }
-                        }, 'stationCashOut');
-                    },
+                        }, 'stationCashOut')
+                    }
                 },
                 {
                     path: 'earlyWarningSetUp',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/earlyWarningSetUp'));
+                            registerModel(app, require('./models/earlyWarningSetUp'))
                             if (!pathChange) {
-                                cb(null, require('./routes/earlyWarningSetUp'));
+                                cb(null, require('./routes/earlyWarningSetUp'))
                             }
-                        }, 'earlyWarningSetUp');
-                    },
+                        }, 'earlyWarningSetUp')
+                    }
                 },
                 {
                     path: 'earlyWarningRecord',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/earlyWarningRecord'));
+                            registerModel(app, require('./models/earlyWarningRecord'))
                             if (!pathChange) {
-                                cb(null, require('./routes/earlyWarningRecord'));
+                                cb(null, require('./routes/earlyWarningRecord'))
                             }
-                        }, 'earlyWarningRecord');
-                    },
+                        }, 'earlyWarningRecord')
+                    }
                 },
                 {
                     path: 'approvalList',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/approvalList'));
+                            registerModel(app, require('./models/approvalList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/approvalList'));
+                                cb(null, require('./routes/approvalList'))
                             }
-                        }, 'approvalList');
-                    },
+                        }, 'approvalList')
+                    }
                 },
                 {
                     path: 'approvalList/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/approvalList'));
+                            registerModel(app, require('./models/approvalList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/approvalList/detail'));
+                                cb(null, require('./routes/approvalList/detail'))
                             }
-                        }, 'approvalList');
-                    },
+                        }, 'approvalList')
+                    }
                 },
                 {
                     path: 'depositRdefund',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/depositRdefund'));
+                            registerModel(app, require('./models/depositRdefund'))
                             if (!pathChange) {
-                                cb(null, require('./routes/depositRdefund'));
+                                cb(null, require('./routes/depositRdefund'))
                             }
-                        }, 'depositRdefund');
-                    },
+                        }, 'depositRdefund')
+                    }
                 },
                 {
                     path: 'depositRdefund/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/depositRdefund'));
+                            registerModel(app, require('./models/depositRdefund'))
                             if (!pathChange) {
-                                cb(null, require('./routes/depositRdefund/detail'));
+                                cb(null, require('./routes/depositRdefund/detail'))
                             }
-                        }, 'depositRdefund');
-                    },
+                        }, 'depositRdefund')
+                    }
                 },
                 {
                     path: 'userIncomeDetail',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/userIncomeDetail'));
+                            registerModel(app, require('./models/userIncomeDetail'))
                             if (!pathChange) {
-                                cb(null, require('./routes/userIncomeDetail'));
+                                cb(null, require('./routes/userIncomeDetail'))
                             }
-                        }, 'userIncomeDetail');
-                    },
+                        }, 'userIncomeDetail')
+                    }
                 },
                 {
                     path: 'monthlyCardRefundRecord',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/monthlyCardRefundRecord'));
-                            registerModel(app, require('./models/monthlyFreezing'));
+                            registerModel(app, require('./models/monthlyCardRefundRecord'))
+                            registerModel(app, require('./models/monthlyFreezing'))
                             if (!pathChange) {
-                                cb(null, require('./routes/monthlyCardRefundRecord'));
+                                cb(null, require('./routes/monthlyCardRefundRecord'))
                             }
-                        }, 'monthlyCardRefundRecord');
-                    },
+                        }, 'monthlyCardRefundRecord')
+                    }
                 },
                 {
                     path: 'monthlyAccount',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/monthlyAccount'));
+                            registerModel(app, require('./models/monthlyAccount'))
                             if (!pathChange) {
-                                cb(null, require('./routes/monthlyAccount'));
+                                cb(null, require('./routes/monthlyAccount'))
                             }
-                        }, 'monthlyAccount');
-                    },
+                        }, 'monthlyAccount')
+                    }
                 },
                 {
                     path: 'monthlyAccount/:id',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/monthlyAccount'));
+                            registerModel(app, require('./models/monthlyAccount'))
                             if (!pathChange) {
-                                cb(null, require('./routes/monthlyAccount/detail'));
+                                cb(null, require('./routes/monthlyAccount/detail'))
                             }
-                        }, 'monthlyAccount');
-                    },
+                        }, 'monthlyAccount')
+                    }
                 },
                 {
                     path: 'DMSbatteryList',//DMS电池管理列表
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/DMSbatteryList'));
+                            registerModel(app, require('./models/DMSbatteryList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/DMSbatteryList'));
+                                cb(null, require('./routes/DMSbatteryList'))
                             }
-                        }, 'DMSbatteryList');
-                    },
+                        }, 'DMSbatteryList')
+                    }
                 },
                 {
                     path: 'protocol',//协议管理
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/protocol'));
+                            registerModel(app, require('./models/protocol'))
                             if (!pathChange) {
-                                cb(null, require('./routes/protocol'));
+                                cb(null, require('./routes/protocol'))
                             }
-                        }, 'protocol');
-                    },
+                        }, 'protocol')
+                    }
                 },
                 {
                     path: 'firmwareUpdate',//OTA固件升级
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/firmwareUpdate'));
+                            registerModel(app, require('./models/firmwareUpdate'))
                             if (!pathChange) {
-                                cb(null, require('./routes/firmwareUpdate'));
+                                cb(null, require('./routes/firmwareUpdate'))
                             }
-                        }, 'firmwareUpdate');
-                    },
+                        }, 'firmwareUpdate')
+                    }
                 },
                 {
                     path: 'firmwareUpdate/:record',//OTA固件升级详情
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/firmwareUpdate'));
+                            registerModel(app, require('./models/firmwareUpdate'))
                             if (!pathChange) {
-                                cb(null, require('./routes/firmwareUpdate/detail'));
+                                cb(null, require('./routes/firmwareUpdate/detail'))
                             }
-                        }, 'firmwareUpdate');
-                    },
+                        }, 'firmwareUpdate')
+                    }
                 },
                 {
                     path: 'otaDeviceList',//OTA固件设备列表
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/otaDeviceList'));
+                            registerModel(app, require('./models/otaDeviceList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/otaDeviceList'));
+                                cb(null, require('./routes/otaDeviceList'))
                             }
-                        }, 'otaDeviceList');
-                    },
+                        }, 'otaDeviceList')
+                    }
                 },
                 {
                     path: 'otaDeviceList/:id',//OTA固件设备列表
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/otaDeviceList'));
+                            registerModel(app, require('./models/otaDeviceList'))
                             if (!pathChange) {
-                                cb(null, require('./routes/otaDeviceList/detail'));
+                                cb(null, require('./routes/otaDeviceList/detail'))
                             }
-                        }, 'otaDeviceList');
-                    },
+                        }, 'otaDeviceList')
+                    }
                 },
                 {
                     path: 'unitWarehouseSingular',//单元仓异常
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/unitWarehouseSingular'));
+                            registerModel(app, require('./models/unitWarehouseSingular'))
                             if (!pathChange) {
-                                cb(null, require('./routes/unitWarehouseSingular'));
+                                cb(null, require('./routes/unitWarehouseSingular'))
                             }
-                        }, 'unitWarehouseSingular');
-                    },
+                        }, 'unitWarehouseSingular')
+                    }
                 },
                 {
-                    path: 'filesimg',
+                    path: 'filesimg'
                 },
                 {
-            		path: 'integralStrategy',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/integralStrategy'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/integralStrategy'));
-            				}
-            			}, 'integralStrategy');
-            		},
-            	},
-            	{
-            		path: 'integralRecords',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/integralRecords'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/integralRecords'));
-            				}
-            			}, 'integralRecords');
-            		},
-            	},
-            	{
-            		path: 'integralLevel',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/integralLevel'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/integralLevel'));
-            				}
-            			}, 'integralLevel');
-            		},
-            	},
-            	{
-            		path: 'agentBusinessIncome',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/agentBusinessIncome'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/agentBusinessIncome'));
-            				}
-            			}, 'agentBusinessIncome');
-            		},
-            	},
-            	{
-            		path: 'agentBusinessIncome/:month',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/agentBusinessIncome'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/agentBusinessIncome/monthIndex'));
-            				}
-            			}, 'agentBusinessIncome');
-            		},
-            	},
-            	{
-            		path: 'agentBusinessIncome/:month/:day',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/agentBusinessIncome'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/agentBusinessIncome/dayIndex'));
-            				}
-            			}, 'agentBusinessIncome');
-            		},
-            	},
-            	{
-            		path: 'doubleElevenLuckDrawRecordList',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/doubleElevenLuckDrawRecordList'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/doubleElevenLuckDrawRecordList'));
-            				}
-            			}, 'doubleElevenLuckDrawRecordList');
-            		},
-            	},
-            	{
-            		path: 'doubleElevenPayRecordList',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/doubleElevenPayRecordList'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/doubleElevenPayRecordList'));
-            				}
-            			}, 'doubleElevenPayRecordList');
-            		},
-            	},
-            	{
-            		path: 'doubleTwelvePayRecordList',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/doubleTwelvePayRecordList'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/doubleTwelvePayRecordList'));
-            				}
-            			}, 'doubleTwelvePayRecordList');
-            		},
-            	},
-            	{
-            		path: 'operationAssets',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/operationAssets'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/operationAssets'));
-            				}
-            			}, 'operationAssets');
-            		},
-            	},
-            	{
-            		path: 'operationAssetsOptRecords',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/faultRecord'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/operationAssetsOptRecords'));
-            				}
-            			}, 'operationAssetsOptRecords');
-            		},
-            	},
-            	{/***/}, // 作为脚本替换路由识别的字符，不可删
+                    path: 'integralStrategy',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/integralStrategy'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/integralStrategy'))
+                            }
+                        }, 'integralStrategy')
+                    }
+                },
+                {
+                    path: 'integralRecords',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/integralRecords'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/integralRecords'))
+                            }
+                        }, 'integralRecords')
+                    }
+                },
+                {
+                    path: 'integralLevel',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/integralLevel'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/integralLevel'))
+                            }
+                        }, 'integralLevel')
+                    }
+                },
+                {
+                    path: 'agentBusinessIncome',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/agentBusinessIncome'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/agentBusinessIncome'))
+                            }
+                        }, 'agentBusinessIncome')
+                    }
+                },
+                {
+                    path: 'agentBusinessIncome/:month',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/agentBusinessIncome'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/agentBusinessIncome/monthIndex'))
+                            }
+                        }, 'agentBusinessIncome')
+                    }
+                },
+                {
+                    path: 'agentBusinessIncome/:month/:day',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/agentBusinessIncome'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/agentBusinessIncome/dayIndex'))
+                            }
+                        }, 'agentBusinessIncome')
+                    }
+                },
+                {
+                    path: 'doubleElevenLuckDrawRecordList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/doubleElevenLuckDrawRecordList'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/doubleElevenLuckDrawRecordList'))
+                            }
+                        }, 'doubleElevenLuckDrawRecordList')
+                    }
+                },
+                {
+                    path: 'doubleElevenPayRecordList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/doubleElevenPayRecordList'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/doubleElevenPayRecordList'))
+                            }
+                        }, 'doubleElevenPayRecordList')
+                    }
+                },
+                {
+                    path: 'doubleTwelvePayRecordList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/doubleTwelvePayRecordList'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/doubleTwelvePayRecordList'))
+                            }
+                        }, 'doubleTwelvePayRecordList')
+                    }
+                },
+                {
+                    path: 'operationAssets',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/operationAssets'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/operationAssets'))
+                            }
+                        }, 'operationAssets')
+                    }
+                },
+                {
+                    path: 'operationAssetsOptRecords',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/faultRecord'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/operationAssetsOptRecords'))
+                            }
+                        }, 'operationAssetsOptRecords')
+                    }
+                },
+                {
+                    path: 'refundApplication',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/refundApplication'))
+                            registerModel(app, require('./models/monthlyFreezing'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/refundApplication'))
+                            }
+                        }, 'refundApplication')
+                    }
+                },
+                {/***/ }, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
                     getComponent(nextState, cb) {
-                        pathChange = false;
+                        pathChange = false
                         require.ensure([], require => {
                             if (!pathChange) {
-                                cb(null, require('./routes/error'));
+                                cb(null, require('./routes/error'))
                             }
-                        }, 'error');
-                    },
-                },
-            ],
+                        }, 'error')
+                    }
+                }
+            ]
         }
-    ];
+    ]
 
-    return <Router history={history} routes={routes} onUpdate={() => pathChange = true} />;
-};
+    return <Router history={history} routes={routes} onUpdate={() => pathChange = true}/>
+}
 
 Routers.propTypes = {
     history: PropTypes.object,
-    app: PropTypes.object,
-};
+    app: PropTypes.object
+}
 
-export default Routers;
+export default Routers
