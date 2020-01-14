@@ -10,6 +10,7 @@ import { onSetItemDecorator } from '../../components/export'
 import { tableDecorator } from '../../components/tableDecorator'
 import { getAlarmStatus, getfaultRecordType } from '../../utils/util'
 import { tableScrollWidth } from "@/configs/config"
+import moment from "moment"
 
 export const styles = {
     detailTitle: {
@@ -53,7 +54,7 @@ export const columns = [
         title: '设置时间',
         dataIndex: 'ctime',
         key: 'ctime',
-        render: t => t || "---"
+        render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     {
         title: '操作账号',
@@ -112,7 +113,13 @@ class IndexTable extends Component {
                         <Row>
                             <Col span={6} style={styles.detailTitle}>{RItem.title}:</Col>
                             <Col span={18}
-                                 style={styles.detailContent}>{RItem.key === "type" ? getfaultRecordType(currentItem[RItem.key]) : currentItem[RItem.key] || "---"}</Col>
+                                 style={styles.detailContent}>{
+                                RItem.key === "type" ?
+                                    getfaultRecordType(currentItem[RItem.key]) :
+                                    RItem.key === "ctime" ?
+                                        currentItem[RItem.key] ? moment(currentItem[RItem.key]).format("YYYY-MM-DD HH:mm:ss") : "---"
+                                        : currentItem[RItem.key] || "---"
+                            }</Col>
                         </Row>
                     </Col>
                 )
@@ -142,7 +149,7 @@ class IndexTable extends Component {
             if (afterOperationRecordLog instanceof Array && afterOperationRecordLog.length) {
                 afterOperationRecordLog.map(LItem => {
                     if (RItem.serial === LItem.serial) {
-                        obj.afterSn = LItem.sn
+                        obj.afterSno = LItem.sn
                     }
                 })
             } else {
