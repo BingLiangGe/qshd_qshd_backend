@@ -146,7 +146,7 @@ class IndexTable extends Component {
         <div>
             {
                 // TODO 正式要改回为1
-                record.refundable === 0 ?
+                record.refundable === 1 ?
                     <Pc url={api.approval}>
                         <a onClick={() => this.modalToggle(record)}>操作</a>
                     </Pc>
