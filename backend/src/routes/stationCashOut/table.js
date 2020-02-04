@@ -131,7 +131,7 @@ class IndexTable extends Component {
     renderOpt = (text, record) => (
         <div>
             {
-                record.status === 1 ?
+                record.status === "未处理" ?
                     <div>
                         <Pc url={api.operate}>
                             <a onClick={() => this.showConfirm(record.id)} style={{ marginRight: "10px" }}>同意</a>
