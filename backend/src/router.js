@@ -1944,7 +1944,19 @@ const Routers = ({ history, app }) => {
                         }, 'refundApplication')
                     }
                 },
-                {/***/ }, // 作为脚本替换路由识别的字符，不可删
+                {
+            		path: 'stationAmountDetails',
+            		getComponent(nextState, cb) {
+            			pathChange = false;
+            			require.ensure([], require => {
+            				registerModel(app, require('./models/stationAmountDetails'));
+            				if (!pathChange) {
+            					cb(null, require('./routes/stationAmountDetails'));
+            				}
+            			}, 'stationAmountDetails');
+            		},
+            	},
+            	{/***/}, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
                     getComponent(nextState, cb) {

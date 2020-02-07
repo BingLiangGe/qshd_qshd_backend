@@ -48,7 +48,6 @@ export const columns = [
         title: '返利金额',
         key: 'rebate',
         dataIndex: 'rebate',
-        render: t => t !== null ? t + "元" : "---",
     },
     {
         title: '照片',
@@ -74,7 +73,8 @@ class IndexTable extends Component {
         this.columns = columns.map(c =>
             c.key === 'opt' ? { ...c, render: this.renderOpt } :
                 c.key === 'avatar' ? { ...c, render: this.renderAvatar } :
-                    c
+                    c.key === 'rebate' ? { ...c, render: this.renderRebate } :
+                        c
         );
     }
 
@@ -82,13 +82,34 @@ class IndexTable extends Component {
         this.props.select(selectedRowKeys);
     };
 
-    renderOpt = (text, record) => (
+    renderRebate = (text, record) => (
         <div>
-            <Link to={`/stationMasterList/${record.id}`}>详情</Link>
+            {
+                text !== null ?
+                    <Link
+                        to={ {
+                            pathname: `/stationAmountDetails`, query: {
+                                id: record.stationId,
+                                pathname: this.props.location.pathname,
+                                title: "站长列表"
+                            }
+                        } }
+                        title="查看明细"
+                    >
+                        { text }元
+                    </Link>
+                    : "---"
+            }
         </div>
     )
 
-    renderAvatar = (text, record) => <ViewImages btnName="查看" imgMsg={text} btnTitle="查看照片" />
+    renderOpt = (text, record) => (
+        <div>
+            <Link to={ `/stationMasterList/${ record.id }` }>详情</Link>
+        </div>
+    )
+
+    renderAvatar = (text, record) => <ViewImages btnName="查看" imgMsg={ text } btnTitle="查看照片"/>
 
     render() {
         const { select, selectedRowKeys, stationMasterList: { list, pagination }, notShow = [], loading, ...props } = this.props;
@@ -101,19 +122,19 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={tableScrollWidth(newColumns.length)}
-                    dataSource={list}
-                    columns={newColumns}
-                    pagination={getPagination({
+                    scroll={ tableScrollWidth(newColumns.length) }
+                    dataSource={ list }
+                    columns={ newColumns }
+                    pagination={ getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    })}
-                    rowSelection={rowSelection}
-                    loading={loading.effects[this.queryApi]}
-                    {...props}
-                    rowKey="id"
+                    }) }
+                    rowSelection={ rowSelection }
+                    loading={ loading.effects[this.queryApi] }
+                    { ...props }
+                    rowKey="index"
                 />
             </div>
         );

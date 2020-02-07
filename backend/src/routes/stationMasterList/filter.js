@@ -5,10 +5,13 @@
 import React, { Component } from 'react';
 import FillterComponent from "@/components/pages/FillterComponent"
 import { columns } from "./table"
+import { keyInputChange } from "@/utils/util"
 
 
 export const options = [
     { name: '站长姓名', value: 'name' },
+    { name: '站长ID', value: 'stationId' },
+    { name: '手机号码', value: 'mobile' },
 ];
 
 class IndexFilter extends Component {
@@ -28,6 +31,7 @@ class IndexFilter extends Component {
                     searchInput={{
                         options,
                         key,
+                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "stationId" }) }) }
                     }}
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query }}

@@ -44,14 +44,21 @@ const Bread = ({ menu, secondBread }) => {
         const merchant = pathArr[pathArr.length - 1]
         let date = new Date(parseInt(mouth))
         const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1);
-        exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>{M}月返点详情 </span> / <span>{decodeURI(merchant)}</span></div>)
+        exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>{M}月返点详情 </span> / <span style={{color: "#999"}}>{decodeURI(merchant)}</span></div>)
     } else if (location.pathname === "/unitCabinOrderLog") {
         const search = location.search
         if (search) {
             const params = getUrlkey(location.search)
-            exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>换电柜详情 </span> / <span>{`${params.cabinetName + " - #" + params.door + "舱日志"}`}</span></div>)
+            exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>换电柜详情 </span> / <span style={{color: "#999"}}>{`${params.cabinetName + " - #" + params.door + "舱日志"}`}</span></div>)
+        }
+    } else if (location.pathname === "/stationAmountDetails") {
+        const search = location.search
+        if (search) {
+            const params = getUrlkey(location.search)
+            exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>{params.title} </span> / <span style={{color: "#999"}}>金额明细</span></div>)
         }
     }
+
     if (!menu || !menu.length) return null;
     // 匹配当前路由
     const pathArray = [];

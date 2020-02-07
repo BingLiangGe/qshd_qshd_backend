@@ -32,7 +32,7 @@ class Index extends React.Component {
 
     render() {
         const { queryData } = this.state;
-        const { stationMasterList, loading, dispatch } = this.props;
+        const { stationMasterList, loading, dispatch, location } = this.props;
         const { selectedRowKeys } = stationMasterList;
 
         return (
@@ -51,6 +51,7 @@ class Index extends React.Component {
                     queryData={queryData}
                     loading={loading}
                     dispatch={dispatch}
+                    location={location}
                     exportTitle={'stationMasterListExport'}
                 />
             </div>

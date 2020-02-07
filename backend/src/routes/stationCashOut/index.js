@@ -32,7 +32,7 @@ class Index extends React.Component {
 
     render() {
         const { queryData } = this.state;
-        const { stationCashOut, loading, dispatch } = this.props;
+        const { stationCashOut, loading, dispatch, location } = this.props;
         const { selectedRowKeys } = stationCashOut;
 
         return (
@@ -52,6 +52,7 @@ class Index extends React.Component {
                     queryChange={this.queryChange}
                     loading={loading}
                     dispatch={dispatch}
+                    location={location}
                     exportTitle={'stationCashOutExport'}
                 />
             </div>

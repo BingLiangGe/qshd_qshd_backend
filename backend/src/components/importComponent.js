@@ -61,10 +61,10 @@ class ImportComponent extends Component {
 
     render() {
         const { loaded, fileName, isUploading } = this.state
-        const { visible, onCancel } = this.props
+        const { visible, onCancel, title } = this.props
         return (
             <Modal
-                title="导入设备"
+                title={title || "导入设备"}
                 visible={visible}
                 onOk={this.unloadTemp}
                 confirmLoading={isUploading}
