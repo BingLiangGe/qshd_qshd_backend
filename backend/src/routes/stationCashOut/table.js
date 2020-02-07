@@ -79,6 +79,24 @@ export const columns = [
         render: t => t || "---"
     },
     {
+        title: '开户省份',
+        key: 'province',
+        dataIndex: 'province',
+        render: t => t || "---"
+    },
+    {
+        title: '开户城市',
+        key: 'city',
+        dataIndex: 'city',
+        render: t => t || "---"
+    },
+    {
+        title: '支行名称',
+        key: 'subBranch',
+        dataIndex: 'subBranch',
+        render: t => t || "---"
+    },
+    {
         title: '操作',
         key: 'opt'
     }
@@ -190,7 +208,7 @@ class IndexTable extends Component {
     }
 
     render() {
-        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [ "province", "city", "subBranch" ], loading, ...props } = this.props
         const { current, rejectVisible, rejectValue } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
