@@ -44,6 +44,12 @@ export const columns = [
         render: t => t !== null ? (t === 0 ? "不限制" : (t + "张/天")) : "---"
     },
     {
+        title: '是否免押金',
+        key: 'free',
+        dataIndex: 'free',
+        render: t => t === 0 ? "不免押金" : t === 1 ? "免押金" : "---"
+    },
+    {
         title: '费用规则',
         key: 'costRule',
         dataIndex: 'costRule',
