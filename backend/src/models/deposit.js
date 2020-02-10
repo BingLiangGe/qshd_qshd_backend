@@ -5,6 +5,7 @@ import createModel from './base';
 import { queryDepositList, queryDepositDetail, refund, lossBattery } from '../services/deposit';
 import { isSuccess } from '../configs/error';
 import { message, Modal } from 'antd';
+import { defaultData } from "../services/depositRdefund";
 
 const defaultDepositDetailState = {
     item: {},
@@ -26,37 +27,43 @@ export default createModel({
     state: { ...defaultDepositDetailState },
 
     effects: {
-        *queryDepositList({ payload = {} }, { select, call, put }) {
-            const state = yield select(({ deposit }) => deposit);
-            const data = { ...state.pagination, ...payload, query: { ...payload.query } };
-            const res = yield call(queryDepositList, data);
-            if (isSuccess(res)) {
-                const resultData = res.data;
-                const startIndex = (resultData.current - 1) * resultData.size;
-                resultData.records.map((item, index) => {
+        * query({ payload }, { select, call, put }) {
+            // const state = yield select(({ deposit }) => deposit);
+            // const data = { ...state.pagination, ...payload, query: { ...payload.query } };
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData };
+            }
+            if (payload && payload.query && payload.query.serviceType === "") {
+                delete payload.query.serviceType
+            }
+            const data = yield call(queryDepositList, payload);
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data;
+                const records = resultData.records || [];
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                records.forEach((item, index) => {
                     item.index = startIndex + index + 1;
                 });
                 yield put({
                     type: 'querySuccess',
                     payload: {
-                        queryData: data.query,
-                        list: res.data.records,
-                        tableDisplay: res.display,
+                        list: records,
                         pagination: {
-                            current: Number(res.data.current) || 1,
-                            size: Number(res.data.size) || 20,
-                            total: res.data.total
-                        }
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total,
+                        },
+                        tableDisplay: display
                     },
                 });
             }
         },
-        *refund({ payload = {} }, { select, put, call }) {
+        * refund({ payload = {} }, { select, put, call }) {
             const state = yield select(({ deposit }) => deposit);
 
             if (state.selectedRowKeys.length > 0) {
                 yield put({
-                    type: 'querySuccess',
+                    type: 'set',
                     payload: {
                         modalVisible: true
                     },
@@ -64,7 +71,7 @@ export default createModel({
                 const res = yield call(queryDepositDetail, state.selectedRowKeys[0]);
                 if (isSuccess(res)) {
                     yield put({
-                        type: 'querySuccess',
+                        type: 'set',
                         payload: {
                             item: res.data
                         },
@@ -74,31 +81,31 @@ export default createModel({
                 message.warning('请选择押金');
             }
         },
-        *sureRefund({ payload = {} }, { select, put, call }) {
+        * sureRefund({ payload = {}, resolve }, { select, put, call }) {
             const state = yield select(({ deposit }) => deposit);
             const res = yield call(refund, state.selectedRowKeys[0]);
             if (isSuccess(res)) {
                 yield put({
                     type: 'queryDepositList',
-                    payload: {
-                    },
+                    payload: {},
                 });
                 yield put({
-                    type: 'querySuccess',
+                    type: 'set',
                     payload: {
                         modalVisible: false
                     },
                 });
+                resolve && resolve(1)
             }
         },
-        *lose({ payload = {} }, { select, put, call }) {
+        * lose({ payload = {} }, { select, put, call }) {
             const state = yield select(({ deposit }) => deposit);
             if (state.selectedRowKeys.length > 0) {
                 const res = yield call(queryDepositDetail, state.selectedRowKeys[0]);
                 // alert(res.data.money);
                 if (isSuccess(res)) {
                     yield put({
-                        type: 'querySuccess',
+                        type: 'set',
                         payload: {
                             modalVisible2: true,
                             item: res.data
@@ -109,13 +116,13 @@ export default createModel({
                 message.error('请选择一行数据');
             }
         },
-        *withdrawing({ payload = {} }, { select, put, call }) {
+        * withdrawing({ payload = {} }, { select, put, call }) {
             const state = yield select(({ deposit }) => deposit);
             const res = yield call(lossBattery, state.item.userId);
             if (isSuccess(res)) {
                 // message.success("扣除用户:"+state.item.nickName+" 押金:"+ res.data.money + " 月租金额:"+ ,10);
                 yield put({
-                    type: 'querySuccess',
+                    type: 'set',
                     payload: {
                         modalVisible2: false,
                     }
@@ -124,11 +131,12 @@ export default createModel({
                     title: '清除成功',
                     content: (
                         <div>
-                            <p>扣除用户押金:{res.data.money}</p>
-                            <p>扣除用户月租金额:{res.data.fee}</p>
+                            <p>扣除用户押金:{ res.data.money }</p>
+                            <p>扣除用户月租金额:{ res.data.fee }</p>
                         </div>
                     ),
-                    onOk() { },
+                    onOk() {
+                    },
                 })
             }
         }
@@ -136,6 +144,19 @@ export default createModel({
 
     reducers: {
         querySuccess(state, { payload }) {
+            const { list, pagination, tableDisplay } = payload;
+
+            return {
+                ...state,
+                list,
+                tableDisplay,
+                pagination: {
+                    ...state.pagination,
+                    ...pagination,
+                },
+            };
+        },
+        set(state, { payload }) {
             return { ...state, ...payload };
         },
         reset() {

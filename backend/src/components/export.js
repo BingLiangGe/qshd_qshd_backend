@@ -23,7 +23,7 @@ const itemChangeFun = {};
 
 // 获取localStorage的key
 export function getKey(title) {
-    return `${title}__export`;
+    return `${ title }__export`;
 }
 
 // 保存到localStorage
@@ -114,6 +114,18 @@ class Export extends Component {
         };
     }
 
+    changeSelectedKeys = (keys) => {
+        const { title } = this.props
+        if (!keys || !keys.length) {
+            localStorage.removeItem(`${ title }__export`);
+        }
+        this.setState({
+            selectedKeys: keys || []
+        }, () => {
+            this.saveTitle()
+        })
+    }
+
     select = key => {
         const { selectedKeys } = this.state;
         if (selectedKeys.includes(key)) {
@@ -168,7 +180,7 @@ class Export extends Component {
         const properties = [];
         const titles = selectedKeys.map(k => {
             const t = columns.find(c => c.dataIndex === k);
-            properties.push(t.prefix ? `${t.prefix}.${k}` : k);
+            properties.push(t.prefix ? `${ t.prefix }.${ k }` : k);
             return t.title;
         });
         const res = await services[title](
@@ -183,7 +195,7 @@ class Export extends Component {
             }
         );
         this.setState({ exporting: false, expored: 0 });
-        download(res.data, `${title}.xls`);
+        download(res.data, `${ title }.xls`);
     }
 
     getTime = dateRange => {
@@ -204,42 +216,44 @@ class Export extends Component {
         const { columns, mode, title, custom = true, tableDisplay, children, btnName } = this.props;
         const { titleModal, selectedKeys, exporting, expored } = this.state;
         return (
-            <Pc url={apiPaths[title]}>
-                <div style={styles.main}>
+            <Pc url={ apiPaths[title] }>
+                <div style={ styles.main }>
                     {
                         mode !== 'customize' ? (
                             <Button
                                 icon="download"
                                 className="opt-but"
-                                onClick={this.exportData}
-                                style={styles.but}
+                                onClick={ this.exportData }
+                                style={ styles.but }
                             >
-                                {exporting ? `导出中...${expored}k` : (btnName || '导出')}
+                                { exporting ? `导出中...${ expored }k` : (btnName || '导出') }
                             </Button>
                         ) : null
                     }
-                    {custom &&
-                        <Button
-                            icon="bars"
-                            className="opt-but"
-                            onClick={() => this.setState({ titleModal: true })}
+                    { custom &&
+                    <Button
+                        icon="bars"
+                        className="opt-but"
+                        onClick={ () => this.setState({ titleModal: true }) }
                         // style={styles.but}
-                        >
-                            自定义
-						</Button>}
+                    >
+                        自定义
+                    </Button> }
                     <Modal
                         title="自定义列表"
-                        visible={titleModal}
-                        onOk={this.saveTitle}
-                        onCancel={() => this.setState({ titleModal: false, selectedKeys: this.saveKeys })}
+                        visible={ titleModal }
+                        onOk={ this.saveTitle }
+                        onCancel={ () => this.setState({ titleModal: false, selectedKeys: this.saveKeys }) }
                     >
-                        {(tableDisplay && tableDisplay.length ? getColumns(columns, tableDisplay) : columns).filter(c => c.dataIndex && c.dataIndex !== 'opt' && c.dataIndex !== 'index').map(c => (
-                            <Checkbox onChange={() => this.select(c.dataIndex)} checked={selectedKeys.includes(c.dataIndex)}>
-                                {c.title}
+                        { (tableDisplay && tableDisplay.length ? getColumns(columns, tableDisplay) : columns).filter(c => c.dataIndex && c.dataIndex !== 'opt' && c.dataIndex !== 'index').map(c => (
+                            <Checkbox onChange={ () => this.select(c.dataIndex) }
+                                      checked={ selectedKeys.includes(c.dataIndex) }>
+                                { c.title }
                             </Checkbox>
-                        ))}
+                        )) }
                         {
-                            title === "dashboardExport" ? <ExportItem getTime={this.getTime} getCity={this.getCity} /> : null
+                            title === "dashboardExport" ?
+                                <ExportItem getTime={ this.getTime } getCity={ this.getCity }/> : null
                         }
                         {
                             children ? children : null

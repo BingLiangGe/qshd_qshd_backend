@@ -33,8 +33,29 @@ class Filter extends Component {
             key: blwOptions[0].value,
             keyValue: '',
             status: '1',
-            dateRange: []
+            dateRange: [],
+            newColumns: []
         }
+    }
+
+    changeExportArr = () => {
+        const { status } = this.state
+        if (status == 1) {
+            let arr = []
+            columns.forEach(c => {
+                if (!(c.key === 'remake' || c.key === 'refundTime' || c.key === 'resultCode' || c.key === 'reason')) {
+                    arr.push(c)
+                }
+            })
+            this.setState({
+                newColumns: arr
+            })
+        } else {
+            this.setState({
+                newColumns: columns
+            })
+        }
+        this.forceUpdate()
     }
 
     refund = () => {
@@ -47,44 +68,53 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, status } = this.state
+        const { key, status, newColumns } = this.state
         const { exportTitle, tableDisplay, keys } = this.props
+
+        if(!newColumns.length) {
+            this.changeExportArr()
+            return null
+        }
+
         return (
             <div className="filterPageMain">
                 <FillterComponent
-                    ref={ref => this.fillterComponentRef = ref}
-                    searchInput={{
+                    ref={ ref => this.fillterComponentRef = ref }
+                    searchInput={ {
                         options: blwOptions,
                         key,
                         onInputChange: (e, that) => {
                             that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) })
                         }
-                    }}
-                    searchDateRange={{}}
-                    searchButtons={{
+                    } }
+                    searchDateRange={ {} }
+                    searchButtons={ {
                         searchCallBack: this.props.query,
                         resetCallBack: () => {
                             this.setState({ status: '1' })
                         },
                         beginParamName: "begin",
                         endParamName: "end"
-                    }}
-                    exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
-                    workStatusList={[
+                    } }
+                    exportObj={ { columns: newColumns, exportTitle, tableDisplay, ids: keys } }
+                    workStatusList={ [
                         {
                             key: "serviceType",
                             options: workStatus,
                             initKey: ""
                         }
-                    ]}
-                    otherParams={{ status }}
+                    ] }
+                    otherParams={ { status } }
                 />
                 <Row type="flex" justify="space-between">
-                    <Col style={{ marginBottom: "1em" }}>
-                        <Pc url={apiPaths.queryDepositList}>
-                            <RadioGroup value={status} onChange={v => this.setState({ status: v.target.value }, () => {
-                                this.fillterComponentRef.search(1)
-                            })}>
+                    <Col style={ { marginBottom: "1em" } }>
+                        <Pc url={ apiPaths.queryDepositList }>
+                            <RadioGroup value={ status }
+                                        onChange={ v => this.setState({ status: v.target.value }, () => {
+                                            this.changeExportArr()
+                                            this.props.select([]);
+                                            this.fillterComponentRef.search(1)
+                                        }) }>
                                 <RadioButton value="1">已缴纳</RadioButton>
                                 <RadioButton value="2">已退还</RadioButton>
                                 <RadioButton value="3">已丢失</RadioButton>
@@ -93,10 +123,10 @@ class Filter extends Component {
                         </Pc>
                     </Col>
                     <Col>
-                        <Pc url={apiPaths.refund}>
-                            <Button onClick={this.refund} icon="pay-circle-o" className="opt-but">退款</Button>
+                        <Pc url={ apiPaths.refund }>
+                            <Button onClick={ this.refund } icon="pay-circle-o" className="opt-but">退款</Button>
                         </Pc>
-                        {/*<Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>*/}
+                        {/*<Button type="primary" onClick={this.lose} icon="pay-circle-o" className="opt-but" >丢失</Button>*/ }
                     </Col>
                 </Row>
             </div>

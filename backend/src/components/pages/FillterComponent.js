@@ -133,7 +133,7 @@ class FillterComponent extends Component {
             keyWord: "",
             options: [],
             placeholder: "输入关键字",
-            defaultRange: [1, 7, 30, 0],
+            defaultRange: [ 1, 7, 30, 0 ],
             dateRange: dayToMoment(0),
             workStatusList: [],
             columns: [],
@@ -149,7 +149,7 @@ class FillterComponent extends Component {
     }
 
     componentWillReceiveProps(nextProps) {
-        const { otherParams } = this.state
+        const { otherParams, exportTitle } = this.state
         if (((typeof otherParams === "object" && !Object.keys(otherParams).length) && (typeof nextProps.otherParams === "object" && Object.keys(nextProps.otherParams).length))
             || !_.isEqual(nextProps.otherParams, this.props.otherParams)) {
             this.setState({
@@ -159,6 +159,12 @@ class FillterComponent extends Component {
         // if (!_.isEqual(nextProps, this.props)) {
         //     this.initState(nextProps)
         // }
+        if (!_.isEqual(nextProps.exportObj, this.props.exportObj)) {
+            this.exportComponent.changeSelectedKeys(undefined)
+            this.setState({
+                columns: nextProps.exportObj.columns
+            })
+        }
     }
 
     initState(arg, mounte) {
@@ -318,7 +324,7 @@ class FillterComponent extends Component {
                         <Row type="flex" justify="space-between">
                             {
                                 headerContainer.title ?
-                                    <Col>{headerContainer.title}</Col>
+                                    <Col>{ headerContainer.title }</Col>
                                     : null
                             }
 
@@ -328,10 +334,10 @@ class FillterComponent extends Component {
                                         {
                                             headerContainer.url ?
                                                 <Link
-                                                    to={headerContainer.url}><Button>{headerContainer.btnName || "返回列表"}</Button></Link>
+                                                    to={ headerContainer.url }><Button>{ headerContainer.btnName || "返回列表" }</Button></Link>
                                                 :
-                                                <Button style={styles.back}
-                                                        onClick={() => window.history.back()}>{headerContainer.btnName || "返回列表"}</Button>
+                                                <Button style={ styles.back }
+                                                        onClick={ () => window.history.back() }>{ headerContainer.btnName || "返回列表" }</Button>
                                         }
                                     </Col>
                                     : null
@@ -340,24 +346,24 @@ class FillterComponent extends Component {
                         </Row>
                         : null
                 }
-                <Row style={styles.searchBox} gutter={8}>
-                    <Col xs={24} sm={10} md={10} lg={6}
-                         style={options && options.length ? styles.marginBottom1em : null}>
+                <Row style={ styles.searchBox } gutter={ 8 }>
+                    <Col xs={ 24 } sm={ 10 } md={ 10 } lg={ 6 }
+                         style={ options && options.length ? styles.marginBottom1em : null }>
                         {
                             options && options.length ?
-                                <Row gutter={8}>
-                                    <Col span={9}>
-                                        <Select style={styles.select} value={key}
-                                                onChange={(v) => typeof searchInput.onSelectChange === "function" ? searchInput.onSelectChange(v, this) : this.onSelectChange(v)}>
-                                            {options.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                <Row gutter={ 8 }>
+                                    <Col span={ 9 }>
+                                        <Select style={ styles.select } value={ key }
+                                                onChange={ (v) => typeof searchInput.onSelectChange === "function" ? searchInput.onSelectChange(v, this) : this.onSelectChange(v) }>
+                                            { options.map(o => <Option value={ o.value }>{ o.name }</Option>) }
                                         </Select>
                                     </Col>
-                                    <Col span={15}>
+                                    <Col span={ 15 }>
                                         <Input
-                                            onPressEnter={this.search}
-                                            placeholder={placeholder}
-                                            value={keyWord}
-                                            onChange={(v) => typeof searchInput.onInputChange === "function" ? searchInput.onInputChange(v, this) : this.onInputChange(v)}
+                                            onPressEnter={ this.search }
+                                            placeholder={ placeholder }
+                                            value={ keyWord }
+                                            onChange={ (v) => typeof searchInput.onInputChange === "function" ? searchInput.onInputChange(v, this) : this.onInputChange(v) }
                                         />
                                     </Col>
                                 </Row>
@@ -365,42 +371,42 @@ class FillterComponent extends Component {
                         }
                     </Col>
 
-                    <Col xs={searchDateRange ? 24 : 0} sm={searchDateRange ? 14 : 0} md={14} lg={10}
-                         style={searchDateRange ? styles.marginBottom1em : null}>
+                    <Col xs={ searchDateRange ? 24 : 0 } sm={ searchDateRange ? 14 : 0 } md={ 14 } lg={ 10 }
+                         style={ searchDateRange ? styles.marginBottom1em : null }>
                         {
                             searchDateRange ?
                                 <DateRange
-                                    defaultRange={defaultRange}
-                                    value={dateRange}
-                                    pickerStyle={{ width: "100%", marginLeft: "0" }}
-                                    styleType={1}
-                                    onChange={(v) => typeof searchDateRange.dateChange === "function" ? searchDateRange.dateChange(v, this) : this.dateChange(v)}
+                                    defaultRange={ defaultRange }
+                                    value={ dateRange }
+                                    pickerStyle={ { width: "100%", marginLeft: "0" } }
+                                    styleType={ 1 }
+                                    onChange={ (v) => typeof searchDateRange.dateChange === "function" ? searchDateRange.dateChange(v, this) : this.dateChange(v) }
                                 />
                                 : null
                         }
                     </Col>
 
-                    <Col xs={24} sm={searchDateRange ? 24 : 14} md={12} lg={8} style={{
+                    <Col xs={ 24 } sm={ searchDateRange ? 24 : 14 } md={ 12 } lg={ 8 } style={ {
                         ...styles.marginBottom1em,
                         textAlign: window.innerWidth >= 1200 || (!searchDateRange && window.innerWidth >= 768) ? "right" : "left"
-                    }}>
+                    } }>
                         {
                             searchButtons ?
                                 <FilterBottons
-                                    search={this.search}
-                                    reset={this.reset}
+                                    search={ this.search }
+                                    reset={ this.reset }
                                 />
                                 : null
                         }
                     </Col>
 
                 </Row>
-                <Row style={styles.searchArg} type="flex" justify="space-between">
+                <Row style={ styles.searchArg } type="flex" justify="space-between">
 
                     {
                         workStatusList && workStatusList.length && workStatusList[0] ?
-                            <Col xs={24} sm={24} md={16} lg={19}>
-                                <Row gutter={8}>
+                            <Col xs={ 24 } sm={ 24 } md={ 16 } lg={ 19 }>
+                                <Row gutter={ 8 }>
                                     {
                                         workStatusList.map(item => {
                                             if (!item) {
@@ -408,38 +414,41 @@ class FillterComponent extends Component {
                                             }
                                             if (item.key === "streetSelector") {
                                                 return (
-                                                    <Col xs={12} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
+                                                    <Col xs={ 12 } sm={ 8 } md={ 6 } lg={ 4 }
+                                                         style={ styles.marginBottom1em }>
                                                         <StreetSelect
-                                                            ref={d => this.area = d}
-                                                            placeholder={item.placeholder || "请选择所属行政区"}
+                                                            ref={ d => this.area = d }
+                                                            placeholder={ item.placeholder || "请选择所属行政区" }
                                                         />
                                                     </Col>
                                                 )
                                             } else if (item.key === "provinceSelector") {
                                                 return (
-                                                    <Col xs={10} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
+                                                    <Col xs={ 10 } sm={ 8 } md={ 6 } lg={ 4 }
+                                                         style={ styles.marginBottom1em }>
                                                         <ProvinceSelect
                                                             placeholder="请选择所属省市区"
-                                                            ref={d => this.provinceArea = d}
+                                                            ref={ d => this.provinceArea = d }
                                                         />
                                                     </Col>
                                                 )
                                             } else {
                                                 return (
-                                                    <Col xs={8} sm={8} md={6} lg={4} style={styles.marginBottom1em}>
-                                                        <Select style={styles.select} value={this.state[item.key]}
-                                                                onChange={v => this.setState({ [item.key]: v })}>
-                                                            {(item.options || []).map(o =>
+                                                    <Col xs={ 8 } sm={ 8 } md={ 6 } lg={ 4 }
+                                                         style={ styles.marginBottom1em }>
+                                                        <Select style={ styles.select } value={ this.state[item.key] }
+                                                                onChange={ v => this.setState({ [item.key]: v }) }>
+                                                            { (item.options || []).map(o =>
                                                                 <Option
-                                                                    value={o.value}
-                                                                    title={o.name}
-                                                                    style={{
+                                                                    value={ o.value }
+                                                                    title={ o.name }
+                                                                    style={ {
                                                                         overflow: "hidden",
                                                                         textOverflow: "ellipsis",
                                                                         whiteSpace: "nowrap"
-                                                                    }}
-                                                                >{o.name}</Option>
-                                                            )}
+                                                                    } }
+                                                                >{ o.name }</Option>
+                                                            ) }
                                                         </Select>
                                                     </Col>
                                                 )
@@ -453,23 +462,24 @@ class FillterComponent extends Component {
 
                     {
                         columns.length && exportTitle ?
-                            <Col xs={24} sm={24} md={8} lg={5} style={{
+                            <Col xs={ 24 } sm={ 24 } md={ 8 } lg={ 5 } style={ {
                                 ...styles.marginBottom1em,
                                 textAlign: window.innerWidth >= 992 && workStatusList && workStatusList.length ? "right" : "left"
-                            }}>
+                            } }>
                                 <Export
-                                    columns={columns}
-                                    title={exportTitle}
-                                    queryData={this.getQueryData()}
-                                    tableDisplay={tableDisplay}
-                                    ids={ids}
+                                    ref={ ref => this.exportComponent = ref }
+                                    columns={ columns }
+                                    title={ exportTitle }
+                                    queryData={ this.getQueryData() }
+                                    tableDisplay={ tableDisplay }
+                                    ids={ ids }
                                 />
                             </Col>
                             : null
                     }
 
                 </Row>
-                {children}
+                { children }
             </div>
         )
     }

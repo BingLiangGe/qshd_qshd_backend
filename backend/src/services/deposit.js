@@ -7,6 +7,17 @@ export const api = {
   lossBattery:'/order/orderBase/lossBattery',
 };
 
+export const defaultData = {
+    query: {
+        size: 20,
+        current: 1,
+        begin: 1,
+        query: {
+            productId: ''
+        }
+    }
+};
+
 const services = makeApi(api);
 
 const {
