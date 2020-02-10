@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { Button, Row, Col, Radio } from 'antd'
 import Pc from '../../components/permissionControl'
 import { api as apiPaths } from '../../services/deposit'
-import { columns } from './depositList'
+import { columns } from './table'
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
 
@@ -55,7 +55,6 @@ class Filter extends Component {
                 newColumns: columns
             })
         }
-        this.forceUpdate()
     }
 
     refund = () => {
