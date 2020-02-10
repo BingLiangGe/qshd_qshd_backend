@@ -40,7 +40,7 @@ const columns = [
         render: t => t || "---"
     },
     {
-        title: 'MAC列表',
+        title: '电池条码列表',
         key: 'cabinetMacList',
         dataIndex: 'cabinetMacList',
         width: "15%",

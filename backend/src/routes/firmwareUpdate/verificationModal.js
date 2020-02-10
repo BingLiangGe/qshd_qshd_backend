@@ -24,7 +24,7 @@ class componentName extends Component {
         }
 
     }
-    
+
 
     handleSubmit = e => {
         const { form: { validateFields }, dispatch, verificationVisible } = this.props;
@@ -71,7 +71,7 @@ class componentName extends Component {
                             wrapperCol={{ span: 14 }}
                             label={(
                                 <span>
-                                    设备 MAC 地址&nbsp;
+                                    电池条码&nbsp;
                                 <Tooltip title="为了确保固件批量升级后设备能正常工作，请在批量升级前选择单台设备进行验证测试，防止将错误的固件升级到大量设备造成损失">
                                     <Icon type="question-circle-o" />
                                 </Tooltip>
@@ -79,7 +79,7 @@ class componentName extends Component {
                             )}
                         >
                             {getFieldDecorator('cabinetMac', {
-                                rules: [{ required: true, message: '请输入设备 MAC 地址', whitespace: true }],
+                                rules: [{ required: true, message: '请输入电池条码', whitespace: true }],
                             })(
                                 <Input onPressEnter={this.handleSubmit} disabled={loadingShow} />
                             )}

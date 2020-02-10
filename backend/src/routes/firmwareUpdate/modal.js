@@ -251,6 +251,8 @@ class MyModal extends React.Component {
                                 <Option value="2">消防固件</Option>
                                 <Option value="3">系统固件</Option>
                                 <Option value="4">水泵固件</Option>
+                                <Option value="5">二代电池2G模块</Option>
+                                <Option value="6">二代电池BMS</Option>
                             </Select>
                         )}
                     </Form.Item>

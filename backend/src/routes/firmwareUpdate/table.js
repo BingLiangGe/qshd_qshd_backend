@@ -37,7 +37,10 @@ export const columns = [
         title: '固件类型',
         key: 'type',
         dataIndex: 'type',
-        render: t => t === 0 ? "柜子apk" : t === 1 ? "单元仓固件" : t === 2 ? "消防固件" : t === 3 ? "系统固件" : t === 4 ? "水泵固件" : "---"
+        render: t => t === 0 ? "柜子apk" : t === 1 ? "单元仓固件" : t === 2 ? "消防固件" : t === 3 ? "系统固件" : t === 4 ? "水泵固件"
+            : t === 5 ? "二代电池2G模块"
+                : t === 6 ? "二代电池BMS"
+                    : "---"
     },
     {
         title: '备注',
@@ -128,9 +131,9 @@ class IndexTable extends Component {
     renderOpt = (text, record) => (
         <div>
             <PermissionControl url="/device/cabinet/ota/package/verify">
-                <a onClick={() => this.showVerificationModal(record.id)} style={{ marginRight: "10px" }}>验证</a>
+                <a onClick={ () => this.showVerificationModal(record.id) } style={ { marginRight: "10px" } }>验证</a>
             </PermissionControl>
-            <Link to={`/firmwareUpdate/${record.id}`}>详情</Link>
+            <Link to={ `/firmwareUpdate/${ record.id }` }>详情</Link>
         </div>
     )
 
@@ -145,18 +148,18 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={tableScrollWidth(newColumns.length)}
-                    dataSource={list}
-                    columns={newColumns}
-                    pagination={getPagination({
+                    scroll={ tableScrollWidth(newColumns.length) }
+                    dataSource={ list }
+                    columns={ newColumns }
+                    pagination={ getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    })}
-                    rowSelection={rowSelection}
-                    loading={loading.effects[this.queryApi]}
-                    {...props}
+                    }) }
+                    rowSelection={ rowSelection }
+                    loading={ loading.effects[this.queryApi] }
+                    { ...props }
                     rowKey="id"
                 />
             </div>
