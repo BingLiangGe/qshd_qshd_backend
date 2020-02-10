@@ -15,6 +15,12 @@ import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
+        title: '站长ID',
+        key: 'id',
+        dataIndex: 'id',
+        render: t => t || "---",
+    },
+    {
         title: '站长姓名',
         key: 'name',
         dataIndex: 'name',
@@ -89,7 +95,7 @@ class IndexTable extends Component {
                     <Link
                         to={ {
                             pathname: `/stationAmountDetails`, query: {
-                                id: record.stationId,
+                                id: record.id,
                                 pathname: this.props.location.pathname,
                                 title: "站长列表"
                             }
