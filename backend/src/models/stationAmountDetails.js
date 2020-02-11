@@ -24,7 +24,8 @@ export default modelExtend(pageModel, {
         },
         detail: {},
         tableDisplay: [],
-        queryId: null
+        queryId: null,
+        pathname: null
     },
 
     subscriptions: {
@@ -34,7 +35,8 @@ export default modelExtend(pageModel, {
                     location.query && dispatch({
                         type: "set",
                         payload: {
-                            queryId: location.query.id
+                            queryId: location.query.id,
+                            pathname: location.query.pathname
                         }
                     })
                 }
@@ -48,8 +50,13 @@ export default modelExtend(pageModel, {
             if (JSON.stringify(payload) === '{}') {
                 payload = { ...defaultData };
             }
-            const queryId = yield select(_ => _.stationAmountDetails.queryId)
-            payload.query.stationId = queryId
+            const { queryId, pathname } = yield select(_ => _.stationAmountDetails)
+            console.log(pathname)
+            if (pathname === "/stationCashOut") {
+                payload.query.extractId = queryId
+            } else {
+                payload.query.stationId = queryId
+            }
             const data = yield call(query, payload);
             if (isSuccess(data)) {
                 const { data: resultData, display } = data;
