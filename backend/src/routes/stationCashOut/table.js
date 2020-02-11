@@ -168,7 +168,7 @@ class IndexTable extends Component {
                     <Link
                         to={ {
                             pathname: `/stationAmountDetails`, query: {
-                                id: record.extractId,
+                                id: record.id,
                                 pathname: this.props.location.pathname,
                                 title: "提现列表"
                             }
