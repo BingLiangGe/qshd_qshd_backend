@@ -106,7 +106,7 @@ class CustomModal extends Component {
                             ]
                         })(
                             <RadioGroup disabled={loadingFlag}>
-                                <Radio value={2}>同意退款</Radio>
+                                <Radio value={4}>同意退款</Radio>
                                 <Radio value={3}>拒绝退款</Radio>
                             </RadioGroup>
                         )
