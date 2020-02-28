@@ -2,40 +2,34 @@
  * Created by C:\Users\CH_Wang on 2018/11/19.
  */
 
-import React, { Component } from 'react';
-import { columns } from './table';
+import React, { Component } from 'react'
+import { columns } from './table'
 import FillterComponent from "@/components/pages/FillterComponent"
+import { workStatus } from "../operationAssetsOptRecords/filter"
 
 export const options = [
     { name: '站点名称', value: 'name' },
-    { name: '操作名称', value: 'userName' },
+    { name: '操作名称', value: 'userName' }
     // { name: '当前位置', value: 'location' },
-];
-
-export const workStatus = [
-    { name: '设备状态', value: '' },
-    { name: '已启用', value: 0 },
-    { name: '已禁用', value: 1 },
-    { name: '开空仓', value: 4 },
-];
+]
 
 class IndexFilter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
-            key: 'name',
-        };
+            key: 'name'
+        }
     }
 
     render() {
-        const { key } = this.state;
-        const { keys, exportTitle, faultRecord: { tableDisplay } } = this.props;
+        const { key } = this.state
+        const { keys, exportTitle, faultRecord: { tableDisplay } } = this.props
         return (
             <div className="filterPageMain">
                 <FillterComponent
                     searchInput={{
                         options,
-                        key,
+                        key
                     }}
                     searchDateRange={{}}
                     searchButtons={{ searchCallBack: this.props.query }}
@@ -44,13 +38,13 @@ class IndexFilter extends Component {
                         {
                             key: "type",
                             options: workStatus,
-                            initKey: "",
-                        },
+                            initKey: ""
+                        }
                     ]}
                 />
             </div>
-        );
+        )
     }
 }
 
-export default IndexFilter;
+export default IndexFilter

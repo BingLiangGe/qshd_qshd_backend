@@ -248,6 +248,16 @@ export function getfaultRecordType(type) {
             return '已禁用';
         case 4:
             return '开空仓';
+        case 5:
+            return '启用舱门且开启充电';
+        case 6:
+            return '禁用舱门且关闭充电';
+        case 7:
+            return '开启充电';
+        case 8:
+            return '关闭充电';
+        case 9:
+            return '取电池';
         case 10:
             return '密码申请';
         default:

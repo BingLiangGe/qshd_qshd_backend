@@ -18,6 +18,11 @@ export const workStatus = [
     { name: '已启用', value: 0 },
     { name: '已禁用', value: 1 },
     { name: '开空仓', value: 4 },
+    { name: '启用舱门且开启充电', value: 5 },
+    { name: '禁用舱门且关闭充电', value: 6 },
+    { name: '开启充电', value: 7 },
+    { name: '关闭充电', value: 8 },
+    { name: '取电池', value: 9 },
     { name: '密码申请', value: 10 },
 ]
 
