@@ -135,6 +135,9 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
     }
 
     const filterProps = {
+        dispatch: dispatch,
+        lowerleveldepartment: sysUser.lowerleveldepartment,
+        userRelationData: sysUser.userRelationData,
         isMotion,
         onDel,
         filter: {

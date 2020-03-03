@@ -4,6 +4,7 @@ import moment from 'moment'
 import { FilterItem } from '../../components'
 import { Form, Button, Row, Col, DatePicker, Input, Cascader, Switch } from 'antd'
 import FillterComponent from "@/components/pages/FillterComponent"
+import CustomTreeSelect from "@/components/CustomTreeSelect"
 
 const Search = Input.Search
 const { RangePicker } = DatePicker
@@ -27,6 +28,9 @@ const options = [
 ]
 
 const Filter = ({
+    dispatch,
+    lowerleveldepartment,
+    userRelationData,
     onAdd,
     isMotion,
     switchIsMotion,
@@ -79,6 +83,42 @@ const Filter = ({
         initialCtime[1] = moment(filter.createTime[1])
     }
 
+    const dataErgodic = (data, id, item) => {
+        data.forEach((PItem, PIndex) => {
+            if (id === PItem.id) {
+                if (!PItem.children || !PItem.children.length) {
+                    PItem.children = item
+                }
+                return
+            } else {
+                if (PItem.children && PItem.children instanceof Array && PItem.children.length) {
+                    dataErgodic(PItem.children, id, item)
+                }
+            }
+        })
+        return data
+    }
+
+    const queryLowerleveldepartment = async (id) => {
+        new Promise((resolve, reject) => {
+            dispatch({
+                type: "sysUser/getLowerleveldepartment",
+                payload: id,
+                resolve
+            })
+        }).then(res => {
+            const newVal = dataErgodic(lowerleveldepartment, id, res)
+            console.log(newVal)
+            dispatch({
+                type: "sysUser/set",
+                payload: {
+                    lowerleveldepartment: newVal
+                }
+            })
+
+        })
+    }
+
     return (
         <Row gutter={24} style={{ marginBottom: '1em' }}>
             <FillterComponent
@@ -87,7 +127,14 @@ const Filter = ({
                     key
                 }}
                 searchButtons={{ searchCallBack: searchQuery }}
-            />
+            >
+                <div style={{ width: "30em", paddingLeft: '1em' }}>
+                    <CustomTreeSelect
+                        treeData={lowerleveldepartment}
+                        query={queryLowerleveldepartment}
+                    />
+                </div>
+            </FillterComponent>
             {/* <Col {...ColProps} xl={{ span: 4 }} md={{ span: 8 }}>
 				{getFieldDecorator('username', { initialValue: username })(<Search placeholder="搜索名字"  onSearch={handleSubmit} />)}
 			</Col>
@@ -123,7 +170,8 @@ Filter.propTypes = {
     switchIsMotion: PropTypes.func,
     form: PropTypes.object,
     filter: PropTypes.object,
-    onFilterChange: PropTypes.func
+    onFilterChange: PropTypes.func,
+    userRelationData: PropTypes.array
 }
 
 export default Form.create()(Filter)
