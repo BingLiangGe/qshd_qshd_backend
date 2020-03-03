@@ -1,20 +1,22 @@
 /**
  * 按原型只有一个新建按钮
  */
-import React, { Component } from 'react';
-import { Button, Row, Col, Radio, } from 'antd';
-import DateRange, { dayToMoment } from '../../components/dateRange';
-import { api as apiPaths } from '../../services/order';
-import Export from '../../components/export';
-import { columns } from './table';
-import StreetSelect from '../../components/areaSelect';
+import React, { Component } from 'react'
+import { Button, Row, Col, Radio, message } from 'antd'
+import DateRange, { dayToMoment } from '../../components/dateRange'
+import { api as apiPaths } from '../../services/order'
+import Export from '../../components/export'
+import { columns } from './table'
+import StreetSelect from '../../components/areaSelect'
 import FilterBottons from "@/components/FilterBottons"
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
-import ReasonModal from '../../components/reasonModal';
+import ReasonModal from '../../components/reasonModal'
+import PowerExchangeOpt from "./powerExchangeOpt"
+import Modal from "../stationActivity/modal"
 
-const RadioButton = Radio.Button;
-const RadioGroup = Radio.Group;
+const RadioButton = Radio.Button
+const RadioGroup = Radio.Group
 
 const styles = {
     main: {
@@ -53,7 +55,7 @@ const styles = {
     p: {
         align: 'center'
     }
-};
+}
 
 export const blwOptions = [
     { name: '订单号', value: 'orderNo' },
@@ -62,8 +64,8 @@ export const blwOptions = [
     { name: '用户ID', value: 'userId' },
     { name: '用户呢称', value: 'userName' },
     { name: '设备MAC', value: 'deviceMac' },
-    { name: '租借地点', value: 'leaseLocation' },
-];
+    { name: '租借地点', value: 'leaseLocation' }
+]
 
 export const timeTypeOptions = [
     { name: '订单时长', value: '' },
@@ -74,34 +76,35 @@ export const timeTypeOptions = [
     { name: '20分钟', value: '0-20' },
     { name: '25分钟', value: '0-25' },
     { name: '30分钟', value: '0-30' },
-    { name: '30分钟以上', value: '30-0' },
-];
+    { name: '30分钟以上', value: '30-0' }
+]
 
 const sels = [
     { name: '全部', value: '' },
     // { name: '支付完成', value: '2' },
     { name: '租赁中', value: '4' },
-    { name: '已完成', value: '5' },
+    { name: '已完成', value: '5' }
     // { name: '退款中', value: '6' },
     // { name: '已退款', value: '7' }
-];
+]
+
 class Filter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             key: 'orderNo',
             timeTypeKey: "",
             keyWord: '',
             status: '',
             dateRange: dayToMoment(1),
-            refundVisible: false,
-        };
+            refundVisible: false
+        }
 
         this.closeDoorApi = 'order/setCabinet'
     }
 
     getQueryData(reload) {
-        const { keyWord, key, timeTypeKey, dateRange, status } = this.state;
+        const { keyWord, key, timeTypeKey, dateRange, status } = this.state
         const province = this.area && this.area.getValue()[0]
         const city = this.area && this.area.getValue()[1]
         const area = this.area && this.area.getValue()[2]
@@ -115,35 +118,37 @@ class Filter extends Component {
             status,
             random: reload === 1 ? Math.random() : undefined,
             beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : '',
-        };
+            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
+        }
     }
 
     dateChange = dateRange => {
-        this.setState({ dateRange });
+        this.setState({ dateRange })
     }
 
     change = e => {
-        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") });
+        this.setState({ keyWord: e.target.value.replace(/(^\s*)|(\s*$)/g, "") })
     }
 
     keyChange = key => {
-        this.setState({ key, keyWord: '' });
+        this.setState({ key, keyWord: '' })
     }
 
     timeTypeChange = key => {
-        this.setState({ timeTypeKey: key, keyWord: '' });
+        this.setState({ timeTypeKey: key, keyWord: '' })
     }
 
     changeRadio = e => {
-        this.setState({ status: e.target.value }, () => { this.fillterComponentRef.search(1) });
+        this.setState({ status: e.target.value }, () => {
+            this.fillterComponentRef.search(1)
+        })
     }
 
     search = (reload) => {
         // 收集参数，调用上层
         this.props.query({
             ...this.getQueryData(reload)
-        });
+        })
     }
 
 
@@ -156,7 +161,7 @@ class Filter extends Component {
                 keyWord: '',
                 status: '',
                 dateRange: dayToMoment(1)
-            }, this.search);
+            }, this.search)
         })
     }
 
@@ -173,18 +178,18 @@ class Filter extends Component {
                     ctrlType: 1,
                     doors: args.doors,
                     reason: stationValue,
-                    refundVisible: false,
+                    refundVisible: false
                 },
                 resolve
-            });
+            })
         }).then(res => {
             this.setState({ refundVisible: false })
         })
     }
 
     render() {
-        const { key, status, dateRange, refundVisible } = this.state;
-        const { importKeyWord, exportTitle, tableDisplay, keys, dispatch, order: { reasonList }, loading } = this.props;
+        const { key, status, dateRange, refundVisible, powerOptVisible } = this.state
+        const { importKeyWord, exportTitle, tableDisplay, togglePowerOptVisible, keys, order, dispatch, order: { reasonList }, loading } = this.props
         const reasonMsg = reasonList ? reasonList[0] : []
 
         return (
@@ -194,21 +199,25 @@ class Filter extends Component {
                     searchInput={{
                         options: blwOptions,
                         key,
-                        onInputChange: (e, that) => { that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) }) }
+                        onInputChange: (e, that) => {
+                            that.setState({ keyWord: keyInputChange(e, { int: that.state.key === "userId" }) })
+                        }
                     }}
                     searchDateRange={{
                         dateRange,
-                        defaultRange: [1, 7, 30],
+                        defaultRange: [1, 7, 30]
                     }}
                     searchButtons={{
                         searchCallBack: this.props.query,
-                        resetCallBack: (state) => { this.setState({ status: "" }) },
+                        resetCallBack: (state) => {
+                            this.setState({ status: "" })
+                        }
                     }}
                     exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                     workStatusList={[
                         {
                             key: "streetSelector",
-                            initKey: "",
+                            initKey: ""
                         },
                         {
                             key: "customSelector",
@@ -217,10 +226,10 @@ class Filter extends Component {
                             getParams: (content) => {
                                 return {
                                     rentalTimeMin: Number(content.split("-")[0]) || "",
-                                    entalTimeMax: Number(content.split("-")[1]) || "",
+                                    entalTimeMax: Number(content.split("-")[1]) || ""
                                 }
                             }
-                        },
+                        }
                     ]}
                     otherParams={{ status }}
                 />
@@ -228,36 +237,43 @@ class Filter extends Component {
                     <Row type="flex" justify="space-between">
                         <Col>
                             <RadioGroup value={this.state.status} onChange={this.changeRadio}>
-                                {sels.map(v => <RadioButton value={v.value} >{v.name}</RadioButton>)}
+                                {sels.map(v => <RadioButton value={v.value}>{v.name}</RadioButton>)}
                             </RadioGroup>
                         </Col>
                         <Col>
-                            <Button onClick={() => this.setState({ refundVisible: true })} className="ant-btn opt-but" style={styles.but}>禁用舱门</Button>
+                            <Button onClick={() => this.setState({ refundVisible: true })} className="ant-btn opt-but"
+                                    style={styles.but}>禁用舱门</Button>
+                            <Button onClick={() => {
+                                dispatch({
+                                    type: "order/getCitys",
+                                    payload: {}
+                                })
+                                togglePowerOptVisible(true)
+                            }} className="ant-btn opt-but"
+                                    style={styles.but}>手动换电</Button>
                         </Col>
                     </Row>
                 )}
 
                 {
                     refundVisible ? <ReasonModal
-                        pageType={1} //页面类型
-                        refundVisible={refundVisible} //是否显示隐藏modal
-                        reasonMsg={reasonMsg} //原因列表
-                        modalTitle={"禁用舱门"} //弹窗title
-                        inputErrorMessage={"请输入禁用原因"} //输入框错误提示信息
-                        loadingModal={loading.effects[this.closeDoorApi]} //加载loading
-                        dispatch={dispatch}
-                        modalHandleOk={(stationValue, args) => this.modalHandleOk(stationValue, args)} //确定回调函数
-                        cancel={() => this.setState({ refundVisible: false })} //取消回调函数
-                    />
+                            pageType={1} //页面类型
+                            refundVisible={refundVisible} //是否显示隐藏modal
+                            reasonMsg={reasonMsg} //原因列表
+                            modalTitle={"禁用舱门"} //弹窗title
+                            inputErrorMessage={"请输入禁用原因"} //输入框错误提示信息
+                            loadingModal={loading.effects[this.closeDoorApi]} //加载loading
+                            dispatch={dispatch}
+                            modalHandleOk={(stationValue, args) => this.modalHandleOk(stationValue, args)} //确定回调函数
+                            cancel={() => this.setState({ refundVisible: false })} //取消回调函数
+                        />
                         : null
                 }
             </div>
-        );
+        )
     }
 }
 
-Filter.propTypes = {
+Filter.propTypes = {}
 
-};
-
-export default Filter;
+export default Filter
