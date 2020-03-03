@@ -26,7 +26,8 @@ export default modelExtend(pageModel, {
         selectedRowKeys: [],
         isMotion: localStorage.getItem(`${prefix}userIsMotion`) === 'true',
         userRelationData: [],
-        lowerleveldepartment: []
+        lowerleveldepartment: [],
+        departmentIid: null
     },
 
     subscriptions: {

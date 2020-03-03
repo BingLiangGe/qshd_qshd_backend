@@ -90,64 +90,131 @@
 // export default CustomTreeSelect
 
 import React from "react"
-import { Tree, Input } from 'antd'
+import { Tree, Popover, Input } from 'antd'
 
 const TreeNode = Tree.TreeNode
 const Search = Input.Search
 
-class CustomTreeSelect extends React.Component {
-    state = {
-        treeData: [
-            { title: 'Expand to load', key: '0' },
-            { title: 'Expand to load', key: '1' },
-            { title: 'Tree Node', key: '2', isLeaf: true }
-        ]
+const styles = {
+    treeContainer: {
+        minWidth: "400px",
+        minHeight: "400px"
+    },
+    fullWH: {
+        width: "100%",
+        height: "100%"
     }
+}
+
+class CustomTreeSelect extends React.Component {
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            visible: false,
+            inputTitle: null,
+            inputValue: null,
+            treeData: [
+                { name: 'Expand to load', id: '0', flag: true },
+                { name: 'Expand to load', id: '1', flag: true },
+                { name: 'Tree Node', id: '2' }
+            ]
+        }
+    }
+
     onLoadData = (treeNode) => {
         return new Promise((resolve) => {
             if (treeNode.props.children) {
                 resolve()
                 return
             }
-            setTimeout(() => {
-                treeNode.props.dataRef.children = [
-                    { title: 'Child Node', key: `${treeNode.props.eventKey}-0` },
-                    { title: 'Child Node', key: `${treeNode.props.eventKey}-1` }
-                ]
-                this.setState({
-                    treeData: [...this.state.treeData]
+            const { query, dispatch } = this.props
+            const { eventKey } = treeNode.props
+            query(eventKey, (res) => {
+                console.log(res)
+                treeNode.props.dataRef.children = res
+                console.log([ ...this.props.treeData ])
+                dispatch({
+                    type: "sysUser/set",
+                    payload: {
+                        lowerleveldepartment: [ ...this.props.treeData ]
+                    }
                 })
                 resolve()
-            }, 1000)
+            })
+            // setTimeout(() => {
+            //     treeNode.props.dataRef.children = [
+            //         { name: 'Child Node', id: `${ treeNode.props.eventKey }-0` },
+            //         { name: 'Child Node', id: `${ treeNode.props.eventKey }-1` }
+            //     ]
+            //     console.log([ ...this.state.treeData ])
+            //     this.setState({
+            //         treeData: [ ...this.state.treeData ]
+            //     })
+            //     resolve()
+            // }, 1000)
         })
     }
     renderTreeNodes = (data) => {
         return data.map((item) => {
             if (item.children) {
                 return (
-                    <TreeNode title={item.title} key={item.key} dataRef={item}>
-                        {this.renderTreeNodes(item.children)}
+                    <TreeNode title={ item.name } key={ item.id } dataRef={ item } isLeaf={ !item.flag }>
+                        { this.renderTreeNodes(item.children) }
                     </TreeNode>
                 )
             }
-            return <TreeNode {...item} dataRef={item}/>
+            return <TreeNode title={ item.name } key={ item.id } dataRef={ item } isLeaf={ !item.flag }
+                             dataRef={ item }/>
         })
     }
 
     onSelect = (selectedKeys, info) => {
-        console.log('selected', selectedKeys, info)
+        const { changeTreeSelectValue } = this.props
+        const key = info.node.props.eventKey
+        this.setState({
+            inputTitle: info.node.props.title,
+            inputValue: key,
+            visible: false
+        })
+        changeTreeSelectValue && changeTreeSelectValue(key)
+    }
+
+    content = () => {
+        const { treeData, boxStyles, ...params } = this.props
+        console.log(treeData)
+        return <div style={ boxStyles || styles.treeContainer }>
+            <Tree
+                loadData={ this.onLoadData }
+                onSelect={ this.onSelect }
+                { ...params }
+            >
+                { this.renderTreeNodes(treeData) }
+            </Tree>
+        </div>
+    }
+
+    ChangeVisible = (visible) => {
+        this.setState({
+            visible
+        });
     }
 
     render() {
+        const { visible, inputTitle } = this.state
+
         return (
             <div>
-                <Search style={{ marginBottom: 8 }} placeholder="Search" onChange={this.onChange}/>
-                <Tree
-                    loadData={this.onLoadData}
-                    onSelect={this.onSelect}
+                <Popover
+                    content={ this.content() }
+                    title={ null }
+                    trigger="click"
+                    placement="bottomLeft"
+                    visible={ visible }
+                    onVisibleChange={ this.ChangeVisible }
                 >
-                    {this.renderTreeNodes(this.state.treeData)}
-                </Tree>
+                    <Search style={ { marginBottom: 8 } } placeholder="选择部门" onChange={ this.onChange }
+                            value={ inputTitle }/>
+                </Popover>
             </div>
         )
     }

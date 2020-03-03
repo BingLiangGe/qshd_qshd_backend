@@ -19,11 +19,11 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
         visible: modalVisible,
         maskClosable: false,
         confirmLoading: loading.effects['sysUser/update'],
-        title: `${modalType === 'create' ? '添加' : '更新'}`,
+        title: `${ modalType === 'create' ? '添加' : '更新' }`,
         wrapClassName: 'vertical-center-modal',
         onOk(data) {
             dispatch({
-                type: `sysUser/${modalType}`,
+                type: `sysUser/${ modalType }`,
                 payload: data
             })
         },
@@ -136,6 +136,7 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
 
     const filterProps = {
         dispatch: dispatch,
+        departmentIid: sysUser.departmentIid,
         lowerleveldepartment: sysUser.lowerleveldepartment,
         userRelationData: sysUser.userRelationData,
         isMotion,
@@ -188,7 +189,7 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
     return (
         <div className="content-inner">
 
-            <Filter {...filterProps} />
+            <Filter { ...filterProps } />
             {/* {
 				selectedRowKeys.length > 0 &&
 				<Row style={{ marginBottom: 24, textAlign: 'right', fontSize: 13 }}>
@@ -199,9 +200,9 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
 						</Popconfirm>
 					</Col>
 				</Row>
-			} */}
-            <List {...listProps} />
-            {modalVisible && <Modal {...modalProps} />}
+			} */ }
+            <List { ...listProps } />
+            { modalVisible && <Modal { ...modalProps } /> }
         </div>
     )
 }

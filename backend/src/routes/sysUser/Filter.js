@@ -27,23 +27,27 @@ const options = [
     { name: '手机号', value: 'mobile' }
 ]
 
-const Filter = ({
-    dispatch,
-    lowerleveldepartment,
-    userRelationData,
-    onAdd,
-    isMotion,
-    switchIsMotion,
-    onFilterChange,
-    filter,
-    onDel,
-    form: {
-        getFieldDecorator,
-        getFieldsValue,
-        setFieldsValue
-    },
-    searchQuery
-}) => {
+const Filter = (
+    {
+        departmentIid,
+        dispatch,
+        lowerleveldepartment,
+        userRelationData,
+        onAdd,
+        isMotion,
+        switchIsMotion,
+        onFilterChange,
+        filter,
+        onDel,
+        form: {
+            getFieldDecorator,
+            getFieldsValue,
+            setFieldsValue
+        },
+        searchQuery
+    }
+) => {
+    let CustomTreeSelectRef = null
     const key = "username"
 
     const handleSubmit = () => {
@@ -99,7 +103,7 @@ const Filter = ({
         return data
     }
 
-    const queryLowerleveldepartment = async (id) => {
+    const queryLowerleveldepartment = async (id, callback) => {
         new Promise((resolve, reject) => {
             dispatch({
                 type: "sysUser/getLowerleveldepartment",
@@ -107,31 +111,47 @@ const Filter = ({
                 resolve
             })
         }).then(res => {
-            const newVal = dataErgodic(lowerleveldepartment, id, res)
-            console.log(newVal)
-            dispatch({
-                type: "sysUser/set",
-                payload: {
-                    lowerleveldepartment: newVal
-                }
-            })
+            callback && callback(res)
+            // const newVal = dataErgodic(lowerleveldepartment, id, res)
+            // dispatch({
+            //     type: "sysUser/set",
+            //     payload: {
+            //         lowerleveldepartment: newVal
+            //     }
+            // })
 
         })
     }
 
+    const changeTreeSelectValue = (val) => {
+        dispatch({
+            type: "sysUser/set",
+            payload: {
+                departmentIid: val
+            }
+        })
+    }
+
+    const resetCallBack = (state) => {
+        // TODO 清除树选择器
+    }
+
     return (
-        <Row gutter={24} style={{ marginBottom: '1em' }}>
+        <Row gutter={ 24 } style={ { marginBottom: '1em' } }>
             <FillterComponent
-                searchInput={{
+                searchInput={ {
                     options,
                     key
-                }}
-                searchButtons={{ searchCallBack: searchQuery }}
+                } }
+                searchButtons={ { searchCallBack: searchQuery, resetCallBack } }
+                otherParams={ { departmentIid } }
             >
-                <div style={{ width: "30em", paddingLeft: '1em' }}>
+                <div style={ { width: "30em", paddingLeft: '1em' } }>
                     <CustomTreeSelect
-                        treeData={lowerleveldepartment}
-                        query={queryLowerleveldepartment}
+                        changeTreeSelectValue={ changeTreeSelectValue }
+                        dispatch={ dispatch }
+                        treeData={ lowerleveldepartment }
+                        query={ queryLowerleveldepartment }
                     />
                 </div>
             </FillterComponent>
@@ -155,10 +175,10 @@ const Filter = ({
 						<Button  type="ghost" onClick={onAdd}icon="plus" className="opt-but">添加</Button>
 					</div>
 				</div>
-			</Col> */}
-            <div style={{ textAlign: 'right' }}>
-                <Button type="primary" onClick={onAdd} icon="plus" className="opt-but">添加</Button>
-                <Button type="primary" onClick={onDel} icon="delete" className="opt-but">删除</Button>
+			</Col> */ }
+            <div style={ { textAlign: 'right' } }>
+                <Button type="primary" onClick={ onAdd } icon="plus" className="opt-but">添加</Button>
+                <Button type="primary" onClick={ onDel } icon="delete" className="opt-but">删除</Button>
             </div>
         </Row>
     )
