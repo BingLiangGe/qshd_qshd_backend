@@ -27,7 +27,8 @@ export default modelExtend(pageModel, {
         isMotion: localStorage.getItem(`${prefix}userIsMotion`) === 'true',
         userRelationData: [],
         lowerleveldepartment: [],
-        departmentIid: null
+        departmentId: null,
+        treeDataAll: []
     },
 
     subscriptions: {
@@ -39,8 +40,12 @@ export default modelExtend(pageModel, {
                         payload: location.query
                     })
                     dispatch({
-                        type: "sysUser/getLowerleveldepartment",
+                        type: "getLowerleveldepartment",
                         payload: 0
+                    })
+                    dispatch({
+                        type: "getUserRelationData",
+                        payload: {}
                     })
                 }
             })
@@ -148,8 +153,8 @@ export default modelExtend(pageModel, {
             if (isSuccess(data)) {
                 const { data: records } = data
                 for (let i in records) {
-                    (records[i] || []).forEach(item => {
-                        item.value = item.id
+                    (records[i] || []).forEach((item, index) => {
+                        item.value = (i === "dtoList" ? (index + 1) : item.id)
                     })
                     const str = i === "typeList" ? "请选择工单类型" : i === "faultList" ? "请选择工单故障类型" : "请选择商家类型"
                     records[i].unshift({ name: str, id: null, value: "" })
@@ -177,6 +182,13 @@ export default modelExtend(pageModel, {
                     resolve && resolve(records)
                 }
 
+            }
+        },
+        * getTreeDataAll({ payload, resolve }, { call, put, select }) {
+            const data = yield call(getLowerleveldepartment, payload)
+            if (isSuccess(data)) {
+                const { data: records } = data
+                resolve && records && resolve(records)
             }
         }
     },

@@ -4,7 +4,7 @@ import moment from 'moment'
 import { FilterItem } from '../../components'
 import { Form, Button, Row, Col, DatePicker, Input, Cascader, Switch } from 'antd'
 import FillterComponent from "@/components/pages/FillterComponent"
-import CustomTreeSelect from "@/components/CustomTreeSelect"
+import CustomTreeSelectSection from "@/components/CustomTreeSelectSection"
 
 const Search = Input.Search
 const { RangePicker } = DatePicker
@@ -29,7 +29,7 @@ const options = [
 
 const Filter = (
     {
-        departmentIid,
+        departmentId,
         dispatch,
         lowerleveldepartment,
         userRelationData,
@@ -47,7 +47,7 @@ const Filter = (
         searchQuery
     }
 ) => {
-    let CustomTreeSelectRef = null
+    let CustomTreeSelectSectionRef = null
     const key = "username"
 
     const handleSubmit = () => {
@@ -111,7 +111,14 @@ const Filter = (
                 resolve
             })
         }).then(res => {
-            callback && callback(res)
+            callback && callback(res, (newData) => {
+                dispatch({
+                    type: "sysUser/set",
+                    payload: {
+                        lowerleveldepartment: newData
+                    }
+                })
+            })
             // const newVal = dataErgodic(lowerleveldepartment, id, res)
             // dispatch({
             //     type: "sysUser/set",
@@ -127,31 +134,32 @@ const Filter = (
         dispatch({
             type: "sysUser/set",
             payload: {
-                departmentIid: val
+                departmentId: val
             }
         })
     }
 
     const resetCallBack = (state) => {
         // TODO 清除树选择器
+        CustomTreeSelectSectionRef && CustomTreeSelectSectionRef.onSelect(null)
     }
 
     return (
-        <Row gutter={ 24 } style={ { marginBottom: '1em' } }>
+        <Row gutter={24} style={{ marginBottom: '1em' }}>
             <FillterComponent
-                searchInput={ {
+                searchInput={{
                     options,
                     key
-                } }
-                searchButtons={ { searchCallBack: searchQuery, resetCallBack } }
-                otherParams={ { departmentIid } }
+                }}
+                searchButtons={{ searchCallBack: searchQuery, resetCallBack }}
+                otherParams={{ departmentId }}
             >
-                <div style={ { width: "30em", paddingLeft: '1em' } }>
-                    <CustomTreeSelect
-                        changeTreeSelectValue={ changeTreeSelectValue }
-                        dispatch={ dispatch }
-                        treeData={ lowerleveldepartment }
-                        query={ queryLowerleveldepartment }
+                <div style={{ width: "30em", paddingLeft: '1em' }}>
+                    <CustomTreeSelectSection
+                        ref={el => CustomTreeSelectSectionRef = el}
+                        changeTreeSelectValue={changeTreeSelectValue}
+                        treeData={lowerleveldepartment}
+                        query={queryLowerleveldepartment}
                     />
                 </div>
             </FillterComponent>
@@ -175,10 +183,10 @@ const Filter = (
 						<Button  type="ghost" onClick={onAdd}icon="plus" className="opt-but">添加</Button>
 					</div>
 				</div>
-			</Col> */ }
-            <div style={ { textAlign: 'right' } }>
-                <Button type="primary" onClick={ onAdd } icon="plus" className="opt-but">添加</Button>
-                <Button type="primary" onClick={ onDel } icon="delete" className="opt-but">删除</Button>
+			</Col> */}
+            <div style={{ textAlign: 'right' }}>
+                <Button type="primary" onClick={onAdd} icon="plus" className="opt-but">添加</Button>
+                <Button type="primary" onClick={onDel} icon="delete" className="opt-but">删除</Button>
             </div>
         </Row>
     )

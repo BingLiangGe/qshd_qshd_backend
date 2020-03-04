@@ -8,9 +8,13 @@ import Filter from './Filter'
 import Modal from './Modal'
 
 const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
-    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys } = sysUser
+    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys, lowerleveldepartment, userRelationData, departmentId } = sysUser
 
     const modalProps = {
+        dispatch,
+        departmentId,
+        lowerleveldepartment,
+        userRelationData,
         item: modalType === 'create' ? {
             ext: {},
             isEnable: 1,
@@ -19,12 +23,14 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
         visible: modalVisible,
         maskClosable: false,
         confirmLoading: loading.effects['sysUser/update'],
-        title: `${ modalType === 'create' ? '添加' : '更新' }`,
+        title: `${modalType === 'create' ? '添加' : '更新'}`,
         wrapClassName: 'vertical-center-modal',
         onOk(data) {
+            const { dtoList } = userRelationData
+            const newData = dtoList[data["businessId"]]
             dispatch({
-                type: `sysUser/${ modalType }`,
-                payload: data
+                type: `sysUser/${modalType}`,
+                payload: { ...data, businessName: newData.name, businessType: newData.type }
             })
         },
         onCancel() {
@@ -136,9 +142,9 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
 
     const filterProps = {
         dispatch: dispatch,
-        departmentIid: sysUser.departmentIid,
-        lowerleveldepartment: sysUser.lowerleveldepartment,
-        userRelationData: sysUser.userRelationData,
+        departmentId,
+        lowerleveldepartment,
+        userRelationData,
         isMotion,
         onDel,
         filter: {
@@ -189,7 +195,7 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
     return (
         <div className="content-inner">
 
-            <Filter { ...filterProps } />
+            <Filter {...filterProps} />
             {/* {
 				selectedRowKeys.length > 0 &&
 				<Row style={{ marginBottom: 24, textAlign: 'right', fontSize: 13 }}>
@@ -200,9 +206,9 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
 						</Popconfirm>
 					</Col>
 				</Row>
-			} */ }
-            <List { ...listProps } />
-            { modalVisible && <Modal { ...modalProps } /> }
+			} */}
+            <List {...listProps} />
+            {modalVisible && <Modal {...modalProps} />}
         </div>
     )
 }
