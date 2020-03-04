@@ -50,6 +50,7 @@ class MyModal extends React.Component {
     numberValidator = (rule, value, callback) => {
         const { dispatch, form: { getFieldValue, setFields } } = this.props
         if (value) value = String(value).replace(/[^0-9]/g, "")
+        value = value.substr(0, 9)
         let params = { [rule.field]: value }
         this.props.form.setFieldsValue(params)
         value && dispatch({
@@ -236,10 +237,10 @@ class MyModal extends React.Component {
                         {
                             getFieldDecorator('userId', {
                                 rules: [
-                                    { required: true, message: "请输入用户ID, 长度最长10位", whitespace: true, max: 10 },
+                                    { required: true, message: "请输入用户ID, 长度最长9位", whitespace: true, max: 9 },
                                     { validator: this.numberValidator }
                                 ]
-                            })(<Input style={styles.inputCss} placeholder="请输入用户ID, 长度最长10位"
+                            })(<Input style={styles.inputCss} placeholder="请输入用户ID, 长度最长9位"
                                       disabled={loadingFlag} disabled={loadingFlag}/>)
                         }
                     </FormItem>
