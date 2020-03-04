@@ -8,12 +8,12 @@ import Filter from './Filter'
 import Modal from './Modal'
 
 const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
-    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys, lowerleveldepartment, userRelationData, departmentId } = sysUser
+    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys, treeData, userRelationData, departmentId } = sysUser
 
     const modalProps = {
         dispatch,
         departmentId,
-        lowerleveldepartment,
+        treeData,
         userRelationData,
         item: modalType === 'create' ? {
             ext: {},
@@ -143,7 +143,7 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
     const filterProps = {
         dispatch: dispatch,
         departmentId,
-        lowerleveldepartment,
+        treeData,
         userRelationData,
         isMotion,
         onDel,

@@ -11,7 +11,7 @@ import { bindingAccountList, bindAccount } from '../../services/agent'
 import { operatorBindingAccountList, operatorBindAccount } from '../../services/operator'
 import { isSuccess } from '../../configs/error'
 import { connect } from 'dva'
-import CustomTreeSelectSection from "@/components/CustomTreeSelectSection"
+import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 
 const FormItem = Form.Item
 const Option = Select.Option
@@ -188,36 +188,15 @@ class BaseForm extends WxForm {
         setFieldsValue({ departmentId: val })
     }
 
-    queryLowerleveldepartment = async (id, callback) => {
-        const { dispatch } = this.props
-        new Promise((resolve, reject) => {
-            dispatch({
-                type: "sysUser/getLowerleveldepartment",
-                payload: id,
-                resolve
-            })
-        }).then(res => {
-            callback && callback(res, (newData) => {
-                dispatch({
-                    type: "sysUser/set",
-                    payload: {
-                        lowerleveldepartment: newData
-                    }
-                })
-            })
-        })
-    }
-
     render() {
         const {
             item = {}, roles, mode, app: { user: { isAdmin } }, dtoList, departmentId,
-            lowerleveldepartment
+            treeData
         } = this.props
         const { recorded, hasChangeBindingAccount, accountList, userError, userId, changedAccountName, avatarUrl } = this.state
         const { getFieldDecorator } = this
         const ext = item.ext || {}
         const newRoles = roles && roles.length === 1 ? roles[0].id : (item.roleIds && item.roleIds.length ? item.roleIds[0] : null)
-        console.log(lowerleveldepartment)
         return (
             <Form layout="horizontal">
                 <Row gutter={16}>
@@ -322,10 +301,10 @@ class BaseForm extends WxForm {
                                         }
                                     ]
                                 })(
-                                    <CustomTreeSelectSection
+                                    <CustomTreeSelectAll
                                         changeTreeSelectValue={this.changeTreeSelectValue}
-                                        treeData={lowerleveldepartment}
-                                        query={this.queryLowerleveldepartment}
+                                        treeData={treeData}
+                                        value={ departmentId }
                                     />
                                 )}
                             </FormItem></Col>,

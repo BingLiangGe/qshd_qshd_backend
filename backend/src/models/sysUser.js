@@ -7,7 +7,8 @@ import {
     update,
     getDeatil,
     getUserRelationData,
-    getLowerleveldepartment
+    getLowerleveldepartment,
+    getTreeData,
 } from '../services/sysUser'
 import { pageModel } from './common'
 import { config } from '../configs'
@@ -27,8 +28,8 @@ export default modelExtend(pageModel, {
         isMotion: localStorage.getItem(`${prefix}userIsMotion`) === 'true',
         userRelationData: [],
         lowerleveldepartment: [],
-        departmentId: null,
-        treeDataAll: []
+        departmentId: undefined,
+        treeData: []
     },
 
     subscriptions: {
@@ -40,8 +41,11 @@ export default modelExtend(pageModel, {
                         payload: location.query
                     })
                     dispatch({
-                        type: "getLowerleveldepartment",
-                        payload: 0
+                        type: "getTreeData",
+                        payload: {
+                            departmentId: 0, //部门ID下级所有
+                            type: 0, //0 查询部门树  1 查询部门+人员树
+                        }
                     })
                     dispatch({
                         type: "getUserRelationData",
@@ -167,6 +171,7 @@ export default modelExtend(pageModel, {
                 })
             }
         },
+        // 获取部门片段接口
         * getLowerleveldepartment({ payload, resolve }, { call, put, select }) {
             const data = yield call(getLowerleveldepartment, payload)
             if (isSuccess(data)) {
@@ -184,11 +189,16 @@ export default modelExtend(pageModel, {
 
             }
         },
-        * getTreeDataAll({ payload, resolve }, { call, put, select }) {
-            const data = yield call(getLowerleveldepartment, payload)
+        * getTreeData({ payload, resolve }, { call, put, select }) {
+            const data = yield call(getTreeData, payload)
             if (isSuccess(data)) {
                 const { data: records } = data
-                resolve && records && resolve(records)
+                yield put({
+                    type: "set",
+                    payload: {
+                        treeData: records
+                    }
+                })
             }
         }
     },

@@ -4,7 +4,7 @@ import moment from 'moment'
 import { FilterItem } from '../../components'
 import { Form, Button, Row, Col, DatePicker, Input, Cascader, Switch } from 'antd'
 import FillterComponent from "@/components/pages/FillterComponent"
-import CustomTreeSelectSection from "@/components/CustomTreeSelectSection"
+import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 
 const Search = Input.Search
 const { RangePicker } = DatePicker
@@ -31,7 +31,7 @@ const Filter = (
     {
         departmentId,
         dispatch,
-        lowerleveldepartment,
+        treeData,
         userRelationData,
         onAdd,
         isMotion,
@@ -47,7 +47,6 @@ const Filter = (
         searchQuery
     }
 ) => {
-    let CustomTreeSelectSectionRef = null
     const key = "username"
 
     const handleSubmit = () => {
@@ -87,49 +86,6 @@ const Filter = (
         initialCtime[1] = moment(filter.createTime[1])
     }
 
-    const dataErgodic = (data, id, item) => {
-        data.forEach((PItem, PIndex) => {
-            if (id === PItem.id) {
-                if (!PItem.children || !PItem.children.length) {
-                    PItem.children = item
-                }
-                return
-            } else {
-                if (PItem.children && PItem.children instanceof Array && PItem.children.length) {
-                    dataErgodic(PItem.children, id, item)
-                }
-            }
-        })
-        return data
-    }
-
-    const queryLowerleveldepartment = async (id, callback) => {
-        new Promise((resolve, reject) => {
-            dispatch({
-                type: "sysUser/getLowerleveldepartment",
-                payload: id,
-                resolve
-            })
-        }).then(res => {
-            callback && callback(res, (newData) => {
-                dispatch({
-                    type: "sysUser/set",
-                    payload: {
-                        lowerleveldepartment: newData
-                    }
-                })
-            })
-            // const newVal = dataErgodic(lowerleveldepartment, id, res)
-            // dispatch({
-            //     type: "sysUser/set",
-            //     payload: {
-            //         lowerleveldepartment: newVal
-            //     }
-            // })
-
-        })
-    }
-
     const changeTreeSelectValue = (val) => {
         dispatch({
             type: "sysUser/set",
@@ -140,26 +96,23 @@ const Filter = (
     }
 
     const resetCallBack = (state) => {
-        // TODO 清除树选择器
-        CustomTreeSelectSectionRef && CustomTreeSelectSectionRef.onSelect(null)
+        changeTreeSelectValue()
     }
-
     return (
-        <Row gutter={24} style={{ marginBottom: '1em' }}>
+        <Row gutter={ 24 } style={ { marginBottom: '1em' } }>
             <FillterComponent
-                searchInput={{
+                searchInput={ {
                     options,
                     key
-                }}
-                searchButtons={{ searchCallBack: searchQuery, resetCallBack }}
-                otherParams={{ departmentId }}
+                } }
+                searchButtons={ { searchCallBack: searchQuery, resetCallBack } }
+                otherParams={ { departmentId } }
             >
-                <div style={{ width: "30em", paddingLeft: '1em' }}>
-                    <CustomTreeSelectSection
-                        ref={el => CustomTreeSelectSectionRef = el}
-                        changeTreeSelectValue={changeTreeSelectValue}
-                        treeData={lowerleveldepartment}
-                        query={queryLowerleveldepartment}
+                <div style={ { width: "30em", paddingLeft: '1em' } }>
+                    <CustomTreeSelectAll
+                        changeTreeSelectValue={ changeTreeSelectValue }
+                        treeData={ treeData }
+                        value={ departmentId }
                     />
                 </div>
             </FillterComponent>
@@ -183,10 +136,10 @@ const Filter = (
 						<Button  type="ghost" onClick={onAdd}icon="plus" className="opt-but">添加</Button>
 					</div>
 				</div>
-			</Col> */}
-            <div style={{ textAlign: 'right' }}>
-                <Button type="primary" onClick={onAdd} icon="plus" className="opt-but">添加</Button>
-                <Button type="primary" onClick={onDel} icon="delete" className="opt-but">删除</Button>
+			</Col> */ }
+            <div style={ { textAlign: 'right' } }>
+                <Button type="primary" onClick={ onAdd } icon="plus" className="opt-but">添加</Button>
+                <Button type="primary" onClick={ onDel } icon="delete" className="opt-but">删除</Button>
             </div>
         </Row>
     )

@@ -18,7 +18,7 @@ class FormModal extends React.Component {
     render() {
         const {
             item = {}, userRelationData: { dtoList }, departmentId,
-            lowerleveldepartment, dispatch, roles, app, ...modalProps
+            treeData, dispatch, roles, app, ...modalProps
         } = this.props
 
         const modalOpts = {
@@ -29,7 +29,7 @@ class FormModal extends React.Component {
         return (
             <Modal {...modalOpts} width={950}>
                 <BaseForm
-                    lowerleveldepartment={lowerleveldepartment}
+                    treeData={treeData}
                     dtoList={dtoList}
                     app={app}
                     item={item}
