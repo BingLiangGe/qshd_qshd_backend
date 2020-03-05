@@ -61,16 +61,22 @@ export default modelExtend(pageModel, {
                 })
             }
         },
-        * detail({ payload }, { call, put }) {
+        * add({ payload, resolve }, { call, put }) {
             const res = yield call(add, payload)
             if (isSuccess(res)) {
-                const resultData = res.data
-                yield put({
-                    type: 'set',
-                    payload: {
-                        detailData: resultData
-                    }
-                })
+                resolve && resolve()
+            }
+        },
+        * update({ payload, resolve }, { call, put }) {
+            const res = yield call(update, payload)
+            if (isSuccess(res)) {
+                resolve && resolve(res.data)
+            }
+        },
+        * remove({ payload, resolve }, { call, put }) {
+            const res = yield call(remove, payload)
+            if (isSuccess(res)) {
+                resolve && resolve()
             }
         }
 

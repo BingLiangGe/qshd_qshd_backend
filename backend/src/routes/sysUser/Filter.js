@@ -110,7 +110,7 @@ const Filter = (
             >
                 <div style={ { width: "30em", paddingLeft: '1em' } }>
                     <CustomTreeSelectAll
-                        changeTreeSelectValue={ changeTreeSelectValue }
+                        onChange={ changeTreeSelectValue }
                         treeData={ treeData }
                         value={ departmentId }
                     />

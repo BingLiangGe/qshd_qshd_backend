@@ -47,6 +47,7 @@ export const api = {
     doubleElevenPayRecordListExport: '/wallet/userWalletChargeOrder/activityPaymentRecord/export',
     stationMasterDetailExport: '/station/detailList/export',
     refundApplicationExport: '/meituanRefundChargeOrder/export',
+    workOrderListExport: '/doc/export',
 }
 
 makeApi(api)

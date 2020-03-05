@@ -1974,6 +1974,7 @@ const Routers = ({ history, app }) => {
                         pathChange = false
                         require.ensure([], require => {
                             registerModel(app, require('./models/workOrderList'))
+                            registerModel(app, require('./models/sysUser'))
                             if (!pathChange) {
                                 cb(null, require('./routes/workOrderList'))
                             }
@@ -1999,6 +2000,7 @@ const Routers = ({ history, app }) => {
                         pathChange = false
                         require.ensure([], require => {
                             registerModel(app, require('./models/workOrderClassManage'))
+                            registerModel(app, require('./models/sysUser'))
                             if (!pathChange) {
                                 cb(null, require('./routes/workOrderClassManage'))
                             }

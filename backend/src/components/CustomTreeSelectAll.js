@@ -15,11 +15,6 @@ const styles = {
 
 class CustomTreeSelectAll extends React.Component {
 
-    onChange = (value, label, extra) => {
-        const { changeTreeSelectValue } = this.props
-        changeTreeSelectValue && changeTreeSelectValue(value)
-    }
-
     render() {
         const { treeData, value = undefined, boxStyles, ...params } = this.props
 

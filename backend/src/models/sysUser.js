@@ -8,7 +8,7 @@ import {
     getDeatil,
     getUserRelationData,
     getLowerleveldepartment,
-    getTreeData,
+    getTreeData
 } from '../services/sysUser'
 import { pageModel } from './common'
 import { config } from '../configs'
@@ -29,7 +29,9 @@ export default modelExtend(pageModel, {
         userRelationData: [],
         lowerleveldepartment: [],
         departmentId: undefined,
-        treeData: []
+        personnelId: undefined,
+        treeData: [],
+        treeDataPersonnel: [],
     },
 
     subscriptions: {
@@ -44,7 +46,7 @@ export default modelExtend(pageModel, {
                         type: "getTreeData",
                         payload: {
                             departmentId: 0, //部门ID下级所有
-                            type: 0, //0 查询部门树  1 查询部门+人员树
+                            type: 0 //0 查询部门树  1 查询部门+人员树
                         }
                     })
                     dispatch({
@@ -196,7 +198,7 @@ export default modelExtend(pageModel, {
                 yield put({
                     type: "set",
                     payload: {
-                        treeData: records
+                        [payload.type === 1 ? "treeDataPersonnel" : "treeData"]: records
                     }
                 })
             }

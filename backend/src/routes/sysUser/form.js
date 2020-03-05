@@ -302,7 +302,7 @@ class BaseForm extends WxForm {
                                     ]
                                 })(
                                     <CustomTreeSelectAll
-                                        changeTreeSelectValue={this.changeTreeSelectValue}
+                                        onChange={this.changeTreeSelectValue}
                                         treeData={treeData}
                                         value={ departmentId }
                                     />

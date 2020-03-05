@@ -117,7 +117,7 @@ class MyModal extends React.Component {
                                 <Select>
                                     {(typeList || []).map(o =>
                                         <Option
-                                            value={o.id}
+                                            value={o.value}
                                             className="overflow_1"
                                             title={o.name}
                                         >{o.name}</Option>)}
