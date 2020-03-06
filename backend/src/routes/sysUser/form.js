@@ -98,13 +98,14 @@ class BaseForm extends WxForm {
     componentDidMount() {
         const { item } = this.props
         item.roleIds ? this.ruleChange(item.roleIds[0]) : null
+        item.departmentId ? this.changeTreeSelectValue(item.departmentId) : null
     }
 
     componentWillReceiveProps(nextProps) {
         const { item: { shareBenefitType, sysLogo } } = nextProps
         shareBenefitType ? this.setState({ recorded: shareBenefitType }) : null
         if (sysLogo !== this.props.item.sysLogo && sysLogo) {
-            this.setState({ avatarUrl: `/${sysLogo}` })
+            this.setState({ avatarUrl: `/${ sysLogo }` })
         }
     }
 
@@ -139,7 +140,7 @@ class BaseForm extends WxForm {
             this.isUpload = true
             const res = await userService.uploadLogo(file)
             if (isSuccess(res)) {
-                this.setState({ avatarUrl: `/${res.data}` })
+                this.setState({ avatarUrl: `/${ res.data }` })
                 setFieldsValue({ sysLogo: res.data })
             }
         })
@@ -199,11 +200,11 @@ class BaseForm extends WxForm {
         const newRoles = roles && roles.length === 1 ? roles[0].id : (item.roleIds && item.roleIds.length ? item.roleIds[0] : null)
         return (
             <Form layout="horizontal">
-                <Row gutter={16}>
+                <Row gutter={ 16 }>
                     {
                         mode !== 'wx' ? [
-                            <Col span={12}><FormItem label="账号" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('username', {
+                            <Col span={ 12 }><FormItem label="账号" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('username', {
                                     initialValue: item.username,
                                     rules: [
                                         {
@@ -215,10 +216,10 @@ class BaseForm extends WxForm {
                                             message: '请输入5-18个字符（只能包含英文字母、数字、“_”（下划线））'
                                         }
                                     ]
-                                })(<Input disabled={!!item.id} placeholder="请输入登录账号"/>)}
+                                })(<Input disabled={ !!item.id } placeholder="请输入登录账号"/>) }
                             </FormItem></Col>,
-                            !item.id ? <Col span={12}><FormItem label="密码" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('password', {
+                            !item.id ? <Col span={ 12 }><FormItem label="密码" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('password', {
                                     initialValue: item.password,
                                     rules: [
                                         {
@@ -230,11 +231,11 @@ class BaseForm extends WxForm {
                                             message: pwdExp.des
                                         }
                                     ]
-                                })(<Input prefix={<Icon type="lock" style={{ fontSize: 13 }}/>} type="password"
-                                          placeholder="请输入密码"/>)}
+                                })(<Input prefix={ <Icon type="lock" style={ { fontSize: 13 } }/> } type="password"
+                                          placeholder="请输入密码"/>) }
                             </FormItem></Col> : null,
-                            <Col span={12}><FormItem label="所属角色" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('roleIds', {
+                            <Col span={ 12 }><FormItem label="所属角色" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('roleIds', {
                                     initialValue: newRoles,
                                     rules: [
                                         {
@@ -242,11 +243,11 @@ class BaseForm extends WxForm {
                                             message: '请选择角色!'
                                         }
                                     ]
-                                })(<Select onChange={this.ruleChange}>{roles.map(r => <Option
-                                    value={r.id}>{r.roleName}</Option>)}</Select>)}
+                                })(<Select onChange={ this.ruleChange }>{ roles.map(r => <Option
+                                    value={ r.id }>{ r.roleName }</Option>) }</Select>) }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="昵称" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('nickName', {
+                            <Col span={ 12 }><FormItem label="昵称" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('nickName', {
                                     initialValue: item.nickName,
                                     rules: [
                                         {
@@ -254,11 +255,11 @@ class BaseForm extends WxForm {
                                             message: '最多输入20个字符，只能输入中文、数字或英文字母'
                                         }
                                     ]
-                                })(<Input placeholder="请输入用户昵称"/>)}
+                                })(<Input placeholder="请输入用户昵称"/>) }
                             </FormItem></Col>,
-                            <Col span={12} style={{ maxHeight: 56 }}><FormItem label="手机"
-                                                                               hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('mobile', {
+                            <Col span={ 12 } style={ { maxHeight: 56 } }><FormItem label="手机"
+                                                                                   hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('mobile', {
                                     initialValue: item.mobile,
                                     rules: [
                                         {
@@ -267,10 +268,10 @@ class BaseForm extends WxForm {
                                             message: mobileExp.des
                                         }
                                     ]
-                                })(<Input placeholder="请输入手机号"/>)}
+                                })(<Input placeholder="请输入手机号"/>) }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="状态" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('isEnable', {
+                            <Col span={ 12 }><FormItem label="状态" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('isEnable', {
                                     initialValue: item.isEnable,
                                     rules: [
                                         {
@@ -278,22 +279,22 @@ class BaseForm extends WxForm {
                                             message: '请选择状态!'
                                         }
                                     ]
-                                })(<Select><Option value={1}>启用</Option><Option value={0}>禁用</Option></Select>)}
+                                })(<Select><Option value={ 1 }>启用</Option><Option value={ 0 }>禁用</Option></Select>) }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="代理/运营商" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('businessId', {
-                                    initialValue: "",
+                            <Col span={ 12 }><FormItem label="代理/运营商" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('businessId', {
+                                    initialValue: item.businessId || "",
                                     rules: [
                                         {
                                             required: true,
                                             message: '请选择代理/运营商!'
                                         }
                                     ]
-                                })(<Select>{dtoList.map(r => <Option
-                                    value={r.value} data-item={r}>{r.name}</Option>)}</Select>)}
+                                })(<Select>{ dtoList.map(r => <Option
+                                    value={ r.value } data-item={ r }>{ r.name }</Option>) }</Select>) }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="所属部门" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('departmentId', {
+                            <Col span={ 12 }><FormItem label="所属部门" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('departmentId', {
                                     rules: [
                                         {
                                             required: true,
@@ -302,166 +303,166 @@ class BaseForm extends WxForm {
                                     ]
                                 })(
                                     <CustomTreeSelectAll
-                                        onChange={this.changeTreeSelectValue}
-                                        treeData={treeData}
+                                        onChange={ this.changeTreeSelectValue }
+                                        treeData={ treeData }
                                         value={ departmentId }
                                     />
-                                )}
+                                ) }
                             </FormItem></Col>,
-                            isAdmin ? <Col span={12}><FormItem label="绑定微信openid" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxOpenId', {
+                            isAdmin ? <Col span={ 12 }><FormItem label="绑定微信openid" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxOpenId', {
                                     initialValue: ext.wxOpenId
-                                })(<Input placeholder="请输入微信openid"/>)}
+                                })(<Input placeholder="请输入微信openid"/>) }
                             </FormItem></Col> : null,
-                            isAdmin ? <Col span={12}><FormItem label="绑定模板id" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxTemplateId', {
+                            isAdmin ? <Col span={ 12 }><FormItem label="绑定模板id" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxTemplateId', {
                                     initialValue: ext.wxTemplateId
-                                })(<Input placeholder="请输入模板id"/>)}
+                                })(<Input placeholder="请输入模板id"/>) }
                             </FormItem></Col> : null,
-                            isAdmin ? <Col span={12}><FormItem label="系统名称" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('sysName', {
+                            isAdmin ? <Col span={ 12 }><FormItem label="系统名称" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('sysName', {
                                     initialValue: item.sysName
-                                })(<Input placeholder="请输入系统名称"/>)}
+                                })(<Input placeholder="请输入系统名称"/>) }
                             </FormItem></Col> : null,
-                            isAdmin ? <Col span={12}>
-                                <FormItem label="系统logo" hasFeedback {...formItemLayout}>
-                                    {getFieldDecorator('sysLogo', { initialValue: item.sysLogo })(<Input
-                                        style={{ display: 'none' }}/>)}
-                                    <Upload beforeUpload={this.onAvatarChange} showUploadList={false}
-                                            customRequest={() => {
-                                            }}>
-                                        <div style={styles.uploadPreview}>
-                                            {avatarUrl ? (<img src={avatarUrl} style={styles.image}/>) :
-                                                <Icon type="plus"/>}
+                            isAdmin ? <Col span={ 12 }>
+                                <FormItem label="系统logo" hasFeedback { ...formItemLayout }>
+                                    { getFieldDecorator('sysLogo', { initialValue: item.sysLogo })(<Input
+                                        style={ { display: 'none' } }/>) }
+                                    <Upload beforeUpload={ this.onAvatarChange } showUploadList={ false }
+                                            customRequest={ () => {
+                                            } }>
+                                        <div style={ styles.uploadPreview }>
+                                            { avatarUrl ? (<img src={ avatarUrl } style={ styles.image }/>) :
+                                                <Icon type="plus"/> }
                                         </div>
-                                        <p style={{ paddingTop: '10' }}>
+                                        <p style={ { paddingTop: '10' } }>
                                             建议选择300*200尺寸的图片，类型：jpg、png
                                         </p>
                                     </Upload>
                                 </FormItem>
                             </Col> : null
                         ] : [
-                            <Col span={12}><FormItem label="绑定账号" {...formItemLayout} >
-                                {!hasChangeBindingAccount
+                            <Col span={ 12 }><FormItem label="绑定账号" { ...formItemLayout } >
+                                { !hasChangeBindingAccount
                                     ? (changedAccountName || item.username) :
                                     getFieldDecorator('bindAccount', {})(
-                                        <Select value={userId} style={{ width: 200 }}
-                                                onChange={(selId) => this.setState({ userId: selId, userError: '' })}>
-                                            {accountList.map(u => <Option value={u.id}
-                                                                          key={u.id}>{u.username}</Option>)}
+                                        <Select value={ userId } style={ { width: 200 } }
+                                                onChange={ (selId) => this.setState({ userId: selId, userError: '' }) }>
+                                            { accountList.map(u => <Option value={ u.id }
+                                                                           key={ u.id }>{ u.username }</Option>) }
                                         </Select>
                                     )
                                 }
-                                {/* 暂时屏蔽按钮 */}
+                                {/* 暂时屏蔽按钮 */ }
                                 {/* < Button
 										type="primary"
 										size="small" style={{ marginLeft: '1em' }}
 										onClick={this.changeBindingAccount}
 									>
 										{!hasChangeBindingAccount ? '更换账号' : '取消'}
-									</Button> */}
-                                {hasChangeBindingAccount && < Button
+									</Button> */ }
+                                { hasChangeBindingAccount && < Button
                                     type="primary"
-                                    size="small" style={{ marginLeft: '1em' }}
-                                    onClick={this.bindAccount}
+                                    size="small" style={ { marginLeft: '1em' } }
+                                    onClick={ this.bindAccount }
                                 >
                                     确定
-                                </Button>}
+                                </Button> }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="所属角色" hasFeedback {...formItemLayout}>
-                                {item.roleName}
+                            <Col span={ 12 }><FormItem label="所属角色" hasFeedback { ...formItemLayout }>
+                                { item.roleName }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="昵称" hasFeedback {...formItemLayout}>
-                                {item.nickName}
+                            <Col span={ 12 }><FormItem label="昵称" hasFeedback { ...formItemLayout }>
+                                { item.nickName }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="手机号" hasFeedback {...formItemLayout}>
-                                {item.mobile}
+                            <Col span={ 12 }><FormItem label="手机号" hasFeedback { ...formItemLayout }>
+                                { item.mobile }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="账号状态" hasFeedback {...formItemLayout}>
-                                {item.statusDesc}
+                            <Col span={ 12 }><FormItem label="账号状态" hasFeedback { ...formItemLayout }>
+                                { item.statusDesc }
                             </FormItem></Col>
                         ]
                     }
                     {
                         item.id ? [
-                            <Col span={12}><FormItem label="创建时间" hasFeedback {...formItemLayout}>
-                                {moment(item.ctime).format('YYYY-MM-DD HH:mm:ss')}
+                            <Col span={ 12 }><FormItem label="创建时间" hasFeedback { ...formItemLayout }>
+                                { moment(item.ctime).format('YYYY-MM-DD HH:mm:ss') }
                             </FormItem></Col>,
-                            <Col span={12}><FormItem label="修改时间" hasFeedback {...formItemLayout}>
-                                {moment(item.utime).format('YYYY-MM-DD HH:mm:ss')}
+                            <Col span={ 12 }><FormItem label="修改时间" hasFeedback { ...formItemLayout }>
+                                { moment(item.utime).format('YYYY-MM-DD HH:mm:ss') }
                             </FormItem></Col>
                         ] : null
                     }
                 </Row>
                 {
                     recorded === 2 || recorded[0] === 2 ?
-                        <Row style={styles.row}>
-                            <Col span={24} style={styles.title}>
+                        <Row style={ styles.row }>
+                            <Col span={ 24 } style={ styles.title }>
                                 绑定入账账号
-                                <Tooltip title={'绑定入账账号'}>
-                                    <Icon type="question-circle-o" style={styles.icon}/>
+                                <Tooltip title={ '绑定入账账号' }>
+                                    <Icon type="question-circle-o" style={ styles.icon }/>
                                 </Tooltip>
                             </Col>
-                            <Col span={12}><FormItem label="微信验证:" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxToken', {
+                            <Col span={ 12 }><FormItem label="微信验证:" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxToken', {
                                     initialValue: ext.wxToken
-                                })(<Input placeholder="请输入微信验证"/>)}
+                                })(<Input placeholder="请输入微信验证"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信ID" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxId', {
+                            <Col span={ 12 }><FormItem label="微信ID" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxId', {
                                     initialValue: ext.wxId
-                                })(<Input placeholder="请输入微信ID"/>)}
+                                })(<Input placeholder="请输入微信ID"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信appid" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxAppid', {
+                            <Col span={ 12 }><FormItem label="微信appid" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxAppid', {
                                     initialValue: ext.wxAppid
-                                })(<Input placeholder="请输入微信appid"/>)}
+                                })(<Input placeholder="请输入微信appid"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信appsecret" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxAppSecret', {
+                            <Col span={ 12 }><FormItem label="微信appsecret" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxAppSecret', {
                                     initialValue: ext.wxAppSecret
-                                })(<Input placeholder="请输入微信appsecret"/>)}
+                                })(<Input placeholder="请输入微信appsecret"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="关注推送消息" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxSubscribeMsg', {
+                            <Col span={ 12 }><FormItem label="关注推送消息" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxSubscribeMsg', {
                                     initialValue: ext.wxSubscribeMsg
-                                })(<Input placeholder="请输入关注推送消息"/>)}
+                                })(<Input placeholder="请输入关注推送消息"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信支付消息体" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxPayBody', {
+                            <Col span={ 12 }><FormItem label="微信支付消息体" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxPayBody', {
                                     initialValue: ext.wxPayBody
-                                })(<Input placeholder="请输入微信支付消息体"/>)}
+                                })(<Input placeholder="请输入微信支付消息体"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信支付商户号" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxParenterId', {
+                            <Col span={ 12 }><FormItem label="微信支付商户号" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxParenterId', {
                                     initialValue: ext.wxParenterId
-                                })(<Input placeholder="请输入微信支付商户号"/>)}
+                                })(<Input placeholder="请输入微信支付商户号"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="微信支付商户key" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_wxPartnerSecret', {
+                            <Col span={ 12 }><FormItem label="微信支付商户key" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_wxPartnerSecret', {
                                     initialValue: ext.wxPartnerSecret
-                                })(<Input placeholder="请输入微信支付商户key"/>)}
+                                })(<Input placeholder="请输入微信支付商户key"/>) }
                             </FormItem></Col>
                         </Row> : null
                 }
                 {
                     recorded === 3 || recorded[0] === 3 ?
-                        <Row style={styles.row}>
-                            <Col span={24} style={styles.title}>
+                        <Row style={ styles.row }>
+                            <Col span={ 24 } style={ styles.title }>
                                 绑定收款账号
-                                <Tooltip title={'绑定收款账号'}>
-                                    <Icon type="question-circle-o" style={styles.icon}/>
+                                <Tooltip title={ '绑定收款账号' }>
+                                    <Icon type="question-circle-o" style={ styles.icon }/>
                                 </Tooltip>
                             </Col>
-                            <Col span={12}><FormItem label="收款微信openid" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_receiverOpenId', {
+                            <Col span={ 12 }><FormItem label="收款微信openid" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_receiverOpenId', {
                                     initialValue: ext.receiverOpenId
-                                })(<Input placeholder="请输入收款微信openid"/>)}
+                                })(<Input placeholder="请输入收款微信openid"/>) }
                             </FormItem></Col>
-                            <Col span={12}><FormItem label="收款微信实名" hasFeedback {...formItemLayout}>
-                                {getFieldDecorator('ext_receiverWxName', {
+                            <Col span={ 12 }><FormItem label="收款微信实名" hasFeedback { ...formItemLayout }>
+                                { getFieldDecorator('ext_receiverWxName', {
                                     initialValue: ext.receiverWxName
-                                })(<Input placeholder="请输入收款微信实名"/>)}
+                                })(<Input placeholder="请输入收款微信实名"/>) }
                             </FormItem></Col>
                         </Row> : null
                 }
@@ -486,7 +487,7 @@ baseForm.prototype.getValue = function () {
         }
     }
     valueObj.ext = ext
-    valueObj.roleIds ? valueObj.roleIds = [valueObj.roleIds] : null
+    valueObj.roleIds ? valueObj.roleIds = [ valueObj.roleIds ] : null
     if (item.password === valueObj.password) delete valueObj.password
     return valueObj
 }
