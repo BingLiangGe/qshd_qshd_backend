@@ -289,7 +289,7 @@ class BaseForm extends WxForm {
                                             message: '请选择代理/运营商!'
                                         }
                                     ]
-                                })(<Select onChange={this.ruleChange}>{dtoList.map(r => <Option
+                                })(<Select>{dtoList.map(r => <Option
                                     value={r.value} data-item={r}>{r.name}</Option>)}</Select>)}
                             </FormItem></Col>,
                             <Col span={12}><FormItem label="所属部门" hasFeedback {...formItemLayout}>

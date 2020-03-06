@@ -9,7 +9,8 @@ import { pageModel } from './common'
 import { isSuccess } from '../configs/error'
 
 const {
-    query, add, update, getDetail, docremarkscore, getcabinetlist, getcity, getdoorList, imgdelete, imgupload
+    query, add, update, getDetail, docremarkscore, getcabinetlist,
+    getcity, getdoorList, notfinishcount, imgdelete, imgupload, getOrder
 }
     = workOrderList
 
@@ -26,7 +27,11 @@ export default modelExtend(pageModel, {
             total: 0
         },
         detail: {},
-        tableDisplay: []
+        tableDisplay: [],
+        orderMsg: undefined,
+        orderCountsObj: undefined,
+        cabinetList: undefined,
+        doorList: undefined
     },
 
     subscriptions: {
@@ -80,6 +85,61 @@ export default modelExtend(pageModel, {
             const res = yield call(update, payload)
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
+            }
+        },
+        * getOrder({ payload, resolve }, { call, put }) {
+            const res = yield call(getOrder, payload)
+            if (isSuccess(res)) {
+                const { data: resultData } = res
+                yield put({
+                    type: 'set',
+                    payload: {
+                        orderMsg: resultData
+                    }
+                })
+            }
+        },
+        * notfinishcount({ payload, resolve }, { call, put }) {
+            const res = yield call(notfinishcount, payload)
+            if (isSuccess(res)) {
+                const { data: resultData } = res
+                yield put({
+                    type: 'set',
+                    payload: {
+                        orderCountsObj: resultData
+                    }
+                })
+            }
+        },
+        * getcabinetList({ payload, resolve }, { call, put }) {
+            const res = yield call(getcabinetlist, payload)
+            if (isSuccess(res)) {
+                const { data: resultData } = res
+                if (resultData instanceof Array) {
+                    resultData.unshift({ name: "请选择站点", sno: "" })
+                }
+                yield put({
+                    type: 'set',
+                    payload: {
+                        cabinetList: resultData
+                    }
+                })
+            }
+        },
+        * getdoorList({ payload, resolve }, { call, put }) {
+            const res = yield call(getdoorList, payload)
+            if (isSuccess(res)) {
+                let resultData = res.data || []
+                let newData = [{ name: "请选择舱门", value: "" }]
+                resultData.forEach(item => {
+                    newData.push({ name: item + "号舱门", value: item })
+                })
+                yield put({
+                    type: 'set',
+                    payload: {
+                        doorList: newData
+                    }
+                })
             }
         }
 

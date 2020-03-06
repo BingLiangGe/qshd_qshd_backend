@@ -128,7 +128,7 @@ class AreaSelect extends Component {
 			this.setState({ value: val }, callback);
 		}
 	}
-	
+
 	onPopupVisibleChange = (value) => {
 		if (value) {
 			const { streetDefaultValue, options, labels } = this.state

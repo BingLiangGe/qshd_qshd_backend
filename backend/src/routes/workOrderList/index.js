@@ -129,6 +129,7 @@ class Index extends React.Component {
                 {
                     currentItem ?
                         <Modal
+                            workOrderList={workOrderList}
                             treeDataPersonnel={treeDataPersonnel}
                             personnelId={personnelId}
                             treeData={treeData}

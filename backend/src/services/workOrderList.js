@@ -14,8 +14,9 @@ export const api = {
     getcity: '/doc/getcity', //根据柜子sno查询柜子所在地区
     getdoorList: '/doc/getdoorList', //根据柜子sno查询柜子仓门
     imgdelete: '/doc/imgdelete', //图片删除
-    notfinishcount: '/doc/notfinishcount', //未完成工单数量
-    imgupload: '/doc/upload' //图片上传
+    notfinishcount: '/doc/notfinishcount', //工单数量
+    imgupload: '/doc/upload', //图片上传
+    getOrder: '/doc/getorder' //根据订单号查询相关信息
 }
 
 export const defaultData = {
