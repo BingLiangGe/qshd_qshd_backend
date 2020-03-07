@@ -26,12 +26,12 @@ export default modelExtend(pageModel, {
             size: 20,
             total: 0
         },
-        detail: {},
         tableDisplay: [],
         orderMsg: undefined,
         orderCountsObj: undefined,
         cabinetList: undefined,
-        doorList: undefined
+        doorList: undefined,
+        currentItem: undefined,
     },
 
     subscriptions: {
@@ -71,6 +71,17 @@ export default modelExtend(pageModel, {
                             total: resultData.total
                         },
                         tableDisplay: display
+                    }
+                })
+            }
+        },
+        * getDetail({ payload }, { call, put }) {
+            const data = yield call(getDetail, payload)
+            if (isSuccess(data)) {
+                yield put({
+                    type: 'set',
+                    payload: {
+                        currentItem: { id: data.data }
                     }
                 })
             }
@@ -130,7 +141,7 @@ export default modelExtend(pageModel, {
             const res = yield call(getdoorList, payload)
             if (isSuccess(res)) {
                 let resultData = res.data || []
-                let newData = [{ name: "请选择舱门", value: "" }]
+                let newData = [ { name: "请选择舱门", value: "" } ]
                 resultData.forEach(item => {
                     newData.push({ name: item + "号舱门", value: item })
                 })

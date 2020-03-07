@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, Button, Row, Col, Radio, TreeSelect, Select, InputNumber } from 'antd'
+import { Form, Input, Modal, Button, Row, Col, Radio, Select, InputNumber, message } from 'antd'
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import { priorityWorkStatus, workStatus } from "./filter"
 import StreetSelect from "../../components/areaSelect"
@@ -101,28 +101,101 @@ class MyModal extends React.Component {
         }
     }
 
+    clearPropsData = () => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "workOrderList/set",
+            payload: {
+                orderMsg: undefined,
+                orderCountsObj: undefined,
+            }
+        })
+        this.setState({
+            orderValue: undefined
+        })
+    }
+
+    componentWillUnmount() {
+        this.clearPropsData()
+    }
+
     componentDidMount() {
         const { data } = this.props
-        const { form: { setFieldsValue } } = this.props
+        const { form: { setFieldsValue }, dispatch } = this.props
         if (data && data.id) {
-            const itemData = data.id
+            const itemData = data.id.doc
+            const formVisibleFlag = ((itemData.docType !== undefined && itemData.docType !== null) && this.getTypeListFlag(itemData.docType))
+            const detailvalue = formVisibleFlag === 2 ? data.id.docOrderDetail : data.id.detail
+
+            // 公共数据
+            const docType = itemData.docType !== null ? itemData.docType : ""
+
+            // 电池/电柜数据(设备区域)
+            const province = [ detailvalue.province, detailvalue.city, detailvalue.area ]
+            const sno = detailvalue.sno !== null ? detailvalue.sno : ""
+            const door = detailvalue.door !== null ? detailvalue.door : ""
+            const faultId = detailvalue.faultId !== null ? Number(detailvalue.faultId) : ""
+            this.area ? this.area.setValue(province, "street") : null
+            this.renderFormCabinet({ province, sno, door, docType, faultId })
+
+            // 订单数据
+            const orderNo = detailvalue.orderNo || undefined
+            this.renderFormOrder({ orderNo })
+
+
             let obj = {
+                // 共用数据
                 title: itemData.title !== null ? String(itemData.title) : "",
                 docDescribe: itemData.docDescribe || undefined,
-                docType: itemData.docType || "",
-                businessId: itemData.corporateId || "",
+                docType,
                 receiverId: itemData.receiverId || undefined,
                 copyGive: itemData.copyGive ? itemData.copyGive.split(",").map(Number) : undefined,
-                priority: itemData.priority || "",
+                priority: itemData.priority !== null ? itemData.priority : "",
                 expectedTime: itemData.expectedTime || 1,
-                status: itemData.status || "",
-                orderNo: itemData.orderNo || undefined,
-                sno: itemData.sno || "",
-                door: itemData.door || "",
-                faultId: itemData.faultId || "",
+                status: itemData.status !== null ? itemData.status : "",
+                businessId: detailvalue.corporateId !== null ? detailvalue.corporateId : "",
+
+                // 电池/电柜数据
+                province,
+                sno,
+                door,
+                faultId,
+
+                // 订单数据
+                orderNo,
+
+
             }
             setFieldsValue(obj)
         }
+    }
+
+    renderFormCabinet = (args) => {
+        const { province, sno, door, docType, faultId } = args
+        const { dispatch } = this.props
+        dispatch({
+            type: "workOrderList/getcabinetList",
+            payload: {
+                province: province[0],
+                city: province[1],
+                area: province[2]
+            }
+        })
+        dispatch({
+            type: "workOrderList/getdoorList",
+            payload: sno
+        })
+        if (door && faultId) {
+            this.queryOrderCounts({ type: docType, sno, fault: faultId })
+        }
+    }
+
+    renderFormOrder = (args) => {
+        const { orderNo } = args
+        this.setState({
+            orderValue: orderNo
+        })
+        this.orderInputSearch(orderNo)
     }
 
     getItemName = (key, val, arr, returnName) => {
@@ -147,13 +220,18 @@ class MyModal extends React.Component {
             if (err) {
                 return
             }
+
             const { personnelLabel, receiverLabel } = this.state
             const formVisibleFlag = ((getFieldValue("docType") !== undefined) && this.getTypeListFlag(getFieldValue("docType")))
             if (data.id) {
-                values = { ...values, id: data.id.id }
+                values = { ...values, id: data.id.doc.id }
             }
 
             if (formVisibleFlag === 2) {// 工单类型为订单
+                if (!orderMsg) {
+                    message.warn("请先搜索订单号, 确认订单信息再提交^_^")
+                    return
+                }
                 values = {
                     ...values,
                     ...orderMsg,
@@ -258,9 +336,13 @@ class MyModal extends React.Component {
 
     expectedTimeValidator = (rule, value, callback) => {
         const { form: { setFieldsValue } } = this.props
+        if (isNaN(parseInt(value))) {
+            callback("请填写期望时效(小时)!")
+            return
+        }
         let val = String(value).replace(/[^0-9]*/g, "")
         if (val < 1) val = 1
-        setFieldsValue({ [rule.field]: val })
+        setFieldsValue({ [rule.field]: parseInt(val) })
         callback()
     }
 
@@ -353,8 +435,11 @@ class MyModal extends React.Component {
         const { orderMsg, orderCountsObj, cabinetList, doorList } = workOrderList
         const flag = data.id
         const loadingFlag = loading.effects[`workOrderList/${ flag ? "update" : "add" }`]
-        const formVisibleFlag = ((getFieldValue("docType") !== undefined) && this.getTypeListFlag(getFieldValue("docType")))
-        const docDescribe = data && data.id && data.id.docDescribe ? data.id.docDescribe : null
+        const itemData = data.id && data.id.doc
+        const formVisibleFlag = flag ?
+            ((itemData.docType !== undefined && itemData.docType !== null) && this.getTypeListFlag(itemData.docType))
+            : ((getFieldValue("docType") !== undefined && getFieldValue("docType") !== null) && this.getTypeListFlag(getFieldValue("docType")))
+        const docDescribe = data && data.id && data.id.doc && data.id.doc.docDescribe ? data.id.doc.docDescribe : null
 
         return (
             <Modal
@@ -415,7 +500,7 @@ class MyModal extends React.Component {
                                     { required: true, message: "请选择所属工单类型" }
                                 ]
                             })(
-                                <Select>
+                                <Select onChange={ this.clearPropsData }>
                                     { (typeList || []).map(o =>
                                         <Option
                                             value={ o.value }
@@ -687,7 +772,7 @@ class MyModal extends React.Component {
 
                     <FormItem label="期望时效(小时)" { ...formItemCustomL }>
                         { getFieldDecorator('expectedTime', {
-                            initialValue: 1,
+                            initialValue: undefined,
                             rules: [
                                 { required: true, message: '请填写期望时效(小时)!' },
                                 { validator: this.expectedTimeValidator }
@@ -708,7 +793,8 @@ class MyModal extends React.Component {
                             ]
                         })(
                             <Select>{
-                                workStatus.map(r => <Option value={ r.value } data-item={ r }>{ r.name }</Option>)
+                                workStatus.map(r => <Option value={ r.value } data-item={ r }
+                                                            disabled={ !flag && r.value > 0 }>{ r.name }</Option>)
                             }</Select>
                         ) }
                     </FormItem>

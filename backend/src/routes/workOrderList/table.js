@@ -234,7 +234,7 @@ export const columns = [
         title: '地域',
         key: 'province',
         dataIndex: 'province',
-        render: (t, r) => t ? t + (r.city ? "-" + r.city : "") + (r.erea ? "-" + r.erea : "") : "---"
+        render: (t, r) => t ? t + (r.city ? "-" + r.city : "") + (r.area ? "-" + r.area : "") : "---"
     },
     {
         title: '关联设备sno',

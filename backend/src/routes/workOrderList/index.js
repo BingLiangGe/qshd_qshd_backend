@@ -9,7 +9,7 @@ import Table from './table'
 import Filter from './filter'
 import Modal from "./modal"
 import DetailModal from "./detailModal.js"
-import { message } from "antd"
+import { message, Spin } from "antd"
 
 @shouldComponentUpdate
 class Index extends React.Component {
@@ -51,12 +51,16 @@ class Index extends React.Component {
 
     toggleModal = data => {
         const { dispatch } = this.props
-        dispatch({
-            type: "workOrderList/set",
-            payload: {
-                currentItem: data
-            }
-        })
+        if (data && data.id) {
+            this.getDetail(data.id.id)
+        } else {
+            dispatch({
+                type: "workOrderList/set",
+                payload: {
+                    currentItem: data
+                }
+            })
+        }
     }
 
     toggleDetailModal = data => {
@@ -128,6 +132,14 @@ class Index extends React.Component {
         })
     }
 
+    getDetail = (id) => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "workOrderList/getDetail",
+            payload: id
+        })
+    }
+
     render() {
         const { queryData } = this.state
         const {
@@ -136,61 +148,64 @@ class Index extends React.Component {
             user
         } = this.props
         const { selectedRowKeys, currentItem, detailItem } = workOrderList
+        const detailFlag = loading.effects["workOrderList/getDetail"]
 
         return (
             <div className="content-inner">
-                <Filter
-                    userRelationData={ userRelationData }
-                    toggleModal={ this.toggleModal }
-                    keys={ selectedRowKeys }
-                    workOrderList={ workOrderList }
-                    query={ this.queryChange }
-                    dispatch={ dispatch }
-                    exportTitle={ 'workOrderListExport' }
-                />
-                <Table
-                    userRelationData={ userRelationData }
-                    toggleModal={ this.toggleModal }
-                    toggleDetailModal={ this.toggleDetailModal }
-                    deleteItem={ this.deleteItem }
-                    select={ this.select }
-                    workOrderList={ workOrderList }
-                    selectedRowKeys={ selectedRowKeys }
-                    queryData={ queryData }
-                    loading={ loading }
-                    dispatch={ dispatch }
-                    exportTitle={ 'workOrderListExport' }
-                />
-                {
-                    currentItem ?
-                        <Modal
-                            user={ user }
-                            workOrderList={ workOrderList }
-                            treeDataPersonnel={ treeDataPersonnel }
-                            personnelId={ personnelId }
-                            treeData={ treeData }
-                            departmentId={ departmentId }
-                            userRelationData={ userRelationData }
-                            data={ currentItem }
-                            loading={ loading }
-                            dispatch={ dispatch }
-                            onOk={ this.handleOk }
-                            handleCancel={ () => this.toggleModal(null) }
-                        />
-                        : null
-                }
-                {
-                    detailItem ?
-                        <DetailModal
-                            workOrderList={ workOrderList }
-                            data={ detailItem }
-                            loading={ loading }
-                            dispatch={ dispatch }
-                            onOk={ this.handleDetailOk }
-                            handleCancel={ () => this.toggleDetailModal(null) }
-                        />
-                        : null
-                }
+                <Spin tip="获取数据中..." spinning={ !!detailFlag }>
+                    <Filter
+                        userRelationData={ userRelationData }
+                        toggleModal={ this.toggleModal }
+                        keys={ selectedRowKeys }
+                        workOrderList={ workOrderList }
+                        query={ this.queryChange }
+                        dispatch={ dispatch }
+                        exportTitle={ 'workOrderListExport' }
+                    />
+                    <Table
+                        userRelationData={ userRelationData }
+                        toggleModal={ this.toggleModal }
+                        toggleDetailModal={ this.toggleDetailModal }
+                        deleteItem={ this.deleteItem }
+                        select={ this.select }
+                        workOrderList={ workOrderList }
+                        selectedRowKeys={ selectedRowKeys }
+                        queryData={ queryData }
+                        loading={ loading }
+                        dispatch={ dispatch }
+                        exportTitle={ 'workOrderListExport' }
+                    />
+                    {
+                        currentItem ?
+                            <Modal
+                                user={ user }
+                                workOrderList={ workOrderList }
+                                treeDataPersonnel={ treeDataPersonnel }
+                                personnelId={ personnelId }
+                                treeData={ treeData }
+                                departmentId={ departmentId }
+                                userRelationData={ userRelationData }
+                                data={ currentItem }
+                                loading={ loading }
+                                dispatch={ dispatch }
+                                onOk={ this.handleOk }
+                                handleCancel={ () => this.toggleModal(null) }
+                            />
+                            : null
+                    }
+                    {
+                        detailItem ?
+                            <DetailModal
+                                workOrderList={ workOrderList }
+                                data={ detailItem }
+                                loading={ loading }
+                                dispatch={ dispatch }
+                                onOk={ this.handleDetailOk }
+                                handleCancel={ () => this.toggleDetailModal(null) }
+                            />
+                            : null
+                    }
+                </Spin>
             </div>
         )
     }
