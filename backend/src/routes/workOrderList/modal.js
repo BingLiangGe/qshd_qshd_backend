@@ -4,6 +4,7 @@ import { Form, Input, Modal, Button, Row, Col, Radio, TreeSelect, Select, InputN
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import { priorityWorkStatus, workStatus } from "./filter"
 import StreetSelect from "../../components/areaSelect"
+import RichText from "../../components/richText";
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -94,6 +95,7 @@ class MyModal extends React.Component {
     constructor(props) {
         super(props)
         this.state = {
+            receiverLabel: undefined,
             personnelLabel: undefined,
             orderValue: undefined
         }
@@ -113,23 +115,67 @@ class MyModal extends React.Component {
         }
     }
 
+    getItemName = (key, val, arr, returnName) => {
+        let name = undefined
+        for (let i = 0; i < arr.length; i++) {
+            if (arr[i][key] === val) {
+                name = arr[i][returnName]
+            }
+        }
+    }
+
     okHandler = () => {
-        const { onOk, data, form: { validateFields, setFields } } = this.props
-        const { personnelLabel } = this.state
+        const {
+            onOk, data, form: { validateFields, getFieldValue },
+            workOrderList: { orderMsg, cabinetList },
+            userRelationData: { faultList, dtoList },
+            user: { id, nickName }
+        } = this.props
         validateFields((err, values) => {
             console.log(err, values)
             if (err) {
                 return
             }
+            const { personnelLabel, receiverLabel } = this.state
+            const formVisibleFlag = ((getFieldValue("docType") !== undefined) && this.getTypeListFlag(getFieldValue("docType")))
             if (data.id) {
                 values = { ...values, id: data.id.id }
             }
 
-            values.dCopyGive = values.dCopyGive ? values.dCopyGive.toString() : values.dCopyGive
+            if (formVisibleFlag === 2) {// 工单类型为订单
+                values = {
+                    ...values,
+                    ...orderMsg,
+                }
+            } else {// 工单类型为电池或电柜
+                values = {
+                    ...values,
+                    province: values.province[0],
+                    city: values.province[1],
+                    area: values.province[2],
+                    name: this.getItemName("sno", values.sno, cabinetList, "name"),
+                    fault: this.getItemName("value", values.faultId, faultList, "name")
+                }
+            }
 
+            values = {
+                ...values,
+                corporateId: values.businessId,
+                corporateName: this.getItemName("value", values.businessId, dtoList, "name"),
+                corporateType: this.getItemName("value", values.businessId, dtoList, "type"),
+            }
+
+            if (receiverLabel) {
+                values.receiverName = receiverLabel
+            }
+            values.copyGive = values.copyGive ? values.copyGive.toString() : values.copyGive
             if (personnelLabel) {
                 values.copyGiveName = personnelLabel
             }
+
+            values.createPeopleId = id
+            values.createPeopleName = nickName
+
             onOk(values)
         })
     }
@@ -144,9 +190,15 @@ class MyModal extends React.Component {
         })
         setFieldsValue({ [field]: val })
         if (label) {
-            this.setState({
-                personnelLabel: label ? label.toString() : undefined
-            })
+            if (field === "receiverId") {
+                this.setState({
+                    receiverLabel: label ? label[0] : undefined
+                })
+            } else {
+                this.setState({
+                    personnelLabel: label ? label.toString() : undefined
+                })
+            }
         }
     }
 
@@ -250,11 +302,11 @@ class MyModal extends React.Component {
 
     inputQueryOrderCounts = () => {
         const { form: { getFieldValue } } = this.props
-        const fault = getFieldValue("fault")
-        const docTypeId = getFieldValue("docTypeId")
+        const fault = getFieldValue("faultId")
+        const docType = getFieldValue("docType")
         const sno = getFieldValue("sno")
         if (getFieldValue("door") && fault) {
-            this.queryOrderCounts({ type: docTypeId, sno, fault })
+            this.queryOrderCounts({ type: docType, sno, fault })
         }
     }
 
@@ -275,6 +327,11 @@ class MyModal extends React.Component {
         callback()
     }
 
+    changeInfo = (docDescribe) => {
+        const { form: { setFieldsValue } } = this.props
+        setFieldsValue({ docDescribe })
+    }
+
     render() {
         const {
             data, handleCancel, loading, workOrderList, treeData, userRelationData: { typeList, dtoList, faultList },
@@ -285,7 +342,8 @@ class MyModal extends React.Component {
         const { orderMsg, orderCountsObj, cabinetList, doorList } = workOrderList
         const flag = data.id
         const loadingFlag = loading.effects[`workOrderList/${ flag ? "update" : "add" }`]
-        const formVisibleFlag = ((getFieldValue("docTypeId") !== undefined) && this.getTypeListFlag(getFieldValue("docTypeId")))
+        const formVisibleFlag = ((getFieldValue("docType") !== undefined) && this.getTypeListFlag(getFieldValue("docType")))
+        const docDescribe = data && data.id && data.id.docDescribe ? data.id.docDescribe : null
 
         return (
             <Modal
@@ -322,25 +380,25 @@ class MyModal extends React.Component {
                         }
                     </FormItem>
 
-                    <FormItem
-                        { ...formItemLayout }
+                    <Form.Item
+                        labelCol={ { span: 5 } }
+                        wrapperCol={ { span: 19 } }
                         label="工单描述"
                     >
-                        {
-                            getFieldDecorator('docDescribe', {
-                                rules: [
-                                    { required: true, message: "请填写工单描述, 位数最多32位", whitespace: true, max: 32 }
-                                ]
-                            })(<Input style={ styles.inputCss } placeholder="请填写工单描述" disabled={ loadingFlag }/>)
-                        }
-                    </FormItem>
+                        { getFieldDecorator('docDescribe', {
+                            rules: [ { required: true, message: '请填写工单描述', whitespace: true } ]
+                        })(
+                            <RichText changeInfo={ this.changeInfo } protocolInfo={ docDescribe }
+                                      placeholder="请填写工单描述"/>
+                        ) }
+                    </Form.Item>
 
                     <FormItem
                         { ...formItemLayout }
                         label="所属工单类型"
                     >
                         {
-                            getFieldDecorator('docTypeId', {
+                            getFieldDecorator('docType', {
                                 initialValue: "",
                                 rules: [
                                     { required: true, message: "请选择所属工单类型" }
@@ -500,7 +558,7 @@ class MyModal extends React.Component {
                                 label="故障"
                             >
                                 {
-                                    getFieldDecorator('fault', {
+                                    getFieldDecorator('faultId', {
                                         initialValue: "",
                                         rules: [
                                             { required: true, message: "请选择故障" },
@@ -539,77 +597,64 @@ class MyModal extends React.Component {
                         </Row>
                     }
 
-                    {
-                        formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem label="代理/运营商" { ...formItemCustomL }>
-                                { getFieldDecorator('businessId', {
-                                    initialValue: "",
-                                    rules: [
-                                        {
-                                            required: true,
-                                            message: '请选择代理/运营商!'
-                                        }
-                                    ]
-                                })(<Select>{
-                                    dtoList.map(r => <Option value={ r.value } data-item={ r }>{ r.name }</Option>)
-                                }</Select>) }
-                            </FormItem>
-                            : null
-                    }
-
-                    {
-                        formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem
-                                { ...formItemCustomL }
-                                label="工单受理人"
-                            >
+                    <FormItem label="代理/运营商" { ...formItemCustomL }>
+                        { getFieldDecorator('businessId', {
+                            initialValue: "",
+                            rules: [
                                 {
-                                    getFieldDecorator('receiverId', {
-                                        rules: [
-                                            {
-                                                required: true,
-                                                message: '请选择工单抄送人!'
-                                            }
-                                        ]
-                                    })(
-                                        <CustomTreeSelectAll
-                                            onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label) }
-                                            treeData={ treeDataPersonnel }
-                                            value={ personnelId }
-                                            treeCheckable={ true }
-                                        />
-                                    )
+                                    required: true,
+                                    message: '请选择代理/运营商!'
                                 }
-                            </FormItem>
-                            : null
-                    }
+                            ]
+                        })(<Select>{
+                            dtoList.map(r => <Option value={ r.value } data-item={ r }>{ r.name }</Option>)
+                        }</Select>) }
+                    </FormItem>
 
-                    {
-                        formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem
-                                { ...formItemCustomL }
-                                label="工单抄送人"
-                            >
-                                {
-                                    getFieldDecorator('copyGive', {
-                                        rules: [
-                                            {
-                                                required: true,
-                                                message: '请选择工单抄送人!'
-                                            }
-                                        ]
-                                    })(
-                                        <CustomTreeSelectAll
-                                            onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label) }
-                                            treeData={ treeDataPersonnel }
-                                            value={ personnelId }
-                                            treeCheckable={ true }
-                                        />
-                                    )
-                                }
-                            </FormItem>
-                            : null
-                    }
+                    <FormItem
+                        { ...formItemCustomL }
+                        label="工单受理人"
+                    >
+                        {
+                            getFieldDecorator('receiverId', {
+                                rules: [
+                                    {
+                                        required: true,
+                                        message: '请选择工单受理人!'
+                                    }
+                                ]
+                            })(
+                                <CustomTreeSelectAll
+                                    onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label) }
+                                    treeData={ treeDataPersonnel }
+                                    value={ personnelId }
+                                />
+                            )
+                        }
+                    </FormItem>
+
+                    <FormItem
+                        { ...formItemCustomL }
+                        label="工单抄送人"
+                    >
+                        {
+                            getFieldDecorator('copyGive', {
+                                rules: [
+                                    {
+                                        required: true,
+                                        message: '请选择工单抄送人!'
+                                    }
+                                ]
+                            })(
+                                <CustomTreeSelectAll
+                                    onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label) }
+                                    treeData={ treeDataPersonnel }
+                                    value={ personnelId }
+                                    treeCheckable={ true }
+                                />
+                            )
+                        }
+                    </FormItem>
 
 
                     <FormItem label="优先级" { ...formItemCustomL }>
@@ -642,7 +687,7 @@ class MyModal extends React.Component {
                     </FormItem>
 
                     <FormItem label="工单状态" { ...formItemCustomL }>
-                        { getFieldDecorator('priority', {
+                        { getFieldDecorator('status', {
                             initialValue: "",
                             rules: [
                                 {

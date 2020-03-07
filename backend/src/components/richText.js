@@ -67,11 +67,11 @@ class componentName extends Component {
 
     render() {
         const { editorState } = this.state
-        const { changeInfo } = this.props
+        const { changeInfo, placeholder } = this.props
         return (
             <div>
                 <BraftEditor
-                    placeholder="请输入协议内容"
+                    placeholder={placeholder ||"请输入协议内容"}
                     value={editorState}
                     readOnly={!changeInfo}
                     onChange={this.handleEditorChange}

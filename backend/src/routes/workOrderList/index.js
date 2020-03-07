@@ -88,7 +88,7 @@ class Index extends React.Component {
                 resolve
             })
         }).then(res => {
-            message.success(`${flag ? "编辑" : "添加"}部门成功`)
+            message.success(`${flag ? "编辑" : "添加"}工单成功`)
             let { queryData } = this.state
             queryData = { ...queryData, random: Math.random() }
             this.queryChange(queryData)
@@ -100,7 +100,10 @@ class Index extends React.Component {
 
     render() {
         const { queryData } = this.state
-        const { workOrderList, loading, dispatch, sysUser: { userRelationData, treeData, treeDataPersonnel, departmentId, personnelId } } = this.props
+        const { workOrderList, loading, dispatch,
+            sysUser: { userRelationData, treeData, treeDataPersonnel, departmentId, personnelId },
+            user
+        } = this.props
         const { selectedRowKeys, currentItem } = workOrderList
 
         return (
@@ -129,6 +132,7 @@ class Index extends React.Component {
                 {
                     currentItem ?
                         <Modal
+                            user={user}
                             workOrderList={workOrderList}
                             treeDataPersonnel={treeDataPersonnel}
                             personnelId={personnelId}
@@ -152,6 +156,7 @@ export default connect(
     ({ workOrderList, app, loading, sysUser }) => ({
         workOrderList,
         productId: app.productId,
+        user: app.user,
         loading,
         sysUser
     })
