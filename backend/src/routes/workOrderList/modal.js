@@ -105,11 +105,21 @@ class MyModal extends React.Component {
         const { data } = this.props
         const { form: { setFieldsValue } } = this.props
         if (data && data.id) {
+            const itemData = data.id
             let obj = {
-                title: data.id.title !== null ? String(data.id.title) : "",
-                pid: data.id.pid || undefined,
-                dCopyGive: data.id.dCopyGive ? data.id.dCopyGive.split(",").map(Number) : undefined,
-                power: data.id.power || 0
+                title: itemData.title !== null ? String(itemData.title) : "",
+                docDescribe: itemData.docDescribe || undefined,
+                docType: itemData.docType || "",
+                businessId: itemData.corporateId || "",
+                receiverId: itemData.receiverId || undefined,
+                copyGive: itemData.copyGive ? itemData.copyGive.split(",").map(Number) : undefined,
+                priority: itemData.priority || "",
+                expectedTime: itemData.expectedTime || 1,
+                status: itemData.status || "",
+                orderNo: itemData.orderNo || undefined,
+                sno: itemData.sno || "",
+                door: itemData.door || "",
+                faultId: itemData.faultId || "",
             }
             setFieldsValue(obj)
         }
@@ -122,6 +132,7 @@ class MyModal extends React.Component {
                 name = arr[i][returnName]
             }
         }
+        return name
     }
 
     okHandler = () => {

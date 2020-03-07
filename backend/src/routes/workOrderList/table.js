@@ -288,8 +288,8 @@ export const columns = [
         key: 'evaluate',
         dataIndex: 'evaluate',
         render: t => t ? <div>
-            <span style={{ color: "red" }}>{"★".repeat(t)}</span>
-            <span style={{ color: "#DEDFDA" }}>{"☆".repeat(5 - t)}</span>
+            <span style={ { color: "red" } }>{ "★".repeat(t) }</span>
+            <span style={ { color: "#DEDFDA" } }>{ "☆".repeat(5 - t) }</span>
         </div> : "---"
     },
     {
@@ -317,17 +317,21 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Pc url={api.update}>
-                <a onClick={() => this.props.toggleModal({ id: record })}>编辑</a>
+            {/*TODO 更改API地址*/ }
+            <Pc url={ api.update }>
+                <a onClick={ () => this.props.toggleDetailModal({ id: record }) }>详情</a>
+            </Pc>
+            <Pc url={ api.update }>
+                <a onClick={ () => this.props.toggleModal({ id: record }) } style={ { marginLeft: "10px" } }>编辑</a>
             </Pc>
             {
                 record.deleted === 0 && !record.dNumber ?
-                    <Pc url={api.remove}>
+                    <Pc url={ api.remove }>
                         <PopconfirmCustom
                             title="你确定要删除该部门?"
-                            onPopOk={() => this.props.deleteItem(record.id)}
+                            onPopOk={ () => this.props.deleteItem(record.id) }
                         >
-                            <a style={{ marginLeft: "10px" }}>删除</a>
+                            <a style={ { marginLeft: "10px" } }>删除</a>
                         </PopconfirmCustom>
                     </Pc>
                     : null
@@ -346,18 +350,18 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={tableScrollWidth(newColumns.length)}
-                    dataSource={list}
-                    columns={newColumns}
-                    pagination={getPagination({
+                    scroll={ tableScrollWidth(newColumns.length) }
+                    dataSource={ list }
+                    columns={ newColumns }
+                    pagination={ getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    })}
+                    }) }
                     // rowSelection={rowSelection}
-                    loading={loading.effects[this.queryApi]}
-                    {...props}
+                    loading={ loading.effects[this.queryApi] }
+                    { ...props }
                     rowKey="id"
                 />
             </div>
