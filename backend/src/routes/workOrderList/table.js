@@ -251,13 +251,15 @@ export const columns = [
         title: '状态',
         key: 'status',
         dataIndex: 'status',
-        render: t => t === 0 ? "处理中" : t === 1 ? "已解决" : t === 2 ? "已关闭" : "---"
+        // render: t => t === 0 ? "处理中" : t === 1 ? "已解决" : t === 2 ? "已关闭" : "---"
+        render: t => t || "---"
     },
     {
         title: '优先级',
         key: 'priority',
         dataIndex: 'priority',
-        render: t => t === 0 ? "低" : t === 1 ? "中" : t === 2 ? "高" : t === 3 ? "紧急" : "---"
+        // render: t => t === 0 ? "低" : t === 1 ? "中" : t === 2 ? "高" : t === 3 ? "紧急" : "---"
+        render: t => t || "---"
     },
     {
         title: '发布人',
@@ -281,15 +283,15 @@ export const columns = [
         title: '已耗时',
         key: 'timeConsum',
         dataIndex: 'timeConsum',
-        render: t => t || "---"
+        render: t => t !== null ? (t || 0) + "小时" : "---"
     },
     {
         title: '评分',
         key: 'evaluate',
         dataIndex: 'evaluate',
         render: t => t ? <div>
-            <span style={ { color: "red" } }>{ "★".repeat(t) }</span>
-            <span style={ { color: "#DEDFDA" } }>{ "☆".repeat(5 - t) }</span>
+            <span style={{ color: "red" }}>{"★".repeat(t)}</span>
+            <span style={{ color: "#DEDFDA" }}>{"☆".repeat(5 - t)}</span>
         </div> : "---"
     },
     {
@@ -317,25 +319,12 @@ class IndexTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            {/*TODO 更改API地址*/ }
-            <Pc url={ api.update }>
-                <a onClick={ () => this.props.toggleDetailModal({ id: record }) }>详情</a>
+            <Pc url={api.docremarkscore}>
+                <a onClick={() => this.props.toggleDetailModal({ id: record })}>详情</a>
             </Pc>
-            <Pc url={ api.update }>
-                <a onClick={ () => this.props.toggleModal({ id: record }) } style={ { marginLeft: "10px" } }>编辑</a>
+            <Pc url={api.update}>
+                <a onClick={() => this.props.toggleModal({ id: record })} style={{ marginLeft: "10px" }}>编辑</a>
             </Pc>
-            {
-                record.deleted === 0 && !record.dNumber ?
-                    <Pc url={ api.remove }>
-                        <PopconfirmCustom
-                            title="你确定要删除该部门?"
-                            onPopOk={ () => this.props.deleteItem(record.id) }
-                        >
-                            <a style={ { marginLeft: "10px" } }>删除</a>
-                        </PopconfirmCustom>
-                    </Pc>
-                    : null
-            }
         </div>
     )
 
@@ -350,18 +339,18 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={ tableScrollWidth(newColumns.length) }
-                    dataSource={ list }
-                    columns={ newColumns }
-                    pagination={ getPagination({
+                    scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={newColumns}
+                    pagination={getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    }) }
+                    })}
                     // rowSelection={rowSelection}
-                    loading={ loading.effects[this.queryApi] }
-                    { ...props }
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
                     rowKey="id"
                 />
             </div>
@@ -370,4 +359,3 @@ class IndexTable extends Component {
 }
 
 export default IndexTable
-

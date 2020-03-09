@@ -4,7 +4,7 @@ import { Form, Input, Modal, Button, Row, Col, Radio, Select, InputNumber, messa
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import { priorityWorkStatus, workStatus } from "./filter"
 import StreetSelect from "../../components/areaSelect"
-import RichText from "../../components/richText";
+import RichText from "../../components/richText"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -107,7 +107,7 @@ class MyModal extends React.Component {
             type: "workOrderList/set",
             payload: {
                 orderMsg: undefined,
-                orderCountsObj: undefined,
+                orderCountsObj: undefined
             }
         })
         this.setState({
@@ -130,19 +130,6 @@ class MyModal extends React.Component {
             // 公共数据
             const docType = itemData.docType !== null ? itemData.docType : ""
 
-            // 电池/电柜数据(设备区域)
-            const province = [ detailvalue.province, detailvalue.city, detailvalue.area ]
-            const sno = detailvalue.sno !== null ? detailvalue.sno : ""
-            const door = detailvalue.door !== null ? detailvalue.door : ""
-            const faultId = detailvalue.faultId !== null ? Number(detailvalue.faultId) : ""
-            this.area ? this.area.setValue(province, "street") : null
-            this.renderFormCabinet({ province, sno, door, docType, faultId })
-
-            // 订单数据
-            const orderNo = detailvalue.orderNo || undefined
-            this.renderFormOrder({ orderNo })
-
-
             let obj = {
                 // 共用数据
                 title: itemData.title !== null ? String(itemData.title) : "",
@@ -153,19 +140,31 @@ class MyModal extends React.Component {
                 priority: itemData.priority !== null ? itemData.priority : "",
                 expectedTime: itemData.expectedTime || 1,
                 status: itemData.status !== null ? itemData.status : "",
-                businessId: detailvalue.corporateId !== null ? detailvalue.corporateId : "",
-
-                // 电池/电柜数据
-                province,
-                sno,
-                door,
-                faultId,
-
-                // 订单数据
-                orderNo,
-
-
+                businessId: detailvalue.corporateId !== null ? detailvalue.corporateId : ""
             }
+
+            if (formVisibleFlag === 2) {
+                // 订单数据
+                const orderNo = detailvalue.orderNo || undefined
+                obj.orderNo = orderNo
+                this.renderFormOrder({ orderNo })
+            } else {
+                // 电池/电柜数据(设备区域)
+                const province = [detailvalue.province, detailvalue.city, detailvalue.area]
+                const sno = detailvalue.sno !== null ? detailvalue.sno : ""
+                const door = detailvalue.door !== null ? detailvalue.door : ""
+                const faultId = detailvalue.faultId !== null ? Number(detailvalue.faultId) : ""
+                this.area ? this.area.setValue(province, "street") : null
+                this.renderFormCabinet({ province, sno, door, docType, faultId })
+                obj = {
+                    ...obj,
+                    province,
+                    sno,
+                    door,
+                    faultId
+                }
+            }
+
             setFieldsValue(obj)
         }
     }
@@ -234,7 +233,7 @@ class MyModal extends React.Component {
                 }
                 values = {
                     ...values,
-                    ...orderMsg,
+                    ...orderMsg
                 }
             } else {// 工单类型为电池或电柜
                 values = {
@@ -251,7 +250,7 @@ class MyModal extends React.Component {
                 ...values,
                 corporateId: values.businessId,
                 corporateName: this.getItemName("value", values.businessId, dtoList, "name"),
-                corporateType: this.getItemName("value", values.businessId, dtoList, "type"),
+                corporateType: this.getItemName("value", values.businessId, dtoList, "type")
             }
 
             if (receiverLabel) {
@@ -434,7 +433,7 @@ class MyModal extends React.Component {
         const { orderValue } = this.state
         const { orderMsg, orderCountsObj, cabinetList, doorList } = workOrderList
         const flag = data.id
-        const loadingFlag = loading.effects[`workOrderList/${ flag ? "update" : "add" }`]
+        const loadingFlag = loading.effects[`workOrderList/${flag ? "update" : "add"}`]
         const itemData = data.id && data.id.doc
         const formVisibleFlag = flag ?
             ((itemData.docType !== undefined && itemData.docType !== null) && this.getTypeListFlag(itemData.docType))
@@ -444,27 +443,27 @@ class MyModal extends React.Component {
         return (
             <Modal
                 width="80%"
-                style={ { top: "10%", height: "80%", borderRadius: "4px" } }
-                keyboard={ false }
-                title={ `${ flag ? "编辑" : "创建" }工单` }
-                visible={ data }
-                onOk={ this.okHandler }
-                maskClosable={ false }
-                onCancel={ () => {
+                style={{ top: "10%", height: "80%", borderRadius: "4px" }}
+                keyboard={false}
+                title={`${flag ? "编辑" : "创建"}工单`}
+                visible={data}
+                onOk={this.okHandler}
+                maskClosable={false}
+                onCancel={() => {
                     handleCancel()
-                } }
-                footer={ [
-                    <Button key="back" onClick={ () => {
+                }}
+                footer={[
+                    <Button key="back" onClick={() => {
                         handleCancel()
-                    } }>取消</Button>,
-                    <Button key="submit" type="primary" loading={ loadingFlag } onClick={ this.okHandler }>
+                    }}>取消</Button>,
+                    <Button key="submit" type="primary" loading={loadingFlag} onClick={this.okHandler}>
                         提交
                     </Button>
-                ] }
+                ]}
             >
-                <Form horizontal onSubmit={ this.okHandler }>
+                <Form horizontal onSubmit={this.okHandler}>
                     <FormItem
-                        { ...formItemLayout }
+                        {...formItemLayout}
                         label="工单标题"
                     >
                         {
@@ -472,25 +471,25 @@ class MyModal extends React.Component {
                                 rules: [
                                     { required: true, message: "请填写工单标题, 位数最多32位", whitespace: true, max: 32 }
                                 ]
-                            })(<Input style={ styles.inputCss } placeholder="请填写工单标题" disabled={ loadingFlag }/>)
+                            })(<Input style={styles.inputCss} placeholder="请填写工单标题" disabled={loadingFlag}/>)
                         }
                     </FormItem>
 
                     <Form.Item
-                        labelCol={ { span: 5 } }
-                        wrapperCol={ { span: 19 } }
+                        labelCol={{ span: 5 }}
+                        wrapperCol={{ span: 19 }}
                         label="工单描述"
                     >
-                        { getFieldDecorator('docDescribe', {
-                            rules: [ { required: true, message: '请填写工单描述', whitespace: true } ]
+                        {getFieldDecorator('docDescribe', {
+                            rules: [{ required: true, message: '请填写工单描述', whitespace: true }]
                         })(
-                            <RichText changeInfo={ this.changeInfo } protocolInfo={ docDescribe }
+                            <RichText changeInfo={this.changeInfo} protocolInfo={docDescribe}
                                       placeholder="请填写工单描述"/>
-                        ) }
+                        )}
                     </Form.Item>
 
                     <FormItem
-                        { ...formItemLayout }
+                        {...formItemLayout}
                         label="所属工单类型"
                     >
                         {
@@ -500,13 +499,13 @@ class MyModal extends React.Component {
                                     { required: true, message: "请选择所属工单类型" }
                                 ]
                             })(
-                                <Select onChange={ this.clearPropsData }>
-                                    { (typeList || []).map(o =>
+                                <Select onChange={this.clearPropsData}>
+                                    {(typeList || []).map(o =>
                                         <Option
-                                            value={ o.value }
+                                            value={o.value}
                                             className="overflow_1"
-                                            title={ o.name }
-                                        >{ o.name }</Option>) }
+                                            title={o.name}
+                                        >{o.name}</Option>)}
                                 </Select>
                             )
                         }
@@ -515,7 +514,7 @@ class MyModal extends React.Component {
                     {
                         formVisibleFlag === 2 ?
                             <FormItem
-                                { ...formItemLayout }
+                                {...formItemLayout}
                                 label="订单相关"
                             >
                                 {
@@ -527,50 +526,50 @@ class MyModal extends React.Component {
                                     })(
                                         <div>
                                             <Row>
-                                                <Col span={ 8 }>
-                                                    <Row gutter={ 16 }>
-                                                        <Col span={ 7 } style={ styles.textAlignRight }>订单编号:</Col>
-                                                        <Col span={ 17 }>
+                                                <Col span={8}>
+                                                    <Row gutter={16}>
+                                                        <Col span={7} style={styles.textAlignRight}>订单编号:</Col>
+                                                        <Col span={17}>
                                                             <Search
-                                                                value={ orderValue }
-                                                                disabled={ loadingFlag }
+                                                                value={orderValue}
+                                                                disabled={loadingFlag}
                                                                 placeholder="订单编号, 搜索订单信息并确认"
-                                                                onSearch={ this.orderInputSearch }
-                                                                onChange={ this.orderInputChange }
+                                                                onSearch={this.orderInputSearch}
+                                                                onChange={this.orderInputChange}
                                                             />
                                                         </Col>
                                                     </Row>
                                                 </Col>
                                             </Row>
-                                            <Row gutter={ 16 }>
+                                            <Row gutter={16}>
                                                 {
-                                                    orderMsg && orderNoMsg.map(item => <Col span={ 8 }>
-                                                        <Row gutter={ 16 }>
-                                                            <Col span={ 7 }
-                                                                 style={ styles.textAlignRight }>{ item.title }:</Col>
+                                                    orderMsg && orderNoMsg.map(item => <Col span={8}>
+                                                        <Row gutter={16}>
+                                                            <Col span={7}
+                                                                 style={styles.textAlignRight}>{item.title}:</Col>
                                                             {
                                                                 item.render ?
                                                                     <Col
-                                                                        span={ 17 }>{ item.render(orderMsg[item.key], orderMsg) }</Col>
+                                                                        span={17}>{item.render(orderMsg[item.key], orderMsg)}</Col>
                                                                     : <Col
-                                                                        span={ 17 }>{ orderMsg[item.key] || "---" }</Col>
+                                                                        span={17}>{orderMsg[item.key] || "---"}</Col>
                                                             }
                                                         </Row>
                                                     </Col>)
                                                 }
                                                 {
                                                     orderCountsObj &&
-                                                    <Col span={ 8 }>
-                                                        <Row gutter={ 16 }>
-                                                            <Col span={ 7 } style={ styles.textAlignRight }>工单数:</Col>
-                                                            <Col span={ 17 }>
-                                                                <Row style={ styles.orderCountsBox } gutter={ 16 }>
-                                                                    <Col span={ 12 }>工单总计: <span
-                                                                        style={ styles.orderCountsItems }>{ orderCountsObj.total }</span></Col>
+                                                    <Col span={8}>
+                                                        <Row gutter={16}>
+                                                            <Col span={7} style={styles.textAlignRight}>工单数:</Col>
+                                                            <Col span={17}>
+                                                                <Row style={styles.orderCountsBox} gutter={16}>
+                                                                    <Col span={12}>工单总计: <span
+                                                                        style={styles.orderCountsItems}>{orderCountsObj.total}</span></Col>
                                                                     <Col
-                                                                        span={ 12 }>进行中: <a
-                                                                        style={ styles.orderCountsItems }
-                                                                        title="查看详情">{ orderCountsObj.use }</a></Col>
+                                                                        span={12}>进行中: <a
+                                                                        style={styles.orderCountsItems}
+                                                                        title="查看详情">{orderCountsObj.use}</a></Col>
                                                                 </Row>
                                                             </Col>
                                                         </Row>
@@ -587,8 +586,8 @@ class MyModal extends React.Component {
 
                     {
                         formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem label="设备区域" { ...formItemCustomL }>
-                                { getFieldDecorator('province', {
+                            <FormItem label="设备区域" {...formItemCustomL}>
+                                {getFieldDecorator('province', {
                                     initialValue: "",
                                     rules: [
                                         { required: true, message: '请选择设备区域!' },
@@ -596,18 +595,18 @@ class MyModal extends React.Component {
                                     ]
                                 })(
                                     <StreetSelect
-                                        ref={ d => this.area = d }
-                                        placeholder={ "请选择设备区域" }
+                                        ref={d => this.area = d}
+                                        placeholder={"请选择设备区域"}
                                     />
-                                ) }
+                                )}
                             </FormItem>
                             : null
                     }
 
                     {
                         formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem label="站点" { ...formItemCustomL }>
-                                { getFieldDecorator('sno', {
+                            <FormItem label="站点" {...formItemCustomL}>
+                                {getFieldDecorator('sno', {
                                     initialValue: "",
                                     rules: [
                                         {
@@ -617,9 +616,9 @@ class MyModal extends React.Component {
                                         { validator: this.doorValidator }
                                     ]
                                 })(
-                                    <Select disabled={ !cabinetList }>{
+                                    <Select disabled={!cabinetList}>{
                                         (cabinetList || []).map(r =>
-                                            <Option value={ r.sno }>{ r.name }</Option>)
+                                            <Option value={r.sno}>{r.name}</Option>)
                                     }</Select>)
                                 }
                             </FormItem>
@@ -628,8 +627,8 @@ class MyModal extends React.Component {
 
                     {
                         formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                            <FormItem label="舱门" { ...formItemCustomL }>
-                                { getFieldDecorator('door', {
+                            <FormItem label="舱门" {...formItemCustomL}>
+                                {getFieldDecorator('door', {
                                     initialValue: "",
                                     rules: [
                                         {
@@ -638,9 +637,9 @@ class MyModal extends React.Component {
                                         }
                                     ]
                                 })(
-                                    <Select disabled={ !doorList }>{
+                                    <Select disabled={!doorList}>{
                                         (doorList || []).map(r =>
-                                            <Option value={ r.value }>{ r.name }</Option>)
+                                            <Option value={r.value}>{r.name}</Option>)
                                     }</Select>)
                                 }
                             </FormItem>
@@ -650,7 +649,7 @@ class MyModal extends React.Component {
                     {
                         formVisibleFlag === 0 || formVisibleFlag === 1 ?
                             <FormItem
-                                { ...formItemCustomL }
+                                {...formItemCustomL}
                                 label="故障"
                             >
                                 {
@@ -661,13 +660,13 @@ class MyModal extends React.Component {
                                             { validator: this.faultValidator }
                                         ]
                                     })(
-                                        <Select disabled={ !getFieldValue("door") }>
-                                            { (faultList || []).map(o =>
+                                        <Select disabled={!getFieldValue("door")}>
+                                            {(faultList || []).map(o =>
                                                 <Option
-                                                    value={ o.value }
+                                                    value={o.value}
                                                     className="overflow_1"
-                                                    title={ o.name }
-                                                >{ o.name }</Option>) }
+                                                    title={o.name}
+                                                >{o.name}</Option>)}
                                         </Select>
                                     )
                                 }
@@ -677,24 +676,24 @@ class MyModal extends React.Component {
 
                     {
                         (formVisibleFlag === 0 || formVisibleFlag === 1) && orderCountsObj &&
-                        <Row gutter={ 32 }>
-                            <Col span={ 5 } style={ styles.textAlignRight }>工单数:</Col>
-                            <Col span={ 5 }>
-                                <Row style={ { ...styles.orderCountsBox, ...styles.input, lineHeight: "30px" } }
-                                     gutter={ 16 }>
-                                    <Col span={ 12 }>工单总计: <span
-                                        style={ styles.orderCountsItems }>{ orderCountsObj.total }</span></Col>
+                        <Row gutter={32}>
+                            <Col span={5} style={styles.textAlignRight}>工单数:</Col>
+                            <Col span={5}>
+                                <Row style={{ ...styles.orderCountsBox, ...styles.input, lineHeight: "30px" }}
+                                     gutter={16}>
+                                    <Col span={12}>工单总计: <span
+                                        style={styles.orderCountsItems}>{orderCountsObj.total}</span></Col>
                                     <Col
-                                        span={ 12 }>进行中: <a
-                                        style={ styles.orderCountsItems }
-                                        title="查看详情">{ orderCountsObj.use }</a></Col>
+                                        span={12}>进行中: <a
+                                        style={styles.orderCountsItems}
+                                        title="查看详情">{orderCountsObj.use}</a></Col>
                                 </Row>
                             </Col>
                         </Row>
                     }
 
-                    <FormItem label="代理/运营商" { ...formItemCustomL }>
-                        { getFieldDecorator('businessId', {
+                    <FormItem label="代理/运营商" {...formItemCustomL}>
+                        {getFieldDecorator('businessId', {
                             initialValue: "",
                             rules: [
                                 {
@@ -703,12 +702,12 @@ class MyModal extends React.Component {
                                 }
                             ]
                         })(<Select>{
-                            dtoList.map(r => <Option value={ r.value } data-item={ r }>{ r.name }</Option>)
-                        }</Select>) }
+                            dtoList.map(r => <Option value={r.value} data-item={r}>{r.name}</Option>)
+                        }</Select>)}
                     </FormItem>
 
                     <FormItem
-                        { ...formItemCustomL }
+                        {...formItemCustomL}
                         label="工单受理人"
                     >
                         {
@@ -721,16 +720,16 @@ class MyModal extends React.Component {
                                 ]
                             })(
                                 <CustomTreeSelectAll
-                                    onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label) }
-                                    treeData={ treeDataPersonnel }
-                                    value={ personnelId }
+                                    onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label)}
+                                    treeData={treeDataPersonnel}
+                                    value={personnelId}
                                 />
                             )
                         }
                     </FormItem>
 
                     <FormItem
-                        { ...formItemCustomL }
+                        {...formItemCustomL}
                         label="工单抄送人"
                     >
                         {
@@ -743,18 +742,18 @@ class MyModal extends React.Component {
                                 ]
                             })(
                                 <CustomTreeSelectAll
-                                    onChange={ (val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label) }
-                                    treeData={ treeDataPersonnel }
-                                    value={ personnelId }
-                                    treeCheckable={ true }
+                                    onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label)}
+                                    treeData={treeDataPersonnel}
+                                    value={personnelId}
+                                    treeCheckable={true}
                                 />
                             )
                         }
                     </FormItem>
 
 
-                    <FormItem label="优先级" { ...formItemCustomL }>
-                        { getFieldDecorator('priority', {
+                    <FormItem label="优先级" {...formItemCustomL}>
+                        {getFieldDecorator('priority', {
                             initialValue: "",
                             rules: [
                                 {
@@ -764,26 +763,26 @@ class MyModal extends React.Component {
                             ]
                         })(
                             <Select>{
-                                priorityWorkStatus.map(r => <Option value={ r.value }
-                                                                    data-item={ r }>{ r.name }</Option>)
+                                priorityWorkStatus.map(r => <Option value={r.value}
+                                                                    data-item={r}>{r.name}</Option>)
                             }</Select>
-                        ) }
+                        )}
                     </FormItem>
 
-                    <FormItem label="期望时效(小时)" { ...formItemCustomL }>
-                        { getFieldDecorator('expectedTime', {
+                    <FormItem label="期望时效(小时)" {...formItemCustomL}>
+                        {getFieldDecorator('expectedTime', {
                             initialValue: undefined,
                             rules: [
                                 { required: true, message: '请填写期望时效(小时)!' },
                                 { validator: this.expectedTimeValidator }
                             ]
                         })(
-                            <InputNumber min={ 1 } max={ 1000 }/>
-                        ) }
+                            <InputNumber min={1} max={1000}/>
+                        )}
                     </FormItem>
 
-                    <FormItem label="工单状态" { ...formItemCustomL }>
-                        { getFieldDecorator('status', {
+                    <FormItem label="工单状态" {...formItemCustomL}>
+                        {getFieldDecorator('status', {
                             initialValue: "",
                             rules: [
                                 {
@@ -793,54 +792,54 @@ class MyModal extends React.Component {
                             ]
                         })(
                             <Select>{
-                                workStatus.map(r => <Option value={ r.value } data-item={ r }
-                                                            disabled={ !flag && r.value > 0 }>{ r.name }</Option>)
+                                workStatus.map(r => <Option value={r.value} data-item={r}
+                                                            disabled={!flag && r.value > 0}>{r.name}</Option>)
                             }</Select>
-                        ) }
+                        )}
                     </FormItem>
 
-                    {/*<FormItem*/ }
-                    {/*    {...formItemLayout}*/ }
-                    {/*    label="上级部门"*/ }
-                    {/*>*/ }
-                    {/*    {*/ }
-                    {/*        getFieldDecorator('pid', {*/ }
-                    {/*            rules: [*/ }
-                    {/*                {*/ }
-                    {/*                    required: true,*/ }
-                    {/*                    message: '请选择上级部门!'*/ }
-                    {/*                }*/ }
-                    {/*            ]*/ }
-                    {/*        })(*/ }
-                    {/*            <CustomTreeSelectAll*/ }
-                    {/*                onChange={(val) => this.changeTreeSelectValue("departmentId", val, "pid")}*/ }
-                    {/*                treeData={treeData}*/ }
-                    {/*                value={departmentId}*/ }
-                    {/*            />*/ }
-                    {/*        )*/ }
-                    {/*    }*/ }
-                    {/*</FormItem>*/ }
+                    {/*<FormItem*/}
+                    {/*    {...formItemLayout}*/}
+                    {/*    label="上级部门"*/}
+                    {/*>*/}
+                    {/*    {*/}
+                    {/*        getFieldDecorator('pid', {*/}
+                    {/*            rules: [*/}
+                    {/*                {*/}
+                    {/*                    required: true,*/}
+                    {/*                    message: '请选择上级部门!'*/}
+                    {/*                }*/}
+                    {/*            ]*/}
+                    {/*        })(*/}
+                    {/*            <CustomTreeSelectAll*/}
+                    {/*                onChange={(val) => this.changeTreeSelectValue("departmentId", val, "pid")}*/}
+                    {/*                treeData={treeData}*/}
+                    {/*                value={departmentId}*/}
+                    {/*            />*/}
+                    {/*        )*/}
+                    {/*    }*/}
+                    {/*</FormItem>*/}
 
-                    {/*<FormItem*/ }
-                    {/*    {...formItemLayout}*/ }
-                    {/*    label="工单查看范围"*/ }
-                    {/*>*/ }
-                    {/*    {*/ }
-                    {/*        getFieldDecorator('power', {*/ }
-                    {/*            initialValue: 0,*/ }
-                    {/*            rules: [*/ }
-                    {/*                {*/ }
-                    {/*                    required: true,*/ }
-                    {/*                    message: '请选择工单查看范围!'*/ }
-                    {/*                }*/ }
-                    {/*            ]*/ }
-                    {/*        })(*/ }
-                    {/*            <RadioGroup>*/ }
-                    {/*                {powerOptions.map(i => (<Radio value={i.value}>{i.name}</Radio>))}*/ }
-                    {/*            </RadioGroup>*/ }
-                    {/*        )*/ }
-                    {/*    }*/ }
-                    {/*</FormItem>*/ }
+                    {/*<FormItem*/}
+                    {/*    {...formItemLayout}*/}
+                    {/*    label="工单查看范围"*/}
+                    {/*>*/}
+                    {/*    {*/}
+                    {/*        getFieldDecorator('power', {*/}
+                    {/*            initialValue: 0,*/}
+                    {/*            rules: [*/}
+                    {/*                {*/}
+                    {/*                    required: true,*/}
+                    {/*                    message: '请选择工单查看范围!'*/}
+                    {/*                }*/}
+                    {/*            ]*/}
+                    {/*        })(*/}
+                    {/*            <RadioGroup>*/}
+                    {/*                {powerOptions.map(i => (<Radio value={i.value}>{i.name}</Radio>))}*/}
+                    {/*            </RadioGroup>*/}
+                    {/*        )*/}
+                    {/*    }*/}
+                    {/*</FormItem>*/}
                 </Form>
             </Modal>
         )

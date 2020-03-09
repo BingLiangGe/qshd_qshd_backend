@@ -14,6 +14,13 @@ const {
 }
     = workOrderList
 
+function getTypeListFlag(id, typeList) {
+    for (let i = 0; i < typeList.length; i++) {
+        if (typeList[i].id === id) {
+            return typeList[i].flag
+        }
+    }
+}
 
 export default modelExtend(pageModel, {
     namespace: 'workOrderList',
@@ -31,7 +38,7 @@ export default modelExtend(pageModel, {
         orderCountsObj: undefined,
         cabinetList: undefined,
         doorList: undefined,
-        currentItem: undefined,
+        currentItem: undefined
     },
 
     subscriptions: {
@@ -75,13 +82,20 @@ export default modelExtend(pageModel, {
                 })
             }
         },
-        * getDetail({ payload }, { call, put }) {
+        * getDetail({ payload, key }, { call, put, select }) {
             const data = yield call(getDetail, payload)
+            const { userRelationData: { typeList } } = yield select(_ => _.sysUser)
             if (isSuccess(data)) {
+                if (data && data.data) {
+                    const itemData = data.data.doc
+                    const formVisibleFlag = ((itemData.docType !== undefined && itemData.docType !== null) && getTypeListFlag(itemData.docType, typeList))
+                    const detailValues = formVisibleFlag === 2 ? data.data.docOrderDetail : data.data.detail
+                    data.data.detailValues = detailValues
+                }
                 yield put({
                     type: 'set',
                     payload: {
-                        currentItem: { id: data.data }
+                        [key]: { id: data.data }
                     }
                 })
             }
@@ -94,6 +108,12 @@ export default modelExtend(pageModel, {
         },
         * update({ payload, resolve }, { call, put }) {
             const res = yield call(update, payload)
+            if (isSuccess(res)) {
+                resolve && resolve(res.data)
+            }
+        },
+        * docremarkscore({ payload, resolve }, { call, put }) {
+            const res = yield call(docremarkscore, payload)
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
@@ -141,7 +161,7 @@ export default modelExtend(pageModel, {
             const res = yield call(getdoorList, payload)
             if (isSuccess(res)) {
                 let resultData = res.data || []
-                let newData = [ { name: "请选择舱门", value: "" } ]
+                let newData = [{ name: "请选择舱门", value: "" }]
                 resultData.forEach(item => {
                     newData.push({ name: item + "号舱门", value: item })
                 })

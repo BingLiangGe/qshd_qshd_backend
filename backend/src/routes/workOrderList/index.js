@@ -52,7 +52,7 @@ class Index extends React.Component {
     toggleModal = data => {
         const { dispatch } = this.props
         if (data && data.id) {
-            this.getDetail(data.id.id)
+            this.getDetail(data.id.id, "currentItem")
         } else {
             dispatch({
                 type: "workOrderList/set",
@@ -65,12 +65,16 @@ class Index extends React.Component {
 
     toggleDetailModal = data => {
         const { dispatch } = this.props
-        dispatch({
-            type: "workOrderList/set",
-            payload: {
-                detailItem: data
-            }
-        })
+        if (data) {
+            this.getDetail(data.id.id, "detailItem")
+        } else {
+            dispatch({
+                type: "workOrderList/set",
+                payload: {
+                    detailItem: data
+                }
+            })
+        }
     }
 
     deleteItem = data => {
@@ -103,7 +107,7 @@ class Index extends React.Component {
                 resolve
             })
         }).then(res => {
-            message.success(`${ flag ? "编辑" : "添加" }工单成功`)
+            message.success(`${flag ? "编辑" : "添加"}工单成功`)
             let { queryData } = this.state
             queryData = { ...queryData, random: Math.random() }
             this.queryChange(queryData)
@@ -115,8 +119,7 @@ class Index extends React.Component {
 
     handleDetailOk = (msg) => {
         const { dispatch, workOrderList: { detailItem } } = this.props
-        const flag = detailItem.id
-        const path = flag ? "workOrderList/update" : "workOrderList/add"
+        const path = "workOrderList/docremarkscore"
         new Promise((resolve, reject) => {
             dispatch({
                 type: path,
@@ -124,7 +127,7 @@ class Index extends React.Component {
                 resolve
             })
         }).then(res => {
-            message.success(`${ flag ? "编辑" : "添加" }工单成功`)
+            message.success(`编辑工单成功`)
             let { queryData } = this.state
             queryData = { ...queryData, random: Math.random() }
             this.queryChange(queryData)
@@ -132,11 +135,12 @@ class Index extends React.Component {
         })
     }
 
-    getDetail = (id) => {
+    getDetail = (id, key) => {
         const { dispatch } = this.props
         dispatch({
             type: "workOrderList/getDetail",
-            payload: id
+            payload: id,
+            key
         })
     }
 
@@ -152,56 +156,56 @@ class Index extends React.Component {
 
         return (
             <div className="content-inner">
-                <Spin tip="获取数据中..." spinning={ !!detailFlag }>
+                <Spin tip="获取数据中..." spinning={!!detailFlag}>
                     <Filter
-                        userRelationData={ userRelationData }
-                        toggleModal={ this.toggleModal }
-                        keys={ selectedRowKeys }
-                        workOrderList={ workOrderList }
-                        query={ this.queryChange }
-                        dispatch={ dispatch }
-                        exportTitle={ 'workOrderListExport' }
+                        userRelationData={userRelationData}
+                        toggleModal={this.toggleModal}
+                        keys={selectedRowKeys}
+                        workOrderList={workOrderList}
+                        query={this.queryChange}
+                        dispatch={dispatch}
+                        exportTitle={'workOrderListExport'}
                     />
                     <Table
-                        userRelationData={ userRelationData }
-                        toggleModal={ this.toggleModal }
-                        toggleDetailModal={ this.toggleDetailModal }
-                        deleteItem={ this.deleteItem }
-                        select={ this.select }
-                        workOrderList={ workOrderList }
-                        selectedRowKeys={ selectedRowKeys }
-                        queryData={ queryData }
-                        loading={ loading }
-                        dispatch={ dispatch }
-                        exportTitle={ 'workOrderListExport' }
+                        userRelationData={userRelationData}
+                        toggleModal={this.toggleModal}
+                        toggleDetailModal={this.toggleDetailModal}
+                        deleteItem={this.deleteItem}
+                        select={this.select}
+                        workOrderList={workOrderList}
+                        selectedRowKeys={selectedRowKeys}
+                        queryData={queryData}
+                        loading={loading}
+                        dispatch={dispatch}
+                        exportTitle={'workOrderListExport'}
                     />
                     {
                         currentItem ?
                             <Modal
-                                user={ user }
-                                workOrderList={ workOrderList }
-                                treeDataPersonnel={ treeDataPersonnel }
-                                personnelId={ personnelId }
-                                treeData={ treeData }
-                                departmentId={ departmentId }
-                                userRelationData={ userRelationData }
-                                data={ currentItem }
-                                loading={ loading }
-                                dispatch={ dispatch }
-                                onOk={ this.handleOk }
-                                handleCancel={ () => this.toggleModal(null) }
+                                user={user}
+                                workOrderList={workOrderList}
+                                treeDataPersonnel={treeDataPersonnel}
+                                personnelId={personnelId}
+                                treeData={treeData}
+                                departmentId={departmentId}
+                                userRelationData={userRelationData}
+                                data={currentItem}
+                                loading={loading}
+                                dispatch={dispatch}
+                                onOk={this.handleOk}
+                                handleCancel={() => this.toggleModal(null)}
                             />
                             : null
                     }
                     {
                         detailItem ?
                             <DetailModal
-                                workOrderList={ workOrderList }
-                                data={ detailItem }
-                                loading={ loading }
-                                dispatch={ dispatch }
-                                onOk={ this.handleDetailOk }
-                                handleCancel={ () => this.toggleDetailModal(null) }
+                                workOrderList={workOrderList}
+                                data={detailItem.id}
+                                loading={loading}
+                                dispatch={dispatch}
+                                onOk={this.handleDetailOk}
+                                handleCancel={() => this.toggleDetailModal(null)}
                             />
                             : null
                     }
