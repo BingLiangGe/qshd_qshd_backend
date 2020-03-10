@@ -200,6 +200,7 @@ class Index extends React.Component {
                     {
                         detailItem ?
                             <DetailModal
+                                user={user}
                                 workOrderList={workOrderList}
                                 data={detailItem.id}
                                 loading={loading}

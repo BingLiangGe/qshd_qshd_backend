@@ -1,13 +1,13 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, Button, Checkbox, Radio, Row, Col, Rate, message } from 'antd'
+import { Form, Input, Modal, Button, Checkbox, Radio, Row, Col, Rate, Collapse } from 'antd'
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import _ from "lodash"
 import RemarksValidator from "../../components/remarksValidator"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
-const { TextArea } = Input
+const Panel = Collapse.Panel
 
 const styles = {
     input: {
@@ -19,8 +19,8 @@ const styles = {
     },
     titleCss: {
         textAlign: "right",
-        color: "#333",
-        fontWeight: "600"
+        color: "rgba(0,0,0,.85)",
+        fontWeight: "530"
     },
     describeBox: {
         width: "100%",
@@ -41,7 +41,7 @@ const formItemLayout = {
         span: 3
     },
     wrapperCol: {
-        span: 21
+        span: 18
     },
     style: styles.input
 }
@@ -91,7 +91,22 @@ export const detailItem = [
     { name: "原因", key: "doc.reason" },
     { name: "处理结果", key: "doc.procesResult" },
     { name: "改善意见", key: "doc.opinion" },
-    { name: "分割线", key: "line" }
+    { name: "分割线", key: "line" },
+    {
+        name: "历史备注", key: "docremarks", render: t => {
+            if (t instanceof Array && t.length) {
+                return <Collapse bordered={false} style={styles.describeBox}>
+                    {
+                        t.map(item => <Panel header={item.remarkPeople + " - " + item.ctime} key={item.id}>
+                            <p>{item.content}</p>
+                        </Panel>)
+                    }
+                </Collapse>
+            } else {
+                return null
+            }
+        }
+    }
 ]
 
 @Form.create()
@@ -101,9 +116,24 @@ class DetailModal extends React.Component {
         this.state = {}
     }
 
+    componentDidMount() {
+        const { data } = this.props
+        const { form: { setFieldsValue }, dispatch } = this.props
+        const { doc } = data
+        if (data && doc) {
+            let obj = {
+                evaluate: doc.evaluate,
+                closeStatus: doc.closeStatus ? true : false,
+                solveFlag: doc.solveFlag || undefined
+            }
+            console.log(obj)
+            setFieldsValue(obj)
+        }
+    }
+
     okHandler = () => {
         const {
-            onOk, data, form: { validateFields, getFieldValue }
+            onOk, data, form: { validateFields, getFieldValue }, user
         } = this.props
         validateFields((err, values) => {
             console.log(err, values)
@@ -111,6 +141,12 @@ class DetailModal extends React.Component {
                 return
             }
             values.closeStatus = values.closeStatus ? 1 : 0
+            values = {
+                ...values,
+                remarkPeople: user.nickName,
+                remarkUserId: user.id,
+                id: data.doc.id
+            }
             onOk(values)
         })
     }
@@ -119,6 +155,8 @@ class DetailModal extends React.Component {
         const { data, handleCancel, loading, workOrderList, treeData, treeDataPersonnel, departmentId, personnelId, form } = this.props
         const { getFieldDecorator, getFieldValue } = form
         const loadingFlag = loading.effects[`workOrderList/docremarkscore`]
+        const { doc } = data
+        const edited = doc && doc.closeStatus
 
         console.log(data)
         return (
@@ -161,18 +199,6 @@ class DetailModal extends React.Component {
                             </Row>
                         })
                     }
-                    {/*<Row gutter={16} style={styles.itemBox}>*/}
-                    {/*    <Col span={3} style={styles.titleCss}>*/}
-                    {/*        <div>{item.name}:</div>*/}
-                    {/*    </Col>*/}
-                    {/*    {*/}
-                    {/*        item.render ?*/}
-                    {/*            <Col*/}
-                    {/*                span={21}>{item.render(_.get(data, item.key), data)}</Col>*/}
-                    {/*            : <Col*/}
-                    {/*                span={21}>{_.get(data, item.key) || "---"}</Col>*/}
-                    {/*    }*/}
-                    {/*</Row>*/}
                 </div>
 
                 <Form horizontal onSubmit={this.okHandler}>
@@ -180,10 +206,9 @@ class DetailModal extends React.Component {
                         formItemLayout={formItemLayout}
                         message="请填写备注, 字数最多200位"
                         loadingFlag={loadingFlag}
-                        // required={pageType !== 2}
+                        name="remark"
                         form={form}
                         propsTotal={200}
-                        // inputCounts={currentItem.remarks}
                     />
                     <FormItem
                         {...formItemLayout}
@@ -193,12 +218,12 @@ class DetailModal extends React.Component {
                             getFieldDecorator('evaluate', {
                                 rules: [
                                     {
-                                        required: true,
+                                        required: getFieldValue("closeStatus"),
                                         message: '请选择整体评价!'
                                     }
                                 ]
                             })(
-                                <Rate/>
+                                <Rate disabled={edited || loadingFlag}/>
                             )
                         }
                     </FormItem>
@@ -208,33 +233,37 @@ class DetailModal extends React.Component {
                     >
                         {
                             getFieldDecorator('closeStatus', {
-                                initialValue: false
+                                valuePropName: "checked"
                             })(
-                                <Checkbox>关闭</Checkbox>
+                                <Checkbox disabled={edited || loadingFlag}>关闭</Checkbox>
                             )
                         }
                     </FormItem>
-                    <FormItem
-                        {...formItemLayout}
-                        label="问题是否解决"
-                    >
-                        {
-                            getFieldDecorator('solveFlag', {
-                                initialValue: 0,
-                                rules: [
-                                    {
-                                        required: true,
-                                        message: '请选择问题是否解决!'
-                                    }
-                                ]
-                            })(
-                                <RadioGroup>
-                                    <Radio value={0}>未解决</Radio>
-                                    <Radio value={1}>已解决</Radio>
-                                </RadioGroup>
-                            )
-                        }
-                    </FormItem>
+                    {
+                        getFieldValue("closeStatus") ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="问题是否解决"
+                            >
+                                {
+                                    getFieldDecorator('solveFlag', {
+                                        initialValue: 0,
+                                        rules: [
+                                            {
+                                                required: true,
+                                                message: '请选择问题是否解决!'
+                                            }
+                                        ]
+                                    })(
+                                        <RadioGroup disabled={edited || loadingFlag}>
+                                            <Radio value={0}>未解决</Radio>
+                                            <Radio value={1}>已解决</Radio>
+                                        </RadioGroup>
+                                    )
+                                }
+                            </FormItem>
+                            : null
+                    }
                 </Form>
             </Modal>
         )

@@ -38,7 +38,14 @@ export default modelExtend(pageModel, {
         orderCountsObj: undefined,
         cabinetList: undefined,
         doorList: undefined,
-        currentItem: undefined
+        currentItem: undefined,
+        docDetailTableList: [],
+        docDetailTableTableDisplay: [],
+        docDetailTablePagination: {
+            current: 1,
+            size: 20,
+            total: 0
+        }
     },
 
     subscriptions: {
@@ -78,6 +85,32 @@ export default modelExtend(pageModel, {
                             total: resultData.total
                         },
                         tableDisplay: display
+                    }
+                })
+            }
+        },
+        * getDocDetailTable({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(query, payload)
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1
+                })
+                yield put({
+                    type: 'queryDocDetailTableSuccess',
+                    payload: {
+                        docDetailTableList: records,
+                        docDetailTablePagination: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total
+                        },
+                        docDetailTableTableDisplay: display
                     }
                 })
             }
@@ -180,6 +213,19 @@ export default modelExtend(pageModel, {
     reducers: {
         set(state, { payload }) {
             return { ...state, ...payload }
+        },
+        queryDocDetailTableSuccess(state, { payload }) {
+            const { docDetailTableList, pagination, docDetailTableTableDisplay } = payload
+
+            return {
+                ...state,
+                docDetailTableList,
+                docDetailTableTableDisplay,
+                docDetailTablePagination: {
+                    ...state.docDetailTablePagination,
+                    ...pagination
+                }
+            }
         }
     }
 })

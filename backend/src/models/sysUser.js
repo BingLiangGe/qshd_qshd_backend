@@ -31,7 +31,7 @@ export default modelExtend(pageModel, {
         departmentId: undefined,
         personnelId: undefined,
         treeData: [],
-        treeDataPersonnel: [],
+        treeDataPersonnel: []
     },
 
     subscriptions: {
@@ -163,7 +163,7 @@ export default modelExtend(pageModel, {
                         item.value = (i === "dtoList" ? (index + 1) : item.id)
                     })
                     const str = i === "typeList" ? "请选择工单类型" : i === "faultList" ? "请选择工单故障类型" : "请选择商家类型"
-                    records[i].unshift({ name: str, id: null, value: "" })
+                    records[i] = [{ name: str, id: null, value: "" }, ...(records[i] || [])]
                 }
                 yield put({
                     type: 'set',
