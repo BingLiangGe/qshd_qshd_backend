@@ -58,17 +58,12 @@ class Detail extends React.Component {
             deposit: _.get(props, 'detail.deposit', ""),
             discountType: _.get(props, 'detail.discountType', 0),
             serviceType: _.get(props, 'detail.serviceType', 0),
-            purchaseLimit: _.get(props, 'detail.purchaseLimit', ""),
-            beOverdueFee: _.get(props, 'detail.beOverdueFee', ""),
-            beOverdueNub: _.get(props, 'detail.beOverdueNub', ""),
-            costRule: _.get(props, 'detail.costRule', ""),
-            inputCounts: _.get(props, 'detail.costRule.length', 0),
             free: _.get(props, 'detail.free', 0),
             purchaseLimit: _.get(props, 'detail.purchaseLimit', 0),
             beOverdueFee: _.get(props, 'detail.beOverdueFee', 0),
             beOverdueNub: _.get(props, 'detail.beOverdueNub', 0),
             costRule: _.get(props, 'detail.costRule', ""),
-            inputCounts: props.detail && props.detail.costRule && props.detail.costRule.length ? props.detail.costRule : 0,
+            inputCounts: props.detail && props.detail.costRule && props.detail.costRule.length ? props.detail.costRule.length : 0,
             error: {}
         }
     }
@@ -94,8 +89,8 @@ class Detail extends React.Component {
         }
 
         const newInputCounts = detail && detail.costRule && detail.costRule.length ? detail.costRule.length : 0
-
-        this.setState({ ...newState, inputCounts: detail.id ? newInputCounts : this.state.inputCounts }, () => {
+        const { inputCounts } = this.state
+        this.setState({ ...newState, inputCounts: detail.id && inputCounts < 1 ? newInputCounts : inputCounts }, () => {
             if (!detail) return
             const sv = !detail.province && !detail.city ? [] : [detail.province, detail.city]
             this.area && sv.length ? this.area.setValue(sv) : null
