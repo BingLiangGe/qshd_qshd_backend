@@ -99,7 +99,7 @@ class MyModal extends React.Component {
             receiverLabel: undefined,
             personnelLabel: undefined,
             orderValue: undefined,
-            docDetailListVisible: false
+            docDetailListVisible: null
         }
         this.docDetailListQuery = "workOrderList/getDocDetailTable"
     }
@@ -430,12 +430,12 @@ class MyModal extends React.Component {
     showDocDetailTable = (args) => {
         const { dispatch } = this.props
         this.setState({
-            docDetailListVisible: true
+            docDetailListVisible: args
         })
-        dispatch({
-            type: this.docDetailListQuery,
-            payload: args
-        })
+        // dispatch({
+        //     type: this.docDetailListQuery,
+        //     payload: args
+        // })
     }
 
     render() {
@@ -837,10 +837,15 @@ class MyModal extends React.Component {
                         </FormItem>
                     </Form>
                 </Modal>
-                <DocDetailList
-                    visible={docDetailListVisible}
-                    {...this.props}
-                />
+                {
+                    docDetailListVisible ?
+                        <DocDetailList
+                            queryData={docDetailListVisible}
+                            onCancel={() => this.setState({ docDetailListVisible: null })}
+                            {...this.props}
+                        />
+                        : null
+                }
             </div>
         )
     }

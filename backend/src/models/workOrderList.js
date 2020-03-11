@@ -101,6 +101,7 @@ export default modelExtend(pageModel, {
                 records.forEach((item, index) => {
                     item.index = startIndex + index + 1
                 })
+                console.log(resultData)
                 yield put({
                     type: 'queryDocDetailTableSuccess',
                     payload: {
@@ -215,7 +216,7 @@ export default modelExtend(pageModel, {
             return { ...state, ...payload }
         },
         queryDocDetailTableSuccess(state, { payload }) {
-            const { docDetailTableList, pagination, docDetailTableTableDisplay } = payload
+            const { docDetailTableList, docDetailTablePagination, docDetailTableTableDisplay } = payload
 
             return {
                 ...state,
@@ -223,7 +224,7 @@ export default modelExtend(pageModel, {
                 docDetailTableTableDisplay,
                 docDetailTablePagination: {
                     ...state.docDetailTablePagination,
-                    ...pagination
+                    ...docDetailTablePagination
                 }
             }
         }
