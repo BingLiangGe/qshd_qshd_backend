@@ -30,14 +30,17 @@ const List = ({ onDeleteItem, onEditItem, isMotion, location, ...tableProps }) =
             title: '配置Key',
             dataIndex: 'configKey',
             key: 'configKey',
+            width: "25%"
         }, {
             title: '配置值',
             dataIndex: 'configValue',
             key: 'configValue',
+            width: "25%"
         }, {
             title: '备注',
             dataIndex: 'remark',
             key: 'remark',
+            width: "25%"
         }, {
             title: '添加时间',
             dataIndex: 'ctime',
