@@ -39,6 +39,7 @@ export default modelExtend(pageModel, {
             if (JSON.stringify(payload) === '{}') {
                 payload = { ...defaultData }
             }
+            payload.asc = true
             const data = yield call(query, payload)
             if (isSuccess(data)) {
                 const { data: resultData, display } = data

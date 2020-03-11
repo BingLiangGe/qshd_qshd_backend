@@ -3,7 +3,7 @@
  */
 
 import React, { Component } from 'react'
-import { message, Table } from 'antd'
+import { message, Table, Tooltip } from 'antd'
 import { Link } from 'dva/router'
 import { api, defaultData } from '../../services/refundApplication'
 import getPagination from '../../components/pagination'
@@ -17,6 +17,7 @@ export const columns = [
     {
         title: '用户ID',
         key: 'userId',
+        width: 70,
         dataIndex: 'userId',
         render: t => t || "---"
     },
@@ -29,6 +30,7 @@ export const columns = [
     {
         title: '退款类型',
         key: 'refundTypeDesc',
+        width: 70,
         dataIndex: 'refundTypeDesc',
         render: t => t || "---"
     },
@@ -41,24 +43,28 @@ export const columns = [
     {
         title: '退款单号',
         key: 'mtRefundNo',
+        width: 150,
         dataIndex: 'mtRefundNo',
         render: t => t || "---"
     },
     {
         title: '渠道名称',
         key: 'channel',
+        width: 100,
         dataIndex: 'channel',
         render: t => t || "---"
     },
     {
         title: '城市',
         key: 'city',
+        width: 70,
         dataIndex: 'city',
         render: t => t || "---"
     },
     {
         title: '申请时间',
         key: 'ctime',
+        width: 150,
         dataIndex: 'ctime',
         render: t => t ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
@@ -117,10 +123,18 @@ export const columns = [
         title: '备注',
         key: 'remake',
         dataIndex: 'remake',
-        render: t => t || "---"
+        render: t => {
+            const text = t && t.length > 10 ? t.substr(0, 10) + "..." : (t || "---")
+            return (
+                <Tooltip title={t ? <div style={{ overflowWrap: "break-word" }}>{t}</div> : null}>
+                    <span>{text}</span>
+                </Tooltip>
+            )
+        }
     },
     {
         title: '操作',
+        width: 50,
         key: 'opt'
     }
 ]

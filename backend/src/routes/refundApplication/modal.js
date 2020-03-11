@@ -163,7 +163,7 @@ class CustomModal extends Component {
         const { currentItem, hideModal, loading, dataObj: { applyImgs } } = this.props
         const { pageType, depositCompanyOrderNos, readonly } = currentItem
         const loadingFlag = currentItem ? loading.effects[`refundApplication/approval`] : false
-        console.log(readonly)
+
         return (
             <div>
                 {
