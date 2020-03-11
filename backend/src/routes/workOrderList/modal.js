@@ -453,7 +453,7 @@ class MyModal extends React.Component {
             ((itemData.docType !== undefined && itemData.docType !== null) && this.getTypeListFlag(itemData.docType))
             : ((getFieldValue("docType") !== undefined && getFieldValue("docType") !== null) && this.getTypeListFlag(getFieldValue("docType")))
         const docDescribe = data && data.id && data.id.doc && data.id.doc.docDescribe ? data.id.doc.docDescribe : null
-        const detailValues = data.id.detailValues
+        const detailValues = data.id && data.id.detailValues
 
         return (
             <div>
