@@ -121,7 +121,7 @@ class IndexTable extends Component {
     }
 
     renderOpt = (text) => (
-        <a onClick={() => this.toDetail(text)}>详情</a>
+        <a onClick={() => this.toDetail(text)}>编辑</a>
     )
 
     render() {
