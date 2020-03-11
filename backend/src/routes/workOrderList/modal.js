@@ -218,7 +218,6 @@ class MyModal extends React.Component {
             user: { id, nickName }
         } = this.props
         validateFields((err, values) => {
-            console.log(err, values)
             if (err) {
                 return
             }
@@ -454,6 +453,7 @@ class MyModal extends React.Component {
             ((itemData.docType !== undefined && itemData.docType !== null) && this.getTypeListFlag(itemData.docType))
             : ((getFieldValue("docType") !== undefined && getFieldValue("docType") !== null) && this.getTypeListFlag(getFieldValue("docType")))
         const docDescribe = data && data.id && data.id.doc && data.id.doc.docDescribe ? data.id.doc.docDescribe : null
+        const detailValues = data.id.detailValues
 
         return (
             <div>
@@ -841,6 +841,12 @@ class MyModal extends React.Component {
                     docDetailListVisible ?
                         <DocDetailList
                             queryData={docDetailListVisible}
+                            modalTitle={() => {
+                                const str = formVisibleFlag === 2 ? "订单号: " + detailValues.orderNo :
+                                    detailValues.name + " - " + detailValues.door
+                                return str + (formVisibleFlag === 0 ? " - 电池类 " : formVisibleFlag === 1 ? " - 电柜类 " : formVisibleFlag === 2 ? " - 订单类 " : "")
+                            }
+                            }
                             onCancel={() => this.setState({ docDetailListVisible: null })}
                             {...this.props}
                         />

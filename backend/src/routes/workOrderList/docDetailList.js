@@ -68,16 +68,16 @@ class DocDetailList extends Component {
     }
 
     render() {
-        const { queryData, dispatch, select, selectedRowKeys, onCancel, workOrderList: { docDetailTableList, docDetailTablePagination }, notShow = [], loading, ...props } = this.props
+        const { queryData, dispatch, modalTitle, select, selectedRowKeys, onCancel, workOrderList: { docDetailTableList, docDetailTablePagination }, notShow = [], loading, ...props } = this.props
         const { current } = this.state
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
-        console.log(this.props)
+
         return (
             <div>
                 {
                     queryData &&
                     <Modal
-                        title={`快照`}
+                        title={`${modalTitle()}未完成订单列表`}
                         width="70%"
                         footer={null}
                         maskClosable={false}
