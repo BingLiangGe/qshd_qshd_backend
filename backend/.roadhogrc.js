@@ -11,11 +11,6 @@ export default {
     "theme": "./theme.config.js",
     //接口代理示例
     "proxy": {
-        // "/api/v1/doc": {
-        //     "target": "http://work.qishilidian.com/",//测试环境
-        //     "changeOrigin": true,
-        //     "pathRewrite": { "/api/v1/doc": "/doc" }
-        // },
         "/api/v1": {
             //"target":"http://192.168.0.135:8080",//超辉哥
             //  "target":"http://192.168.0.141:8090",//泽哥
