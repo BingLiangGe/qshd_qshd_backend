@@ -90,7 +90,7 @@ export const columns = [
         title: '开户网点',
         key: 'cardOpenbank',
         dataIndex: 'cardOpenbank',
-        render: (t, r) => (r.cardPrivnce || "") + "" + (r.cardCity || "") + (t || "")
+        render: (t, r) => (r.cardPrivnce || "") + "" + (r.cardCity ? " - " + r.cardCity : "") + (t ? " - " + t : "")
     },
     {
         title: '状态',

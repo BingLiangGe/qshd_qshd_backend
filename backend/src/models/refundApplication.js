@@ -39,7 +39,8 @@ export default modelExtend(pageModel, {
             if (JSON.stringify(payload) === '{}') {
                 payload = { ...defaultData }
             }
-            payload.asc = true
+            payload.asc = false
+            payload.orderByField = "ctime"
             const data = yield call(query, payload)
             if (isSuccess(data)) {
                 const { data: resultData, display } = data
