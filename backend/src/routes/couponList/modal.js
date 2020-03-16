@@ -58,6 +58,18 @@ let workStatus = [
     { name: '不限', value: '' }
 ]
 
+export const userTypeWorks = [
+    { name: '全部用户', value: 0 },
+    { name: '新用户', value: 1 },
+    { name: '非活跃用户', value: 3 },
+    { name: '回流用户', value: 4 }
+]
+
+export const productTypeWorks = [
+    { name: '单电', value: 0 },
+    { name: '双电', value: 1 }
+]
+
 let code = ''
 let lastTime,
     nextTime,
@@ -89,6 +101,7 @@ class Sample extends Component {
         e.preventDefault()
         const { dispatch, ctrlType, queryData, form: { setFields } } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
+            console.log(fieldsValue)
             const { fixedDate, validDay, subtract, isrefundValue, giveDuration, satisfy, couponTypeStatus } = this.state
             const startTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[0] ? fixedDate[0].format('YYYY-MM-DD HH:mm') : "") : ""
             const endTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[1] ? fixedDate[1].format('YYYY-MM-DD HH:mm') : "") : ""
@@ -168,7 +181,8 @@ class Sample extends Component {
                 grantEndTime,
                 remarks: fieldsValue.remarks,
                 peopleLimitNumber: fieldsValue.peopleLimitNumber,
-                city: fieldsValue.city
+                city: fieldsValue.city,
+                giveType: fieldsValue.giveType ? 1 : 0
             }
 
             if (fieldsValue.customized) data.customized = fieldsValue.customized
@@ -265,7 +279,8 @@ class Sample extends Component {
         val = val.replace(/[^0-9]*/g, "")
         if (fieldName === "peopleLimitNumber") {
             const couponNumber = Number(getFieldValue("couponNumber"))
-            if (Number(val) > couponNumber || !couponNumber) {
+            const grantCondition = getFieldValue("grantCondition")
+            if (grantCondition !== 3 && (Number(val) > couponNumber || !couponNumber)) {
                 val = couponNumber || 0
             }
         }
@@ -442,6 +457,40 @@ class Sample extends Component {
 
                                     <Form.Item
                                         {...formItemLayout}
+                                        label="适用用户"
+                                    >
+                                        {getFieldDecorator('userType', {
+                                            rules: [
+                                                { required: true, message: '请选择适用用户!' }
+                                            ]
+                                        })(
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag}
+                                                    placeholder="请选择适用用户">
+                                                {userTypeWorks.map(item => <Option
+                                                    value={item.value}>{item.name}</Option>)}
+                                            </Select>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="适用产品"
+                                    >
+                                        {getFieldDecorator('productType', {
+                                            rules: [
+                                                { required: true, message: '请选择适用产品!' }
+                                            ]
+                                        })(
+                                            <Select style={{ width: "100%", float: "right" }} disabled={disabledFlag}
+                                                    placeholder="请选择适用产品">
+                                                {productTypeWorks.map(item => <Option
+                                                    value={item.value}>{item.name}</Option>)}
+                                            </Select>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
                                         label="券种类"
                                     >
                                         {getFieldDecorator('type', {
@@ -551,7 +600,8 @@ class Sample extends Component {
                                                         <Tooltip
                                                             title={
                                                                 <div>
-                                                                    <div><b>非定制</b>：站长邀请新用户后，新用户15天内买月卡，使用10天后生效返利；</div>
+                                                                    <div><b>非定制</b>：站长邀请新用户后，新用户15天内买月卡，使用10天后生效返利；
+                                                                    </div>
                                                                     <div style={{
                                                                         margin: "5px 0",
                                                                         backgroundColor: "#999",
@@ -809,6 +859,15 @@ class Sample extends Component {
                                                     onChange={(val) => this.handleSelectChange(val, "city")}>
                                                 {workStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                                             </Select>
+                                        )}
+                                    </Form.Item>
+
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="是否转赠"
+                                    >
+                                        {getFieldDecorator('giveType')(
+                                            <Checkbox>不可转赠 (勾选后, 该红包不可转赠)</Checkbox>
                                         )}
                                     </Form.Item>
 

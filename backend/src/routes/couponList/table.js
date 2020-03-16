@@ -3,7 +3,7 @@
  */
 
 import React, { Component } from 'react'
-import { Table, Popconfirm, message, Modal, Button, Input, notification, Radio } from 'antd'
+import { Table, Popconfirm, message, Modal, Button, Input, notification, Radio, Icon } from 'antd'
 import { Link } from 'dva/router'
 import { api, defaultData } from '../../services/couponList'
 import getPagination from '../../components/pagination'
@@ -24,6 +24,9 @@ export const styles = {
     colorRed: {
         color: "red",
         marginRight: "2px"
+    },
+    iconColor: {
+        color: "#03A7F0"
     }
 }
 
@@ -38,7 +41,13 @@ export const columns = [
         title: '优惠券名称',
         key: 'name',
         dataIndex: 'name',
-        render: t => t || "---"
+        render: (t, r) => t ?
+            (
+                r.giveType === 0 ?
+                    <div><Icon type="share-alt" style={styles.iconColor} title="可转赠"/>&nbsp;{t}</div>
+                    : t
+            )
+            : "---"
     },
     {
         title: '面额',
@@ -57,11 +66,13 @@ export const columns = [
         key: 'grantNumber',
         dataIndex: 'grantNumber',
         render: (t, record) => {
+            let str = null
             if (record.grantCondition === 3) {
-                return (t || 0) + "/无限/无限"
+                str = (t || 0) + "/无限/无限"
             } else {
-                return (t || 0) + "/" + (record.surplusMumber || 0) + "/" + (record.couponNumber || 0)
+                str = (t || 0) + "/" + (record.surplusMumber || 0) + "/" + (record.couponNumber || 0)
             }
+            return <Link to={`/couponList/${record.couponId}`} title="点击查看详情" style={{ margin: "0 10px" }}>{str}</Link>
         }
     },
     {
@@ -269,7 +280,8 @@ class IndexTable extends Component {
                                         <Radio value={0}>个人</Radio>
                                         <Radio value={1}>企业</Radio>
                                     </Radio.Group>
-                                    <p style={{ color: "#BFBFBF", fontSize: "12px" }}>( * 如填写企业ID, 为企业所有用户发放优惠券, 异常账号除外
+                                    <p style={{ color: "#BFBFBF", fontSize: "12px" }}>( * 如填写企业ID, 为企业所有用户发放优惠券,
+                                        异常账号除外
                                         )</p>
                                 </div>
                                 <InputEnterTags
