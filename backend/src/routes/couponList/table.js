@@ -32,13 +32,13 @@ export const styles = {
 
 export const columns = [
     {
-        title: '优惠券ID',
+        title: '红包活动ID',
         key: 'couponId',
         dataIndex: 'couponId',
         render: t => t || "---"
     },
     {
-        title: '优惠券名称',
+        title: '红包名称',
         key: 'name',
         dataIndex: 'name',
         render: (t, r) => t ?
@@ -158,7 +158,7 @@ class IndexTable extends Component {
                     })
                     : <div>发放成功</div>
             const args = {
-                message: '优惠券发放结果',
+                message: '红包发放结果',
                 description: NodeItem
             }
             notification.open(args)
@@ -260,7 +260,7 @@ class IndexTable extends Component {
                 {
                     grantVisible ?
                         <Modal
-                            title="发放优惠券"
+                            title="发放红包"
                             maskClosable={false}
                             visible={grantVisible}
                             onOk={() => this.grantCoupon(grantVisible)}
@@ -280,7 +280,7 @@ class IndexTable extends Component {
                                         <Radio value={0}>个人</Radio>
                                         <Radio value={1}>企业</Radio>
                                     </Radio.Group>
-                                    <p style={{ color: "#BFBFBF", fontSize: "12px" }}>( * 如填写企业ID, 为企业所有用户发放优惠券,
+                                    <p style={{ color: "#BFBFBF", fontSize: "12px" }}>( * 如填写企业ID, 为企业所有用户发放红包,
                                         异常账号除外
                                         )</p>
                                 </div>

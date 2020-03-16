@@ -29,9 +29,9 @@ export const typeOptions = [
     { name: "月租退款", value: 11 },
     { name: "押金退款", value: 12 },
     { name: "站长提现", value: 13 },
-    { name: "客服方法优惠券", value: 14 },
+    { name: "客服方法红包", value: 14 },
     { name: "美团返惠抵扣", value: 15 },
-    { name: "老带新优惠券", value: 16 },
+    { name: "老带新红包", value: 16 },
     { name: "逾期每日押金扣除", value: 17 },
     { name: "找回扣除月卡撤销", value: 18 },
     { name: "找回逾期扣款", value: 19 },
@@ -40,7 +40,7 @@ export const typeOptions = [
 export const feeTypeOptions = [
     { name: "资金类型", value: "" },
     { name: "现金", value: 0 },
-    { name: "优惠券", value: 1 },
+    { name: "红包", value: 1 },
 ]
 
 class IndexFilter extends Component {

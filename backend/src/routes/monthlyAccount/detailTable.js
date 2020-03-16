@@ -46,7 +46,7 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
-        title: '优惠券金额(元)',
+        title: '红包金额(元)',
         key: 'mobilePeferences',
         dataIndex: 'mobilePeferences',
         render: t => t !== null ? t : "---"
@@ -58,7 +58,7 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
-        title: '优惠券余额(元)',
+        title: '红包余额(元)',
         key: 'preferentialBalance',
         dataIndex: 'preferentialBalance',
         render: t => t !== null ? t : "---"

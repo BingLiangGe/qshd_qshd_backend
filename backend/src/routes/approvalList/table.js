@@ -16,13 +16,13 @@ import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
     {
-        title: '优惠券ID',
+        title: '红包ID',
         key: 'couponId',
         dataIndex: 'couponId',
         render: t => t || "---"
     },
     {
-        title: '优惠券名称',
+        title: '红包名称',
         key: 'name',
         dataIndex: 'name',
         render: t => t || "---"
@@ -31,7 +31,7 @@ export const columns = [
         title: '券种类',
         key: 'type',
         dataIndex: 'type',
-        render: t => t === 0 ? "返点优惠券" : t === 1 ? "天数卷" : t === 2 ? "满减券" : "---"
+        render: t => t === 0 ? "返点红包" : t === 1 ? "天数卷" : t === 2 ? "满减券" : "---"
     },
     {
         title: '面额',

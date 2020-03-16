@@ -1,5 +1,5 @@
 /**
- * 优惠券详情页
+ * 红包详情页
  */
 import React from 'react';
 import PropTypes from 'prop-types';

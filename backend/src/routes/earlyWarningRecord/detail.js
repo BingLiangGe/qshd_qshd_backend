@@ -226,7 +226,7 @@ class Detail extends Component {
                                         { validator: this.handleConfirmremarks }
                                     ],
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["causes"]}/300</span>
                             </Form.Item>
@@ -242,7 +242,7 @@ class Detail extends Component {
                                         { validator: this.handleConfirmremarks }
                                     ],
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["result"]}/300</span>
                             </Form.Item>
@@ -258,7 +258,7 @@ class Detail extends Component {
                                         { validator: this.handleConfirmremarks }
                                     ],
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入优惠券使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["proposal"]}/300</span>
                             </Form.Item>

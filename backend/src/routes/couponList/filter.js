@@ -10,8 +10,8 @@ import FillterComponent from "@/components/pages/FillterComponent"
 import { keyInputChange } from "@/utils/util"
 
 export const options = [
-    { name: '优惠券ID', value: 'couponId' },
-    { name: '优惠券名称', value: 'name' },
+    { name: '红包ID', value: 'couponId' },
+    { name: '红包名称', value: 'name' },
 ];
 //t === 0 ? "进行中" : t === 1 ? "待审核" : t === 2 ? "已结束" : t === 3 ? "已拒绝" : t === 4 ? "待发布" : t === 5 ? "已下架" : t === 6 ? "已取消"
 export const workStatus = [
@@ -63,7 +63,7 @@ class IndexFilter extends Component {
                                 icon="plus"
                                 className="opt-but"
                             >
-                                添加优惠券
+                                添加红包
 					        </Button>
                         </Pc>
                     </Col>

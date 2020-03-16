@@ -82,11 +82,11 @@ class Sample extends Component {
         this.state = {
             keyWord: [], //输入数据
             inputCounts: 0, //使用说明内容输入个数
-            couponTitleCounts: 0, //优惠券标题输入个数
-            couponTitleTotalCounts: 15,//优惠券标题输入总数
-            couponNumberCounts: 0, //优惠券数量输入个数
-            couponNumberTotalCounts: 1000000, //优惠券数量输入总数
-            couponTypeStatus: "", //优惠券种类 1 = 天数券, 2 = 现金券
+            couponTitleCounts: 0, //红包标题输入个数
+            couponTitleTotalCounts: 15,//红包标题输入总数
+            couponNumberCounts: 0, //红包数量输入个数
+            couponNumberTotalCounts: 1000000, //红包数量输入总数
+            couponTypeStatus: "", //红包种类 1 = 天数券, 2 = 现金券
             giveDuration: "", //赠送多少时长
             satisfy: "", //满足多少钱
             subtract: "", //减去多少钱
@@ -155,7 +155,7 @@ class Sample extends Component {
             if (fieldsValue.peopleLimitNumber > fieldsValue.couponNumber) {
                 setFields({
                     peopleLimitNumber: {
-                        errors: [new Error('每人限领张数不能大于优惠券数量')]
+                        errors: [new Error('每人限领张数不能大于红包数量')]
                     }
                 })
                 errorFlag = true
@@ -244,7 +244,7 @@ class Sample extends Component {
         if (peopleLimitNumber > newVal) {
             this.props.form.setFields({
                 peopleLimitNumber: {
-                    errors: [new Error("每人限领张数不能大于优惠券数量")]
+                    errors: [new Error("每人限领张数不能大于红包数量")]
                 }
             })
         }
@@ -375,7 +375,7 @@ class Sample extends Component {
         const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
         const { getFieldDecorator, setFields, getFieldValue } = this.props.form
         const ctrlType = currentItem && currentItem.id ? 2 : 1
-        const titleName = ctrlType === 2 ? "编辑优惠券" : "添加优惠券"
+        const titleName = ctrlType === 2 ? "编辑红包" : "添加红包"
         const config = {
             rules: [{ type: 'object', required: true, message: '请选择时间!' }]
         }
@@ -418,15 +418,15 @@ class Sample extends Component {
 
                                     <Form.Item
                                         {...formItemLayout}
-                                        label="优惠券名称"
+                                        label="红包名称"
                                     >
                                         {getFieldDecorator('name', {
                                             rules: [
-                                                { required: true, message: '请输入优惠券名称!', whitespace: true },
+                                                { required: true, message: '请输入红包名称!', whitespace: true },
                                                 { validator: this.handleConfirmCouponTitle }
                                             ]
                                         })(
-                                            <Input placeholder="请输入优惠券名称" disabled={disabledFlag}
+                                            <Input placeholder="请输入红包名称" disabled={disabledFlag}
                                                    className="couponTitleCss" style={{ width: "100%" }} addonAfter={
                                                 <div style={{ backgroundColor: "transparent" }}>
                                                     <span className="currentCountsCss">{couponTitleCounts}</span>
@@ -711,17 +711,17 @@ class Sample extends Component {
                                         getFieldValue("grantCondition") !== 3 ?
                                             <Form.Item
                                                 {...formItemLayout}
-                                                label="优惠券数量"
+                                                label="红包数量"
                                             >
                                                 {getFieldDecorator('couponNumber', {
                                                     rules: [
-                                                        { required: true, message: '请输入优惠券数量!' },
+                                                        { required: true, message: '请输入红包数量!' },
                                                         { validator: this.handleConfirmCouponNumber }
                                                     ]
                                                 })(
                                                     <Input
                                                         disabled={disabledFlag}
-                                                        placeholder="请输入优惠券数量"
+                                                        placeholder="请输入红包数量"
                                                         className="couponTitleCss"
                                                         style={{ width: "100%" }}
                                                         addonAfter={
@@ -807,13 +807,13 @@ class Sample extends Component {
                                     >
                                         {getFieldDecorator('remarks', {
                                             rules: [
-                                                { required: true, message: '请输入优惠券使用说明内容!', whitespace: true },
+                                                { required: true, message: '请输入红包使用说明内容!', whitespace: true },
                                                 { validator: this.handleConfirmremarks }
                                             ]
                                         })(
                                             <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }}
                                                       style={{ paddingBottom: "25px", maxWidth: "80%" }}
-                                                      placeholder="请输入优惠券使用说明内容"/>
+                                                      placeholder="请输入红包使用说明内容"/>
                                         )}
                                         <span style={styles.countsSpan}>{inputCounts}/200</span>
                                     </Form.Item>

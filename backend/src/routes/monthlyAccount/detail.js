@@ -61,9 +61,9 @@ class Detail extends React.Component {
                 "站长id": currentItem["stationUserId"],
                 "操作类型": currentItem["typeDesc"],
                 "现金金额": currentItem["currentAmount"],
-                "优惠券金额": currentItem["mobilePeferences"],
+                "红包金额": currentItem["mobilePeferences"],
                 "现金余额": currentItem["accountBalance"],
-                "优惠券余额": currentItem["preferentialBalance"],
+                "红包余额": currentItem["preferentialBalance"],
                 "是否老用户": currentItem["oldUsers"],
                 "交易状态": currentItem["statusDesc"],
             }
