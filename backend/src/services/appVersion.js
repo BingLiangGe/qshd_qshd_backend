@@ -10,7 +10,7 @@ const api = {
 
 const services = makeApi(api);
 
-services.create = async (data, onDownloadProgress) => {
+services.create = async (data, args) => {
 	const params = new FormData();
 	Object.keys(data).forEach(key => {
 		if (key === 'file') {
@@ -20,10 +20,10 @@ services.create = async (data, onDownloadProgress) => {
 		}
 	});
 	const res = await axios.post(api.create, params, {
-		onDownloadProgress,
 		headers: {
 			Authorization: window.localStorage.getItem('access_token')
-		}
+		},
+        ...args
 	});
 	return res.data;
 };
