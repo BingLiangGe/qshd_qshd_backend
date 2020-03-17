@@ -1,6 +1,5 @@
 import React, { Component } from 'react'
 import { Table, Filter, AddModal } from './components'
-import CustomUpload from "./components/customUpload"
 import { connect } from "dva"
 
 @connect(
