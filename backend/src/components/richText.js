@@ -2,7 +2,7 @@ import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import BraftEditor from 'braft-editor'
 import 'braft-editor/dist/index.css'
-import _ from 'lodash';
+import _ from 'lodash'
 
 
 const excludeControlsEditor = [
@@ -12,7 +12,7 @@ const excludeControlsReadOnly = [
     'undo', 'redo', 'separator',
     'font-size', 'line-height', 'letter-spacing', 'separator',
     'text-color', 'bold', 'italic', 'underline', 'strike-through', 'separator',
-    'superscript', 'subscript', 'remove-styles', 'emoji',  'separator', 'text-indent', 'text-align', 'separator',
+    'superscript', 'subscript', 'remove-styles', 'emoji', 'separator', 'text-indent', 'text-align', 'separator',
     'headings', 'list-ul', 'list-ol', 'blockquote', 'code', 'separator',
     'link', 'separator', 'hr', 'separator',
     'media', 'separator',
@@ -23,7 +23,7 @@ class componentName extends Component {
     constructor(props) {
         super(props)
         this.state = {
-            editorState: null,
+            editorState: null
         }
     }
 
@@ -67,11 +67,12 @@ class componentName extends Component {
 
     render() {
         const { editorState } = this.state
-        const { changeInfo, placeholder } = this.props
+        const { changeInfo, placeholder, contentStyle } = this.props
         return (
             <div>
                 <BraftEditor
-                    placeholder={placeholder ||"请输入协议内容"}
+                    {...this.props}
+                    placeholder={placeholder || "请输入协议内容"}
                     value={editorState}
                     readOnly={!changeInfo}
                     onChange={this.handleEditorChange}
@@ -84,8 +85,6 @@ class componentName extends Component {
     }
 }
 
-componentName.propTypes = {
-
-}
+componentName.propTypes = {}
 
 export default componentName

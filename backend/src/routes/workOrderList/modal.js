@@ -499,8 +499,12 @@ class MyModal extends React.Component {
                             {getFieldDecorator('docDescribe', {
                                 rules: [{ required: true, message: '请填写工单描述', whitespace: true }]
                             })(
-                                <RichText changeInfo={this.changeInfo} protocolInfo={docDescribe}
-                                          placeholder="请填写工单描述"/>
+                                <RichText
+                                    changeInfo={this.changeInfo}
+                                    protocolInfo={docDescribe}
+                                    placeholder="请填写工单描述"
+                                    contentStyle={{ width: "100%", height: "200px" }}
+                                />
                             )}
                         </Form.Item>
 
@@ -515,7 +519,7 @@ class MyModal extends React.Component {
                                         { required: true, message: "请选择所属工单类型" }
                                     ]
                                 })(
-                                    <Select onChange={this.clearPropsData}>
+                                    <Select onChange={this.clearPropsData} showSearch optionFilterProp="children">
                                         {(typeList || []).map(o =>
                                             <Option
                                                 value={o.value}
@@ -645,7 +649,7 @@ class MyModal extends React.Component {
                                             { validator: this.doorValidator }
                                         ]
                                     })(
-                                        <Select disabled={!cabinetList}>{
+                                        <Select disabled={!cabinetList} showSearch optionFilterProp="children">{
                                             (cabinetList || []).map(r =>
                                                 <Option value={r.sno}>{r.name}</Option>)
                                         }</Select>)
@@ -689,7 +693,8 @@ class MyModal extends React.Component {
                                                 { validator: this.faultValidator }
                                             ]
                                         })(
-                                            <Select disabled={!getFieldValue("door")}>
+                                            <Select disabled={!getFieldValue("door")} showSearch
+                                                    optionFilterProp="children">
                                                 {(faultList || []).map(o =>
                                                     <Option
                                                         value={o.value}
@@ -739,7 +744,7 @@ class MyModal extends React.Component {
                                         message: '请选择代理/运营商!'
                                     }
                                 ]
-                            })(<Select>{
+                            })(<Select showSearch optionFilterProp="children">{
                                 dtoList.map(r => <Option value={r.value} data-item={r}>{r.name}</Option>)
                             }</Select>)}
                         </FormItem>
@@ -821,7 +826,7 @@ class MyModal extends React.Component {
 
                         <FormItem label="工单状态" {...formItemCustomL}>
                             {getFieldDecorator('status', {
-                                initialValue: "",
+                                initialValue: 0,
                                 rules: [
                                     {
                                         required: true,
