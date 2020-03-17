@@ -21,7 +21,6 @@ export default class AppVersion extends Component {
                 }
                 <Filter/>
                 <Table/>
-                <CustomUpload/>
             </div>
         )
     }
