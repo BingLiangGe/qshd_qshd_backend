@@ -7,7 +7,7 @@ const FormItem = Form.Item
 const TextArea = Input.TextArea
 const RadioGroup = Radio.Group
 const CancelToken = axios.CancelToken
-const source = CancelToken.source()
+let cancel = null
 
 
 const styles = {
@@ -45,27 +45,8 @@ export default class AddModal extends Component {
         }
     }
 
-    //
-    // componentDidMount() {
-    //     let timer = setInterval(() => {
-    //         const { percent } = this.state
-    //         let newPercent = percent
-    //         newPercent += 10
-    //         console.log(newPercent)
-    //         if (newPercent <= 100) {
-    //             this.setState({
-    //                 percent: newPercent
-    //             })
-    //         } else {
-    //             clearInterval(timer)
-    //         }
-    //
-    //     }, 1000)
-    // }
-
     componentWillUnmount() {
-        source.cancel("取消上传")
-        source.token = null
+        cancel("取消上传")
     }
 
     onCancel = () => {
@@ -75,8 +56,7 @@ export default class AddModal extends Component {
         //     type: 'appVersion/set',
         //     addVisible: false
         // })
-        source.cancel("取消上传")
-        source.token = null
+        cancel("取消上传")
         this.props.dispatch({
             type: 'appVersion/set',
             addVisible: false
@@ -108,7 +88,7 @@ export default class AddModal extends Component {
                             })
                         }
                     },
-                    cancelToken: source.token
+                    cancelToken: new CancelToken((c) => cancel = c)
                 })
             }).then(res => {
                 let progressStatus = "exception"
