@@ -101,7 +101,6 @@ export default modelExtend(pageModel, {
                 records.forEach((item, index) => {
                     item.index = startIndex + index + 1
                 })
-                console.log(resultData)
                 yield put({
                     type: 'queryDocDetailTableSuccess',
                     payload: {

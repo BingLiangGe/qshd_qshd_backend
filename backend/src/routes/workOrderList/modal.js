@@ -116,6 +116,7 @@ class MyModal extends React.Component {
         this.setState({
             orderValue: undefined
         })
+        this.faultChangeValue()
     }
 
     componentWillUnmount() {
@@ -372,6 +373,11 @@ class MyModal extends React.Component {
         callback()
     }
 
+    faultChangeValue = () => {
+        const { form: { setFieldsValue } } = this.props
+        setFieldsValue({ door: "", faultId: "" })
+    }
+
     doorValidator = (rule, value, callback) => {
         const { dispatch } = this.props
         const { form: { setFieldsValue } } = this.props
@@ -390,7 +396,7 @@ class MyModal extends React.Component {
                 }
             })
         }
-        setFieldsValue({ [rule.field]: value, door: "" })
+        setFieldsValue({ [rule.field]: value })
         callback()
     }
 
@@ -649,7 +655,8 @@ class MyModal extends React.Component {
                                             { validator: this.doorValidator }
                                         ]
                                     })(
-                                        <Select disabled={!cabinetList} showSearch optionFilterProp="children">{
+                                        <Select disabled={!cabinetList} showSearch optionFilterProp="children"
+                                                onChange={this.faultChangeValue}>{
                                             (cabinetList || []).map(r =>
                                                 <Option value={r.sno}>{r.name}</Option>)
                                         }</Select>)
@@ -850,13 +857,21 @@ class MyModal extends React.Component {
                         <DocDetailList
                             queryData={docDetailListVisible}
                             modalTitle={() => {
-                                const str = formVisibleFlag === 2 ? "订单号: " + detailValues.orderNo :
-                                    detailValues.name + " - " + detailValues.door
+                                let str = ""
+                                if (detailValues) {
+                                    str = formVisibleFlag === 2 ? "订单号: " + detailValues.orderNo :
+                                        detailValues.name + " - " + detailValues.door + "舱"
+                                } else {
+                                    str = formVisibleFlag === 2 ? "订单号: " + orderValue :
+                                        this.getItemName("sno", getFieldValue("sno"), cabinetList, "name") + " - " + getFieldValue("door") + "舱"
+                                }
                                 return str + (formVisibleFlag === 0 ? " - 电池类 " : formVisibleFlag === 1 ? " - 电柜类 " : formVisibleFlag === 2 ? " - 订单类 " : "")
                             }
                             }
                             onCancel={() => this.setState({ docDetailListVisible: null })}
-                            {...this.props}
+                            dispatch={dispatch}
+                            loading={loading}
+                            workOrderList={workOrderList}
                         />
                         : null
                 }

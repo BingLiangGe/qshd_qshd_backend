@@ -63,12 +63,8 @@ class DocDetailList extends Component {
         this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
-    onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys)
-    }
-
     render() {
-        const { queryData, dispatch, modalTitle, select, selectedRowKeys, onCancel, workOrderList: { docDetailTableList, docDetailTablePagination }, notShow = [], loading, ...props } = this.props
+        const { queryData, dispatch, modalTitle, onCancel, workOrderList: { docDetailTableList, docDetailTablePagination }, notShow = [], loading, ...props } = this.props
         const { current } = this.state
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
 
@@ -94,7 +90,6 @@ class DocDetailList extends Component {
                                 total: docDetailTablePagination.total,
                                 onShowSizeChange: this.pagesizgeChange
                             })}
-                            // rowSelection={rowSelection}
                             loading={loading.effects[this.queryApi]}
                             {...props}
                             rowKey="id"
