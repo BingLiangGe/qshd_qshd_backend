@@ -695,12 +695,15 @@ class MyModal extends React.Component {
                                         })(
                                             <Select disabled={!getFieldValue("door")} showSearch
                                                     optionFilterProp="children">
-                                                {(faultList || []).map(o =>
-                                                    <Option
-                                                        value={o.value}
-                                                        className="overflow_1"
-                                                        title={o.name}
-                                                    >{o.name}</Option>)}
+                                                {
+                                                    (faultList.filter((a, b) => !b || getFieldValue("docType") === a.docTypeId) || []).map((o, i) => {
+                                                        return <Option
+                                                            value={o.value}
+                                                            className="overflow_1"
+                                                            title={o.name}
+                                                        >{o.name}</Option>
+                                                    })
+                                                }
                                             </Select>
                                         )
                                     }

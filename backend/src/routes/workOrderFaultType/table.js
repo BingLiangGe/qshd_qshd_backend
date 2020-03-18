@@ -23,8 +23,8 @@ export const columns = [
     },
     {
         title: '所属工单类型',
-        key: 'docTypeId',
-        dataIndex: 'docTypeId',
+        key: 'docType',
+        dataIndex: 'docType',
         render: t => t !== null ? t : "---"
     },
     {
