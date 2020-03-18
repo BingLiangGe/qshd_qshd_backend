@@ -37,6 +37,12 @@ export let columns = [
         render: t => t || "---"
     },
     {
+        title: '退款金额',
+        dataIndex: 'refundFee',
+        key: 'refundFee',
+        render: t => t || "---"
+    },
+    {
         title: '服务类型',
         dataIndex: 'serviceType',
         key: 'serviceType',

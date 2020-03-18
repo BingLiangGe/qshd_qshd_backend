@@ -28,6 +28,24 @@ export const columns = [
         dataIndex: 'userId'
     },
     {
+        title: '租金金额',
+        dataIndex: 'fee',
+        key: 'fee',
+        render: t => t || "---"
+    },
+    {
+        title: '退款金额',
+        dataIndex: 'refundFee',
+        key: 'refundFee',
+        render: t => t || "---"
+    },
+    {
+        title: '支付类型',
+        dataIndex: 'payTypeDesc',
+        key: 'payTypeDesc',
+        render: t => t || "---"
+    },
+    {
         title: '服务类型',
         dataIndex: 'serviceType',
         key: 'serviceType',
