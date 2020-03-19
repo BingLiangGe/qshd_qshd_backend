@@ -158,6 +158,7 @@ class DetailModal extends React.Component {
         const loadingFlag = loading.effects[`workOrderList/docremarkscore`]
         const { doc } = data
         const edited = doc && doc.closeStatus
+        const solveFlagVal = doc && doc.solveFlag
 
         return (
             <Modal
@@ -247,7 +248,7 @@ class DetailModal extends React.Component {
                             >
                                 {
                                     getFieldDecorator('solveFlag', {
-                                        initialValue: 0,
+                                        initialValue: solveFlagVal || 0,
                                         rules: [
                                             {
                                                 required: true,
