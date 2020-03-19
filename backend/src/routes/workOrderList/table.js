@@ -19,6 +19,7 @@ export const columns = [
         title: '工单标题',
         key: 'title',
         dataIndex: 'title',
+        width: "10%",
         render: t => t || "---"
     },
     {

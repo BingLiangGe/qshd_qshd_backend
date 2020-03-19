@@ -1,5 +1,5 @@
-import { TreeSelect } from 'antd';
-import React from "react";
+import { TreeSelect } from 'antd'
+import React from "react"
 import PropTypes from 'prop-types'
 
 
@@ -16,25 +16,25 @@ const styles = {
 class CustomTreeSelectAll extends React.Component {
 
     render() {
-        const { treeData, value = undefined, boxStyles, ...params } = this.props
+        const { treeData, boxStyles, treeCheckable, ...params } = this.props
 
         return (
-            <div style={ boxStyles || styles.treeContainer }>
+            <div style={boxStyles || styles.treeContainer}>
                 <TreeSelect
-                    style={ styles.fullWH }
-                    value={ value }
+                    style={styles.fullWH}
+                    // value={ value }
                     showSearch
                     searchPlaceholder="输入文字筛选"
                     treeNodeFilterProp="title"
-                    allowClear
-                    treeData={ treeData }
+                    allowClear={!treeCheckable}
+                    treeCheckable={treeCheckable}
+                    treeData={treeData}
                     placeholder="选择部门"
                     treeDefaultExpandAll
-                    onChange={ this.onChange }
-                    { ...params }
+                    {...params}
                 />
             </div>
-        );
+        )
     }
 }
 

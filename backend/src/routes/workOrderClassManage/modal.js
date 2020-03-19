@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { Form, Input, Modal, Button, Switch, Radio, TreeSelect } from 'antd'
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
+import { ergodicArray } from "@/utils/util"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -71,12 +72,12 @@ class MyModal extends React.Component {
 
     changeTreeSelectValue = (key, val, field, label) => {
         const { dispatch, form: { setFieldsValue } } = this.props
-        dispatch({
-            type: "sysUser/set",
-            payload: {
-                [key]: val
-            }
-        })
+        // dispatch({
+        //     type: "sysUser/set",
+        //     payload: {
+        //         [key]: val
+        //     }
+        // })
         setFieldsValue({ [field]: val })
         if (label) {
             this.setState({
@@ -136,8 +137,12 @@ class MyModal extends React.Component {
                             })(
                                 <CustomTreeSelectAll
                                     onChange={(val) => this.changeTreeSelectValue("departmentId", val, "pid")}
-                                    treeData={treeData}
-                                    value={departmentId}
+                                    treeData={ergodicArray(treeData, (obj) => {
+                                        if (obj.flag === 2 || (flag && flag.id) === obj.value) {
+                                            obj.disabled = true
+                                        }
+                                    })}
+                                    // value={departmentId}
                                 />
                             )
                         }
@@ -157,7 +162,6 @@ class MyModal extends React.Component {
                                 <CustomTreeSelectAll
                                     onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "dCopyGive", label)}
                                     treeData={treeDataPersonnel}
-                                    value={personnelId}
                                     treeCheckable={true}
                                 />
                             )

@@ -273,12 +273,12 @@ class MyModal extends React.Component {
 
     changeTreeSelectValue = (key, val, field, label) => {
         const { dispatch, form: { setFieldsValue } } = this.props
-        dispatch({
-            type: "sysUser/set",
-            payload: {
-                [key]: val
-            }
-        })
+        // dispatch({
+        //     type: "sysUser/set",
+        //     payload: {
+        //         [key]: val
+        //     }
+        // })
         setFieldsValue({ [field]: val })
         if (label) {
             if (field === "receiverId") {
@@ -446,7 +446,7 @@ class MyModal extends React.Component {
     render() {
         const {
             data, handleCancel, loading, workOrderList, treeData, userRelationData: { typeList, dtoList, faultList },
-            treeDataPersonnel, departmentId, personnelId,
+            treeDataClassDisabled, treeDataPersonnel, departmentId, personnelId,
             form: { getFieldDecorator, getFieldValue },
             dispatch
         } = this.props
@@ -774,8 +774,7 @@ class MyModal extends React.Component {
                                 })(
                                     <CustomTreeSelectAll
                                         onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label)}
-                                        treeData={treeDataPersonnel}
-                                        value={personnelId}
+                                        treeData={treeDataClassDisabled}
                                     />
                                 )
                             }
@@ -797,7 +796,6 @@ class MyModal extends React.Component {
                                     <CustomTreeSelectAll
                                         onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label)}
                                         treeData={treeDataPersonnel}
-                                        value={personnelId}
                                         treeCheckable={true}
                                     />
                                 )

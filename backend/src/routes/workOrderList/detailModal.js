@@ -4,6 +4,7 @@ import { Form, Input, Modal, Button, Checkbox, Radio, Row, Col, Rate, Collapse }
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import _ from "lodash"
 import RemarksValidator from "../../components/remarksValidator"
+import ViewImages from "../../components/ViewImages"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -57,7 +58,9 @@ export const detailItem = [
         name: "附件", key: "imgs", render: (t, r) =>
             <div>
                 {
-                    t.length ? t.map(item => <div><a href={item.imgUrl}>{item.imgName}</a></div>) : "---"
+                    t && t.length ? <div>
+                        <ViewImages btnName="查看附件" imgMsg={t} btnTitle="点击查看附件"/>
+                    </div> : "---"
                 }
             </div>
     },
@@ -70,7 +73,7 @@ export const detailItem = [
                 + (r.detailValues.erea ? "-" + r.detailValues.erea : "")
                 + (r.detailValues.name ? "-" + r.detailValues.name : "")
                 + (r.detailValues.door ? "-" + (r.detailValues.door + "号舱") : "")
-            } 换电柜编号: {r.sno}</div>
+            } 换电柜编号: {r["detailValues"]["sno"]}</div>
             : "---"
     },
     { name: "工单类型", key: "docTypeName" },
@@ -126,7 +129,6 @@ class DetailModal extends React.Component {
                 closeStatus: doc.closeStatus ? true : false,
                 solveFlag: doc.solveFlag || undefined
             }
-            console.log(obj)
             setFieldsValue(obj)
         }
     }
@@ -136,7 +138,6 @@ class DetailModal extends React.Component {
             onOk, data, form: { validateFields, getFieldValue }, user
         } = this.props
         validateFields((err, values) => {
-            console.log(err, values)
             if (err) {
                 return
             }
@@ -158,7 +159,6 @@ class DetailModal extends React.Component {
         const { doc } = data
         const edited = doc && doc.closeStatus
 
-        console.log(data)
         return (
             <Modal
                 width="80%"

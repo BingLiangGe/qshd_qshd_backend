@@ -14,6 +14,8 @@ import { pageModel } from './common'
 import { config } from '../configs'
 import { isSuccess } from '../configs/error'
 import { delay } from './base'
+import _ from "lodash"
+import { ergodicArray } from "../utils/util"
 
 const { prefix } = config
 
@@ -31,7 +33,8 @@ export default modelExtend(pageModel, {
         departmentId: undefined,
         personnelId: undefined,
         treeData: [],
-        treeDataPersonnel: []
+        treeDataPersonnel: [],
+        treeDataClassDisabled: []
     },
 
     subscriptions: {
@@ -192,14 +195,26 @@ export default modelExtend(pageModel, {
             }
         },
         * getTreeData({ payload, resolve }, { call, put, select }) {
-            const data = yield call(getTreeData, payload)
+            const data = yield call(getTreeData, { ...payload, type: payload.type ? 1 : 0 })
             if (isSuccess(data)) {
                 const { data: records } = data
+                let treeDataClassDisabledArray = []
+                if (records && records instanceof Array) {
+                    treeDataClassDisabledArray = ergodicArray(_.cloneDeep(records), (obj) => {
+                        if (obj.flag === 1) {
+                            obj.disabled = true
+                        }
+                    })
+                }
+                const obj = {
+                    [payload.type === 1 || payload.type === 2 ? "treeDataPersonnel" : "treeData"]: records
+                }
+                if (payload.type === 2) {
+                    obj["treeDataClassDisabled"] = treeDataClassDisabledArray
+                }
                 yield put({
                     type: "set",
-                    payload: {
-                        [payload.type === 1 ? "treeDataPersonnel" : "treeData"]: records
-                    }
+                    payload: obj
                 })
             }
         }

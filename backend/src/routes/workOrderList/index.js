@@ -21,8 +21,8 @@ class Index extends React.Component {
     }
 
     componentDidMount() {
-        this.queryTreeData()
-        this.queryTreeData(1)
+        this.queryTreeData(2)
+        // this.queryTreeData(1)
     }
 
     queryTreeData = (type = 0) => {
@@ -90,8 +90,8 @@ class Index extends React.Component {
             let { queryData } = this.state
             queryData = { ...queryData, random: Math.random() }
             this.queryChange(queryData)
-            this.queryTreeData()
-            this.queryTreeData(1)
+            this.queryTreeData(2)
+            // this.queryTreeData(1)
         })
     }
 
@@ -111,8 +111,8 @@ class Index extends React.Component {
             let { queryData } = this.state
             queryData = { ...queryData, random: Math.random() }
             this.queryChange(queryData)
-            this.queryTreeData()
-            this.queryTreeData(1)
+            this.queryTreeData(2)
+            // this.queryTreeData(1)
             this.toggleModal(null)
         })
     }
@@ -148,7 +148,7 @@ class Index extends React.Component {
         const { queryData } = this.state
         const {
             workOrderList, loading, dispatch,
-            sysUser: { userRelationData, treeData, treeDataPersonnel, departmentId, personnelId },
+            sysUser: { userRelationData, treeDataClassDisabled, treeDataPersonnel, departmentId, personnelId },
             user
         } = this.props
         const { selectedRowKeys, currentItem, detailItem } = workOrderList
@@ -186,7 +186,7 @@ class Index extends React.Component {
                                 workOrderList={workOrderList}
                                 treeDataPersonnel={treeDataPersonnel}
                                 personnelId={personnelId}
-                                treeData={treeData}
+                                treeDataClassDisabled={treeDataClassDisabled}
                                 departmentId={departmentId}
                                 userRelationData={userRelationData}
                                 data={currentItem}
