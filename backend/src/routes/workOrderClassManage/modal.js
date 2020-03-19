@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { Form, Input, Modal, Button, Switch, Radio, TreeSelect } from 'antd'
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import { ergodicArray } from "@/utils/util"
+import _ from "lodash"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -137,7 +138,7 @@ class MyModal extends React.Component {
                             })(
                                 <CustomTreeSelectAll
                                     onChange={(val) => this.changeTreeSelectValue("departmentId", val, "pid")}
-                                    treeData={ergodicArray(treeData, (obj) => {
+                                    treeData={ergodicArray(_.cloneDeep(treeData), (obj) => {
                                         if (obj.flag === 2 || (flag && flag.id) === obj.value) {
                                             obj.disabled = true
                                         }
