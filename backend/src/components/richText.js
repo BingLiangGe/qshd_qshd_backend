@@ -53,7 +53,7 @@ class componentName extends Component {
             this.setState({
                 editorState: value
             })
-            changeInfo && changeInfo(value.toHTML())
+            changeInfo && changeInfo(!value.isEmpty() ? value.toHTML() : undefined)
         }
 
     }
