@@ -2,13 +2,13 @@
  * Created by C:\Users\admin on 2019/01/30.
  */
 
-import React, { Component } from 'react';
+import React, { Component } from 'react'
 import { Form, Row, Col, Table, Modal } from 'antd'
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/deposit';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
+import { Link } from 'dva/router'
+import { defaultData } from '../../services/deposit'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
 import { tableScrollWidth } from "@/configs/config"
 
 export let columns = [
@@ -37,12 +37,6 @@ export let columns = [
         render: t => t || "---"
     },
     {
-        title: '退款金额',
-        dataIndex: 'refundFee',
-        key: 'refundFee',
-        render: t => t || "---"
-    },
-    {
         title: '服务类型',
         dataIndex: 'serviceType',
         key: 'serviceType',
@@ -57,6 +51,24 @@ export let columns = [
         title: '支付时间',
         dataIndex: 'payTime',
         key: 'payTime',
+        render: t => t || "---"
+    },
+    {
+        title: '逾期天数',
+        dataIndex: 'overdueDay',
+        key: 'overdueDay',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '退款金额',
+        dataIndex: 'refundFee',
+        key: 'refundFee',
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '退款时间',
+        dataIndex: 'refundTime',
+        key: 'refundTime',
         render: t => t || "---"
     },
     {
@@ -78,12 +90,6 @@ export let columns = [
         render: t => t || "---"
     },
     {
-        title: '退款时间',
-        dataIndex: 'refundTime',
-        key: 'refundTime',
-        render: t => t || "---"
-    },
-    {
         title: '退款状态',
         dataIndex: 'resultCode',
         key: 'resultCode',
@@ -102,28 +108,28 @@ export let columns = [
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			defaultQuery: { ...defaultData.query },
-			current: 1, size: 20,
-		};
-		this.queryApi = 'deposit/query';
-		this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
-	}
+    constructor(props, context) {
+        super(props, context)
+        this.state = {
+            defaultQuery: { ...defaultData.query },
+            current: 1, size: 20
+        }
+        this.queryApi = 'deposit/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+    }
 
-	onChange = selectedRowKeys => {
-		this.props.select(selectedRowKeys);
-	};
+    onChange = selectedRowKeys => {
+        this.props.select(selectedRowKeys)
+    }
 
     renderOpt = (text, record) => (
         <Link to={`/depositList/${record.chargeOrderNo}`}>详情</Link>
     )
 
-	render() {
-		const { select, selectedRowKeys, deposit, notShow = [], loading, queryData, ...props } = this.props;
-		const { list, pagination } = deposit
-		const { current } = this.state;
+    render() {
+        const { select, selectedRowKeys, deposit, notShow = [], loading, queryData, ...props } = this.props
+        const { list, pagination } = deposit
+        const { current } = this.state
         const { status } = queryData
         if (status == 1) {
             let arr = []
@@ -141,30 +147,30 @@ class IndexTable extends Component {
             onChange: this.onChange,
             selectedRowKeys,
             getCheckboxProps: record => ({
-                disabled: !record.isrefund,
-            }),
-        } : null;
-		return (
-			<div>
-				<Table
-					dataSource={list}
+                disabled: !record.isrefund
+            })
+        } : null
+        return (
+            <div>
+                <Table
+                    dataSource={list}
                     scroll={tableScrollWidth(this.columns.length)}
-					columns={this.columns}
-					pagination={getPagination({
-						current,
-						onChange: this.pageChange,
-						total: pagination.total,
-						onShowSizeChange: this.pagesizgeChange
-					})}
-					rowSelection={rowSelection}
-					loading={loading.effects[this.queryApi]}
-					{...props}
-					rowKey="chargeOrderNo"
-				/>
-			</div>
-		);
-	}
+                    columns={this.columns}
+                    pagination={getPagination({
+                        current,
+                        onChange: this.pageChange,
+                        total: pagination.total,
+                        onShowSizeChange: this.pagesizgeChange
+                    })}
+                    rowSelection={rowSelection}
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
+                    rowKey="chargeOrderNo"
+                />
+            </div>
+        )
+    }
 }
 
-export default IndexTable;
+export default IndexTable
 
