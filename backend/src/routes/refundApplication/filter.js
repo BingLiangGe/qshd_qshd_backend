@@ -9,7 +9,18 @@ import Export from '../../components/export'
 import { columns } from './table'
 import { keyInputChange } from "@/utils/util"
 import FillterComponent from "@/components/pages/FillterComponent"
+import services, { api } from "../../services/refundApplication"
+import ImportComponent from "../../components/importComponent"
 
+const { importMtRefundList, template } = services
+
+
+const styles = {
+    textAlignRight: {
+        textAlign: "right",
+        padding: "0px 1em"
+    }
+}
 
 export const options = [
     { name: '用户ID', value: 'userId' },
@@ -33,22 +44,19 @@ class IndexFilter extends Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
-            key: 'userId'
+            key: 'userId',
+            importVisible: false
         }
     }
 
-    getQueryData(reload) {
-        const { key, keyWord, workStatusKey } = this.state
-        return {
-            [key]: keyWord,
-            status: workStatusKey,
-            random: reload === 1 ? Math.random() : undefined
-        }
+    onToggleImportVisible = (flag, reload) => {
+        this.setState({ importVisible: flag })
+        this.fillterComponentRef && this.fillterComponentRef.search(reload)
     }
 
     render() {
-        const { key } = this.state
-        const { keys, exportTitle, refundApplication: { tableDisplay }, monthlyFreezing: { cityMsg } } = this.props
+        const { key, importVisible } = this.state
+        const { keys, exportTitle, dispatch, refundApplication: { tableDisplay }, monthlyFreezing: { cityMsg } } = this.props
 
         let cityWorkStatus = [
             { name: '全部城市', value: '' }
@@ -61,6 +69,7 @@ class IndexFilter extends Component {
                 {
                     cityWorkStatus && (cityWorkStatus.length > 1) ?
                         <FillterComponent
+                            ref={ref => this.fillterComponentRef = ref}
                             searchInput={{
                                 options,
                                 key
@@ -87,6 +96,25 @@ class IndexFilter extends Component {
                                     initKey: ""
                                 }
                             ]}
+                        >
+                            <div style={styles.textAlignRight}>
+                                <Pc url={api.importMtRefundList}>
+                                    <Button icon="upload" className="opt-but"
+                                            onClick={() => this.setState({ importVisible: true })}>导入</Button>
+                                </Pc>
+                            </div>
+                        </FillterComponent>
+                        : null
+                }
+                {
+                    importVisible ?
+                        <ImportComponent
+                            title="导入退款信息"
+                            visible={importVisible}
+                            downloadTemlete={template}
+                            importApi={importMtRefundList}
+                            successBack={() => this.onToggleImportVisible(false, 1)}
+                            onCancel={() => this.onToggleImportVisible(false)}
                         />
                         : null
                 }
