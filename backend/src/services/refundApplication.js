@@ -13,7 +13,7 @@ export const api = {
     deleteApplyImgs: '/meituan/meituanRefundChargeOrder/updateStatus', //删除凭证
     getApplyImgs: '/meituan/meituanRefundChargeOrder/applyImg', //查看凭证
     importMtRefundList: '/meituan/meituanRefundChargeOrder/importMtRefundList',
-    template: '/模板接口'
+    template: '/meituan/meituanRefundChargeOrder/template'
 }
 
 export const defaultData = {
