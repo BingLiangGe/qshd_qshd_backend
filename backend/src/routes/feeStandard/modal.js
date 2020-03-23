@@ -1,0 +1,493 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+import { Form, Input, Modal, Button, Radio, Select, Tooltip, Icon, message } from 'antd'
+import ProvinceSelect from "../../components/provinceSelect"
+import RemarksValidator from "../../components/remarksValidator"
+import AddItem from "./addItem"
+
+
+const FormItem = Form.Item
+const RadioGroup = Radio.Group
+
+const styles = {
+    input: {
+        marginBottom: '10px'
+    }
+}
+const formItemLayout = {
+    labelCol: {
+        span: 6
+    },
+    wrapperCol: {
+        span: 14
+    },
+    style: styles.input
+}
+
+@Form.create()
+class MyModal extends React.Component {
+    constructor(props) {
+        super(props)
+        this.state = {}
+    }
+
+    componentDidMount() {
+        const { data } = this.props
+        const { form: { setFieldsValue } } = this.props
+        if (data && data.id) {
+            const propsData = data.id
+            const sv = !propsData.province && !propsData.city ? [] : [propsData.province, propsData.city]
+            let obj = {
+                channel: /[0-9]/g.test(propsData.channel) ? propsData.channel : "",
+                name: propsData.name,
+                price: propsData.price !== null ? String(propsData.price) : undefined,
+                deposit: propsData.deposit !== null ? String(propsData.deposit) : undefined,
+                discountType: propsData.discountType,
+                serviceType: propsData.serviceType,
+                free: propsData.free,
+                purchaseLimit: propsData.purchaseLimit !== null ? String(propsData.purchaseLimit) : undefined,
+                beOverdueFee: propsData.beOverdueFee !== null ? String(propsData.beOverdueFee) : undefined,
+                beOverdueNub: propsData.beOverdueNub !== null ? String(propsData.beOverdueNub) : undefined,
+                costRule: propsData.costRule,
+                province: sv
+                // promotionList: propsData.promotionList,
+                // giveList: propsData.giveList
+            }
+
+            // this.area && sv.length ? this.area.setValue(sv) : null
+            setFieldsValue(obj)
+        }
+    }
+
+    nameValidator = (rule, value, callback) => {
+        if (value) value = value.substr(0, 100)
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
+    priceValidator = (rule, value, callback) => {
+        if (value) value = String(value).replace(/[^0-9\.]/ig, "")
+        if (!/^[0-9]{1,5}([.]\d{1,2})?$/.test(value)) {
+            callback("请输入合法的数字, 小于10万, 最多两位小数")
+            return
+        }
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
+    purchaseLimitValidator = (rule, value, callback) => {
+        if (value) value = String(value).replace(/[^0-9\.]/ig, "")
+        if (!/^(0|[1-9][0-9]*)$/.test(value)) {
+            callback("请输入正确的数字")
+            return
+        }
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
+    beOverdueNubValidator = (rule, value, callback) => {
+        if (value) value = String(value).replace(/[^0-9\.]/ig, "")
+        if (!/^\+?[1-9][0-9]{0,5}$/.test(value) || (value < 3)) {
+            callback("请输入合法的数字, 最少3天, 小于10万的正整数")
+            return
+        }
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
+    promotionChange = (e) => {
+        const { form: { setFields } } = this.props
+        if (e) {
+            setFields({
+                promotionList: {
+                    errors: [new Error(e)]
+                }
+            })
+        } else {
+            const promotes = this.promote ? this.promote.getRules() : null
+            setFields({
+                promotionList: {
+                    value: promotes,
+                    errors: null
+                }
+            })
+        }
+
+    }
+
+    giveChange = (e) => {
+        const { form: { setFields } } = this.props
+        if (e) {
+            setFields({
+                giveList: {
+                    errors: [new Error(e)]
+                }
+            })
+        } else {
+            const gives = this.give ? this.give.getRules() : null
+            setFields({
+                giveList: {
+                    value: gives,
+                    errors: null
+                }
+            })
+        }
+
+    }
+
+    okHandler = () => {
+        const { onOk, data, form: { validateFields, setFields } } = this.props
+        const propsData = data.id
+        validateFields((err, values) => {
+            const { discountType } = values
+            let errFlag = false
+            for (let i in err) {
+                if (err[i] && (i !== "promotionList" && i !== "giveList")) {
+                    errFlag = true
+                    return
+                }
+            }
+            if (errFlag) return
+            const promotes = this.promote ? this.promote.getRules() : null
+            const gives = this.give ? this.give.getRules() : null
+            if (discountType === 1) {
+                if (!promotes || !promotes.length) {
+                    message.warning('至少需要一个收费价格')
+                    return
+                }
+                const has = promotes.find(v => v.prive === 0 || v.num === 0)
+                if (has) {
+                    message.warning('单价或者单位不可以为0')
+                    return
+                }
+                // 收费价格设置项校验
+                // if (this.state.error && this.state.error.promotionList) {
+                //     setFields({
+                //         promotionList: {
+                //             errors: [new Error("请填写促销价格")]
+                //         }
+                //     })
+                //     return
+                // }
+                values.promotionList = promotes.map(v => ({ fee: v.price, num: v.num }))
+            }
+
+            if (discountType === 2) {
+                if (!gives || !gives.length) {
+                    message.warning('至少需要一个收费价格')
+                    return
+                }
+                const has = gives.find(v => v.prive === 0 || v.num === 0)
+                if (has) {
+                    message.warning('单价或者单位不可以为0')
+                    return
+                }
+                // 收费价格设置项校验
+                // if (this.state.error && this.state.error.giveList) {
+                //     setFields({
+                //         giveList: {
+                //             errors: [new Error("请填写促销价格")]
+                //         }
+                //     })
+                //     return
+                // }
+                values.giveList = gives.map(v => ({ fullNum: v.price, giveNum: v.num }))
+            }
+
+            values = {
+                ...values,
+                province: values.province[0],
+                city: values.province[1]
+            }
+            propsData ? values.id = propsData.id : null
+            onOk(values)
+        })
+    }
+
+    render() {
+        const { data, handleCancel, loading, feeStandard, form } = this.props
+        const { getFieldDecorator, getFieldValue } = form
+        const flag = data.id
+        const loadingFlag = loading.effects[`feeStandard/${flag ? "editItem" : "add"}`]
+
+        return (
+            <Modal
+                width="50%"
+                title={`${flag ? "编辑" : "添加"}收费模式`}
+                visible={data}
+                onOk={this.okHandler}
+                maskClosable={false}
+                onCancel={() => {
+                    handleCancel()
+                }}
+                footer={[
+                    <Button key="back" onClick={() => {
+                        handleCancel()
+                    }}>取消</Button>,
+                    <Button key="submit" type="primary" loading={loadingFlag} onClick={this.okHandler}>
+                        提交
+                    </Button>
+                ]}
+            >
+                <Form horizontal onSubmit={this.okHandler}>
+                    <FormItem
+                        {...formItemLayout}
+                        label="渠道配置"
+                    >
+                        {
+                            getFieldDecorator('channel', {
+                                initialValue: "",
+                                rules: [
+                                    { required: true, message: "请选择渠道配置" }
+                                ]
+                            })(
+                                <Select>
+                                    <Option value="">请选择渠道</Option>
+                                    <Option value={0}>骑士换电</Option>
+                                    <Option value={1}>美团</Option>
+                                </Select>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="收费名称"
+                    >
+                        {
+                            getFieldDecorator('name', {
+                                rules: [
+                                    { required: true, message: "请输入收费名称, 长度最大100位", whitespace: true, max: 100 },
+                                    { validator: this.nameValidator }
+                                ]
+                            })(
+                                <Input placeholder="请输入收费名称, 长度最大100位" disabled={loadingFlag}/>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="收费地区"
+                    >
+                        {
+                            getFieldDecorator('province', {
+                                rules: [
+                                    { required: true, message: "请选择收费地区" }
+                                ]
+                            })(
+                                <ProvinceSelect
+                                    ref={d => this.area = d}
+                                    onChange={this.areaChange}
+                                    placeholder="请选择收费地区"
+                                />
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="服务类型"
+                    >
+                        {
+                            getFieldDecorator('serviceType', {
+                                initialValue: 0,
+                                rules: [
+                                    { required: true, message: "请选择服务类型" }
+                                ]
+                            })(
+                                <RadioGroup>
+                                    <Radio value={0}>单电</Radio>
+                                    <Radio value={1}>双电</Radio>
+                                </RadioGroup>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="基础单价"
+                    >
+                        {
+                            getFieldDecorator('price', {
+                                rules: [
+                                    { required: true, message: "请填写基础单价" },
+                                    { validator: this.priceValidator }
+                                ]
+                            })(
+                                <Input placeholder="请填写基础单价" addonAfter="元/天"/>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="缴纳押金"
+                    >
+                        {
+                            getFieldDecorator('deposit', {
+                                rules: [
+                                    { required: true, message: "请填写缴纳押金" },
+                                    { validator: this.priceValidator }
+                                ]
+                            })(
+                                <Input placeholder="请填写缴纳押金" addonAfter="元"/>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="是否免押金"
+                    >
+                        {
+                            getFieldDecorator('free', {
+                                initialValue: 0,
+                                rules: [
+                                    { required: true, message: "请选择是否免押金" }
+                                ]
+                            })(
+                                <RadioGroup>
+                                    <Radio value={0}>不免押金</Radio>
+                                    <Radio value={1}>免押金</Radio>
+                                </RadioGroup>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="优惠信息"
+                    >
+                        {
+                            getFieldDecorator('discountType', {
+                                initialValue: 0,
+                                rules: [
+                                    { required: true, message: "请选择优惠信息" }
+                                ]
+                            })(
+                                <RadioGroup>
+                                    <Radio value={0}>不享受</Radio>
+                                    <Radio value={1}>促销价格</Radio>
+                                    <Radio value={2}>满送优惠</Radio>
+                                </RadioGroup>
+                            )
+                        }
+                    </FormItem>
+
+                    {
+                        getFieldValue("discountType") === 1 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="促销价格"
+                            >
+                                {
+                                    getFieldDecorator('promotionList')(
+                                        <AddItem
+                                            type={1}
+                                            ref={d => this.promote = d}
+                                            defaultValue={data && data.id ? data.id.promotionList : []}
+                                            statusChange={this.promotionChange}
+                                        />
+                                    )
+                                }
+                            </FormItem>
+                            : null
+                    }
+
+                    {
+                        getFieldValue("discountType") === 2 ?
+                            <FormItem
+                                {...formItemLayout}
+                                label="满送优惠"
+                            >
+                                {
+                                    getFieldDecorator('giveList')(
+                                        <AddItem
+                                            type={2}
+                                            ref={d => this.give = d}
+                                            defaultValue={data && data.id ? data.id.giveList : []}
+                                            statusChange={this.giveChange}
+                                        />
+                                    )
+                                }
+                            </FormItem>
+                            : null
+                    }
+
+                    <FormItem
+                        {...formItemLayout}
+                        label={(
+                            <span>
+                                每人限购&nbsp;
+                                <Tooltip
+                                    title={
+                                        <div>
+                                            每人限购的数量,
+                                            <div>
+                                                <span
+                                                    style={{ color: "#f04134" }}>0 </span>为不限制数量
+                                            </div>
+                                        </div>
+                                    }>
+                                                    <Icon type="question-circle-o"/>
+                                                </Tooltip>
+                                            </span>
+                        )}
+                    >
+                        {
+                            getFieldDecorator('purchaseLimit', {
+                                rules: [
+                                    { required: true, message: "请填写每人限购" },
+                                    { validator: this.purchaseLimitValidator }
+                                ]
+                            })(
+                                <Input placeholder="请填写每人限购" addonAfter="张/人"/>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="逾期占用价格"
+                    >
+                        {
+                            getFieldDecorator('beOverdueFee', {
+                                rules: [
+                                    { required: true, message: "请填写逾期占用价格" },
+                                    { validator: this.priceValidator }
+                                ]
+                            })(
+                                <Input placeholder="请填写逾期占用价格" addonAfter="元"/>
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        {...formItemLayout}
+                        label="逾期宽限天数"
+                    >
+                        {
+                            getFieldDecorator('beOverdueNub', {
+                                rules: [
+                                    { required: true, message: "请填写逾期宽限天数" },
+                                    { validator: this.beOverdueNubValidator }
+                                ]
+                            })(
+                                <Input placeholder="请填写逾期宽限天数" addonAfter="天"/>
+                            )
+                        }
+                    </FormItem>
+                    <RemarksValidator
+                        formItemLayout={formItemLayout}
+                        label="费用规则"
+                        message="请填写费用规则, 字数最多500位"
+                        loadingFlag={loadingFlag}
+                        name="costRule"
+                        form={form}
+                        propsTotal={500}
+                    />
+                </Form>
+            </Modal>
+        )
+    }
+}
+
+MyModal.propTypes = {
+    data: PropTypes.object,
+    onOk: PropTypes.func,
+    handleCancel: PropTypes.func
+}
+
+export default MyModal

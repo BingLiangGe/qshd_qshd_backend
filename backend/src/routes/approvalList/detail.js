@@ -61,7 +61,7 @@ class Detail extends React.Component {
         const { params: { id }, loading, approvalList: { detailData } } = this.props;
         return (
             <div>
-                <Card title="优惠券活动详情" bordered={false} style={styles.marginBt}>
+                <Card title="红包活动详情" bordered={false} style={styles.marginBt}>
                     {detailData && (
                         <Row>
                             <Col span={6} style={styles.cols}>
@@ -82,7 +82,7 @@ class Detail extends React.Component {
                             </Col>
                             <Col span={6} style={styles.cols}>
                                 <div style={styles.div}>券种类:</div>
-                                <div style={{ ...styles.div, ...styles.content }}>{detailData.type === 0 ? "返点优惠券" : detailData.type === 1 ? "天数卷" : detailData.type === 2 ? "满减券" : "---"}</div>
+                                <div style={{ ...styles.div, ...styles.content }}>{detailData.type === 0 ? "返点红包" : detailData.type === 1 ? "天数卷" : detailData.type === 2 ? "满减券" : "---"}</div>
                             </Col>
                             <Col span={6} style={styles.cols}>
                                 <div style={styles.div}>面额:</div>

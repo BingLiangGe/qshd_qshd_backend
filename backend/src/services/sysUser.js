@@ -14,7 +14,10 @@ export const api = {
 	reset: '/sys/sysUser/resetPwd',
 	sendVerificationCode: '/sys/sysUser/messageAuthenticationCode',
 	forgetReset: '/sys/sysUser/forgetPassword',
-	uploadLogo: '/sys/file/upload'
+	uploadLogo: '/sys/file/upload',
+    getUserRelationData: '/doc/getbusiness', //(工单)类型、故障、服务商下拉框
+    getLowerleveldepartment: '/doc/departmen/lowerleveldepartment', //(工单)根据上级部门返回下级部门 （创建部门上级部门下拉框）
+    getTreeData: '/doc/departmen/departmenttree', //部门树/部门 + 人员树
 };
 
 const services = makeApi(api);
@@ -45,6 +48,9 @@ const {
 	reset,queryAgent,
 	sendVerificationCode,
 	forgetReset,
+    getUserRelationData,
+    getLowerleveldepartment,
+    getTreeData,
 } = services;
 
 export {
@@ -58,5 +64,8 @@ export {
 	reset,
 	sendVerificationCode,
 	forgetReset,
+    getUserRelationData,
+    getLowerleveldepartment,
+    getTreeData,
 };
 export default services;

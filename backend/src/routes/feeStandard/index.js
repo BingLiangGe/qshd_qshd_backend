@@ -1,5 +1,5 @@
 /**
- * Created by lcchen on 2018/07/10.
+ * Created by Peng on 2020/03/11.
  */
 
 import React from 'react'
@@ -7,7 +7,8 @@ import { connect } from 'dva'
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
 import Table from './table'
 import Filter from './filter'
-import Detail from './detail'
+import Modal from './modal'
+import { message, Spin } from "antd"
 
 @shouldComponentUpdate
 class Index extends React.Component {
@@ -31,45 +32,75 @@ class Index extends React.Component {
         })
     }
 
-    onOk = d => {
-        this.props.dispatch({
-            type: `feeStandard/${d.id ? 'edit' : 'add'}`,
-            payload: d
+    handleOk = d => {
+        const { dispatch, feeStandard: { currentItem } } = this.props
+        const flag = currentItem.id
+        const path = flag ? "feeStandard/editItem" : "feeStandard/add"
+        new Promise((resolve, reject) => {
+            dispatch({
+                type: path,
+                payload: d,
+                resolve
+            })
+        }).then(res => {
+            message.success(`${flag ? "编辑" : "添加"}收费模式成功`)
+            let { queryData } = this.state
+            queryData = { ...queryData, random: Math.random() }
+            this.queryChange(queryData)
+            this.toggleModal(null)
+        })
+    }
+
+    toggleModal = data => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "feeStandard/set",
+            payload: {
+                currentItem: data
+            }
         })
     }
 
     render() {
         const { queryData } = this.state
         const { feeStandard, loading, dispatch } = this.props
-        const { selectedRowKeys } = feeStandard
-        const confirmLoading = loading.effects[feeStandard.detail && feeStandard.detail.id ? "feeStandard/edit" : "feeStandard/add"]
+        const { selectedRowKeys, currentItem } = feeStandard
+        const detailFlag = loading.effects["feeStandard/detail"]
 
         return (
             <div className="content-inner">
-                <Filter
-                    loading={loading}
-                    keys={selectedRowKeys}
-                    feeStandard={feeStandard}
-                    query={this.queryChange}
-                    dispatch={dispatch}
-                    exportTitle={'feeStandardExport'}
-                />
-                <Table
-                    select={this.select}
-                    feeStandard={feeStandard}
-                    selectedRowKeys={selectedRowKeys}
-                    queryData={queryData}
-                    loading={loading}
-                    dispatch={dispatch}
-                    exportTitle={'feeStandardExport'}
-                />
-                <Detail
-                    dispatch={dispatch}
-                    confirmLoading={confirmLoading}
-                    detail={feeStandard.detail}
-                    onOk={this.onOk}
-                    loading={loading}
-                />
+                <Spin tip="获取数据中..." spinning={!!detailFlag}>
+                    <Filter
+                        toggleModal={this.toggleModal}
+                        loading={loading}
+                        keys={selectedRowKeys}
+                        feeStandard={feeStandard}
+                        query={this.queryChange}
+                        dispatch={dispatch}
+                        exportTitle={'feeStandardExport'}
+                    />
+                    <Table
+                        toggleModal={this.toggleModal}
+                        select={this.select}
+                        feeStandard={feeStandard}
+                        selectedRowKeys={selectedRowKeys}
+                        queryData={queryData}
+                        loading={loading}
+                        dispatch={dispatch}
+                        exportTitle={'feeStandardExport'}
+                    />
+                    {
+                        currentItem ?
+                            <Modal
+                                data={currentItem}
+                                loading={loading}
+                                dispatch={dispatch}
+                                onOk={this.handleOk}
+                                handleCancel={() => this.toggleModal(null)}
+                            />
+                            : null
+                    }
+                </Spin>
             </div>
         )
     }

@@ -8,8 +8,8 @@ import FillterComponent from "@/components/pages/FillterComponent"
 
 
 export const options = [
-    { name: '优惠券ID', value: 'couponId' },
-    { name: '优惠券名称', value: 'name' },
+    { name: '红包ID', value: 'couponId' },
+    { name: '红包名称', value: 'name' },
 ];
 
 export const workStatus = [

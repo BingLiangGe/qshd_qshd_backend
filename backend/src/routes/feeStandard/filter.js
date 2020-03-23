@@ -14,7 +14,10 @@ const styles = {
     },
     input: {
         marginRight: "1em"
-    }
+    },
+    select: {
+        width: '10em'
+    },
 }
 
 export const options = [
@@ -95,7 +98,7 @@ class IndexFilter extends Component {
                         <Input onPressEnter={this.search} placeholder="输入收费名称关键字" style={styles.input} value={keyWord}
                                onChange={e => this.setState({ keyWord: e.target.value })}/>
                         <Select style={styles.select} value={optionsVal}
-                                onChange={(val) => this.setState({ optionsVal: val })}>
+                                onChange={(val) => this.setState({ optionsVal: val, keyWord: undefined })}>
                             {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                         </Select>
                     </Col>
@@ -108,7 +111,7 @@ class IndexFilter extends Component {
                         <Button
                             type="primary"
                             style={styles.but}
-                            onClick={this.add}
+                            onClick={() => this.props.toggleModal({ id: null })}
                             icon="plus"
                             className="opt-but"
                         >

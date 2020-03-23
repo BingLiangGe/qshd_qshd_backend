@@ -1,14 +1,27 @@
-import React, { Component } from 'react';
-import { Table, Filter, AddModal } from './components';
+import React, { Component } from 'react'
+import { Table, Filter, AddModal } from './components'
+import { connect } from "dva"
 
+@connect(
+    ({ appVersion, loading }) => ({ appVersion, loading })
+)
 export default class AppVersion extends Component {
-  render() {
-    return (
-      <div className="content-inner">
-        <AddModal />
-        <Filter />
-        <Table />
-      </div>
-    );
-  }
+    render() {
+        const { appVersion, loading, dispatch } = this.props
+        return (
+            <div className="content-inner">
+                {
+                    appVersion.addVisible ?
+                        <AddModal
+                            appVersion={appVersion}
+                            dispatch={dispatch}
+                            loading={loading}
+                        />
+                        : null
+                }
+                <Filter/>
+                <Table/>
+            </div>
+        )
+    }
 }

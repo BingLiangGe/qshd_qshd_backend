@@ -8,9 +8,13 @@ import Filter from './Filter'
 import Modal from './Modal'
 
 const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
-    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys } = sysUser
+    const { list, pagination, currentItem, modalVisible, modalType, isMotion, selectedRowKeys, treeData, userRelationData, departmentId } = sysUser
 
     const modalProps = {
+        dispatch,
+        departmentId,
+        treeData,
+        userRelationData,
         item: modalType === 'create' ? {
             ext: {},
             isEnable: 1,
@@ -22,9 +26,11 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
         title: `${modalType === 'create' ? '添加' : '更新'}`,
         wrapClassName: 'vertical-center-modal',
         onOk(data) {
+            const { dtoList } = userRelationData
+            const newData = dtoList[data["businessId"]]
             dispatch({
                 type: `sysUser/${modalType}`,
-                payload: data
+                payload: { ...data, businessName: newData.name, businessType: newData.type }
             })
         },
         onCancel() {
@@ -135,6 +141,10 @@ const SysUser = ({ location, app, dispatch, sysUser, loading, roles }) => {
     }
 
     const filterProps = {
+        dispatch: dispatch,
+        departmentId,
+        treeData,
+        userRelationData,
         isMotion,
         onDel,
         filter: {

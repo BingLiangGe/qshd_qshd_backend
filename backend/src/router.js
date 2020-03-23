@@ -1945,18 +1945,69 @@ const Routers = ({ history, app }) => {
                     }
                 },
                 {
-            		path: 'stationAmountDetails',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/stationAmountDetails'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/stationAmountDetails'));
-            				}
-            			}, 'stationAmountDetails');
-            		},
-            	},
-            	{/***/}, // 作为脚本替换路由识别的字符，不可删
+                    path: 'stationAmountDetails',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/stationAmountDetails'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/stationAmountDetails'))
+                            }
+                        }, 'stationAmountDetails')
+                    }
+                },
+                {
+                    path: 'workOrderType',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/workOrderType'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/workOrderType'))
+                            }
+                        }, 'workOrderType')
+                    }
+                },
+                {
+                    path: 'workOrderList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/workOrderList'))
+                            registerModel(app, require('./models/sysUser'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/workOrderList'))
+                            }
+                        }, 'workOrderList')
+                    }
+                },
+                {
+                    path: 'workOrderFaultType',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/workOrderFaultType'))
+                            registerModel(app, require('./models/sysUser'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/workOrderFaultType'))
+                            }
+                        }, 'workOrderFaultType')
+                    }
+                },
+                {
+                    path: 'workOrderClassManage',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/workOrderClassManage'))
+                            registerModel(app, require('./models/sysUser'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/workOrderClassManage'))
+                            }
+                        }, 'workOrderClassManage')
+                    }
+                },
+                {/***/ }, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
                     getComponent(nextState, cb) {

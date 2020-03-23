@@ -2,15 +2,15 @@ import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import { Form, Input } from "antd"
 
-const FormItem = Form.Item;
+const FormItem = Form.Item
 
 const styles = {
     countsSpan: {
         position: "absolute",
         bottom: "0",
         transform: "translateX(20%)",
-        color: "#999",
-    },
+        color: "#999"
+    }
 }
 
 /**
@@ -26,13 +26,13 @@ const styles = {
  * @param propsTotal 输入总数 默认: 120
  * @param name form.item组件的name 默认: "remarks"
  * @param inputCounts 编辑状态下输入的个数 默认: 0
- *      
+ *
  */
 class RemarksValidator extends Component {
     constructor(props) {
         super(props)
         this.state = {
-            inputCounts: 0,//内容输入个数
+            inputCounts: 0//内容输入个数
 
         }
     }
@@ -65,7 +65,7 @@ class RemarksValidator extends Component {
     }
 
     render() {
-        const { formItemLayout, form: { getFieldDecorator }, required, message, label, loadingFlag, propsTotal, name } = this.props
+        const { formItemLayout, form: { getFieldDecorator, getFieldValue }, required, message, label, loadingFlag, propsTotal, name } = this.props
         const { inputCounts } = this.state
 
         return (
@@ -85,7 +85,8 @@ class RemarksValidator extends Component {
                         autosize={{ minRows: 4, maxRows: 6 }}
                     />)
                 }
-                <span style={styles.countsSpan}>{inputCounts}/{propsTotal}</span>
+                <span
+                    style={styles.countsSpan}>{getFieldValue(name) ? getFieldValue(name).length : 0}/{propsTotal}</span>
             </FormItem>
         )
     }
@@ -102,13 +103,13 @@ RemarksValidator.propTypes = {
     name: PropTypes.string,
     inputCounts: PropTypes.oneOfType([
         PropTypes.string,
-        PropTypes.number,
+        PropTypes.number
     ])
 }
 RemarksValidator.defaultProps = {
     formItemLayout: {
         labelCol: { span: 6 },
-        wrapperCol: { span: 14 },
+        wrapperCol: { span: 14 }
     },
     form: PropTypes.object.required,
     required: true,
@@ -117,7 +118,7 @@ RemarksValidator.defaultProps = {
     loadingFlag: false,
     propsTotal: 120,
     name: "remarks",
-    inputCounts: 0,
+    inputCounts: 0
 }
 
 export default RemarksValidator

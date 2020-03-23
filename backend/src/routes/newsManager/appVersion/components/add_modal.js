@@ -1,26 +1,43 @@
 import React, { Component } from 'react'
-import { Form, Input, Modal, Upload, Icon, Button, Radio } from 'antd'
+import { Form, Input, Modal, Upload, Progress, Button, Radio } from 'antd'
 import { connect } from 'dva'
+import axios from "axios"
 
 const FormItem = Form.Item
 const TextArea = Input.TextArea
 const RadioGroup = Radio.Group
+const CancelToken = axios.CancelToken
+let cancel = null
 
-@connect(
-    ({ appVersion, loading }) => ({ appVersion, loading })
-)
+
+const styles = {
+    progressContainer: {
+        position: "absolute",
+        left: "50%",
+        top: "50%",
+        padding: "40px",
+        transform: "translate(-50%,-50%)",
+        backgroundColor: "rgba(0,0,0,0.3)",
+        zIndex: "1000",
+        borderRadius: "10px"
+    }
+}
+
 @Form.create()
 export default class AddModal extends Component {
 
     state = {
-        file: ''
+        file: '',
+        percent: 0,
+        progressStatus: ""
     }
 
     componentWillReceiveProps(nextProps) {
         if (!nextProps.appVersion.addVisible && this.props.appVersion.addVisible) {
             this.props.form.resetFields()
             this.setState({
-                file: ''
+                file: '',
+                percent: 0
             })
             this.upload.setState({
                 fileList: []
@@ -28,10 +45,19 @@ export default class AddModal extends Component {
         }
     }
 
+    componentWillUnmount() {
+        cancel("取消上传")
+    }
+
     onCancel = () => {
         const { loading } = this.props
-        const loadingFlag = loading.effects["appVersion/create"]
-        !loadingFlag && this.props.dispatch({
+        // const loadingFlag = loading.effects["appVersion/create"]
+        // !loadingFlag && this.props.dispatch({
+        //     type: 'appVersion/set',
+        //     addVisible: false
+        // })
+        cancel("取消上传")
+        this.props.dispatch({
             type: 'appVersion/set',
             addVisible: false
         })
@@ -43,9 +69,40 @@ export default class AddModal extends Component {
             if (err) {
                 return
             }
-            dispatch({
-                type: 'appVersion/create',
-                payload: values
+            this.setState({
+                progressStatus: "active"
+            })
+            new Promise((resolve, reject) => {
+                dispatch({
+                    type: 'appVersion/create',
+                    payload: values,
+                    resolve,
+                    onUploadProgress: (progressEvent) => {
+                        if (progressEvent && progressEvent.lengthComputable) {
+                            let percent = Math.floor((progressEvent.loaded / progressEvent.total) * 100)
+                            if (percent >= 99) {
+                                percent = 99.99
+                            }
+                            this.setState({
+                                percent
+                            })
+                        }
+                    },
+                    cancelToken: new CancelToken((c) => cancel = c)
+                })
+            }).then(res => {
+                let progressStatus = "exception"
+                if (res) {
+                    progressStatus = "success"
+                }
+                this.setState({
+                    progressStatus: progressStatus
+                })
+                setTimeout(() => {
+                    this.setState({
+                        percent: 0
+                    })
+                }, 500)
             })
         })
     }
@@ -67,6 +124,7 @@ export default class AddModal extends Component {
 
     render() {
         const { form: { getFieldDecorator }, appVersion, loading } = this.props
+        const { percent, progressStatus } = this.state
         const FormItemCol = {
             labelCol: {
                 span: 6
@@ -95,7 +153,7 @@ export default class AddModal extends Component {
                                     message: '请输入APP版本号'
                                 }
                             ]
-                        })(<Input/>)}
+                        })(<Input disabled={loadingFlag}/>)}
                     </FormItem>
                     <FormItem label="APP安装包" {...FormItemCol}>
                         {getFieldDecorator('file', {
@@ -111,11 +169,20 @@ export default class AddModal extends Component {
                                 listType="text"
                                 customRequest={this.selApk}
                                 onChange={this.fileChange}
+                                disabled={loadingFlag}
+                                onRemove={() => !loadingFlag}
                             >
                                 {!this.state.file && <Button icon="upload">选择文件</Button>}
                             </Upload>
                         )}
                     </FormItem>
+                    {
+                        percent ?
+                            <div style={styles.progressContainer}>
+                                <Progress type="circle" percent={percent} status={progressStatus}/>
+                            </div>
+                            : null
+                    }
                     <FormItem label="更新说明" {...FormItemCol}>
                         {getFieldDecorator('description', {
                             rules: [
@@ -124,7 +191,7 @@ export default class AddModal extends Component {
                                     message: '请输入更新说明'
                                 }
                             ]
-                        })(<TextArea style={{ resize: 'none' }} rows={4}/>)}
+                        })(<TextArea style={{ resize: 'none' }} disabled={loadingFlag} rows={4}/>)}
                     </FormItem>
                     <FormItem label="是否强制" {...FormItemCol}>
                         {getFieldDecorator('compulsory', {
@@ -136,14 +203,14 @@ export default class AddModal extends Component {
                                 }
                             ]
                         })(
-                            <RadioGroup>
+                            <RadioGroup disabled={loadingFlag}>
                                 <Radio value={true}>强制</Radio>
                                 <Radio value={false}>不强制</Radio>
                             </RadioGroup>
                         )}
                     </FormItem>
-                    <input style={{ display: 'none' }} type="file" onChange={this.inputChange}
-                           ref={n => this.input = n}/>
+                    {/*<input style={{ display: 'none' }} type="file" onChange={this.inputChange}*/}
+                    {/*       ref={n => this.input = n}/>*/}
                 </Form>
             </Modal>
         )

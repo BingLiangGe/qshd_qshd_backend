@@ -52,10 +52,10 @@ class Detail extends React.Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
-            channel: _.get(props, 'detail.channel'),
-            name: _.get(props, 'detail.name', ''),
-            price: _.get(props, 'detail.price', ''),
-            deposit: _.get(props, 'detail.deposit', ''),
+            channel: _.get(props, 'detail.channel', ""),
+            name: _.get(props, 'detail.name', ""),
+            price: _.get(props, 'detail.price', ""),
+            deposit: _.get(props, 'detail.deposit', ""),
             discountType: _.get(props, 'detail.discountType', 0),
             serviceType: _.get(props, 'detail.serviceType', 0),
             free: _.get(props, 'detail.free', 0),
@@ -63,7 +63,7 @@ class Detail extends React.Component {
             beOverdueFee: _.get(props, 'detail.beOverdueFee', 0),
             beOverdueNub: _.get(props, 'detail.beOverdueNub', 0),
             costRule: _.get(props, 'detail.costRule', ""),
-            inputCounts: props.detail && props.detail.costRule && props.detail.costRule.length ? props.detail.costRule : 0,
+            inputCounts: props.detail && props.detail.costRule && props.detail.costRule.length ? props.detail.costRule.length : 0,
             error: {}
         }
     }
@@ -71,7 +71,7 @@ class Detail extends React.Component {
     componentWillReceiveProps(nextProps) {
         let { detail } = nextProps
         const newState = {}
-        if (detail !== this.props.detail) {
+        if (detail && detail.id && detail !== this.props.detail) {
             detail = detail || {}
             newState.channel = /[0-9]/g.test(detail.channel) ? detail.channel : ""
             newState.name = detail.name
@@ -84,14 +84,15 @@ class Detail extends React.Component {
             newState.beOverdueFee = detail.beOverdueFee
             newState.beOverdueNub = detail.beOverdueNub
             newState.costRule = detail.costRule
+            newState.inputCounts = detail.costRule.length
             newState.error = {}
         }
 
         const newInputCounts = detail && detail.costRule && detail.costRule.length ? detail.costRule.length : 0
-
-        this.setState({ ...newState, inputCounts: newInputCounts }, () => {
+        const { inputCounts } = this.state
+        this.setState({ ...newState, inputCounts: detail.id && inputCounts < 1 ? newInputCounts : inputCounts }, () => {
             if (!detail) return
-            const sv = !detail.province && !detail.city ? [] : [ detail.province, detail.city ]
+            const sv = !detail.province && !detail.city ? [] : [detail.province, detail.city]
             this.area && sv.length ? this.area.setValue(sv) : null
 
             const { promotionList, giveList } = detail
@@ -141,16 +142,19 @@ class Detail extends React.Component {
             if (!d[k] && k !== 'discountType' && k !== "serviceType") {
                 if (k === "channel" || k === "free") {
                     if (!/[0-9]/g.test(d[k]))
-                        newError[k] = `${ keys[k] }为必选项`
+                        newError[k] = `${keys[k]}为必选项`
+                } else if (k === "purchaseLimit") {
+                    if (isNaN(parseInt(d[k])))
+                        newError[k] = `${keys[k]}为必填项`
                 } else {
-                    newError[k] = `${ keys[k] }为必填项`
+                    newError[k] = `${keys[k]}为必填项`
                 }
             }
         }
         if (newError.province || newError.city) {
             delete newError.province
             delete newError.city
-            newError.area = `${ keys.area }为必填项`
+            newError.area = `${keys.area}为必填项`
         }
 
         if (Object.keys(newError).some(k => newError[k])) {
@@ -263,8 +267,8 @@ class Detail extends React.Component {
         const { error } = this.state
         let val = e.target.value.replace(/(^\s*)|(\s*$)/g, "")
         const costRuleError = !val ? '费用规则不能为空' : null
-        if (val.length > 200) {
-            val = val.substr(0, 200)
+        if (val.length > 500) {
+            val = val.substr(0, 500)
         }
         this.setState({ error: { ...error, costRule: costRuleError }, costRule: val, inputCounts: val.length })
     }
@@ -312,105 +316,106 @@ class Detail extends React.Component {
         const { channel, name, price, deposit, discountType = 0, serviceType = 0, free = 0, beOverdueFee, purchaseLimit, beOverdueNub, costRule, inputCounts, error } = this.state
         const { detail, loading } = this.props
         const isDetail = detail && !!detail.id
-        const loadingFlag = loading.effects[`feeStandard/${ isDetail ? 'edit' : 'add' }`]
+        const loadingFlag = loading.effects[`feeStandard/${isDetail ? 'edit' : 'add'}`]
         return (
             <Modal
-                title={ detail && detail.id ? '收费模式详情' : '添加收费模式' }
-                visible={ !!detail }
-                confirmLoading={ loadingFlag }
-                maskClosable={ false }
-                onOk={ this.onOk }
-                onCancel={ this.handleCancel }
+                title={detail && detail.id ? '收费模式详情' : '添加收费模式'}
+                visible={!!detail}
+                confirmLoading={loadingFlag}
+                maskClosable={false}
+                onOk={this.onOk}
+                onCancel={this.handleCancel}
                 // key={!!detail ? 'feeModal' : Math.random()}
             >
                 <Form layout="horizontal">
                     <FormItem
                         label="渠道配置"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.channel }
-                        validateStatus={ error.channel ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.channel}
+                        validateStatus={error.channel ? 'error' : null}
                         required
                     >
-                        <Select value={ channel } onChange={ this.channelChange } style={ { width: '80%' } }>
+                        <Select value={channel} onChange={this.channelChange} style={{ width: '80%' }}>
                             <Option value="">请选择渠道</Option>
-                            <Option value={ 0 }>骑士换电</Option>
-                            <Option value={ 1 }>美团</Option>
+                            <Option value={0}>骑士换电</Option>
+                            <Option value={1}>美团</Option>
                         </Select>
                     </FormItem>
                     <FormItem
                         label="收费名称"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.name }
-                        validateStatus={ error.name ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.name}
+                        validateStatus={error.name ? 'error' : null}
                         required
                     >
-                        <Input value={ name } onChange={ this.nameChange } placeholder="请输入收费名称"
-                               style={ { width: '80%' } }/>
+                        <Input value={name} onChange={this.nameChange} placeholder="请输入收费名称"
+                               style={{ width: '80%' }}/>
                     </FormItem>
                     <FormItem
                         label="收费地区"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.area }
-                        validateStatus={ error.area ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.area}
+                        validateStatus={error.area ? 'error' : null}
                         required
                     >
                         <ProvinceSelect
-                            style={ { width: '80%' } }
-                            ref={ d => this.area = d }
-                            onChange={ this.areaChange }
+                            style={{ width: '80%' }}
+                            ref={d => this.area = d}
+                            onChange={this.areaChange}
                             placeholder="请选择收费地区"
                         />
                     </FormItem>
                     <FormItem
                         label="服务类型"
-                        { ...formItemLayout }
+                        {...formItemLayout}
                         required
                     >
-                        <RadioGroup onChange={ this.serviceTypeChange } value={ serviceType }>
-                            <Radio value={ 0 }>单电</Radio>
-                            <Radio value={ 1 }>双电</Radio>
+                        <RadioGroup onChange={this.serviceTypeChange} value={serviceType}>
+                            <Radio value={0}>单电</Radio>
+                            <Radio value={1}>双电</Radio>
                         </RadioGroup>
 
                     </FormItem>
                     <FormItem
                         label="基础单价"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.price }
-                        validateStatus={ error.price ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.price}
+                        validateStatus={error.price ? 'error' : null}
                         required
                     >
-                        <Input value={ price } onChange={ this.priceChange } placeholder="请输入基础单价"
-                               style={ { width: '80%' } }/> 元/天
+                        <Input value={price} onChange={this.priceChange} placeholder="请输入基础单价"
+                               style={{ width: '80%' }}/> 元/天
                     </FormItem>
                     <FormItem
                         label="缴纳押金"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.deposit }
-                        validateStatus={ error.deposit ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.deposit}
+                        validateStatus={error.deposit ? 'error' : null}
                         required
                     >
-                        <Input value={ deposit } onChange={ this.depositChange } placeholder="请输入基础单价"
-                               style={ { width: '80%' } }/> 元
+                        <Input value={deposit} onChange={this.depositChange} placeholder="请输入基础单价"
+                               style={{ width: '80%' }}/> 元
                     </FormItem>
                     <FormItem
                         label="是否免押金"
-                        { ...formItemLayout }
+                        {...formItemLayout}
                         required
                     >
-                        <RadioGroup onChange={ this.freeTypeChange } value={ free }>
-                            <Radio value={ 0 }>不免押金</Radio>
-                            <Radio value={ 1 }>免押金</Radio>
+                        <RadioGroup onChange={this.freeTypeChange} value={free}>
+                            <Radio value={0}>不免押金</Radio>
+                            <Radio value={1}>免押金</Radio>
                         </RadioGroup>
 
                     </FormItem>
                     <FormItem
                         label="优惠信息"
-                        { ...formItemLayout }
+                        {...formItemLayout}
+                        required
                     >
-                        <RadioGroup onChange={ this.radioChange } value={ discountType }>
-                            <Radio value={ 0 }>不享受</Radio>
-                            <Radio value={ 1 }>促销价格</Radio>
-                            <Radio value={ 2 }>满送优惠</Radio>
+                        <RadioGroup onChange={this.radioChange} value={discountType}>
+                            <Radio value={0}>不享受</Radio>
+                            <Radio value={1}>促销价格</Radio>
+                            <Radio value={2}>满送优惠</Radio>
                         </RadioGroup>
 
                     </FormItem>
@@ -418,15 +423,15 @@ class Detail extends React.Component {
                         discountType === 1 && (
                             <FormItem
                                 label="促销价格"
-                                hasFeedback { ...formItemLayout }
-                                help={ error.promotionList }
-                                validateStatus={ error.promotionList ? 'error' : null }
+                                hasFeedback {...formItemLayout}
+                                help={error.promotionList}
+                                validateStatus={error.promotionList ? 'error' : null}
                             >
                                 <AddItem
-                                    type={ 1 }
-                                    ref={ d => this.promote = d }
-                                    defaultValue={ detail ? detail.promotionList : [] }
-                                    statusChange={ this.promotionChange }
+                                    type={1}
+                                    ref={d => this.promote = d}
+                                    defaultValue={detail ? detail.promotionList : []}
+                                    statusChange={this.promotionChange}
                                 />
                             </FormItem>
                         )
@@ -435,22 +440,22 @@ class Detail extends React.Component {
                         discountType === 2 && (
                             <FormItem
                                 label="满送优惠"
-                                hasFeedback { ...formItemLayout }
-                                help={ error.giveList }
-                                validateStatus={ error.giveList ? 'error' : null }
+                                hasFeedback {...formItemLayout}
+                                help={error.giveList}
+                                validateStatus={error.giveList ? 'error' : null}
                             >
                                 <AddItem
-                                    type={ 2 }
-                                    ref={ d => this.give = d }
-                                    defaultValue={ detail ? detail.giveList : [] }
-                                    statusChange={ this.giveChange }
+                                    type={2}
+                                    ref={d => this.give = d}
+                                    defaultValue={detail ? detail.giveList : []}
+                                    statusChange={this.giveChange}
                                 />
                             </FormItem>
                         )
                     }
 
                     <FormItem
-                        label={ (
+                        label={(
                             <span>
                                 每人限购&nbsp;
                                 <Tooltip
@@ -459,43 +464,43 @@ class Detail extends React.Component {
                                             每人限购的数量,
                                             <div>
                                                 <span
-                                                    style={ { color: "#f04134" } }>0 </span>为不限制数量
+                                                    style={{ color: "#f04134" }}>0 </span>为不限制数量
                                             </div>
                                         </div>
                                     }>
                                                     <Icon type="question-circle-o"/>
                                                 </Tooltip>
                                             </span>
-                        ) }
-                        hasFeedback { ...formItemLayout }
-                        help={ error.purchaseLimit }
-                        validateStatus={ error.purchaseLimit ? 'error' : null }
+                        )}
+                        hasFeedback {...formItemLayout}
+                        help={error.purchaseLimit}
+                        validateStatus={error.purchaseLimit ? 'error' : null}
                         required
                     >
-                        <Input value={ purchaseLimit } onChange={ this.purchaseLimitFeeChange } placeholder="请输入每人限购数量"
-                               style={ { width: '80%' } }/> 张/人
+                        <Input value={purchaseLimit} onChange={this.purchaseLimitFeeChange} placeholder="请输入每人限购数量"
+                               style={{ width: '80%' }}/> 张/人
                     </FormItem>
 
                     <FormItem
                         label="逾期占用价格"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.beOverdueFee }
-                        validateStatus={ error.beOverdueFee ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.beOverdueFee}
+                        validateStatus={error.beOverdueFee ? 'error' : null}
                         required
                     >
-                        <Input value={ beOverdueFee } onChange={ this.beOverdueFeeChange } placeholder="请输入逾期占用价格"
-                               style={ { width: '80%' } }/> 元
+                        <Input value={beOverdueFee} onChange={this.beOverdueFeeChange} placeholder="请输入逾期占用价格"
+                               style={{ width: '80%' }}/> 元
                     </FormItem>
 
                     <FormItem
                         label="逾期宽限天数"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.beOverdueNub }
-                        validateStatus={ error.beOverdueNub ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.beOverdueNub}
+                        validateStatus={error.beOverdueNub ? 'error' : null}
                         required
                     >
-                        <Input value={ beOverdueNub } onChange={ this.beOverdueNubChange } placeholder="请输入逾期宽限天数"
-                               style={ { width: '80%' } }/> 天
+                        <Input value={beOverdueNub} onChange={this.beOverdueNubChange} placeholder="请输入逾期宽限天数"
+                               style={{ width: '80%' }}/> 天
                     </FormItem>
 
                     {
@@ -503,29 +508,29 @@ class Detail extends React.Component {
                             // <FormItem label="设备数量" hasFeedback {...formItemLayout}>
                             //     {detail.deviceCount || '---'}
                             // </FormItem>,
-                            <FormItem label="修改时间" hasFeedback { ...formItemLayout }>
-                                { detail.utime || '---' }
+                            <FormItem label="修改时间" hasFeedback {...formItemLayout}>
+                                {detail.utime || '---'}
                             </FormItem>,
-                            <FormItem label="创建时间" hasFeedback { ...formItemLayout }>
-                                { detail.ctime || '---' }
+                            <FormItem label="创建时间" hasFeedback {...formItemLayout}>
+                                {detail.ctime || '---'}
                             </FormItem>
                         ] : null
                     }
 
                     <FormItem
                         label="费用规则"
-                        hasFeedback { ...formItemLayout }
-                        help={ error.costRule }
-                        validateStatus={ error.costRule ? 'error' : null }
+                        hasFeedback {...formItemLayout}
+                        help={error.costRule}
+                        validateStatus={error.costRule ? 'error' : null}
                         required
                     >
                         <TextArea
-                            value={ costRule }
-                            onChange={ this.costRuleChange }
-                            autosize={ { minRows: 4 } }
-                            style={ { paddingBottom: "25px", maxWidth: "80%" } }
+                            value={costRule}
+                            onChange={this.costRuleChange}
+                            autosize={{ minRows: 4 }}
+                            style={{ paddingBottom: "25px", maxWidth: "80%" }}
                             placeholder="请输入费用规则"/>
-                        <span style={ styles.countsSpan }>{ inputCounts }/200</span>
+                        <span style={styles.countsSpan}>{inputCounts}/500</span>
                     </FormItem>
                 </Form>
             </Modal>

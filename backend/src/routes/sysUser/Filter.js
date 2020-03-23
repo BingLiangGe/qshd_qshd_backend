@@ -4,6 +4,7 @@ import moment from 'moment'
 import { FilterItem } from '../../components'
 import { Form, Button, Row, Col, DatePicker, Input, Cascader, Switch } from 'antd'
 import FillterComponent from "@/components/pages/FillterComponent"
+import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 
 const Search = Input.Search
 const { RangePicker } = DatePicker
@@ -26,20 +27,26 @@ const options = [
     { name: '手机号', value: 'mobile' }
 ]
 
-const Filter = ({
-    onAdd,
-    isMotion,
-    switchIsMotion,
-    onFilterChange,
-    filter,
-    onDel,
-    form: {
-        getFieldDecorator,
-        getFieldsValue,
-        setFieldsValue
-    },
-    searchQuery
-}) => {
+const Filter = (
+    {
+        departmentId,
+        dispatch,
+        treeData,
+        userRelationData,
+        onAdd,
+        isMotion,
+        switchIsMotion,
+        onFilterChange,
+        filter,
+        onDel,
+        form: {
+            getFieldDecorator,
+            getFieldsValue,
+            setFieldsValue
+        },
+        searchQuery
+    }
+) => {
     const key = "username"
 
     const handleSubmit = () => {
@@ -79,15 +86,36 @@ const Filter = ({
         initialCtime[1] = moment(filter.createTime[1])
     }
 
+    const changeTreeSelectValue = (val) => {
+        dispatch({
+            type: "sysUser/set",
+            payload: {
+                departmentId: val
+            }
+        })
+    }
+
+    const resetCallBack = (state) => {
+        changeTreeSelectValue()
+    }
     return (
-        <Row gutter={24} style={{ marginBottom: '1em' }}>
+        <Row gutter={ 24 } style={ { marginBottom: '1em' } }>
             <FillterComponent
-                searchInput={{
+                searchInput={ {
                     options,
                     key
-                }}
-                searchButtons={{ searchCallBack: searchQuery }}
-            />
+                } }
+                searchButtons={ { searchCallBack: searchQuery, resetCallBack } }
+                otherParams={ { departmentId } }
+            >
+                <div style={ { width: "30em", paddingLeft: '1em' } }>
+                    <CustomTreeSelectAll
+                        onChange={ changeTreeSelectValue }
+                        treeData={ treeData }
+                        value={ departmentId }
+                    />
+                </div>
+            </FillterComponent>
             {/* <Col {...ColProps} xl={{ span: 4 }} md={{ span: 8 }}>
 				{getFieldDecorator('username', { initialValue: username })(<Search placeholder="搜索名字"  onSearch={handleSubmit} />)}
 			</Col>
@@ -108,10 +136,10 @@ const Filter = ({
 						<Button  type="ghost" onClick={onAdd}icon="plus" className="opt-but">添加</Button>
 					</div>
 				</div>
-			</Col> */}
-            <div style={{ textAlign: 'right' }}>
-                <Button type="primary" onClick={onAdd} icon="plus" className="opt-but">添加</Button>
-                <Button type="primary" onClick={onDel} icon="delete" className="opt-but">删除</Button>
+			</Col> */ }
+            <div style={ { textAlign: 'right' } }>
+                <Button type="primary" onClick={ onAdd } icon="plus" className="opt-but">添加</Button>
+                <Button type="primary" onClick={ onDel } icon="delete" className="opt-but">删除</Button>
             </div>
         </Row>
     )
@@ -123,7 +151,8 @@ Filter.propTypes = {
     switchIsMotion: PropTypes.func,
     form: PropTypes.object,
     filter: PropTypes.object,
-    onFilterChange: PropTypes.func
+    onFilterChange: PropTypes.func,
+    userRelationData: PropTypes.array
 }
 
 export default Form.create()(Filter)

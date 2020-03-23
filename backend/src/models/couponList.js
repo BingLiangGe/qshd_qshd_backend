@@ -135,7 +135,7 @@ export default modelExtend(pageModel, {
                         type: 'edit',
                         payload: null
                     });
-                    message.success("添加优惠券成功")
+                    message.success("添加红包成功")
                     yield put({
                         type: "query",
                         payload: {
@@ -145,7 +145,7 @@ export default modelExtend(pageModel, {
                         }
                     })
                 } else {
-                    message.error("添加优惠券失败")
+                    message.error("添加红包失败")
                 }
             }
         },
