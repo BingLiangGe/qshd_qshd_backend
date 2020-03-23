@@ -182,6 +182,8 @@ class Sample extends Component {
                 remarks: fieldsValue.remarks,
                 peopleLimitNumber: fieldsValue.peopleLimitNumber,
                 city: fieldsValue.city,
+                userType: fieldsValue.userType,
+                productType: fieldsValue.productType,
                 giveType: fieldsValue.giveType ? 1 : 0
             }
 
