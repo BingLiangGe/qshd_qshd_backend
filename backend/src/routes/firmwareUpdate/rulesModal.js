@@ -55,7 +55,6 @@ class RulesModal extends React.Component {
         const { tabsKey } = this.state
 
         validateFields((err, values) => {
-            console.log(values)
             if (err) { return; }
             const beginTime = values ? values[`time${tabsKey}`][0].format('YYYY-MM-DD HH:mm:ss') : undefined
             const endTime = values ? values[`time${tabsKey}`][1].format('YYYY-MM-DD HH:mm:ss') : undefined
@@ -97,14 +96,12 @@ class RulesModal extends React.Component {
         const { form: { setFieldsValue } } = this.props
         const { dateRange, tabsKey } = this.state
         this.setState({ tabsKey: key })
-        console.log(dateRange)
         dateRange && setFieldsValue({ [`time${tabsKey}`]: dateRange })
     }
 
     changeTime = (value) => {
         const { form: { setFieldsValue } } = this.props
         const { tabsKey } = this.state
-        console.log(value[0].format("YYYY-MM-DD HH:mm:ss"));
         this.setState({ dateRange: value })
         setFieldsValue({ [`time${tabsKey}`]: value })
     }
@@ -218,7 +215,7 @@ class RulesModal extends React.Component {
                             >
                                 {
                                     macList.map(item => {
-                                        return <Option key={item}>{item}</Option>
+                                        return <Option key={item.mac}>{item.name} - {item.mac}</Option>
                                     })
                                 }
                             </Select>
