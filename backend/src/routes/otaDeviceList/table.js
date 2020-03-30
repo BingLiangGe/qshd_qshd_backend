@@ -2,14 +2,14 @@
  * Created by C:\Users\admin on 2019/04/03.
  */
 
-import React, { Component } from 'react';
-import { Table } from 'antd';
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/otaDeviceList';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
-import moment from "moment";
+import React, { Component } from 'react'
+import { Table } from 'antd'
+import { Link } from 'dva/router'
+import { defaultData } from '../../services/otaDeviceList'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
+import moment from "moment"
 import { tableScrollWidth } from "@/configs/config"
 
 export const columns = [
@@ -23,6 +23,13 @@ export const columns = [
         title: '设备MAC',
         key: 'mac',
         dataIndex: 'mac',
+        render: t => t || "---"
+    },
+    {
+        title: '版本号',
+        width: '20%',
+        key: 'version',
+        dataIndex: 'version',
         render: t => t || "---"
     },
     {
@@ -45,26 +52,26 @@ export const columns = [
     },
     {
         title: '操作',
-        key: 'opt',
+        key: 'opt'
     }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
-            current: 1, size: 20,
-        };
-        this.queryApi = 'otaDeviceList/query';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+            current: 1, size: 20
+        }
+        this.queryApi = 'otaDeviceList/query'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     renderOpt = (text, record) => (
         <div>
@@ -73,12 +80,12 @@ class IndexTable extends Component {
     )
 
     render() {
-        const { select, selectedRowKeys, otaDeviceList: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current } = this.state;
+        const { select, selectedRowKeys, otaDeviceList: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
@@ -98,9 +105,9 @@ class IndexTable extends Component {
                     rowKey="mac"
                 />
             </div>
-        );
+        )
     }
 }
 
-export default IndexTable;
+export default IndexTable
 
