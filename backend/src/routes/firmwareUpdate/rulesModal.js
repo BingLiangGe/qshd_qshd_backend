@@ -73,7 +73,7 @@ class RulesModal extends React.Component {
                 if (mac.length) {
                     Object.assign(obj, { cabinetMacList: mac })
                 } else {
-                    message.warning("请选择电池条码")
+                    message.warning("请选择mac")
                     return
                 }
             }
@@ -114,8 +114,8 @@ class RulesModal extends React.Component {
         const loadingShow = loading.effects["firmwareUpdate/addRule"]
         return (
             <Form.Item
-                labelCol={{ span: 6 }}
-                wrapperCol={{ span: 18 }}
+                labelCol={{ span: 5 }}
+                wrapperCol={{ span: 19 }}
                 label={(
                     <span>
                         开始结束时间&nbsp;
@@ -156,8 +156,8 @@ class RulesModal extends React.Component {
             <Form {...formItemLayout} layout="horizontal">
                 {this.renderTime(1)}
                 <Form.Item
-                    labelCol={{ span: 6 }}
-                    wrapperCol={{ span: 18 }}
+                    labelCol={{ span: 5 }}
+                    wrapperCol={{ span: 19 }}
                     label={(
                         <span>
                             规则的城市&nbsp;
@@ -196,23 +196,23 @@ class RulesModal extends React.Component {
             <Form {...formItemLayout} layout="horizontal">
                 {this.renderTime(2)}
                 <Form.Item
-                    labelCol={{ span: 6 }}
-                    wrapperCol={{ span: 18 }}
+                    labelCol={{ span: 5 }}
+                    wrapperCol={{ span: 19 }}
 
                     label={(
                         <span>
-                            规则的电池条码&nbsp;
+                            规则的mac&nbsp;
                             </span>
                     )}
                 >
                     {getFieldDecorator('macList', {
-                        rules: [{ required: true, message: '请选择规则的电池条码' }],
+                        rules: [{ required: true, message: '请选择规则的mac地址' }],
                     })(
                         <div style={{ maxHeight: "200px", overflowY: "auto" }}>
                             <Select
                                 mode="multiple"
                                 style={{ width: '100%' }}
-                                placeholder="请输入或选择电池条码"
+                                placeholder="请输入或选择mac地址"
                                 onChange={macList => setFieldsValue({ macList })}
                                 disabled={loadingShow}
                             >
@@ -265,7 +265,7 @@ class RulesModal extends React.Component {
                     <Tabs onChange={this.tabsCallback} type="card" activeKey={tabsKey}>
                         <TabPane tab="所有" key={0}>{tabsKey === "0" ? this.renderAll() : null}</TabPane>
                         <TabPane tab="城市" key={1}>{tabsKey === "1" ? this.renderCity() : null}</TabPane>
-                        <TabPane tab="电池条码" key={2}>{tabsKey === "2" ? this.renderMac() : null}</TabPane>
+                        <TabPane tab="MAC" key={2}>{tabsKey === "2" ? this.renderMac() : null}</TabPane>
                     </Tabs>
                 </div>
             </Modal>
