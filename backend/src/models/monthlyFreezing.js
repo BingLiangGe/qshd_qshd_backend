@@ -145,7 +145,9 @@ export default modelExtend(pageModel, {
             }
 
         },
-        * getCity({ payload }, { call, put }) {
+        * getCity({ payload }, { call, put, select }) {
+            const cityMsg = yield select(_ => _.monthlyFreezing.cityMsg)
+            if (cityMsg) return
             const res = yield call(getCity, payload)
             if (isSuccess(res)) {
                 const citys = []
