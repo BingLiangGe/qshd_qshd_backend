@@ -84,7 +84,7 @@ export let columns = [
         render: t => t || "---"
     },
     {
-        title: '失败原因',
+        title: '退款详情',
         dataIndex: 'remake',
         key: 'remake',
         render: t => t || "---"
