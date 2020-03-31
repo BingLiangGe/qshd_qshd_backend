@@ -32,6 +32,18 @@ export const columns = [
         render: t => t || "---"
     },
     {
+        title: '开户省份',
+        key: 'province',
+        dataIndex: 'province',
+        render: t => t || "---"
+    },
+    {
+        title: '开户城市',
+        key: 'city',
+        dataIndex: 'city',
+        render: t => t || "---"
+    },
+    {
         title: '开户行',
         key: 'openingBank',
         dataIndex: 'openingBank',
@@ -166,16 +178,16 @@ class IndexTable extends Component {
             {
                 text !== null ?
                     <Link
-                        to={ {
+                        to={{
                             pathname: `/stationAmountDetails`, query: {
                                 id: record.id,
                                 pathname: this.props.location.pathname,
                                 title: "提现列表"
                             }
-                        } }
+                        }}
                         title="查看明细"
                     >
-                        { text }元
+                        {text}元
                     </Link>
                     : "---"
             }
@@ -187,11 +199,11 @@ class IndexTable extends Component {
             {
                 record.status === "未处理" ?
                     <div>
-                        <Pc url={ api.operate }>
-                            <a onClick={ () => this.showConfirm(record.id) } style={ { marginRight: "10px" } }>同意</a>
+                        <Pc url={api.operate}>
+                            <a onClick={() => this.showConfirm(record.id)} style={{ marginRight: "10px" }}>同意</a>
                         </Pc>
-                        <Pc url={ api.operate }>
-                            <a onClick={ () => this.setState({ rejectVisible: record.id }) }>拒绝</a>
+                        <Pc url={api.operate}>
+                            <a onClick={() => this.setState({ rejectVisible: record.id })}>拒绝</a>
                         </Pc>
                     </div>
                     : "---"
@@ -208,7 +220,7 @@ class IndexTable extends Component {
     }
 
     render() {
-        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = [ "province", "city", "subBranch" ], loading, ...props } = this.props
+        const { select, selectedRowKeys, stationCashOut: { list, pagination }, notShow = ["province", "city", "subBranch"], loading, ...props } = this.props
         const { current, rejectVisible, rejectValue } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
@@ -219,39 +231,39 @@ class IndexTable extends Component {
         return (
             <div>
                 <Table
-                    scroll={ tableScrollWidth(newColumns.length) }
-                    dataSource={ list }
-                    columns={ newColumns }
-                    pagination={ getPagination({
+                    scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={newColumns}
+                    pagination={getPagination({
                         current,
                         onChange: this.pageChange,
                         total: pagination.total,
                         onShowSizeChange: this.pagesizgeChange
-                    }) }
+                    })}
                     // rowSelection={ rowSelection }
-                    loading={ loading.effects[this.queryApi] }
-                    { ...props }
+                    loading={loading.effects[this.queryApi]}
+                    {...props}
                     rowKey="id"
                 />
                 {
                     rejectVisible &&
                     <Modal
                         title="拒绝提现"
-                        visible={ rejectVisible }
-                        maskClosable={ false }
-                        confirmLoading={ loadingFlag }
-                        centered={ true }
-                        onOk={ () => this.submitReject({ id: rejectVisible, refuseReason: rejectValue, status: 2 }) }
-                        onCancel={ () => this.setState({ rejectVisible: false }) }
+                        visible={rejectVisible}
+                        maskClosable={false}
+                        confirmLoading={loadingFlag}
+                        centered={true}
+                        onOk={() => this.submitReject({ id: rejectVisible, refuseReason: rejectValue, status: 2 })}
+                        onCancel={() => this.setState({ rejectVisible: false })}
                         okText="确认"
                         cancelText="取消"
                     >
                         <Input.TextArea
                             placeholder="请输入拒绝提现原因"
-                            value={ rejectValue }
-                            disabled={ loadingFlag }
-                            autosize={ { minRows: 4, maxRows: 6 } }
-                            onChange={ this.textAreaChange }
+                            value={rejectValue}
+                            disabled={loadingFlag}
+                            autosize={{ minRows: 4, maxRows: 6 }}
+                            onChange={this.textAreaChange}
                         />
                     </Modal>
                 }
