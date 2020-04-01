@@ -2,24 +2,24 @@
  * Created by C:\Users\admin on 2019/04/15.
  */
 
-import React from 'react';
-import { connect } from 'dva';
-import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
-import Table from './table';
-import Filter from './filter';
-import Modal from './modal';
+import React from 'react'
+import { connect } from 'dva'
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
+import Table from './table'
+import Filter from './filter'
+import Modal from './modal'
 
 @shouldComponentUpdate
 class Index extends React.Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
-            queryData: {},
-        };
+            queryData: {}
+        }
     }
 
     queryChange = queryData => {
-        this.setState({ queryData });
+        this.setState({ queryData })
     }
 
     select = selectedRowKeys => {
@@ -28,45 +28,59 @@ class Index extends React.Component {
             payload: {
                 selectedRowKeys
             }
-        });
+        })
     }
 
-    add = () => {
+    getDetail = (id) => {
+        console.log(id)
+        const { dispatch } = this.props
+        new Promise((resolve, reject) => {
+            dispatch({
+                type: "couponList/getDetail",
+                payload: id,
+                resolve
+            })
+        }).then(res => {
+            this.add(res)
+        })
+    }
+
+    add = (item) => {
         const { dispatch } = this.props
         dispatch({
             type: "couponList/edit",
             payload: {
-                id: null
+                id: item || null
             }
         })
     }
 
     edit = t => {
-        if (t && !t.id) return;
-        const { dispatch } = this.props;
+        if (t && !t.id) return
+        const { dispatch } = this.props
         dispatch({
             type: 'couponList/edit',
             payload: t
-        });
+        })
     }
 
     handleOk = ({ t, c }) => {
         // 保存更改
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         const action = {
             type: 'couponList/add',
             payload: {
                 msg: t,
                 callBack: c
             }
-        };
-        dispatch(action);
+        }
+        dispatch(action)
     }
 
     render() {
-        const { queryData } = this.state;
-        const { couponList, loading, dispatch } = this.props;
-        const { selectedRowKeys, currentItem } = couponList;
+        const { queryData } = this.state
+        const { couponList, loading, dispatch } = this.props
+        const { selectedRowKeys, currentItem } = couponList
 
         return (
             <div className="content-inner">
@@ -79,6 +93,7 @@ class Index extends React.Component {
                     exportTitle={'couponListExport'}
                 />
                 <Table
+                    getDetail={this.getDetail}
                     select={this.select}
                     couponList={couponList}
                     selectedRowKeys={selectedRowKeys}
@@ -100,10 +115,10 @@ class Index extends React.Component {
                     )
                 }
             </div>
-        );
+        )
     }
 }
 
 export default connect(
     ({ couponList, app, loading }) => ({ couponList, productId: app.productId, loading })
-)(Index);
+)(Index)

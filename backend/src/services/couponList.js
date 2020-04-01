@@ -12,6 +12,7 @@ export const api = {
 	detailListQuery: '/coupon/couponData/list',
 	update: '/coupon/coupon/update',
 	grant: '/coupon/coupon/grant',
+    getDetail: '/coupon/coupon/detail'
 };
 
 export const defaultData = {

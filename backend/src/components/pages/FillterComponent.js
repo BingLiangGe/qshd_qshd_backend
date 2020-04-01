@@ -317,6 +317,7 @@ class FillterComponent extends Component {
             dateRange, columns, exportTitle, tableDisplay, ids,
             workStatusList
         } = this.state
+
         return (
             <div>
                 {
