@@ -570,7 +570,8 @@ class Filter extends Component {
                             </Col>
                             <Col xs={24} sm={8} md={8} lg={8} style={styles.marginBottom1em}>
                                 <Row type="flex" gutter={10}>
-                                    <Col><Select value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
+                                    <Col><Select style={{ width: "80px" }} value={onlineStatusKey}
+                                                 onChange={this.onlineStatusKeyChange}>
                                         {onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                                     </Select></Col>
                                     <Col>
