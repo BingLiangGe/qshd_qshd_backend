@@ -82,7 +82,7 @@ export const onlineStatus = [
 ]
 
 export const versionStatus = [
-    { name: '全部', value: '' },
+    { name: '全部版本柜子', value: '' },
     { name: '一代柜子', value: "one" },
     { name: '二代柜子', value: "two" }
 ]
