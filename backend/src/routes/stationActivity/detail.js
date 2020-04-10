@@ -2,21 +2,21 @@
  * Created by C:\Users\admin on 2019/05/25.
  */
 
-import React from 'react';
-import { connect } from 'dva';
-import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
-import DetailTable from './detailTable';
-import DetailFilter from './detailFilter';
+import React from 'react'
+import { connect } from 'dva'
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
+import DetailTable from './detailTable'
+import DetailFilter from './detailFilter'
 
 @shouldComponentUpdate
 class Detail extends React.Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             queryData: {
-                activityId: null, // 活动ID
-            },
-        };
+                activityId: null // 活动ID
+            }
+        }
     }
 
     componentWillMount() {
@@ -27,8 +27,9 @@ class Detail extends React.Component {
         })
     }
 
-    queryChange = queryData => {
-        this.setState({ queryData });
+    queryChange = args => {
+        const { queryData } = this.state
+        this.setState({ queryData: { ...queryData, ...args } })
     }
 
     select = selectedRowKeysDetail => {
@@ -37,13 +38,13 @@ class Detail extends React.Component {
             payload: {
                 selectedRowKeysDetail
             }
-        });
+        })
     }
 
     render() {
-        const { queryData } = this.state;
-        const { stationActivity, loading, dispatch } = this.props;
-        const { selectedRowKeysDetail, detailMsg } = stationActivity;
+        const { queryData } = this.state
+        const { stationActivity, loading, dispatch } = this.props
+        const { selectedRowKeysDetail, detailMsg } = stationActivity
 
         return (
             <div className="content-inner">
@@ -63,11 +64,11 @@ class Detail extends React.Component {
                     dispatch={dispatch}
                     exportTitle={'stationStationActivityExport'}
                 />
-            </div >
-        );
+            </div>
+        )
     }
 }
 
 export default connect(
     ({ stationActivity, app, loading }) => ({ stationActivity, productId: app.productId, loading })
-)(Detail);
+)(Detail)

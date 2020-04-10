@@ -57,6 +57,14 @@ const Bread = ({ menu, secondBread }) => {
             const params = getUrlkey(location.search)
             exception = (<div><span style={{ color: "#333" }} className={styles.hoverClick} onClick={() => browserHistory.goBack()}>{params.title} </span> / <span style={{color: "#999"}}>金额明细</span></div>)
         }
+    } else if (location.pathname === "/refundApplication") {
+        const params = getUrlkey(location.search)
+        if (params) {
+            const {status} = params
+            exception = (<span>{
+                status === "1" ? "待审核" : status === "2" ? "已通过" : status === "3" ? "未通过" : status === "4" ? "已退款" : ""
+            }</span>);
+        }
     }
 
     if (!menu || !menu.length) return null;

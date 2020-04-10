@@ -177,7 +177,7 @@ class IndexTable extends Component {
                         </Pc>
                         : null
                 }
-                <Link to={`/couponList/${record.couponId}`} style={{ margin: "0 10px" }}>详情</Link>
+                <a style={{ margin: "0 10px" }} onClick={() => this.props.getDetail(record.couponId)}>详情</a>
                 {
                     record.status === 4 || record.status === 0 ?
                         <Pc url={api.update}>

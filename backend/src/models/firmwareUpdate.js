@@ -91,7 +91,7 @@ export default modelExtend(pageModel, {
                 const macList = []
                 let cityList = []
                 resultData.forEach(item => {
-                    macList.push(item.mac)
+                    macList.push({mac: item.mac, name: item.name})
                     cityList.push(item.city)
                 })
                 cityList = Array.from(new Set(cityList))

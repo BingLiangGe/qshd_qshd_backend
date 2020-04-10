@@ -22,6 +22,7 @@ export let columns = [
         title: '用户ID',
         dataIndex: 'userId',
         key: 'userId',
+        width: 80,
         render: t => t || "---"
     },
     {
@@ -84,7 +85,7 @@ export let columns = [
         render: t => t || "---"
     },
     {
-        title: '失败原因',
+        title: '退款详情',
         dataIndex: 'remake',
         key: 'remake',
         render: t => t || "---"
@@ -93,7 +94,7 @@ export let columns = [
         title: '退款状态',
         dataIndex: 'resultCode',
         key: 'resultCode',
-        render: t => t === "SUCCESS" ? "成功" : t === "FAIL" ? "失败" : "---"
+        render: t => t ? (t.toLocaleUpperCase() === "SUCCESS" ? "成功" : t.toLocaleUpperCase() === "FAIL" ? "失败" : "---") : "---"
     },
     {
         title: '退款原因',

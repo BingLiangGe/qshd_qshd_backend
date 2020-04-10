@@ -81,6 +81,12 @@ export const onlineStatus = [
     { name: '离线', value: 2 }
 ]
 
+export const versionStatus = [
+    { name: '全部版本柜子', value: '' },
+    { name: '一代柜子', value: "one" },
+    { name: '二代柜子', value: "two" }
+]
+
 export const deviceStatus = [
     { name: '重启类型', value: '' },
     { name: '重启程序', value: 1 },
@@ -181,6 +187,7 @@ class Filter extends Component {
         this.state = {
             key: 'name',
             onlineStatusKey: '',
+            versionStatusKey: '',
             deviceStatusKey: '',
             keyWord: '',
             searchIccidLoading: false, //查询iccid按钮loading
@@ -191,13 +198,14 @@ class Filter extends Component {
     }
 
     getQueryData(reload) {
-        const { key, keyWord, onlineStatusKey } = this.state
+        const { key, keyWord, onlineStatusKey, versionStatusKey } = this.state
         const labels = this.area ? this.area.getValue() : []
         const [province, city, area] = labels
         return {
             search: key,
             keyword: keyWord,
             status: onlineStatusKey,
+            oneOrTwoVersion: versionStatusKey,
             random: reload === 1 ? Math.random() : undefined,
             province, city, area
         }
@@ -223,6 +231,10 @@ class Filter extends Component {
 
     onlineStatusKeyChange = key => {
         this.setState({ onlineStatusKey: key })
+    }
+
+    versionStatusKeyChange = key => {
+        this.setState({ versionStatusKey: key })
     }
 
     deviceStatusKeyChange = key => {
@@ -503,7 +515,8 @@ class Filter extends Component {
             this.setState({
                 key: 'name',
                 keyWord: '',
-                onlineStatusKey: ''
+                onlineStatusKey: '',
+                versionStatusKey: ''
             }, this.search)
         })
     }
@@ -540,28 +553,39 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, onlineStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading, sendSyncUtcLoading, cabinetBorrowValueFlag } = this.state
+        const { key, onlineStatusKey, versionStatusKey, deviceStatusKey, keyWord, importVisible, modalVisible, pwdkeyWord, searchIccidLoading, sendSyncUtcLoading, cabinetBorrowValueFlag } = this.state
         const { keys, exportTitle, batteryStation: { tableDisplay }, dispatch, loading, form: { getFieldDecorator } } = this.props
         return (
             <div style={styles.main}>
                 <Row style={styles.searchBox}>
                     <Col xs={24} sm={24} md={24} lg={16} style={styles.marginBottom1em}>
                         <Row>
-                            <Col xs={24} sm={12} md={12} lg={12}>
+                            <Col xs={24} sm={8} md={8} lg={8}>
                                 <Select style={{ ...styles.marginBottom1em, ...styles.select }} value={key}
                                         onChange={this.keyChange}>
                                     {options.map(o => <Option value={o.value}>{o.name}</Option>)}
                                 </Select>
-                                <Input placeholder="输入关键字" style={styles.input} value={keyWord}
+                                <Input placeholder="输入关键字" style={{ ...styles.input, ...styles.but }} value={keyWord}
                                        onChange={this.change}/>
                             </Col>
-                            <Col xs={24} sm={12} md={12} lg={12} style={styles.marginBottom1em}>
+                            <Col xs={24} sm={8} md={8} lg={8} style={styles.marginBottom1em}>
                                 <Row type="flex" gutter={10}>
-                                    <Col><Select value={onlineStatusKey} onChange={this.onlineStatusKeyChange}>
+                                    <Col><Select style={{ width: "80px" }} value={onlineStatusKey}
+                                                 onChange={this.onlineStatusKeyChange}>
                                         {onlineStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
                                     </Select></Col>
                                     <Col>
                                         <AreaSelect ref={d => this.area = d} placeholder="选择地区"/>
+                                    </Col>
+                                </Row>
+                            </Col>
+                            <Col xs={24} sm={8} md={8} lg={8} style={styles.marginBottom1em}>
+                                <Row type="flex" gutter={10}>
+                                    <Col>
+                                        <Select style={styles.input} value={versionStatusKey}
+                                                onChange={this.versionStatusKeyChange}>
+                                            {versionStatus.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                        </Select>
                                     </Col>
                                 </Row>
                             </Col>

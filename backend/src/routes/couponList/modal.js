@@ -59,10 +59,10 @@ let workStatus = [
 ]
 
 export const userTypeWorks = [
-    { name: '全部用户', value: 0 },
-    { name: '新用户', value: 1 },
-    { name: '非活跃用户', value: 3 },
-    { name: '回流用户', value: 4 }
+    { name: '全部用户', value: 0 }
+    // { name: '新用户', value: 1 },
+    // { name: '非活跃用户', value: 3 },
+    // { name: '回流用户', value: 4 }
 ]
 
 export const productTypeWorks = [
@@ -97,11 +97,54 @@ class Sample extends Component {
         }
     }
 
+    componentDidMount() {
+        const { data: { id: item }, form: { setFieldsValue } } = this.props
+        if (item) {
+            this.setState({
+                couponTitleCounts: item.name.length,
+                couponTypeStatus: item.type,
+                // couponTypeStatus === 1 ? giveDuration : couponTypeStatus === 2 ? subtract : 0
+                ...{ [item.type === 1 ? "giveDuration" : "subtract"]: item.num },
+                satisfy: item.freeFlag,
+                isrefundValue: item.isrefund,
+                couponNumberCounts: item.couponNumber,
+                inputCounts: item.remarks.length,
+                ...{
+                    [
+                        item.startTime && item.endTime ? "fixedDate"
+                            : item.validDay !== -1 ? "validDay"
+                            : undefined
+                        ]:
+                        item.startTime && item.endTime ? [moment(item.startTime), moment(item.endTime)]
+                            : item.validDay !== -1 ? item.validDay
+                            : undefined
+                }
+            })
+            setFieldsValue({
+                name: item.name,
+                grantCondition: item.grantCondition,
+                couponNumber: item.couponNumber,
+                validDay: item.startTime && item.endTime ? 0 : item.validDay !== -1 ? 1 : -1,
+                paymentTime: [moment(item.grantStartTime), moment(item.grantEndTime)],
+                remarks: item.remarks,
+                peopleLimitNumber: item.peopleLimitNumber,
+                city: item.city,
+                userType: item.userType,
+                productType: item.productType,
+                giveType: item.giveType === 1 ? true : false
+            })
+            setTimeout(() => {
+                setFieldsValue({
+                    customized: item.customized
+                })
+            }, 100)
+        }
+    }
+
     handleSubmit = (e) => {
         e.preventDefault()
         const { dispatch, ctrlType, queryData, form: { setFields } } = this.props
         this.props.form.validateFields((err, fieldsValue) => {
-            console.log(fieldsValue)
             const { fixedDate, validDay, subtract, isrefundValue, giveDuration, satisfy, couponTypeStatus } = this.state
             const startTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[0] ? fixedDate[0].format('YYYY-MM-DD HH:mm') : "") : ""
             const endTime = fieldsValue.validDay === 0 ? (fixedDate && fixedDate[1] ? fixedDate[1].format('YYYY-MM-DD HH:mm') : "") : ""
@@ -372,16 +415,17 @@ class Sample extends Component {
             subtract,
             validDay,
             validDayRadioVal,
-            isrefundValue
+            isrefundValue,
+            fixedDate
         } = this.state
-        const { loading, handleCancel, couponList: { cityMsg, currentItem } } = this.props
+        const { loading, handleCancel, couponList: { cityMsg, currentItem }, data } = this.props
         const { getFieldDecorator, setFields, getFieldValue } = this.props.form
         const ctrlType = currentItem && currentItem.id ? 2 : 1
         const titleName = ctrlType === 2 ? "编辑红包" : "添加红包"
         const config = {
             rules: [{ type: 'object', required: true, message: '请选择时间!' }]
         }
-        const disabledFlag = loading.effects['couponList/addCoupon']
+        const disabledFlag = data.id || loading.effects['couponList/addCoupon']
         const formItemLayout = {
             labelCol: {
                 xs: { span: 24 },
@@ -400,7 +444,6 @@ class Sample extends Component {
         return (
             <div>
                 {
-
                     currentItem ?
                         <Modal
                             width="70%"
@@ -410,10 +453,16 @@ class Sample extends Component {
                             title={`${titleName}`}
                             onOk={this.handleSubmit}
                             onCancel={handleCancel}
-                            footer={[
-                                <Button onClick={handleCancel}>取消</Button>,
-                                <Button type="primary" onClick={this.handleSubmit} loading={disabledFlag}>提交</Button>
-                            ]}
+                            footer={!data.id ?
+                                [
+                                    <Button onClick={handleCancel}>取消</Button>,
+                                    <Button type="primary" onClick={this.handleSubmit}
+                                            loading={disabledFlag}>提交</Button>
+                                ] :
+                                [
+                                    <Button onClick={handleCancel}>取消</Button>
+                                ]
+                            }
                         >
                             <div>
                                 <Form onSubmit={this.handleSubmit}>
@@ -462,6 +511,7 @@ class Sample extends Component {
                                         label="适用用户"
                                     >
                                         {getFieldDecorator('userType', {
+                                            initialValue: 0,
                                             rules: [
                                                 { required: true, message: '请选择适用用户!' }
                                             ]
@@ -580,6 +630,7 @@ class Sample extends Component {
                                                                         <span> 元</span>
                                                                         <div>
                                                                             <Checkbox
+                                                                                disabled={disabledFlag}
                                                                                 onChange={this.isrefundChange}
                                                                                 checked={isrefundValue}>允许退款（勾选则用户使用该券后，可以自行申请退款，取消勾选则用户使用该券后，对应订单不可进行退款操作）</Checkbox>
                                                                         </div>
@@ -626,7 +677,7 @@ class Sample extends Component {
                                                             { required: true }
                                                         ]
                                                     })(
-                                                        <Radio.Group>
+                                                        <Radio.Group disabled={disabledFlag}>
                                                             <Radio value={0}>非定制</Radio>
                                                             <Radio value={1}>定制</Radio>
                                                         </Radio.Group>
@@ -636,7 +687,7 @@ class Sample extends Component {
                                             : null
                                     }
                                     {
-                                        getFieldValue("customized") === 1 ?
+                                        getFieldValue("customized") === 1 || (data.id && data.id.customized === 1) ?
                                             <Form.Item
                                                 {...formItemLayout}
                                                 label={(
@@ -655,25 +706,24 @@ class Sample extends Component {
                                                 )}
                                             >
                                                 {getFieldDecorator('invitationValidDay', {
+                                                    initialValue: data.id && data.id.invitationValidDay ? data.id.invitationValidDay : 0,
                                                     rules: [
                                                         { required: true, message: '请输入邀请有效天数!' },
                                                         { validator: this.handleConfirmPeopleLimitNumber }
                                                     ]
                                                 })(
-                                                    <div>
-                                                        <InputNumber
-                                                            disabled={disabledFlag}
-                                                            min={0}
-                                                            style={{ display: "inline-block", width: "100px" }}
-                                                        />
-                                                        天
-                                                    </div>
+                                                    <InputNumber
+                                                        formatter={value => `${value}天`}
+                                                        disabled={disabledFlag}
+                                                        min={0}
+                                                        style={{ display: "inline-block", width: "100px" }}
+                                                    />
                                                 )}
                                             </Form.Item>
                                             : null
                                     }
                                     {
-                                        getFieldValue("customized") === 1 ?
+                                        getFieldValue("customized") === 1 || (data.id && data.id.customized === 1) ?
                                             <Form.Item
                                                 {...formItemLayout}
                                                 label={(
@@ -692,19 +742,18 @@ class Sample extends Component {
                                                 )}
                                             >
                                                 {getFieldDecorator('invitationRebateDay', {
+                                                    initialValue: data.id && data.id.invitationRebateDay ? data.id.invitationRebateDay : 0,
                                                     rules: [
                                                         { required: true, message: '请输入生效等待天数!' },
                                                         { validator: this.handleConfirmPeopleLimitNumber }
                                                     ]
                                                 })(
-                                                    <div>
-                                                        <InputNumber
-                                                            disabled={disabledFlag}
-                                                            min={0}
-                                                            style={{ display: "inline-block", width: "100px" }}
-                                                        />
-                                                        天
-                                                    </div>
+                                                    <InputNumber
+                                                        formatter={value => `${value}天`}
+                                                        disabled={disabledFlag}
+                                                        min={0}
+                                                        style={{ display: "inline-block", width: "100px" }}
+                                                    />
                                                 )}
                                             </Form.Item>
                                             : null
@@ -747,12 +796,14 @@ class Sample extends Component {
                                             initialValue: validDayRadioVal,
                                             rules: [{ required: true, message: '请正确选择使用有效期!' }]
                                         })(
-                                            <RadioGroup disabled={disabledFlag} onChange={this.validDayRadioChange}>
+                                            <RadioGroup disabled={disabledFlag}
+                                                        onChange={this.validDayRadioChange}>
                                                 <Radio value={0}>
                                                     <span>固定日期: </span>
                                                     <RangePicker
+                                                        value={fixedDate}
                                                         style={{ width: "70%" }}
-                                                        disabled={validDayRadioVal !== 0}
+                                                        disabled={disabledFlag || validDayRadioVal !== 0}
                                                         disabledDate={this.disabledDate}
                                                         onChange={date => {
                                                             this.setState({ fixedDate: date })
@@ -768,7 +819,7 @@ class Sample extends Component {
                                                 <Radio value={1}>
                                                     <span>领取后, 有效时长: </span>
                                                     <InputNumber
-                                                        disabled={validDayRadioVal !== 1}
+                                                        disabled={disabledFlag || validDayRadioVal !== 1}
                                                         min={1}
                                                         value={validDay}
                                                         onChange={val => {
@@ -868,8 +919,10 @@ class Sample extends Component {
                                         {...formItemLayout}
                                         label="是否转赠"
                                     >
-                                        {getFieldDecorator('giveType')(
-                                            <Checkbox>不可转赠 (勾选后, 该红包不可转赠)</Checkbox>
+                                        {getFieldDecorator('giveType', {
+                                            valuePropName: "checked"
+                                        })(
+                                            <Checkbox disabled={disabledFlag}>不可转赠 (勾选后, 该红包不可转赠)</Checkbox>
                                         )}
                                     </Form.Item>
 

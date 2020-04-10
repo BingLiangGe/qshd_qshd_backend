@@ -14,7 +14,23 @@ class Index extends React.Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
-            queryData: {}
+            queryData: {
+                applyStatus: this.props.location.query.status
+            }
+        }
+    }
+
+    componentDidUpdate(prevProps, prevState, snapshot) {
+        try {
+            if (prevProps.location.query.status !== this.props.location.query.status) {
+                this.setState({
+                    queryData: {
+                        applyStatus: this.props.location.query.status
+                    }
+                })
+            }
+        } catch (e) {
+            console.error(e)
         }
     }
 
@@ -67,7 +83,7 @@ class Index extends React.Component {
 
     render() {
         const { queryData } = this.state
-        const { refundApplication, monthlyFreezing, loading, dispatch } = this.props
+        const { refundApplication, monthlyFreezing, loading, dispatch, location } = this.props
         const { selectedRowKeys, currentItem } = refundApplication
 
         return (

@@ -10,20 +10,24 @@ import { isSuccess } from '../configs/error'
 
 const { query, approval, aduitimg, deleteApplyImgs, getApplyImgs } = refundApplication
 
+const defaultState = {
+    list: [],
+    selectedRowKeys: [],
+    pagination: {
+        current: 1,
+        size: 20,
+        total: 0
+    },
+    detail: {},
+    tableDisplay: [],
+    applyImgs: []
+}
+
 export default modelExtend(pageModel, {
     namespace: 'refundApplication',
 
     state: {
-        list: [],
-        selectedRowKeys: [],
-        pagination: {
-            current: 1,
-            size: 20,
-            total: 0
-        },
-        detail: {},
-        tableDisplay: [],
-        applyImgs: []
+        ...defaultState
     },
 
     subscriptions: {

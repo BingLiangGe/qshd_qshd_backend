@@ -37,6 +37,13 @@ export const columns = [
         title: '版本号',
         dataIndex: 'version',
         key: 'version',
+        width: 150,
+        render: t => t !== null ? t : "---"
+    },
+    {
+        title: '柜子版本',
+        dataIndex: 'oneOrTwoCabinet',
+        key: 'oneOrTwoCabinet',
         render: t => t !== null ? t : "---"
     },
     {
