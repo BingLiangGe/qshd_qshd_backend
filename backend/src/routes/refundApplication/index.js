@@ -35,7 +35,7 @@ class Index extends React.Component {
     }
 
     queryChange = queryData => {
-        this.setState({ queryData })
+        this.setState({ queryData: { ...queryData, applyStatus: this.props.location.query.status } })
     }
 
     select = selectedRowKeys => {
@@ -83,7 +83,7 @@ class Index extends React.Component {
 
     render() {
         const { queryData } = this.state
-        const { refundApplication, monthlyFreezing, loading, dispatch, location } = this.props
+        const { refundApplication, monthlyFreezing, loading, dispatch, location: { query } } = this.props
         const { selectedRowKeys, currentItem } = refundApplication
 
         return (
@@ -109,6 +109,7 @@ class Index extends React.Component {
                 {
                     currentItem && (
                         <CustomModal
+                            status={query.status}
                             currentItem={currentItem}
                             hideModal={this.hideModal}
                             onOk={this.onOk}

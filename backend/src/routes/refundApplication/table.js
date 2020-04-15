@@ -156,18 +156,21 @@ class IndexTable extends Component {
         this.props.select(selectedRowKeys)
     }
 
-    renderOpt = (text, record) => (
-        <div>
-            {
-                // TODO 正式要改回为1
-                record.refundable === 1 ?
-                    <Pc url={api.approval}>
-                        <a onClick={() => this.modalToggle(record)}>操作</a>
-                    </Pc>
-                    : "---"
-            }
-        </div>
-    )
+    renderOpt = (text, record) => {
+        const { queryData } = this.props
+        const applyStatus = Number(queryData.applyStatus)
+        return (
+            <div>
+                {
+                    record.refundable === 1 && applyStatus === 3 ?
+                        <Pc url={api.approval}>
+                            <a onClick={() => this.modalToggle(record)}>操作</a>
+                        </Pc>
+                        : "---"
+                }
+            </div>
+        )
+    }
 
     modalToggle = (record) => {
         const { dispatch, modalToggle } = this.props
@@ -179,8 +182,6 @@ class IndexTable extends Component {
                 },
                 resolve
             })
-        }).then(res => {
-            console.log(res)
         })
         modalToggle({ args: record })
     }
