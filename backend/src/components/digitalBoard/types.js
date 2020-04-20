@@ -16,7 +16,7 @@ import {
     getRentIncreaseToday,
     getPureNew,
 
-    getAgentBoard,
+    getAgentBoard
 } from '../../services/analysis'
 
 const types = [
@@ -324,9 +324,10 @@ const types = [
     {
         itemId: 57,
         type: 'device',
-        name: '总电池',
+        name: '流通电池数',
         dataKey: 'totalBattery',
-        query: getTotalBattery
+        query: getTotalBattery,
+        tip: "统计维度: 30日内活跃电池数"
     },
     //电池
     {
@@ -506,7 +507,7 @@ const types = [
         user: 'agent',
         dataKey: 'rentReleaseUsersToday',
         query: getAgentBoard
-    },
+    }
 
 ]
 
