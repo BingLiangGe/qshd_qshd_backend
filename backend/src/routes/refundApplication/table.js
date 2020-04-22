@@ -50,17 +50,17 @@ export const columns = [
         render: t => t || "---"
     },
     {
-        title: '⽀付单号',
+        title: '充值单号',
         width: 150,
-        key: 'paymentOrderId',
-        dataIndex: 'paymentOrderId',
+        key: 'chargeOrderNo',
+        dataIndex: 'chargeOrderNo',
         render: t => t || "---"
     },
     {
-        title: '退款单号',
-        key: 'mtRefundNo',
+        title: '付款单号',
+        key: 'refundChargeOrderNo',
         width: 150,
-        dataIndex: 'mtRefundNo',
+        dataIndex: 'refundChargeOrderNo',
         render: t => t || "---"
     },
     {
