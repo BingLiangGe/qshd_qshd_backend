@@ -225,7 +225,7 @@ class CustomModal extends Component {
                             >
                                 {
                                     getFieldDecorator('refundRemake')(
-                                        <div>{currentItem.remake || "---"}</div>
+                                        <div>{currentItem.reason || "---"}</div>
                                     )
                                 }
                             </FormItem>
