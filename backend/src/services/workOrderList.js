@@ -16,7 +16,8 @@ export const api = {
     imgdelete: '/doc/imgdelete', //图片删除
     notfinishcount: '/doc/notfinishcount', //工单数量
     imgupload: '/doc/upload', //图片上传
-    getOrder: '/doc/getorder' //根据订单号查询相关信息
+    getOrder: '/doc/getorder', //根据订单号查询相关信息
+    getCabintLikeName: '/doc/getcabintlikename' //根据站点名模糊搜索柜子信息
 }
 
 export const defaultData = {

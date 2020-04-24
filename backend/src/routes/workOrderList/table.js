@@ -20,7 +20,7 @@ export const columns = [
         key: 'title',
         dataIndex: 'title',
         width: "10%",
-        render: t => t || "---"
+        render: t => t ? t.substring(0, t.lastIndexOf("【")) : "---"
     },
     {
         title: '地域',
@@ -116,6 +116,10 @@ class IndexTable extends Component {
             </Pc>
             <Pc url={api.update}>
                 <a onClick={() => this.props.toggleModal({ id: record })} style={{ marginLeft: "10px" }}>编辑</a>
+            </Pc>
+            <Pc url={api.add}>
+                <a onClick={() => this.props.toggleModal({ id: record, pageCopy: true })}
+                   style={{ marginLeft: "10px" }}>复制</a>
             </Pc>
         </div>
     )

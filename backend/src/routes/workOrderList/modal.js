@@ -1,11 +1,14 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, Button, Row, Col, Radio, Select, InputNumber, message, Table } from 'antd'
+import { Form, Input, Modal, Button, Row, Col, Radio, Select, InputNumber, message, Spin } from 'antd'
 import CustomTreeSelectAll from "@/components/CustomTreeSelectAll"
 import { priorityWorkStatus, workStatus } from "./filter"
 import StreetSelect from "../../components/areaSelect"
 import RichText from "../../components/richText"
 import DocDetailList from "./docDetailList"
+import { customDebounce } from "@/utils/util"
+import _ from "lodash"
+import { isSuccess } from "../../configs/error"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
@@ -13,6 +16,9 @@ const Search = Input.Search
 const Option = Select.Option
 
 const styles = {
+    inputCss: {
+        width: "100%"
+    },
     input: {
         marginBottom: '10px'
     },
@@ -26,6 +32,10 @@ const styles = {
     orderCountsItems: {
         padding: "0 10px",
         textAlign: "center"
+    },
+    noData: {
+        textAlign: "center",
+        color: "#ccc"
     }
 }
 const formItemLayout = {
@@ -99,9 +109,14 @@ class MyModal extends React.Component {
             receiverLabel: undefined,
             personnelLabel: undefined,
             orderValue: undefined,
-            docDetailListVisible: null
+            docDetailListVisible: null,
+            snoSearchLoadingFlag: false,
+            subTitle: undefined
         }
         this.docDetailListQuery = "workOrderList/getDocDetailTable"
+        this.fetchSnoMsg = customDebounce(this.fetchSnoMsg, 800)
+        this.getSnoMsg = customDebounce(this.getSnoMsg, 400)
+        this.fillTitle = customDebounce(this.fillTitle, 200)
     }
 
     clearPropsData = () => {
@@ -110,7 +125,10 @@ class MyModal extends React.Component {
             type: "workOrderList/set",
             payload: {
                 orderMsg: undefined,
-                orderCountsObj: undefined
+                orderCountsObj: undefined,
+                cabinetList: undefined,
+                doorList: undefined,
+                pageCopy: undefined
             }
         })
         this.setState({
@@ -133,20 +151,40 @@ class MyModal extends React.Component {
 
             // 公共数据
             const docType = itemData.docType !== null ? itemData.docType : ""
+            const subTitleIndex = itemData.title.lastIndexOf("【")
+            const title = itemData.title !== null ?
+                [
+                    itemData.title.substring(0, (subTitleIndex !== -1 ? subTitleIndex : itemData.title.length)),
+                    subTitleIndex !== -1 ? itemData.title.substring(subTitleIndex) : undefined
+                ]
+                : []
+            let stateObj = {}
+            if (title[1]) {
+                stateObj = {
+                    subTitle: title[1] ? title[1] : undefined
+                }
+            } else {
+                this.fillTitle()
+            }
+            stateObj = {
+                ...stateObj,
+                receiverLabel: itemData.receiverName,
+                personnelLabel: itemData.copyGiveName
+            }
+
 
             let obj = {
                 // 共用数据
-                title: itemData.title !== null ? String(itemData.title) : "",
+                title: title[0],
                 docDescribe: itemData.docDescribe || undefined,
                 docType,
                 receiverId: itemData.receiverId || undefined,
                 copyGive: itemData.copyGive ? itemData.copyGive.split(",").map(Number) : undefined,
                 priority: itemData.priority !== null ? itemData.priority : "",
-                expectedTime: itemData.expectedTime || 1,
+                expectedTime: itemData.expectedTime !== null ? String(itemData.expectedTime) : "1",
                 status: itemData.status !== null ? itemData.status : "",
                 businessId: detailvalue.corporateId !== null ? detailvalue.corporateId : ""
             }
-
             if (formVisibleFlag === 2) {
                 // 订单数据
                 const orderNo = detailvalue.orderNo || undefined
@@ -155,42 +193,57 @@ class MyModal extends React.Component {
             } else {
                 // 电池/电柜数据(设备区域)
                 const province = [detailvalue.province, detailvalue.city, detailvalue.area]
+                const snoName = detailvalue.name !== null ? detailvalue.name : ""
                 const sno = detailvalue.sno !== null ? detailvalue.sno : ""
                 const door = detailvalue.door !== null ? detailvalue.door : ""
                 const faultId = detailvalue.faultId !== null ? Number(detailvalue.faultId) : ""
-                this.area ? this.area.setValue(province, "street") : null
-                this.renderFormCabinet({ province, sno, door, docType, faultId })
+                // this.area ? this.area.setValue(province, "street") : null
+                this.renderFormCabinet({ province, sno, snoName, door, docType, faultId })
                 obj = {
                     ...obj,
                     province,
-                    sno,
-                    door,
+                    // sno,
+                    // door,
                     faultId
                 }
             }
 
             setFieldsValue(obj)
+            this.setState(stateObj)
         }
     }
 
     renderFormCabinet = (args) => {
-        const { province, sno, door, docType, faultId } = args
-        const { dispatch } = this.props
-        dispatch({
-            type: "workOrderList/getcabinetList",
-            payload: {
-                province: province[0],
-                city: province[1],
-                area: province[2]
+        const { province, sno, snoName, door, docType, faultId } = args
+        const { data, form: { setFieldsValue } } = this.props
+        // dispatch({
+        //     type: "workOrderList/getcabinetList",
+        //     payload: {
+        //         province: province[0],
+        //         city: province[1],
+        //         area: province[2]
+        //     }
+        // })
+        // dispatch({
+        //     type: "workOrderList/getdoorList",
+        //     payload: sno
+        // })
+        this.fetchSnoMsg(snoName, (res) => {
+            if (door && faultId) {
+                this.queryOrderCounts({ type: docType, sno, fault: faultId })
+            }
+            if (isSuccess(res) && data && data.id) {
+                this.getSnoMsg()
+                const result = res.data && res.data[0] ? res.data[0] : {}
+                setFieldsValue({
+                    sno: {
+                        key: result.sno,
+                        label: result.name
+                    },
+                    door
+                })
             }
         })
-        dispatch({
-            type: "workOrderList/getdoorList",
-            payload: sno
-        })
-        if (door && faultId) {
-            this.queryOrderCounts({ type: docType, sno, fault: faultId })
-        }
     }
 
     renderFormOrder = (args) => {
@@ -218,6 +271,7 @@ class MyModal extends React.Component {
             userRelationData: { faultList, dtoList },
             user: { id, nickName }
         } = this.props
+        const { subTitle } = this.state
         validateFields((err, values) => {
             if (err) {
                 return
@@ -239,13 +293,15 @@ class MyModal extends React.Component {
                     ...orderMsg
                 }
             } else {// 工单类型为电池或电柜
+                const snoItem = this.getSnoItem(values.sno.key)
                 values = {
                     ...values,
-                    province: values.province[0],
-                    city: values.province[1],
-                    area: values.province[2],
-                    name: this.getItemName("sno", values.sno, cabinetList, "name"),
-                    fault: this.getItemName("value", values.faultId, faultList, "name")
+                    province: snoItem.province,
+                    city: snoItem.city,
+                    area: snoItem.area,
+                    name: this.getItemName("sno", values.sno.key, cabinetList, "name"),
+                    fault: this.getItemName("value", values.faultId, faultList, "name"),
+                    sno: values.sno.key
                 }
             }
 
@@ -266,6 +322,7 @@ class MyModal extends React.Component {
 
             values.createPeopleId = id
             values.createPeopleName = nickName
+            values.title = values.title + subTitle
 
             onOk(values)
         })
@@ -348,6 +405,17 @@ class MyModal extends React.Component {
         callback()
     }
 
+    priorityValidator = (rule, value, callback) => {
+        const { form: { setFieldsValue } } = this.props
+        // if (!value) {
+        //     callback("请选择优先级")
+        // }
+        let time = value === 0 ? "72" : value === 1 ? "48" : value === 2 ? "24" : value === 3 ? "6" : undefined
+        setFieldsValue({ [rule.field]: value, expectedTime: time })
+        callback()
+        this.fillTitle()
+    }
+
     citysValidator = (rule, value, callback) => {
         const { dispatch } = this.props
         const { form: { setFieldsValue } } = this.props
@@ -378,26 +446,79 @@ class MyModal extends React.Component {
         setFieldsValue({ door: "", faultId: "" })
     }
 
-    doorValidator = (rule, value, callback) => {
-        const { dispatch } = this.props
-        const { form: { setFieldsValue } } = this.props
-        if (value) {
-            dispatch({
-                type: "workOrderList/getdoorList",
-                payload: value
+    getSnoItem = (key) => {
+        const { workOrderList: { cabinetList } } = this.props
+        const snoItem = (cabinetList || []).filter(a => a.sno === key)
+        return snoItem[0] || {}
+    }
+
+    snoValidator = (rule, value, callback) => {
+        try {
+            const { dispatch, data } = this.props
+            const { form: { setFieldsValue } } = this.props
+            if (!data.id || data.id.detailValues.sno !== value.key) {
+                this.faultChangeValue()
+            }
+            if (value) {
+                this.inputQueryOrderCounts()
+            } else {
+                dispatch({
+                    type: "workOrderList/set",
+                    payload: {
+                        doorList: undefined,
+                        orderCountsObj: undefined
+                    }
+                })
+            }
+            this.setState({
+                snoSearchLoadingFlag: false
             })
-            this.inputQueryOrderCounts()
-        } else {
+            setFieldsValue({ [rule.field]: value })
+            callback()
+            this.getSnoMsg()
+            this.fillTitle()
+        } catch (e) {
+            callback(e)
+        }
+    }
+
+    fetchSnoMsg = (val, func) => {
+        const { dispatch } = this.props
+        if (val) {
+            this.setState({ snoSearchLoadingFlag: true })
+            new Promise(resolve => {
+                dispatch({
+                    type: "workOrderList/getCabintLikeName",
+                    payload: val,
+                    resolve
+                })
+            }).then(res => {
+                this.setState({ snoSearchLoadingFlag: false })
+                func instanceof Function && func(res)
+            })
+        }
+    }
+
+    getSnoMsg = () => {
+        try {
+            const { form: { getFieldValue, setFieldsValue }, dispatch } = this.props
+            const title = this.getSnoItem(getFieldValue("sno").key)
+            setFieldsValue({
+                province: title.province + "-" + title.city + "-" + title.area
+            })
+            const newData = [{ name: "请选择舱门", value: "" }]
+            title.doors.forEach(item => {
+                newData.push({ name: item + "号舱门", value: item })
+            })
             dispatch({
                 type: "workOrderList/set",
                 payload: {
-                    doorList: undefined,
-                    orderCountsObj: undefined
+                    doorList: newData
                 }
             })
+        } catch (e) {
+            console.error(e)
         }
-        setFieldsValue({ [rule.field]: value })
-        callback()
     }
 
     inputQueryOrderCounts = () => {
@@ -405,8 +526,8 @@ class MyModal extends React.Component {
         const fault = getFieldValue("faultId")
         const docType = getFieldValue("docType")
         const sno = getFieldValue("sno")
-        if (getFieldValue("door") && fault) {
-            this.queryOrderCounts({ type: docType, sno, fault })
+        if (fault) {
+            this.queryOrderCounts({ type: docType, sno: sno.key, fault })
         }
     }
 
@@ -422,9 +543,9 @@ class MyModal extends React.Component {
                 }
             })
         }
-
         setFieldsValue({ [rule.field]: value })
         callback()
+        this.fillTitle()
     }
 
     changeInfo = (docDescribe) => {
@@ -443,14 +564,31 @@ class MyModal extends React.Component {
         // })
     }
 
+    fillTitle = () => {
+        try {
+            const { form: { setFieldsValue, getFieldsValue }, workOrderList: { doorList }, userRelationData: { typeList, faultList } } = this.props
+            const { priority, sno, docType, faultId, door } = getFieldsValue()
+            const docTypeStr = docType ? typeList.filter(_ => _.id === docType)[0].name : ""
+            const faultIdStr = faultId ? "－" + faultList.filter(_ => _.id === faultId)[0].name : ""
+            const priorityStr = priority ? " 优先级：" + priorityWorkStatus.filter(_ => _.value === priority)[0].name : ""
+            const snoStr = sno ? "－" + sno.label : ""
+            const doorStr = door ? doorList.filter(_ => _.value === door)[0].name : ""
+            const title = `【${docTypeStr}${priorityStr}${snoStr}${doorStr}${faultIdStr}】`
+            this.setState({ subTitle: title })
+        } catch (e) {
+            console.error(e)
+            return undefined
+        }
+    }
+
     render() {
         const {
             data, handleCancel, loading, workOrderList, treeData, userRelationData: { typeList, dtoList, faultList },
             treeDataClassDisabled, treeDataPersonnel, departmentId, personnelId,
-            form: { getFieldDecorator, getFieldValue },
+            form: { getFieldDecorator, getFieldValue, setFieldsValue },
             dispatch
         } = this.props
-        const { orderValue, docDetailListVisible } = this.state
+        const { orderValue, docDetailListVisible, snoSearchLoadingFlag, subTitle } = this.state
         const { orderMsg, orderCountsObj, cabinetList, doorList } = workOrderList
         const flag = data.id
         const loadingFlag = loading.effects[`workOrderList/${flag ? "update" : "add"}`]
@@ -491,9 +629,16 @@ class MyModal extends React.Component {
                             {
                                 getFieldDecorator('title', {
                                     rules: [
-                                        { required: true, message: "请填写工单标题, 位数最多32位", whitespace: true, max: 32 }
+                                        { required: true, message: "请填写工单标题, 位数最多200位", whitespace: true, max: 200 }
                                     ]
-                                })(<Input style={styles.inputCss} placeholder="请填写工单标题" disabled={loadingFlag}/>)
+                                })(
+                                    <Input
+                                        style={styles.inputCss}
+                                        placeholder="请填写工单标题"
+                                        disabled={loadingFlag}
+                                        addonAfter={subTitle}
+                                    />
+                                )
                             }
                         </FormItem>
 
@@ -506,6 +651,7 @@ class MyModal extends React.Component {
                                 rules: [{ required: true, message: '请填写工单描述', whitespace: true }]
                             })(
                                 <RichText
+                                    disabled={loadingFlag}
                                     changeInfo={this.changeInfo}
                                     protocolInfo={docDescribe}
                                     placeholder="请填写工单描述"
@@ -525,7 +671,11 @@ class MyModal extends React.Component {
                                         { required: true, message: "请选择所属工单类型" }
                                     ]
                                 })(
-                                    <Select onChange={this.clearPropsData} showSearch optionFilterProp="children">
+                                    <Select onChange={() => {
+                                        this.fillTitle()
+                                        this.clearPropsData()
+                                    }} showSearch optionFilterProp="children"
+                                            disabled={loadingFlag}>
                                         {(typeList || []).map(o =>
                                             <Option
                                                 value={o.value}
@@ -625,42 +775,55 @@ class MyModal extends React.Component {
 
                         {
                             formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                                <FormItem label="设备区域" {...formItemCustomL}>
-                                    {getFieldDecorator('province', {
-                                        initialValue: "",
+                                <FormItem label="站点名称" {...formItemCustomL}>
+                                    {getFieldDecorator('sno', {
+                                        // initialValue: "",
                                         rules: [
-                                            { required: true, message: '请选择设备区域!' },
-                                            { validator: this.citysValidator }
+                                            {
+                                                required: true,
+                                                message: '请输入站点名称!'
+                                            },
+                                            { validator: this.snoValidator }
                                         ]
                                     })(
-                                        <StreetSelect
-                                            ref={d => this.area = d}
-                                            placeholder={"请选择设备区域"}
-                                        />
-                                    )}
+                                        <Select
+                                            disabled={loadingFlag}
+                                            showSearch
+                                            labelInValue
+                                            style={{ width: '100%' }}
+                                            placeholder="请输入站点名称"
+                                            optionFilterProp="children"
+                                            onSearch={this.fetchSnoMsg}
+                                            onSelect={this.snoOnSelect}
+                                            notFoundContent={snoSearchLoadingFlag ? <Spin size="small"/> : null}
+                                        >
+                                            {
+                                                (cabinetList || []).map(r => <Option value={r.sno}
+                                                                                     title={r.name}>{r.name}</Option>)
+                                            }
+                                        </Select>
+                                    )
+                                    }
                                 </FormItem>
                                 : null
                         }
 
                         {
                             formVisibleFlag === 0 || formVisibleFlag === 1 ?
-                                <FormItem label="站点" {...formItemCustomL}>
-                                    {getFieldDecorator('sno', {
+                                <FormItem label="设备区域" {...formItemCustomL}>
+                                    {getFieldDecorator('province', {
                                         initialValue: "",
                                         rules: [
-                                            {
-                                                required: true,
-                                                message: '请选择站点!'
-                                            },
-                                            { validator: this.doorValidator }
+                                            { required: true, message: '请先选择站点, 自动填充该值' }
+                                            // { validator: this.citysValidator }
                                         ]
                                     })(
-                                        <Select disabled={!cabinetList} showSearch optionFilterProp="children"
-                                                onChange={this.faultChangeValue}>{
-                                            (cabinetList || []).map(r =>
-                                                <Option value={r.sno}>{r.name}</Option>)
-                                        }</Select>)
-                                    }
+                                        // <StreetSelect
+                                        //     ref={d => this.area = d}
+                                        //     placeholder={"请选择设备区域"}
+                                        // />
+                                        <Input readOnly disabled={loadingFlag} placeholder="请先选择站点, 自动填充该值"/>
+                                    )}
                                 </FormItem>
                                 : null
                         }
@@ -672,12 +835,15 @@ class MyModal extends React.Component {
                                         initialValue: "",
                                         rules: [
                                             {
-                                                required: true,
+                                                required: false,
                                                 message: '请选择舱门!'
                                             }
                                         ]
                                     })(
-                                        <Select disabled={!doorList}>{
+                                        <Select
+                                            disabled={!doorList || loadingFlag}
+                                            onChange={() => this.fillTitle()}
+                                        >{
                                             (doorList || []).map(r =>
                                                 <Option value={r.value}>{r.name}</Option>)
                                         }</Select>)
@@ -700,7 +866,7 @@ class MyModal extends React.Component {
                                                 { validator: this.faultValidator }
                                             ]
                                         })(
-                                            <Select disabled={!getFieldValue("door")} showSearch
+                                            <Select disabled={loadingFlag} showSearch
                                                     optionFilterProp="children">
                                                 {
                                                     (faultList.filter((a, b) => !b || getFieldValue("docType") === a.docTypeId) || []).map((o, i) => {
@@ -733,7 +899,7 @@ class MyModal extends React.Component {
                                             title="查看详情"
                                             onClick={() => {
                                                 this.showDocDetailTable({
-                                                    sno: getFieldValue("sno"),
+                                                    sno: getFieldValue("sno").key,
                                                     docType: getFieldValue("docType"),
                                                     faultId: getFieldValue("faultId"),
                                                     status: 0
@@ -754,7 +920,7 @@ class MyModal extends React.Component {
                                         message: '请选择代理/运营商!'
                                     }
                                 ]
-                            })(<Select showSearch optionFilterProp="children">{
+                            })(<Select showSearch optionFilterProp="children" disabled={loadingFlag}>{
                                 dtoList.map(r => <Option value={r.value} data-item={r}>{r.name}</Option>)
                             }</Select>)}
                         </FormItem>
@@ -773,6 +939,7 @@ class MyModal extends React.Component {
                                     ]
                                 })(
                                     <CustomTreeSelectAll
+                                        disabled={loadingFlag}
                                         onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "receiverId", label)}
                                         treeData={treeDataClassDisabled}
                                     />
@@ -788,12 +955,13 @@ class MyModal extends React.Component {
                                 getFieldDecorator('copyGive', {
                                     rules: [
                                         {
-                                            required: true,
+                                            required: false,
                                             message: '请选择工单抄送人!'
                                         }
                                     ]
                                 })(
                                     <CustomTreeSelectAll
+                                        disabled={loadingFlag}
                                         onChange={(val, label) => this.changeTreeSelectValue("personnelId", val, "copyGive", label)}
                                         treeData={treeDataPersonnel}
                                         treeCheckable={true}
@@ -810,10 +978,11 @@ class MyModal extends React.Component {
                                     {
                                         required: true,
                                         message: '请选择优先级!'
-                                    }
+                                    },
+                                    { validator: this.priorityValidator }
                                 ]
                             })(
-                                <Select>{
+                                <Select disabled={loadingFlag}>{
                                     priorityWorkStatus.map(r => <Option value={r.value}
                                                                         data-item={r}>{r.name}</Option>)
                                 }</Select>
@@ -824,11 +993,12 @@ class MyModal extends React.Component {
                             {getFieldDecorator('expectedTime', {
                                 initialValue: undefined,
                                 rules: [
-                                    { required: true, message: '请填写期望时效(小时)!' },
-                                    { validator: this.expectedTimeValidator }
+                                    { required: true, message: '请先选择优先级, 自动填充该值' }
+                                    // { validator: this.expectedTimeValidator }
                                 ]
                             })(
-                                <InputNumber min={1} max={1000}/>
+                                // <InputNumber min={1} max={1000}/>
+                                <Input readOnly placeholder="请先选择优先级, 自动填充该值"/>
                             )}
                         </FormItem>
 
@@ -842,7 +1012,7 @@ class MyModal extends React.Component {
                                     }
                                 ]
                             })(
-                                <Select>{
+                                <Select disabled={loadingFlag}>{
                                     workStatus.map(r => <Option value={r.value} data-item={r}
                                                                 disabled={!flag && r.value > 0}>{r.name}</Option>)
                                 }</Select>

@@ -51,16 +51,17 @@ class Index extends React.Component {
 
     toggleModal = data => {
         const { dispatch } = this.props
+        let obj = {}
         if (data && data.id) {
             this.getDetail(data.id.id, "currentItem")
+            obj = { pageCopy: data.pageCopy }
         } else {
-            dispatch({
-                type: "workOrderList/set",
-                payload: {
-                    currentItem: data
-                }
-            })
+            obj = { currentItem: data }
         }
+        dispatch({
+            type: "workOrderList/set",
+            payload: obj
+        })
     }
 
     toggleDetailModal = data => {
@@ -97,8 +98,8 @@ class Index extends React.Component {
 
     handleOk = (msg) => {
         // 保存更改
-        const { dispatch, workOrderList: { currentItem } } = this.props
-        const flag = currentItem.id
+        const { dispatch, workOrderList: { currentItem, pageCopy } } = this.props
+        const flag = currentItem.id && !pageCopy
         const path = flag ? "workOrderList/update" : "workOrderList/add"
         new Promise((resolve, reject) => {
             dispatch({

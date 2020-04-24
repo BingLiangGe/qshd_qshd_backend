@@ -10,7 +10,8 @@ import { isSuccess } from '../configs/error'
 
 const {
     query, add, update, getDetail, docremarkscore, getcabinetlist,
-    getcity, getdoorList, notfinishcount, imgdelete, imgupload, getOrder
+    getcity, getdoorList, notfinishcount, imgdelete, imgupload, getOrder,
+    getCabintLikeName
 }
     = workOrderList
 
@@ -205,6 +206,19 @@ export default modelExtend(pageModel, {
                     }
                 })
             }
+        },
+        * getCabintLikeName({ payload, resolve }, { call, put }) {
+            const res = yield call(getCabintLikeName, payload)
+            if (isSuccess(res)) {
+                let resultData = res.data || []
+                yield put({
+                    type: 'set',
+                    payload: {
+                        cabinetList: resultData
+                    }
+                })
+            }
+            resolve && resolve(res)
         }
 
 
