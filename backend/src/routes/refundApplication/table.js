@@ -23,6 +23,7 @@ export const columns = [
     },
     {
         title: '用户昵称',
+        width: 100,
         key: 'userNickname',
         dataIndex: 'userNickname',
         render: t => t || "---"
@@ -36,15 +37,30 @@ export const columns = [
     },
     {
         title: '退款金额(元)',
+        width: 80,
         key: 'refundValue',
         dataIndex: 'refundValue',
         render: t => t !== null ? t : "---"
     },
     {
-        title: '退款单号',
-        key: 'mtRefundNo',
+        title: '美团付款交易单号',
         width: 150,
-        dataIndex: 'mtRefundNo',
+        key: 'tradeNo',
+        dataIndex: 'tradeNo',
+        render: t => t || "---"
+    },
+    {
+        title: '充值单号',
+        width: 150,
+        key: 'chargeOrderNo',
+        dataIndex: 'chargeOrderNo',
+        render: t => t || "---"
+    },
+    {
+        title: '付款单号',
+        key: 'refundChargeOrderNo',
+        width: 150,
+        dataIndex: 'refundChargeOrderNo',
         render: t => t || "---"
     },
     {
@@ -70,32 +86,37 @@ export const columns = [
     },
     {
         title: '户名',
+        width: 80,
         key: 'cardName',
         dataIndex: 'cardName',
         render: t => t || "---"
     },
     {
         title: '卡号',
+        width: 120,
         key: 'cardNum',
         dataIndex: 'cardNum',
         render: t => t || "---"
     },
     {
         title: '银行',
+        width: 80,
         key: 'cardBank',
         dataIndex: 'cardBank',
         render: t => t || "---"
     },
     {
         title: '开户网点',
+        width: 100,
         key: 'cardOpenbank',
         dataIndex: 'cardOpenbank',
         render: (t, r) => (r.cardPrivnce || "") + "" + (r.cardCity ? " - " + r.cardCity : "") + (t ? " - " + t : "")
     },
     {
-        title: '状态',
-        key: 'refundStatusDesc',
-        dataIndex: 'refundStatusDesc',
+        title: '审批状态',
+        width: 70,
+        key: 'applyStatusDesc',
+        dataIndex: 'applyStatusDesc',
         render: t => t || "---"
         // render: t => {
         //     let str = "未知"
@@ -121,6 +142,7 @@ export const columns = [
     },
     {
         title: '备注',
+        width: 100,
         key: 'remake',
         dataIndex: 'remake',
         render: t => {
@@ -134,7 +156,7 @@ export const columns = [
     },
     {
         title: '操作',
-        width: 50,
+        width: 120,
         key: 'opt'
     }
 ]
@@ -156,18 +178,22 @@ class IndexTable extends Component {
         this.props.select(selectedRowKeys)
     }
 
-    renderOpt = (text, record) => (
-        <div>
-            {
-                // TODO 正式要改回为1
-                record.refundable === 1 ?
-                    <Pc url={api.approval}>
-                        <a onClick={() => this.modalToggle(record)}>操作</a>
-                    </Pc>
-                    : "---"
-            }
-        </div>
-    )
+    renderOpt = (text, record) => {
+        const { queryData } = this.props
+        const applyStatus = Number(queryData.applyStatus)
+        return (
+            <div>
+                {
+                    record.refundable === 1 && applyStatus === 3 ?
+                        <Pc url={api.approval}>
+                            <a onClick={() => this.modalToggle(record)} style={{ marginRight: "10px" }}>操作</a>
+                        </Pc>
+                        : null
+                }
+                <a onClick={() => this.props.toggleDetailModal(record)}>详情</a>
+            </div>
+        )
+    }
 
     modalToggle = (record) => {
         const { dispatch, modalToggle } = this.props
@@ -179,8 +205,6 @@ class IndexTable extends Component {
                 },
                 resolve
             })
-        }).then(res => {
-            console.log(res)
         })
         modalToggle({ args: record })
     }

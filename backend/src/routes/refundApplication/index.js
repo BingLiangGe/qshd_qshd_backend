@@ -8,6 +8,8 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table'
 import Filter from './filter'
 import CustomModal from "./modal"
+import DetailModal from "../../components/detailModal"
+import moment from "moment"
 
 @shouldComponentUpdate
 class Index extends React.Component {
@@ -35,7 +37,7 @@ class Index extends React.Component {
     }
 
     queryChange = queryData => {
-        this.setState({ queryData })
+        this.setState({ queryData: { ...queryData, applyStatus: this.props.location.query.status } })
     }
 
     select = selectedRowKeys => {
@@ -81,10 +83,68 @@ class Index extends React.Component {
         })
     }
 
+    renderItem = () => {
+        const { refundApplication: { detailItem } } = this.props
+        if (detailItem) {
+            return {
+                "美团付款交易单号": detailItem["tradeNo"],
+                "⽀付单号": detailItem["paymentOrderId"],
+                "生成的美团退款订单号": detailItem["mtRefundNo"],
+                "渠道名称": detailItem["channel"],
+                "退款描述": detailItem["isOnlineDesc"],
+                "充值单号": detailItem["chargeOrderNo"],
+                "系统接口调用生成线下企业付款单号": detailItem["refundChargeOrderNo"],
+                "美团用户ID标识": detailItem["mtDriverId"],
+                "骑士用户唯一ID标识": detailItem["userId"],
+                "查询退款创建时间": detailItem["ctime"] ? moment(detailItem["applyTime"]).format("YYYY-MM-DD HH:mm:ss") : "---",
+                "退款更新时间": detailItem["utime"] ? moment(detailItem["applyTime"]).format("YYYY-MM-DD HH:mm:ss") : "---",
+                "退款类型": detailItem["refundTypeDesc"],
+                "是否可退": detailItem["refundableDesc"],
+                "退款金额": detailItem["refundValue"],
+                "退款说明": detailItem["refundDesc"],
+                "退款状态": detailItem["refundStatusDesc"],
+                "省份": detailItem["province"],
+                "城市": detailItem["city"],
+                "回跳URL": detailItem["callbackUrl"],
+                "银行卡户名": detailItem["cardName"],
+                "银行卡类别": detailItem["cardBank"],
+                "开户行省": detailItem["cardPrivnce"],
+                "开户行市": detailItem["cardCity"],
+                "开户行名称": detailItem["cardOpenbank"],
+                "银行卡卡号": detailItem["cardNum"],
+                "银行卡所在开户行编号": detailItem["bankCode"],
+                "退款结果": detailItem["reason"],
+                "备注": detailItem["remake"],
+                "用户昵称": detailItem["userNickname"],
+                "用户手机号": detailItem["userMobile"],
+                "审批时间": detailItem["applyTime"] ? moment(detailItem["applyTime"]).format("YYYY-MM-DD HH:mm:ss") : "---",
+                "审批人ID": detailItem["sysUserId"],
+                "审批人账户": detailItem["sysUserName"],
+                "审批状态": detailItem["applyStatusDesc"],
+                "微信企业付款单号": detailItem["paymentNo"],
+                "手续费金额": detailItem["cmmsAmt"],
+                "扣除状态": detailItem["deductionStatus"] === 0 ? "未扣除" : detailItem["deductionStatus"] === 1 ? "已扣除" : "---",
+                "是否已离职": detailItem["isQuitJob"] === 0 ? "未离职" : detailItem["deductionStatus"] === 1 ? "已离职" : "---"
+            }
+        } else {
+            return false
+        }
+    }
+
+    toggleDetailModal = record => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "refundApplication/set",
+            payload: {
+                detailItem: record
+            }
+        })
+    }
+
     render() {
         const { queryData } = this.state
-        const { refundApplication, monthlyFreezing, loading, dispatch, location } = this.props
-        const { selectedRowKeys, currentItem } = refundApplication
+        const { refundApplication, monthlyFreezing, loading, dispatch, location: { query } } = this.props
+        const { selectedRowKeys, currentItem, detailItem } = refundApplication
 
         return (
             <div className="content-inner">
@@ -97,6 +157,7 @@ class Index extends React.Component {
                     exportTitle={'refundApplicationExport'}
                 />
                 <Table
+                    toggleDetailModal={this.toggleDetailModal}
                     modalToggle={this.modalToggle}
                     select={this.select}
                     refundApplication={refundApplication}
@@ -109,6 +170,7 @@ class Index extends React.Component {
                 {
                     currentItem && (
                         <CustomModal
+                            status={query.status}
                             currentItem={currentItem}
                             hideModal={this.hideModal}
                             onOk={this.onOk}
@@ -117,6 +179,15 @@ class Index extends React.Component {
                             dataObj={refundApplication}
                         />
                     )
+                }
+                {
+                    detailItem && this.renderItem() ?
+                        <DetailModal
+                            content={detailItem}
+                            renderItem={this.renderItem()}
+                            onCancelCallBack={() => this.toggleDetailModal(false)}
+                        />
+                        : null
                 }
             </div>
         )

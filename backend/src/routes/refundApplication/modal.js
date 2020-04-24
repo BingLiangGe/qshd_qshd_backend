@@ -6,10 +6,12 @@ import RemarksValidator from "@/components/remarksValidator"
 import UploadImage from "@/components/UploadImage"
 import { api } from '@/services/refundApplication'
 import ViewImages from "../../components/ViewImages"
+import ProvinceSelect from "../../components/provinceSelect"
+import { wxIndexBankJson, wxIconIndex } from "@/configs/wxBankJson"
 
 const RadioGroup = Radio.Group
 const FormItem = Form.Item
-const Option = Select.Option
+const { Option, OptGroup } = Select
 const formItemLayout = {
     labelCol: { span: 6 },
     wrapperCol: { span: 14 }
@@ -36,31 +38,22 @@ class CustomModal extends Component {
     }
 
     componentDidMount() {
-        // const { currentItem, form: { setFieldsValue } } = this.props
-        // const { depositCompanyOrderNos, pageType, readonly, status, auditReason } = currentItem
-        // if (pageType === 1) {
-        //     setFieldsValue({
-        //         orderNos: currentItem.orderNos,
-        //         depositComapanyOrderNos: currentItem.depositComapanyOrderNos,
-        //         depositOrderNos: currentItem.depositOrderNos,
-        //         money: String(currentItem.money || "0"),
-        //         remainderDay: String(currentItem.remainderDay || "0"), // 添加的天数
-        //         // refundReason: currentItem.lossRemake,
-        //         remainderCompanyMoney: String(currentItem.remainderCompanyMoney || 0)
-        //     })
-        // } else if (pageType === 2) {
-        //     let obj = {
-        //         // userNickname: depositCompanyOrderNos ? currentItem.companyName : currentItem.userNickname,
-        //         finalRefundFee: String(currentItem.finalRefundFee || 0),
-        //         companyFee: String(currentItem.companyFee),
-        //         cardDay: String(currentItem.cardDay)
-        //     }
-        //     if (readonly) {//1待审核，2审核通过，3审核不通过，4已退款
-        //         obj.status = status === 1 || status === 4 ? "" : status
-        //         obj.auditReason = auditReason
-        //     }
-        //     setFieldsValue(obj)
-        // }
+        const { currentItem, status, form: { setFieldsValue } } = this.props
+        const data = currentItem
+        if (data && status === "3") {
+            const propsData = data
+            const sv = !propsData.cardPrivnce && !propsData.cardCity ? [] : [propsData.cardPrivnce, propsData.cardCity]
+            let obj = {
+                cardName: propsData.cardName,
+                cardNum: propsData.cardNum !== null ? String(propsData.cardNum) : undefined,
+                bankCode: propsData.bankCode !== null ? String(propsData.bankCode) : undefined,
+                cardOpenbank: propsData.cardOpenbank !== null ? String(propsData.cardOpenbank) : undefined,
+                province: sv
+            }
+
+            // this.area && sv.length ? this.area.setValue(sv) : null
+            setFieldsValue(obj)
+        }
 
     }
 
@@ -68,7 +61,6 @@ class CustomModal extends Component {
     okHandler = () => {
         const { onOk, form: { setFields }, currentItem } = this.props
         this.props.form.validateFields((err, values) => {
-            console.log(values)
             let errorFlag = false
             if (err) {
                 errorFlag = true
@@ -77,37 +69,186 @@ class CustomModal extends Component {
                 return
             }
             values = { ...values }
+            if (status === "3") {
+                const cardPrivnce = values.province[0]
+                const cardCity = values.province[1]
+                if (!cardPrivnce || !cardCity) {
+                    setFields({
+                        province: {
+                            errors: [new Error("请选择开户区域")]
+                        }
+                    })
+                    return
+                }
+                values = {
+                    ...values,
+                    cardPrivnce,
+                    cardCity,
+                    cardBank: wxIndexBankJson.filter(b => b.code === values.bankCode)[0].text
+                }
+            }
             onOk(values)
         })
     }
 
     setValue = ({ ImgList, remove }) => {
-        console.log(ImgList)
         this.setState({ fileList: ImgList })
     }
 
+    nameValidator = (rule, value, callback) => {
+        if (value) {
+            value = value.substr(0, 20)
+        }
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
+    cardNumValidator = (rule, value, callback) => {
+        if (value) {
+            value = value.replace(/[^0-9]*/, "")
+            value = value.substr(0, 19)
+        }
+        this.props.form.setFieldsValue({ [rule.field]: value })
+        callback()
+    }
+
     renderAudit = () => {
-        const { currentItem, form, loading } = this.props
+        const { currentItem, form, loading, status } = this.props
         const { fileList } = this.state
         const { companyFee, cardDay, lossRemake, readonly, auditReason } = currentItem
         const { getFieldDecorator, getFieldValue } = form
         const loadingFlag = loading.effects[`batteryLose/audit`] || readonly
         return (
             <Form horizontal onSubmit={!readonly ? this.okHandler : false}>
-
+                {
+                    status === "3" ?
+                        [
+                            <FormItem
+                                {...formItemLayout}
+                                label="户名"
+                            >
+                                {
+                                    getFieldDecorator('cardName', {
+                                        rules: [
+                                            { required: true, message: "请输入户名, 长度最大20位", whitespace: true, max: 20 },
+                                            { validator: this.nameValidator }
+                                        ]
+                                    })(
+                                        <Input placeholder="请输入户名, 长度最大20位" disabled={loadingFlag}/>
+                                    )
+                                }
+                            </FormItem>,
+                            <FormItem
+                                {...formItemLayout}
+                                label="卡号"
+                            >
+                                {
+                                    getFieldDecorator('cardNum', {
+                                        rules: [
+                                            { required: true, message: "请输入卡号, 长度最大19位", whitespace: true, max: 19 },
+                                            { validator: this.cardNumValidator }
+                                        ]
+                                    })(
+                                        <Input placeholder="请输入卡号, 长度最大19位" disabled={loadingFlag}/>
+                                    )
+                                }
+                            </FormItem>,
+                            <FormItem
+                                {...formItemLayout}
+                                label="开户区域"
+                            >
+                                {
+                                    getFieldDecorator('province', {
+                                        rules: [
+                                            { required: true, message: "请选择开户区域" }
+                                        ]
+                                    })(
+                                        <ProvinceSelect
+                                            ref={d => this.area = d}
+                                            // onChange={this.areaChange}
+                                            placeholder="请选择开户区域"
+                                        />
+                                    )
+                                }
+                            </FormItem>,
+                            <FormItem
+                                {...formItemLayout}
+                                label="银行"
+                            >
+                                {
+                                    getFieldDecorator('bankCode', {
+                                        rules: [
+                                            { required: true, message: "请选择开户银行" }
+                                        ]
+                                    })(
+                                        <Select
+                                            showSearch
+                                            optionFilterProp="children"
+                                        >
+                                            {
+                                                wxIconIndex.map((RItem) => {
+                                                    const arr = wxIndexBankJson.filter(b => b.index === RItem)
+                                                    return (
+                                                        <OptGroup label={RItem}>
+                                                            {
+                                                                arr.map((item, index) => {
+                                                                    return <Option
+                                                                        value={item.code}>{item.text}</Option>
+                                                                })
+                                                            }
+                                                        </OptGroup>
+                                                    )
+                                                })
+                                            }
+                                        </Select>
+                                    )
+                                }
+                            </FormItem>,
+                            <FormItem
+                                {...formItemLayout}
+                                label="开户网点"
+                            >
+                                {
+                                    getFieldDecorator('cardOpenbank', {
+                                        rules: [
+                                            { required: true, message: "请输入开户网点, 长度最大20位", whitespace: true, max: 20 },
+                                            { validator: this.nameValidator }
+                                        ]
+                                    })(
+                                        <Input placeholder="请输入开户网点, 长度最大20位" disabled={loadingFlag}/>
+                                    )
+                                }
+                            </FormItem>,
+                            <FormItem
+                                {...formItemLayout}
+                                label="退款失败原因"
+                            >
+                                {
+                                    getFieldDecorator('refundRemake')(
+                                        <div>{currentItem.reason || "---"}</div>
+                                    )
+                                }
+                            </FormItem>
+                        ]
+                        : null
+                }
                 <FormItem
                     {...formItemLayout}
                     label="审批"
                 >
                     {
                         getFieldDecorator('applyStatus', {
+                            initialValue: 2,
                             rules: [
                                 { required: true, message: "请选择审批状态" }
                             ]
                         })(
                             <RadioGroup disabled={loadingFlag}>
-                                <Radio value={4}>同意退款</Radio>
-                                <Radio value={3}>拒绝退款</Radio>
+                                <Radio value={2}>同意申请</Radio>
+                                {
+                                    status === "3" ? null :
+                                        <Radio value={3}>拒绝申请</Radio>
+                                }
                             </RadioGroup>
                         )
                     }
@@ -160,7 +301,7 @@ class CustomModal extends Component {
     }
 
     render() {
-        const { currentItem, hideModal, loading, dataObj: { applyImgs } } = this.props
+        const { currentItem, hideModal, loading, dataObj: { applyImgs }, status } = this.props
         const { pageType, depositCompanyOrderNos, readonly } = currentItem
         const loadingFlag = currentItem ? loading.effects[`refundApplication/approval`] : false
 
@@ -187,76 +328,62 @@ class CustomModal extends Component {
                                                 loading={loadingFlag}>确定</Button>
                                     ]}
                             >
-                                {
+                                <div>
+                                    {
+                                        status === "3" ? null
+                                            :
+                                            <div>
+                                                <Row>
+                                                    <Col span={6} style={{
+                                                        textAlign: "right",
+                                                        paddingRight: "8px",
+                                                        marginBottom: "10px"
+                                                    }}><span style={{ color: "#333" }}>户名: </span></Col>
+                                                    <Col span={14}><b
+                                                        style={{ paddingLeft: "5px" }}>{currentItem.cardName || "---"}</b></Col>
+                                                </Row>
+                                                <Row>
+                                                    <Col span={6} style={{
+                                                        textAlign: "right",
+                                                        paddingRight: "8px",
+                                                        marginBottom: "10px"
+                                                    }}><span style={{ color: "#333" }}>卡号: </span></Col>
+                                                    <Col span={14}><b
+                                                        style={{ paddingLeft: "5px" }}>{currentItem.cardNum || "---"}</b></Col>
+                                                </Row>
+                                                <Row>
+                                                    <Col span={6} style={{
+                                                        textAlign: "right",
+                                                        paddingRight: "8px",
+                                                        marginBottom: "10px"
+                                                    }}><span style={{ color: "#333" }}>银行: </span></Col>
+                                                    <Col span={14}><b
+                                                        style={{ paddingLeft: "5px" }}>{currentItem.cardBank || "---"}</b></Col>
+                                                </Row>
+                                                <Row>
+                                                    <Col span={6} style={{
+                                                        textAlign: "right",
+                                                        paddingRight: "8px",
+                                                        marginBottom: "10px"
+                                                    }}><span style={{ color: "#333" }}>开户区域: </span></Col>
+                                                    <Col span={14}><b
+                                                        style={{ paddingLeft: "5px" }}>{currentItem.cardPrivnce + "-" + currentItem.cardCity}</b></Col>
+                                                </Row>
+                                                <Row>
+                                                    <Col span={6} style={{
+                                                        textAlign: "right",
+                                                        paddingRight: "8px",
+                                                        marginBottom: "10px"
+                                                    }}><span style={{ color: "#333" }}>开户网点: </span></Col>
+                                                    <Col span={14}><b
+                                                        style={{ paddingLeft: "5px" }}>{currentItem.cardOpenbank || "---"}</b></Col>
+                                                </Row>
+                                            </div>
+                                    }
                                     <div>
-                                        <div>
-                                            <Row>
-                                                <Col span={6} style={{
-                                                    textAlign: "right",
-                                                    paddingRight: "8px",
-                                                    marginBottom: "10px"
-                                                }}><span style={{ color: "#333" }}>户名: </span></Col>
-                                                <Col span={14}><b
-                                                    style={{ paddingLeft: "5px" }}>{currentItem.cardName || "---"}</b></Col>
-                                            </Row>
-                                            <Row>
-                                                <Col span={6} style={{
-                                                    textAlign: "right",
-                                                    paddingRight: "8px",
-                                                    marginBottom: "10px"
-                                                }}><span style={{ color: "#333" }}>卡号: </span></Col>
-                                                <Col span={14}><b
-                                                    style={{ paddingLeft: "5px" }}>{currentItem.cardNum || "---"}</b></Col>
-                                            </Row>
-                                            <Row>
-                                                <Col span={6} style={{
-                                                    textAlign: "right",
-                                                    paddingRight: "8px",
-                                                    marginBottom: "10px"
-                                                }}><span style={{ color: "#333" }}>银行: </span></Col>
-                                                <Col span={14}><b
-                                                    style={{ paddingLeft: "5px" }}>{currentItem.cardBank || "---"}</b></Col>
-                                            </Row>
-                                            <Row>
-                                                <Col span={6} style={{
-                                                    textAlign: "right",
-                                                    paddingRight: "8px",
-                                                    marginBottom: "10px"
-                                                }}><span style={{ color: "#333" }}>开户区域: </span></Col>
-                                                <Col span={14}><b
-                                                    style={{ paddingLeft: "5px" }}>{currentItem.cardPrivnce + "-" + currentItem.cardCity}</b></Col>
-                                            </Row>
-                                            <Row>
-                                                <Col span={6} style={{
-                                                    textAlign: "right",
-                                                    paddingRight: "8px",
-                                                    marginBottom: "10px"
-                                                }}><span style={{ color: "#333" }}>开户网点: </span></Col>
-                                                <Col span={14}><b
-                                                    style={{ paddingLeft: "5px" }}>{currentItem.cardOpenbank || "---"}</b></Col>
-                                            </Row>
-                                        </div>
-                                        <div>
-                                            {this.renderAudit()}
-                                        </div>
-                                        {/*<div>*/}
-                                        {/*    <Row>*/}
-                                        {/*        <Col span={6} style={{*/}
-                                        {/*            textAlign: "right",*/}
-                                        {/*            paddingRight: "8px",*/}
-                                        {/*            marginBottom: "10px"*/}
-                                        {/*        }}><span style={{ color: "#333" }}>凭证: </span></Col>*/}
-                                        {/*        {*/}
-                                        {/*            applyImgs.length ?*/}
-                                        {/*                <Col span={14}>{<ViewImages btnName="查看" imgMsg={applyImgs}*/}
-                                        {/*                                            btnTitle="查看凭证"/>}</Col>*/}
-                                        {/*                :*/}
-                                        {/*                <Col span={14}>无图片</Col>*/}
-                                        {/*        }*/}
-                                        {/*    </Row>*/}
-                                        {/*</div>*/}
+                                        {this.renderAudit()}
                                     </div>
-                                }
+                                </div>
                             </Modal>
                         )
                         :
