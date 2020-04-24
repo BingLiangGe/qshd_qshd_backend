@@ -50,14 +50,14 @@ export const columns = [
         render: t => t || "---"
     },
     {
-        title: '充值单号',
+        title: '系统充值单号',
         width: 150,
         key: 'chargeOrderNo',
         dataIndex: 'chargeOrderNo',
         render: t => t || "---"
     },
     {
-        title: '付款单号',
+        title: '系统付款单号',
         key: 'refundChargeOrderNo',
         width: 150,
         dataIndex: 'refundChargeOrderNo',
