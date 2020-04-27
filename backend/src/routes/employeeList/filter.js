@@ -141,6 +141,19 @@ class Filter extends Component {
             message.warning('请选择要删除的用户')
         }
     }
+    preDeleteModal = () => {
+
+        const { keys } = this.props
+        if (keys && keys.length) {
+            if (keys.length == 1) {
+                this.setState({ modal2Visible: 3 })
+            } else {
+                message.warning('请选择单个用户')
+            }
+        } else {
+            message.warning('请选择要预剔除的用户')
+        }
+    }
     payModal = () => {
         const { keys } = this.props
         if (keys && keys.length) {
@@ -315,6 +328,11 @@ class Filter extends Component {
             keys.forEach((item, index) => {
                 queryData.push(item.userID)
             })
+        } else if (modal2Visible === 3) {
+            url = "/company/companyUser/preDelete"
+            queryData = {
+                "companyUserId": keys[0].userID
+            }
         }
         axios.post(APIV1 + url, {
             appKey,
@@ -322,7 +340,7 @@ class Filter extends Component {
             version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
         }).then((res) => {
             if (res.data.code == 200) {
-                message.success(modal2Visible === 2 ? "退租成功" : "删除员工成功")
+                message.success(modal2Visible === 2 ? "退租成功" : modal2Visible === 3 ? "预剔除员工操作成功" : "删除员工成功")
                 this.setState({ modal2Visible: 0 })
                 this.search(1)
                 deleteRows()
@@ -407,6 +425,15 @@ class Filter extends Component {
                     }
                     {
                         window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button
+                                onClick={this.preDeleteModal}
+                                icon="minus"
+                                className="opt-but"
+                                title="当标记为预剔除的骑手归还电池后，结束业务（换电时只还不借）。并返还代缴费用的剩余部分到企业账号余额，同时生成预剔除回款的流水记录"
+                            >预剔除员工</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ?
                             <Button onClick={this.payModal} icon="minus" className="opt-but">归还押金</Button> : null
                     }
                     {
@@ -459,27 +486,33 @@ class Filter extends Component {
                 {
                     modal2Visible ?
                         <Modal
-                            title={modal2Visible === 2 ? "员工退租" : "删除员工"}
+                            title={modal2Visible === 2 ? "员工退租" : modal2Visible === 3 ? "预剔除员工" : "删除员工"}
                             visible={modal2Visible} style={{ textAlign: 'center' }}
                             onOk={this.deletePerson}
                             confirmLoading={modalLoading}
                             onCancel={() => this.setState({ modal2Visible: 0 })}
                         >
                             {
-                                this.props.keys ? <p>{`是否${modal2Visible === 2 ? "给员工退租" : "删除员工"}：`}{
-                                    modal2Visible === 2 ? this.props.keys.map((item, index) => {
-                                        return <span style={{ paddingRight: "10px" }}>{item.nickName}</span>
-                                    }) : this.props.keys.length >= 1 ? this.props.keys[0].nickName : null
-                                }</p> : null
+                                this.props.keys ?
+                                    <p>{`是否${modal2Visible === 2 ? "给员工退租" : modal2Visible === 3 ? "预剔除员工" : "删除员工"}：`}{
+                                        modal2Visible === 2 ? this.props.keys.map((item, index) => {
+                                            return <span style={{ paddingRight: "10px" }}>{item.nickName}</span>
+                                        }) : this.props.keys.length >= 1 ? this.props.keys[0].nickName : null
+                                    }</p> : null
                             }
                             {
                                 modal2Visible === 1 ?
                                     <p style={{ color: '#ff0000' }}>删除员工将不再退还押金，如需退还押金，请先单独操作员工退押金。</p>
                                     :
-                                    <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
-                                        <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
-                                        <p>2. 月卡代缴, 押金代缴: 退款: 10天内归还电池可退; 按12元/天计算(最高计费299元);</p>
-                                    </div>
+                                    modal2Visible === 3 ?
+                                        <p style={{ textAlign: "left", color: '#ff0000' }}>
+                                            当标记为预剔除的骑手归还电池后，结束业务（换电时只还不借）。并返还代缴费用的剩余部分到企业账号余额，同时生成预剔除回款的流水记录。
+                                        </p>
+                                        :
+                                        <div style={{ color: "#f00", textAlign: "left", marginTop: "10px" }}>
+                                            <p>1. 月卡代缴, 押金自费: 退款: 10天内归还电池可退; 按12元/天计算;</p>
+                                            <p>2. 月卡代缴, 押金代缴: 退款: 10天内归还电池可退; 按12元/天计算(最高计费299元);</p>
+                                        </div>
                             }
                         </Modal>
                         : null
