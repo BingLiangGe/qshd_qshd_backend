@@ -3,7 +3,7 @@
  */
 
 import React, { Component } from 'react'
-import { Table } from 'antd'
+import { Table, Tooltip } from 'antd'
 import { Link } from 'dva/router'
 import { defaultData } from '../../services/workOrderList'
 import getPagination from '../../components/pagination'
@@ -20,7 +20,14 @@ export const columns = [
         key: 'title',
         dataIndex: 'title',
         width: "10%",
-        render: t => t ? t.substring(0, t.lastIndexOf("【")) : "---"
+        render: t => {
+            const omitStr = t.substr(0, 10)
+            return t !== null ?
+                <Tooltip title={t.length > 10 ? t : null}>
+                    <span>{omitStr}{t.length > 10 ? "..." : ""}</span>
+                </Tooltip>
+                : null
+        }
     },
     {
         title: '地域',

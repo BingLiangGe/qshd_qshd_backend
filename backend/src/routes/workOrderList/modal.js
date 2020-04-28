@@ -240,7 +240,8 @@ class MyModal extends React.Component {
                         key: result.sno,
                         label: result.name
                     },
-                    door
+                    door,
+                    faultId
                 })
             }
         })
@@ -322,7 +323,7 @@ class MyModal extends React.Component {
 
             values.createPeopleId = id
             values.createPeopleName = nickName
-            values.title = values.title + subTitle
+            values.title = (values.title !== undefined && values.title !== "" ? values.title : "") + subTitle
 
             onOk(values)
         })
@@ -589,8 +590,8 @@ class MyModal extends React.Component {
             dispatch
         } = this.props
         const { orderValue, docDetailListVisible, snoSearchLoadingFlag, subTitle } = this.state
-        const { orderMsg, orderCountsObj, cabinetList, doorList } = workOrderList
-        const flag = data.id
+        const { orderMsg, orderCountsObj, cabinetList, doorList, pageCopy } = workOrderList
+        const flag = data.id && !pageCopy
         const loadingFlag = loading.effects[`workOrderList/${flag ? "update" : "add"}`]
         const itemData = data.id && data.id.doc
         const formVisibleFlag = flag ?
@@ -629,7 +630,7 @@ class MyModal extends React.Component {
                             {
                                 getFieldDecorator('title', {
                                     rules: [
-                                        { required: true, message: "请填写工单标题, 位数最多200位", whitespace: true, max: 200 }
+                                        { required: false, message: "请填写工单标题, 位数最多200位", max: 200 }
                                     ]
                                 })(
                                     <Input
@@ -913,7 +914,7 @@ class MyModal extends React.Component {
 
                         <FormItem label="代理/运营商" {...formItemCustomL}>
                             {getFieldDecorator('businessId', {
-                                initialValue: "",
+                                initialValue: dtoList.length > 1 ? 1 : "",
                                 rules: [
                                     {
                                         required: true,
