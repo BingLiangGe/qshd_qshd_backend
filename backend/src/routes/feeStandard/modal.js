@@ -44,7 +44,8 @@ class MyModal extends React.Component {
                 deposit: propsData.deposit !== null ? String(propsData.deposit) : undefined,
                 discountType: propsData.discountType,
                 serviceType: propsData.serviceType,
-                free: propsData.free,
+                // TODO 收费管理 -> 添加规则和修改规则里增加是否免押金选项(暂不需上线, 撤回代码)
+                // free: propsData.free,
                 purchaseLimit: propsData.purchaseLimit !== null ? String(propsData.purchaseLimit) : undefined,
                 beOverdueFee: propsData.beOverdueFee !== null ? String(propsData.beOverdueFee) : undefined,
                 beOverdueNub: propsData.beOverdueNub !== null ? String(propsData.beOverdueNub) : undefined,
@@ -330,24 +331,25 @@ class MyModal extends React.Component {
                             )
                         }
                     </FormItem>
-                    <FormItem
-                        {...formItemLayout}
-                        label="是否免押金"
-                    >
-                        {
-                            getFieldDecorator('free', {
-                                initialValue: 0,
-                                rules: [
-                                    { required: true, message: "请选择是否免押金" }
-                                ]
-                            })(
-                                <RadioGroup>
-                                    <Radio value={0}>不免押金</Radio>
-                                    <Radio value={1}>免押金</Radio>
-                                </RadioGroup>
-                            )
-                        }
-                    </FormItem>
+                    {/* TODO 收费管理 -> 添加规则和修改规则里增加是否免押金选项(暂不需上线, 撤回代码)*/}
+                    {/*<FormItem*/}
+                    {/*    {...formItemLayout}*/}
+                    {/*    label="是否免押金"*/}
+                    {/*>*/}
+                    {/*    {*/}
+                    {/*        getFieldDecorator('free', {*/}
+                    {/*            initialValue: 0,*/}
+                    {/*            rules: [*/}
+                    {/*                { required: true, message: "请选择是否免押金" }*/}
+                    {/*            ]*/}
+                    {/*        })(*/}
+                    {/*            <RadioGroup>*/}
+                    {/*                <Radio value={0}>不免押金</Radio>*/}
+                    {/*                <Radio value={1}>免押金</Radio>*/}
+                    {/*            </RadioGroup>*/}
+                    {/*        )*/}
+                    {/*    }*/}
+                    {/*</FormItem>*/}
                     <FormItem
                         {...formItemLayout}
                         label="优惠信息"
