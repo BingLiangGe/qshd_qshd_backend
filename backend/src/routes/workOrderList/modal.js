@@ -626,6 +626,7 @@ class MyModal extends React.Component {
                         <FormItem
                             {...formItemLayout}
                             label="工单标题"
+                            extra={subTitle}
                         >
                             {
                                 getFieldDecorator('title', {
@@ -637,7 +638,7 @@ class MyModal extends React.Component {
                                         style={styles.inputCss}
                                         placeholder="请填写工单标题"
                                         disabled={loadingFlag}
-                                        addonAfter={subTitle}
+                                        // addonAfter={subTitle}
                                     />
                                 )
                             }
