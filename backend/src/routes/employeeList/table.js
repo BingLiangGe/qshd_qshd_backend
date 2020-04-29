@@ -10,6 +10,7 @@ import getPagination from '../../components/pagination'
 import { onSetItemDecorator } from '../../components/export'
 import { browserHistory } from 'react-router'
 import { tableScrollWidth } from "@/configs/config"
+import EditableCell from "@/components/pages/EditableCell"
 
 export const columns = [
     {
@@ -54,7 +55,7 @@ export const columns = [
         title: '备注',
         dataIndex: 'remark',
         key: 'remark',
-        render: text => text || "---"
+        width: "20%"
     },
     {
         title: '订单是否使用中',
@@ -82,7 +83,11 @@ class WxListTable extends Component {
                 }
             }
         }
-        this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt })
+        this.columns = columns.map(c => c.key === 'opt' ?
+            { ...c, render: this.renderOpt } :
+            c.key === "remark" ? { ...c, render: this.renderRemark }
+                : c
+        )
     }
 
     componentDidMount() {
@@ -139,10 +144,29 @@ class WxListTable extends Component {
         window.sessionStorage.setItem('employeeList', JSON.stringify(res))
         browserHistory.push('/employeeList/' + res.userID)
     }
+
     renderOpt = (text, record) => {
         return <a onClick={() => {
             this.goDetails(record)
         }}>详情</a>
+    }
+
+    renderRemark = (t, r) => {
+        return <EditableCell
+            value={t}
+            onChange={(v) => this.remarkChang(v, r.userID)}
+        />
+    }
+
+    remarkChang = (v, id) => {
+        const { dispatch } = this.props
+        dispatch({
+            type: "employeeList/updateRemark",
+            payload: {
+                companyUserId: id,
+                remark: v
+            }
+        })
     }
 
     deleteRows = () => {
