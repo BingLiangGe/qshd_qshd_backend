@@ -11,7 +11,7 @@ class EditableCell extends React.Component {
         editable: false
     }
     handleChange = (e) => {
-        const value = e.target.value
+        const value = e.target.value.replace(/\r|\n/g, "")
         this.setState({ value })
     }
     check = () => {
