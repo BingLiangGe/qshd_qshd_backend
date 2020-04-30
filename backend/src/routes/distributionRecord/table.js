@@ -87,29 +87,29 @@ export const columns = [
         dataIndex: 'remark',
         render: t => t !== null ? t : "---"
     },
-    {
-        title: '订单类型名称',
-        key: 'walletName',
-        dataIndex: 'walletName',
-        render: t => t !== null ? t : "---"
-    },
-    {
-        title: '支付类型',
-        key: 'payType',
-        dataIndex: 'payType',
-        render: (t, r) =>
-            t === 1 ? "微信公众号"
-                : t === 2 ? "APP微信支付"
-                : t === 3 ? "支付宝支付"
-                    : t === 4 ? "充值卡支付"
-                        : t === 5 ? "余额支付"
-                            : t === 6 ? "微信支付"
-                                : t === 7 ? "优惠金额支付"
-                                    : t === 8 ? "钱包和优惠金额支付"
-                                        : t === 9 ? "微信H5支付"
-                                            : t === 10 ? "美团端支付"
-                                                : "---"
-    },
+    // {
+    //     title: '订单类型名称',
+    //     key: 'walletName',
+    //     dataIndex: 'walletName',
+    //     render: t => t !== null ? t : "---"
+    // },
+    // {
+    //     title: '支付类型',
+    //     key: 'payType',
+    //     dataIndex: 'payType',
+    //     render: (t, r) =>
+    //         t === 1 ? "微信公众号"
+    //             : t === 2 ? "APP微信支付"
+    //             : t === 3 ? "支付宝支付"
+    //                 : t === 4 ? "充值卡支付"
+    //                     : t === 5 ? "余额支付"
+    //                         : t === 6 ? "微信支付"
+    //                             : t === 7 ? "优惠金额支付"
+    //                                 : t === 8 ? "钱包和优惠金额支付"
+    //                                     : t === 9 ? "微信H5支付"
+    //                                         : t === 10 ? "美团端支付"
+    //                                             : "---"
+    // },
     {
         title: '用户id',
         key: 'userId',
@@ -128,12 +128,12 @@ export const columns = [
         dataIndex: 'province',
         render: (t, r) => t !== null ? (t + (r.city !== null ? "-" + r.city : "")) : "---"
     },
-    {
-        title: '商户单号',
-        key: 'outTradeNo',
-        dataIndex: 'outTradeNo',
-        render: t => t !== null ? t : "---"
-    },
+    // {
+    //     title: '商户单号',
+    //     key: 'outTradeNo',
+    //     dataIndex: 'outTradeNo',
+    //     render: t => t !== null ? t : "---"
+    // },
     {
         title: '交易单号',
         key: 'tradeNo',
