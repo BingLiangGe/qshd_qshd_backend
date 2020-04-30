@@ -68,18 +68,18 @@ export const columns = [
         dataIndex: 'shareStationUser',
         render: t => t !== null ? t : "---"
     },
-    {
-        title: '代理商ID',
-        key: 'agentId',
-        dataIndex: 'agentId',
-        render: t => t !== null ? t : "---"
-    },
-    {
-        title: '代理商分润金额',
-        key: 'shareAgent',
-        dataIndex: 'shareAgent',
-        render: t => t !== null ? t : "---"
-    },
+    // {
+    //     title: '代理商ID',
+    //     key: 'agentId',
+    //     dataIndex: 'agentId',
+    //     render: t => t !== null ? t : "---"
+    // },
+    // {
+    //     title: '代理商分润金额',
+    //     key: 'shareAgent',
+    //     dataIndex: 'shareAgent',
+    //     render: t => t !== null ? t : "---"
+    // },
     {
         title: '备注',
         width: "10%",
@@ -127,25 +127,25 @@ export const columns = [
         key: 'province',
         dataIndex: 'province',
         render: (t, r) => t !== null ? (t + (r.city !== null ? "-" + r.city : "")) : "---"
-    },
+    }
     // {
     //     title: '商户单号',
     //     key: 'outTradeNo',
     //     dataIndex: 'outTradeNo',
     //     render: t => t !== null ? t : "---"
     // },
-    {
-        title: '交易单号',
-        key: 'tradeNo',
-        dataIndex: 'tradeNo',
-        render: t => t !== null ? t : "---"
-    },
-    {
-        title: '优惠券SN兑换码',
-        key: 'couponKey',
-        dataIndex: 'couponKey',
-        render: t => t !== null ? t : "---"
-    }
+    // {
+    //     title: '交易单号',
+    //     key: 'tradeNo',
+    //     dataIndex: 'tradeNo',
+    //     render: t => t !== null ? t : "---"
+    // },
+    // {
+    //     title: '优惠券SN兑换码',
+    //     key: 'couponKey',
+    //     dataIndex: 'couponKey',
+    //     render: t => t !== null ? t : "---"
+    // }
     // {
     //     title: '操作',
     //     key: 'opt'
