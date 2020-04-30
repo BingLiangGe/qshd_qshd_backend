@@ -1,77 +1,77 @@
 /**
  * 消息列表
  */
-import React from 'react';
-import { connect } from 'dva';
-import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
-import Table from './table';
-import Filter from './filter';
-import { defaultData } from '../../services/employeeList';
+import React from 'react'
+import { connect } from 'dva'
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
+import Table from './table'
+import Filter from './filter'
+import { defaultData } from '../../services/employeeList'
 
 @shouldComponentUpdate
 class EmployeeList extends React.Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             queryData: {
-                status: '',
+                status: ''
             }
-        };
+        }
     }
 
     componentDidUpdate(prevProps, prevState) {
         if (prevState.queryData !== this.state.queryData) {
-            this.query();
+            this.query()
         }
     }
 
     query() {
         // 请求数据
-        const { dispatch } = this.props;
-        const { queryData } = this.state;
-        let data = {};
-        data = { ...defaultData.query };
-        data.query = queryData;
+        const { dispatch } = this.props
+        const { queryData } = this.state
+        let data = {}
+        data = { ...defaultData.query }
+        data.query = queryData
         dispatch({
             type: 'employeeList/query',
             payload: data
-        });
+        })
     }
 
     queryChange = queryData => {
         this.setState({
             queryData
-        });
+        })
     }
     select = keys => {
         this.setState({
             keys
-        });
+        })
     }
     delete = keys => {
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         console.dir(keys)
         dispatch({
             type: 'employeeList/moveIn',
             payload: {
                 userIds: keys
             }
-        });
+        })
     }
 
     deleteRows = () => {
         this.setState({
             keys: []
         })
-        this.child.deleteRows();
+        this.child.deleteRows()
     }
     onRef = (ref) => {
         this.child = ref
     }
 
     render() {
-        let queryData = this.state.queryData;
-        const { employeeList, loading } = this.props;
+        let queryData = this.state.queryData
+        const { employeeList, loading } = this.props
         let tableDisplay = []
         if (this.props.employeeList) {
             if (this.props.employeeList.tableDisplay) {
@@ -84,25 +84,26 @@ class EmployeeList extends React.Component {
         return (
             <div className="content-inner">
                 <Filter
-                    deleteRows={ this.deleteRows }
-                    query={ this.queryChange }
-                    keys={ this.state.keys }
-                    delete={ this.delete }
+                    deleteRows={this.deleteRows}
+                    query={this.queryChange}
+                    keys={this.state.keys}
+                    delete={this.delete}
                     exportTitle="userExport"
-                    tableDisplay={ tableDisplay }
+                    tableDisplay={tableDisplay}
                 />
                 <Table
-                    onRef={ this.onRef }
-                    select={ this.select }
-                    query={ queryData }
-                    loading={ loading }
+                    queryChange={this.queryChange}
+                    onRef={this.onRef}
+                    select={this.select}
+                    query={queryData}
+                    loading={loading}
                     exportTitle="userExport"
                 />
             </div>
-        );
+        )
     }
 }
 
 export default connect(
     ({ employeeList, loading }) => ({ employeeList, loading })
-)(EmployeeList);
+)(EmployeeList)

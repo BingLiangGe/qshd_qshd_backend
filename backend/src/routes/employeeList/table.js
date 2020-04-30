@@ -2,7 +2,7 @@
  * 订单表格
  */
 import React, { Component } from 'react'
-import { Table } from 'antd'
+import { Input, message, Modal, Select, Table } from 'antd'
 import { connect } from 'dva'
 import { Link } from 'dva/router'
 import { defaultData } from '../../services/employeeList'
@@ -11,6 +11,9 @@ import { onSetItemDecorator } from '../../components/export'
 import { browserHistory } from 'react-router'
 import { tableScrollWidth } from "@/configs/config"
 import EditableCell from "@/components/pages/EditableCell"
+import { options3, styles } from "./filter"
+
+const { TextArea } = Input
 
 export const columns = [
     {
@@ -81,13 +84,16 @@ class WxListTable extends Component {
                     current: 1,
                     total: 0
                 }
-            }
+            },
+            remarkVisible: null,
+            remarkVal: undefined
         }
         this.columns = columns.map(c => c.key === 'opt' ?
             { ...c, render: this.renderOpt } :
             c.key === "remark" ? { ...c, render: this.renderRemark }
                 : c
         )
+        this.updateRemarkApi = "employeeList/updateRemark"
     }
 
     componentDidMount() {
@@ -152,21 +158,34 @@ class WxListTable extends Component {
     }
 
     renderRemark = (t, r) => {
-        return <EditableCell
-            value={t}
-            onChange={(v) => this.remarkChang(v, r.userID)}
-        />
+        // return <EditableCell
+        //     value={t}
+        //     onChange={(v) => this.remarkChang(v, r.userID)}
+        // />
+        return <div>
+            {
+                t ? <div>{t}</div> : null
+            }
+            <div><a onClick={() => this.setState({ remarkVisible: r, remarkVal: t })}> {t ? "编辑" : "添加备注"}</a></div>
+        </div>
     }
 
     remarkChang = (v, id) => {
-        const { dispatch } = this.props
+        const { dispatch, queryChange, query } = this.props
+        const val = v.replace(/\r|\n/g, "")
+        if (!val) {
+            message.warning("请输入备注信息")
+            return
+        }
         dispatch({
-            type: "employeeList/updateRemark",
+            type: this.updateRemarkApi,
             payload: {
                 companyUserId: id,
-                remark: v
+                remark: val
             }
         })
+        queryChange({ ...query, reload: Math.random() })
+        this.onCancelRemark()
     }
 
     deleteRows = () => {
@@ -175,8 +194,21 @@ class WxListTable extends Component {
         })
     }
 
+    changeRemark = val => {
+        this.setState({ remarkVal: val })
+    }
+
+    onCancelRemark = () => {
+        this.setState({ remarkVal: undefined, remarkVisible: undefined })
+    }
+
+    remarkHandleChange = (e) => {
+
+        this.setState({ value })
+    }
+
     render() {
-        const { employeeList, selectedRowKeys } = this.state
+        const { employeeList, selectedRowKeys, remarkVisible, remarkVal } = this.state
         const { loading } = this.props
         const rowSelection = {
             selectedRowKeys,
@@ -204,6 +236,31 @@ class WxListTable extends Component {
                     loading={loading.effects['employeeList/query']}
                     rowKey="id"
                 />
+                {
+                    remarkVisible ?
+                        <Modal
+                            title="编辑备注"
+                            visible={remarkVisible} style={{ textAlign: 'center' }}
+                            onOk={() => this.remarkChang(remarkVal, remarkVisible.userID)}
+                            confirmLoading={loading.effects[this.updateRemarkApi]}
+                            onCancel={this.onCancelRemark}
+                        >
+                            <div style={styles.rd}>
+                                <span style={{ ...styles.select, ...styles.remarkTitle }}>备注:</span>
+                                <TextArea
+                                    rows={4}
+                                    placeholder={'请输入需要备注的信息'}
+                                    style={{ ...styles.input, ...styles.remarkInput }}
+                                    value={remarkVal}
+                                    onChange={(e) => {
+                                        const value = e.target.value.replace(/\r|\n/g, "")
+                                        this.changeRemark(value)
+                                    }}
+                                />
+                            </div>
+                        </Modal>
+                        : null
+                }
             </div>
         )
     }
