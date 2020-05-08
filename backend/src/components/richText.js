@@ -1,3 +1,9 @@
+/**
+ * @Description:
+ * @author pdl
+ * @date 2020/5/8
+*/
+
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import BraftEditor from 'braft-editor'

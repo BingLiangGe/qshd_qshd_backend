@@ -243,7 +243,12 @@ class Sample extends Component {
                                                 // { validator: this.handleConfirmcontent }
                                             ]
                                         })(
-                                            <RichText changeInfo={this.changeInfo} protocolInfo={content}/>
+                                            <RichText
+                                                changeInfo={this.changeInfo}
+                                                placeholder="请输入正文"
+                                                protocolInfo={content}
+                                                contentStyle={{ width: "100%", height: "200px" }}
+                                            />
                                         )}
                                         {/*<TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />*/}
                                         {/*<span style={styles.countsSpan}>{inputCounts}/200</span>*/}
