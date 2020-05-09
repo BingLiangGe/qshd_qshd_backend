@@ -1,4 +1,3 @@
-
 /**
  * Created by C:\Users\admin on 2019/05/31.
  */
@@ -8,7 +7,8 @@ import { message } from 'antd';
 import earlyWarningSetUp, { defaultData } from '../services/earlyWarningSetUp';
 import { pageModel } from './common';
 import { isSuccess } from '../configs/error';
-const { query, create, remove, modify } = earlyWarningSetUp;
+
+const { query, create, remove, modify, warningConfigEnum } = earlyWarningSetUp;
 
 export default modelExtend(pageModel, {
     namespace: 'earlyWarningSetUp',
@@ -23,18 +23,25 @@ export default modelExtend(pageModel, {
         },
         detail: {},
         tableDisplay: [],
+        parameterList: null
     },
 
     subscriptions: {
         setup({ dispatch, history }) {
-            history.listen(location => { });
+            history.listen(location => {
+                dispatch({
+                    type: "warningConfigEnum"
+                })
+            });
         },
     },
 
     effects: {
 
-        *query({ payload }, { call, put }) {
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
+        * query({ payload }, { call, put }) {
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData };
+            }
             const data = yield call(query, payload);
             if (isSuccess(data)) {
                 const { data: resultData, display } = data;
@@ -57,19 +64,34 @@ export default modelExtend(pageModel, {
                 });
             }
         },
-        *create({ payload, resolve }, { call, put, select }) {
+        * warningConfigEnum({ payload }, { call, put, select }) {
+            const parameterList = yield select(_ => _.earlyWarningSetUp.parameterList)
+            if (parameterList) return
+            const data = yield call(warningConfigEnum, payload)
+            if (isSuccess(data)) {
+                const { data: resultData } = data
+                const records = resultData.records || []
+                yield put({
+                    type: 'querySuccess',
+                    payload: {
+                        parameterList: records
+                    },
+                });
+            }
+        },
+        * create({ payload, resolve }, { call, put, select }) {
             const res = yield call(create, payload);
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
         },
-        *modify({ payload, resolve }, { call, put, select }) {
+        * modify({ payload, resolve }, { call, put, select }) {
             const res = yield call(modify, payload);
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
         },
-        *remove({ payload, resolve }, { call, put, select }) {
+        * remove({ payload, resolve }, { call, put, select }) {
             const res = yield call(remove, payload);
             if (isSuccess(res)) {
                 resolve && resolve(res.data)

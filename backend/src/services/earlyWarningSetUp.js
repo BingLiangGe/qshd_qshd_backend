@@ -9,6 +9,7 @@ export const api = {
 	query: '/warning/warningEarlyConfig/warninglist',
 	create: '/warning/warningEarlyConfig/warningconfigAdd',
 	remove: '/warning/warningEarlyConfig/warningconfigDeleted',
+    warningConfigEnum: '/warning/warningEarlyConfig/warningConfigEnum',
 	modify: '/warning/warningEarlyConfig/warningconfigEdit',
 };
 
