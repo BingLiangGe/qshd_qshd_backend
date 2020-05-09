@@ -1,0 +1,458 @@
+/**
+ * @Description: new flex dashboard
+ * @author pdl
+ * @date 2020/5/8
+ */
+
+import React from 'react'
+import PropTypes from 'prop-types'
+import { connect } from 'dva'
+import { Link } from 'dva/router'
+import { Row, Col, Icon, Tooltip, Button, Select, Card, Spin, Radio } from 'antd'
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
+import DigitalBoard from '../../components/digitalBoard'
+import boardTypes from '../../components/digitalBoard/types'
+import DateRange, { dayToMoment } from '../../components/dateRange'
+import showInHeader from '../../components/decorator/showInHeader'
+import { isReleaseVersion } from '../../components/permissionControl'
+import { api } from '../../services/flexDashboard'
+import cass from "classnames"
+import css from "../../components/digitalBoard/style.less"
+import PieChart from "./PieChart"
+import BrokenLineChart from "./BrokenLineChart"
+import MapChart from './mapChart'
+import MapPointChart from "./mapPointChart"
+import GeographyTable from "./geographyTable"
+import _ from "lodash"
+import BoardItems from "./BoardItems"
+
+
+const styles = {
+    selectView: {
+        marginBottom: '20px'
+    },
+    view: {
+        marginTop: '20px'
+    },
+    select: {
+        width: '150px'
+    },
+    selectSmall: {
+        width: '100px',
+        margin: "0 10px"
+    },
+    but: {
+        marginLeft: '1em'
+    },
+    ht: {
+        background: '#00b1c8',
+        padding: '1em',
+        color: '#fff',
+        'text-align': 'center',
+        'border-radius': '8px',
+        'margin-bottom': '1em',
+        overflow: 'hidden',
+        position: 'relative',
+        width: '30px'
+    },
+    title: {
+        'font-size': '18px',
+        'font-weight': 'bold'
+    },
+    text: {
+        'font-size': '70px',
+        overflow: 'hidden',
+        'text-overflow': 'ellipsis',
+        'white-space': 'nowrap'
+    },
+    colItems: {
+        marginBottom: "40px"
+    },
+    cardBody: {
+        height: "400px"
+    }
+}
+
+function show(pro, name) {
+    const is = pro === '博力威电池'
+    if (is) return name !== '设备地区分布' && name !== '设备地区分布排行' && name !== '设备订单率趋势'
+    else return true
+}
+
+function showPanel(pro, name) {
+    const is = pro === '博力威电池'
+    if (name === '故障设备台数') return false
+    else if (is) return name !== '昨日设备订单率'
+    else return true
+}
+
+const defaultDate = dayToMoment(7)
+
+// @showInHeader(['productSelect'])
+@shouldComponentUpdate
+class FlexDashboard extends React.Component {
+    constructor(props, context) {
+        super(props, context)
+        this.state = {}
+    }
+
+    changeQueryData = args => {
+        const { dispatch, queryData } = this.props
+        dispatch({
+            type: "flexDashboard/set",
+            payload: {
+                queryData: { ...queryData, ...args }
+            }
+        })
+    }
+
+    dateChange = dateRange => {
+        this.changeQueryData({
+            dateRange,
+            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
+            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
+        })
+    }
+
+    changeStatePieChartVal = (e) => {
+        this.changeQueryData({ statePieChartVal: e.target.value })
+    }
+
+    changeBatteryCityType = (e) => {
+        this.changeQueryData({ batteryCityType: e.target.value })
+    }
+
+    changeBatteryPointType = (e) => {
+        this.changeQueryData({ batteryPointType: e.target.value })
+    }
+
+
+    componentWillUnmount() {
+        const { dispatch } = this.props
+        dispatch({
+            type: "flexDashboard/clearAllData"
+        })
+    }
+
+    componentWillReceiveProps(nextProps, nextContext) {
+        const { queryData, dispatch, flexDashboard } = nextProps
+        const currentQueryData = this.props.queryData
+        const currentDashboard = this.props.flexDashboard
+        if (!_.isEqual(queryData, currentQueryData)) {
+            const statePieVal = queryData.statePieChartVal === 1 ? "batteryStateData" : "batteryStateList"
+            const batteryVal = queryData.batteryCityType === 1 ? "batteryProvinceData" : "batteryCityList"
+            const cabinetVal = queryData.batteryPointType === 1 ? "cabinetCityData" : "cabinetCityList"
+
+            const statePieFlag = queryData.statePieChartVal !== currentQueryData.statePieChartVal
+            const batteryFlag = queryData.batteryCityType !== currentQueryData.batteryCityType
+            const cabinetFlag = queryData.batteryPointType !== currentQueryData.batteryPointType
+
+            if (
+                !_.isEqual(queryData.dateRange, currentQueryData.dateRange) ||
+                !_.isEqual(queryData.city, currentQueryData.city) ||
+                !_.isEqual(queryData.merchantId, currentQueryData.merchantId) ||
+                (!flexDashboard[statePieVal] && statePieFlag) ||
+                (!flexDashboard[batteryVal] && batteryFlag) ||
+                (!flexDashboard[cabinetVal] && cabinetFlag)
+            ) {
+                if (statePieFlag) {
+                    dispatch({
+                        type: `flexDashboard/${statePieVal}`
+                    })
+                }
+                if (batteryFlag) {
+                    dispatch({
+                        type: `flexDashboard/${batteryVal}`
+                    })
+                }
+                if (cabinetFlag) {
+                    dispatch({
+                        type: `flexDashboard/${cabinetVal}`
+                    })
+                }
+            }
+
+        }
+    }
+
+    search = (reload) => {
+        const { dispatch, queryData } = this.props
+        dispatch({
+            type: "flexDashboard/queryAll"
+        })
+    }
+
+    reset = (reload) => {
+        const { dispatch, queryData } = this.props
+        dispatch({
+            type: "flexDashboard/queryAll",
+            payload: {
+                reset: true
+            }
+        })
+    }
+
+    render() {
+        const { flexDashboard, dispatch, loading, queryData, terminal, isAdmin } = this.props
+        const { dateRange, city, merchantId, statePieChartVal, batteryCityType, batteryPointType } = queryData
+        const {
+            cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
+            batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData
+        } = flexDashboard
+
+        const queryAllFlag =
+            !loading.effects["flexDashboard/indexPanels"] &&
+            !loading.effects["flexDashboard/getBoxData"] &&
+            !loading.effects["flexDashboard/batteryStateData"] &&
+            !loading.effects["flexDashboard/batteryStateList"] &&
+            !loading.effects["flexDashboard/batteryProvinceData"] &&
+            !loading.effects["flexDashboard/batteryCityData"] &&
+            !loading.effects["flexDashboard/batteryCityList"] &&
+            !loading.effects["flexDashboard/cabinetCityData"] &&
+            !loading.effects["flexDashboard/cabinetCityList"] &&
+            !loading.effects["flexDashboard/depreciation"] &&
+            !loading.effects["flexDashboard/faultBatteryData"]
+
+        return (
+            <div className="content-inner flexDashboard">
+                <div className="flex flex_justify_end" style={{ marginBottom: "20px" }}>
+                    <div>
+                        <DateRange
+                            defaultRange={[1, 7, 30, 0]}
+                            value={dateRange}
+                            style={styles.dr}
+                            onChange={this.dateChange}
+                        />
+                    </div>
+                    <div style={{ ...styles.dr, paddingLeft: 0 }}>
+                        {
+                            cityArr instanceof Array ?
+                                <Select style={styles.selectSmall} value={city || ""}
+                                        onChange={v => this.changeQueryData({ city: v })}>
+                                    {cityArr.map(o => <Option value={o.value}>{o.name}</Option>)}
+                                </Select>
+                                : null
+                        }
+                        {
+                            (isAdmin === 1 || terminal === 10) && depotArr instanceof Array ?
+                                <Select style={styles.select} value={merchantId || ""}
+                                        onChange={v => {
+                                            let args = { merchantId: v }
+                                            depotArr.forEach(item => {
+                                                if (item.value === v) {
+                                                    args["type"] = item.type
+                                                }
+                                            })
+                                            this.changeQueryData(args)
+                                        }}>
+                                    {depotArr.map(o => <Option value={o.value}
+                                                               className="overflow_1" title={o.name}>{o.name}</Option>)}
+                                </Select>
+                                : null
+                        }
+                    </div>
+                    <div>
+                        <Button
+                            type="primary"
+                            style={styles.but}
+                            onClick={this.search}
+                            icon="search"
+                            className="search"
+                            loading={!queryAllFlag}
+                        >搜索</Button>
+                        <Button
+                            style={styles.but}
+                            onClick={this.reset}
+                            icon="sync"
+                            className="search"
+                            loading={!queryAllFlag}
+                        >重置</Button>
+                    </div>
+                </div>
+                <div className="marginB2em">
+                    <Row gutter={16}>
+                        <BoardItems
+                            boardData={indexPanels}
+                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        />
+                        <BoardItems
+                            boardData={indexPanels}
+                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        />
+                        <BoardItems
+                            boardData={indexPanels}
+                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        />
+                        <BoardItems
+                            boardData={indexPanels}
+                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        />
+                    </Row>
+                </div>
+
+                <div className="marginB2em">
+                    <Row gutter={16}>
+                        <Col span={12} style={styles.colItems}>
+                            <Card title={
+                                <div className="flex">
+                                    <div style={{ marginRight: "10px" }}>电池状态分布</div>
+                                    <div>
+                                        <Radio.Group value={statePieChartVal} onChange={this.changeStatePieChartVal}
+                                                     style={{ marginBottom: "20px" }}>
+                                            <Radio.Button value={1}>饼图</Radio.Button>
+                                            <Radio.Button value={2}>趋势</Radio.Button>
+                                        </Radio.Group>
+                                    </div>
+                                </div>
+                            }>
+                                <div style={styles.cardBody}>
+                                    {
+                                        statePieChartVal === 1 ?
+                                            <PieChart
+                                                queryData={[]}
+                                                loading={loading.effects["flexDashboard/batteryStateData"]}
+                                                data={batteryStateData}
+                                            />
+                                            : statePieChartVal === 2 ?
+                                            <BrokenLineChart
+                                                queryData={queryData}
+                                                loading={loading.effects["flexDashboard/batteryStateList"]}
+                                                data={batteryStateList}
+                                                dispatch={dispatch}
+                                                queryApiName="flexDashboard/batteryStateList"
+                                            />
+                                            : null
+                                    }
+                                </div>
+                            </Card>
+                        </Col>
+
+                        <Col span={12} style={styles.colItems}>
+                            <Card title={
+                                <div className="flex">
+                                    <div style={{ marginRight: "10px" }}>电池地理分布</div>
+                                    <div>
+                                        <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
+                                                     style={{ marginBottom: "20px" }}>
+                                            <Radio.Button value={1}>地图</Radio.Button>
+                                            <Radio.Button value={2}>列表</Radio.Button>
+                                        </Radio.Group>
+                                    </div>
+                                </div>
+                            }>
+                                <div style={styles.cardBody}>
+                                    {
+                                        batteryCityType === 1 ?
+                                            <MapChart
+                                                queryData={[]}
+                                                loading={loading.effects["flexDashboard/batteryCityData"]}
+                                                cityData={batteryCityData}
+                                                provinceData={batteryProvinceData}
+                                                dispatch={dispatch}
+                                            />
+                                            : batteryCityType === 2 ?
+                                            <GeographyTable
+                                                queryData={[]}
+                                                loading={loading.effects["flexDashboard/batteryCityList"]}
+                                                data={batteryCityList}
+                                                dispatch={dispatch}
+                                            />
+                                            : null
+                                    }
+                                </div>
+                            </Card>
+                        </Col>
+
+                        <Col span={12} style={styles.colItems}>
+                            <Card title={
+                                <div className="flex">
+                                    <div style={{ marginRight: "10px" }}>机柜地理分布</div>
+                                    <div>
+                                        <Radio.Group value={batteryPointType} onChange={this.changeBatteryPointType}>
+                                            <Radio.Button value={1}>地图</Radio.Button>
+                                            <Radio.Button value={2}>列表</Radio.Button>
+                                        </Radio.Group>
+                                    </div>
+                                </div>
+                            }>
+                                <div style={styles.cardBody}>
+                                    {
+                                        batteryPointType === 1 ?
+                                            <MapPointChart
+                                                queryData={[]}
+                                                loading={loading.effects["flexDashboard/cabinetCityData"]}
+                                                data={cabinetCityData}
+                                                dispatch={dispatch}
+                                            />
+                                            : batteryPointType === 2 ?
+                                            <GeographyTable
+                                                queryData={[]}
+                                                loading={loading.effects["flexDashboard/cabinetCityList"]}
+                                                data={cabinetCityList}
+                                                dispatch={dispatch}
+                                            />
+                                            : null
+                                    }
+                                </div>
+                            </Card>
+                        </Col>
+
+                        <Col span={12} style={styles.colItems}>
+                            <Card title={
+                                <div>
+                                    <div style={{ marginRight: "10px" }}>电池折旧分布</div>
+                                </div>
+                            }>
+                                <div style={styles.cardBody}>
+                                    {
+                                        depreciation ?
+                                            <PieChart queryData={[]}
+                                                      loading={loading.effects["flexDashboard/depreciation"]}
+                                                      data={depreciation}/>
+                                            : null
+                                    }
+                                </div>
+                            </Card>
+                        </Col>
+                        <Col span={24} style={styles.colItems}>
+                            <Card title={
+                                <div>
+                                    <div style={{ marginRight: "10px" }}>故障电池趋势</div>
+                                </div>
+                            }>
+                                <div style={styles.cardBody}>
+                                    {
+                                        faultBatteryData ?
+                                            <BrokenLineChart
+                                                queryData={queryData}
+                                                loading={loading.effects["flexDashboard/faultBatteryData"]}
+                                                data={faultBatteryData}
+                                                queryApiName="flexDashboard/faultBatteryData"
+                                                dispatch={dispatch}/>
+                                            : null
+                                    }
+                                </div>
+                            </Card>
+                        </Col>
+                    </Row>
+                </div>
+
+            </div>
+        )
+    }
+}
+
+FlexDashboard.propTypes = {
+    flexDashboard: PropTypes.object
+}
+
+export default connect(({ loading, flexDashboard, app }) => ({
+    loading,
+    flexDashboard,
+    queryData: flexDashboard.queryData,
+    productId: app.productId,
+    user: app.user,
+    terminal: app.terminal,
+    isAdmin: app.isAdmin,
+    productName: app.productName
+}))(FlexDashboard)

@@ -25,11 +25,11 @@ const Routers = ({ history, app }) => {
             getIndexRoute(nextState, cb) {
                 pathChange = false
                 require.ensure([], require => {
-                    registerModel(app, require('./models/dashboard'))
+                    registerModel(app, require('./models/flexDashboard'))
                     if (!pathChange) {
-                        cb(null, require('./routes/dashboard'))
+                        cb(null, require('./routes/flexDashboard'))
                     }
-                }, 'dashboard')
+                }, 'flexDashboard')
             },
             childRoutes: [
                 {
@@ -37,11 +37,11 @@ const Routers = ({ history, app }) => {
                     getComponent(nextState, cb) {
                         pathChange = false
                         require.ensure([], require => {
-                            registerModel(app, require('./models/dashboard'))
+                            registerModel(app, require('./models/flexDashboard'))
                             if (!pathChange) {
-                                cb(null, require('./routes/dashboard'))
+                                cb(null, require('./routes/flexDashboard'))
                             }
-                        }, 'dashboard')
+                        }, 'flexDashboard')
                     }
                 },
                 {

@@ -8,6 +8,7 @@
     "draftjs-to-markdown": "^0.4.0",
     "dva": "^1.2.0",
     "dva-loading": "^0.2.0",
+    "echarts-amap": "^1.4.15-rc.1",
     "lodash": "^4.17.4",
     "nprogress": "^0.2.0",
     "qs": "^6.2.0",
