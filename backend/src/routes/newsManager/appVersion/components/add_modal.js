@@ -46,7 +46,7 @@ export default class AddModal extends Component {
     }
 
     componentWillUnmount() {
-        cancel("取消上传")
+        cancel && cancel("取消上传")
     }
 
     onCancel = () => {
@@ -56,7 +56,7 @@ export default class AddModal extends Component {
         //     type: 'appVersion/set',
         //     addVisible: false
         // })
-        cancel("取消上传")
+        cancel && cancel("取消上传")
         this.props.dispatch({
             type: 'appVersion/set',
             addVisible: false
