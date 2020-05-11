@@ -13,9 +13,16 @@ import Pc from "../../components/permissionControl"
 import PopconfirmCustom from "@/components/PopconfirmCustom"
 import { tableScrollWidth } from "@/configs/config"
 
+
+export const getParameter = (t, arr) => {
+    const item = arr.filter(i => i.value === t || i.name === t)[0].name
+    return item
+}
+
 export const columns = [
     {
         title: '预警标题',
+        width: '20%',
         key: 'warningName',
         dataIndex: 'warningName',
         render: t => t || "---"
@@ -31,6 +38,11 @@ export const columns = [
         key: 'level',
         dataIndex: 'level',
         render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : "---"
+    },
+    {
+        title: '参数',
+        key: 'parameter',
+        dataIndex: 'parameter'
     },
     // {
     //     title: '参数条件',
@@ -51,7 +63,7 @@ export const columns = [
     // },
     {
         title: '阈值',
-        width: "30%",
+        width: "20%",
         key: 'value',
         dataIndex: 'value',
         render: t => t !== null ? t : "---"
@@ -128,11 +140,20 @@ class IndexTable extends Component {
             current: 1, size: 20
         }
         this.queryApi = 'earlyWarningSetUp/query'
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
+        this.columns = columns.map(c =>
+            c.key === 'opt' ? { ...c, render: this.renderOpt }
+                : c.key === 'parameter' ? { ...c, render: this.renderParameter }
+                : c
+        )
     }
 
     onChange = selectedRowKeys => {
         this.props.select(selectedRowKeys)
+    }
+
+    renderParameter = (t, r) => {
+        const { earlyWarningSetUp: { parameterList = [] } } = this.props
+        return getParameter(t, parameterList)
     }
 
     renderOpt = (text, record) => (

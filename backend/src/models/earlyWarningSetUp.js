@@ -2,13 +2,13 @@
  * Created by C:\Users\admin on 2019/05/31.
  */
 
-import modelExtend from 'dva-model-extend';
-import { message } from 'antd';
-import earlyWarningSetUp, { defaultData } from '../services/earlyWarningSetUp';
-import { pageModel } from './common';
-import { isSuccess } from '../configs/error';
+import modelExtend from 'dva-model-extend'
+import { message } from 'antd'
+import earlyWarningSetUp, { defaultData } from '../services/earlyWarningSetUp'
+import { pageModel } from './common'
+import { isSuccess } from '../configs/error'
 
-const { query, create, remove, modify, warningConfigEnum } = earlyWarningSetUp;
+const { query, create, remove, modify, warningConfigEnum } = earlyWarningSetUp
 
 export default modelExtend(pageModel, {
     namespace: 'earlyWarningSetUp',
@@ -32,24 +32,24 @@ export default modelExtend(pageModel, {
                 dispatch({
                     type: "warningConfigEnum"
                 })
-            });
-        },
+            })
+        }
     },
 
     effects: {
 
         * query({ payload }, { call, put }) {
             if (JSON.stringify(payload) === '{}') {
-                payload = { ...defaultData };
+                payload = { ...defaultData }
             }
-            const data = yield call(query, payload);
+            const data = yield call(query, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'querySuccess',
                     payload: {
@@ -57,11 +57,11 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         tableDisplay: display
-                    },
-                });
+                    }
+                })
             }
         },
         * warningConfigEnum({ payload }, { call, put, select }) {
@@ -70,43 +70,47 @@ export default modelExtend(pageModel, {
             const data = yield call(warningConfigEnum, payload)
             if (isSuccess(data)) {
                 const { data: resultData } = data
-                const records = resultData.records || []
+                const records = resultData || []
+                const arr = [{ name: '参数', value: "" }]
+                records.forEach(i => {
+                    arr.push({ name: i.desc, value: i.code })
+                })
                 yield put({
-                    type: 'querySuccess',
+                    type: 'set',
                     payload: {
-                        parameterList: records
-                    },
-                });
+                        parameterList: arr
+                    }
+                })
             }
         },
         * create({ payload, resolve }, { call, put, select }) {
-            const res = yield call(create, payload);
+            const res = yield call(create, payload)
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
         },
         * modify({ payload, resolve }, { call, put, select }) {
-            const res = yield call(modify, payload);
+            const res = yield call(modify, payload)
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
         },
         * remove({ payload, resolve }, { call, put, select }) {
-            const res = yield call(remove, payload);
+            const res = yield call(remove, payload)
             if (isSuccess(res)) {
                 resolve && resolve(res.data)
             }
-        },
+        }
 
 
     },
 
     reducers: {
         set(state, { payload }) {
-            return { ...state, ...payload };
+            return { ...state, ...payload }
         },
         edit(state, { payload }) {
-            return { ...state, currentItem: payload };
-        },
-    },
-});
+            return { ...state, currentItem: payload }
+        }
+    }
+})

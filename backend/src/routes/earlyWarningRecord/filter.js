@@ -2,9 +2,9 @@
  * Created by C:\Users\admin on 2019/05/31.
  */
 
-import React, { Component } from 'react';
-import { columns } from './table';
-import { dayToMoment } from "../../components/dateRange";
+import React, { Component } from 'react'
+import { columns } from './table'
+import { dayToMoment } from "../../components/dateRange"
 import FillterComponent from "@/components/pages/FillterComponent"
 
 
@@ -13,29 +13,29 @@ export const options = [
     { name: '预警设备', value: 'sn' },
     { name: '柜子MAC', value: 'cabinetMac' },
     { name: '柜子名称', value: 'cabinetName' },
-    { name: '柜子单元仓', value: 'cabinetIdx' },
-];
+    { name: '柜子单元仓', value: 'cabinetIdx' }
+]
 
 export const workStatus = [
     { name: '预警状态', value: '' },
     { name: '未处理', value: 0 },
     { name: '处理中', value: 1 },
-    { name: '已处理', value: 2 },
-];
+    { name: '已处理', value: 2 }
+]
 
 export const workType = [
     { name: '预警类型', value: '' },
-    { name: '硬件故障', value: 1 },
+    { name: '硬件故障', value: 1 }
     // { name: '软件故障', value: 2 },
-];
+]
 
 export const workLevel = [
     { name: '预警级别', value: '' },
     { name: '常规', value: 1 },
     { name: '低风险', value: 2 },
     { name: '高风险', value: 3 },
-    { name: '事故', value: 4 },
-];
+    { name: '事故', value: 4 }
+]
 
 export const workParameter = [
     { name: '参数', value: "" },
@@ -47,21 +47,21 @@ export const workParameter = [
     { name: '消防水箱', value: "water_tanks" },
     { name: '烟感触发', value: "smoke_enable" },
     { name: '放电MOS错误', value: "check_error_BMS_Fang" },
-    { name: '充电MOS错误', value: "check_error_BMS_Chong" },
-];
+    { name: '充电MOS错误', value: "check_error_BMS_Chong" }
+]
 
 class IndexFilter extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             key: 'warningName',
-            dateRange: dayToMoment(30),
-        };
+            dateRange: dayToMoment(30)
+        }
     }
 
     render() {
-        const { key, dateRange } = this.state;
-        const { keys, exportTitle, earlyWarningRecord: { tableDisplay, cityMsg } } = this.props;
+        const { key, dateRange } = this.state
+        const { keys, exportTitle, earlyWarningRecord: { tableDisplay, cityMsg, parameterList } } = this.props
         return (
             <div className="filterPageMain">
                 {
@@ -69,44 +69,48 @@ class IndexFilter extends Component {
                         <FillterComponent
                             searchInput={{
                                 options,
-                                key,
+                                key
                             }}
                             searchDateRange={{ dateRange }}
-                            searchButtons={{ searchCallBack: this.props.query, beginParamName: "begin", endParamName: "end" }}
+                            searchButtons={{
+                                searchCallBack: this.props.query,
+                                beginParamName: "begin",
+                                endParamName: "end"
+                            }}
                             exportObj={{ columns, exportTitle, tableDisplay, ids: keys }}
                             workStatusList={[
                                 {
                                     key: "msgStatus",
                                     options: workStatus,
-                                    initKey: "",
+                                    initKey: ""
                                 },
                                 {
                                     key: "warningType",
                                     options: workType,
-                                    initKey: "",
+                                    initKey: ""
                                 },
                                 {
                                     key: "level",
                                     options: workLevel,
-                                    initKey: "",
+                                    initKey: ""
                                 },
                                 {
                                     key: "city",
                                     options: cityMsg,
-                                    initKey: "",
+                                    initKey: ""
                                 },
                                 {
                                     key: "parameter",
-                                    options: workParameter,
-                                    initKey: "",
-                                },
+                                    options: parameterList,
+                                    initKey: ""
+                                }
                             ]}
                         />
                         : null
                 }
             </div>
-        );
+        )
     }
 }
 
-export default IndexFilter;
+export default IndexFilter

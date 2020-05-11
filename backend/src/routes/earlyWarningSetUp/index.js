@@ -2,25 +2,25 @@
  * Created by C:\Users\admin on 2019/05/31.
  */
 
-import React from 'react';
-import { connect } from 'dva';
-import { message } from 'antd';
-import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate';
-import Table from './table';
-import Filter from './filter';
-import Modal from './modal';
+import React from 'react'
+import { connect } from 'dva'
+import { message } from 'antd'
+import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
+import Table from './table'
+import Filter from './filter'
+import Modal from './modal'
 
 @shouldComponentUpdate
 class Index extends React.Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
-            queryData: {},
-        };
+            queryData: {}
+        }
     }
 
     queryChange = queryData => {
-        this.setState({ queryData });
+        this.setState({ queryData })
     }
 
     select = selectedRowKeys => {
@@ -29,11 +29,11 @@ class Index extends React.Component {
             payload: {
                 selectedRowKeys
             }
-        });
+        })
     }
 
     toggleModal = (arg) => {
-        const { dispatch } = this.props;
+        const { dispatch } = this.props
         dispatch({
             type: "earlyWarningSetUp/edit",
             payload: arg
@@ -42,14 +42,14 @@ class Index extends React.Component {
 
     handleOk = (msg) => {
         // 保存更改
-        const { dispatch, earlyWarningSetUp: { currentItem } } = this.props;
+        const { dispatch, earlyWarningSetUp: { currentItem } } = this.props
         const messageText = currentItem.id ? "修改" : "创建"
         new Promise((resolve, reject) => {
             dispatch({
                 type: `earlyWarningSetUp/${currentItem.id ? "modify" : "create"}`,
                 payload: msg,
                 resolve
-            });
+            })
         }).then(res => {
             if (res === "添加成功" || res === "修改成功") {
                 message.success(`${messageText}预警成功`)
@@ -72,7 +72,7 @@ class Index extends React.Component {
                     id
                 },
                 resolve
-            });
+            })
         }).then(res => {
             if (res === "删除成功") {
                 message.success("删除预警成功")
@@ -86,9 +86,9 @@ class Index extends React.Component {
     }
 
     render() {
-        const { queryData } = this.state;
-        const { earlyWarningSetUp, loading, dispatch } = this.props;
-        const { selectedRowKeys, currentItem } = earlyWarningSetUp;
+        const { queryData } = this.state
+        const { earlyWarningSetUp, loading, dispatch } = this.props
+        const { selectedRowKeys, currentItem } = earlyWarningSetUp
 
         return (
             <div className="content-inner">
@@ -123,10 +123,10 @@ class Index extends React.Component {
                     />
                 }
             </div>
-        );
+        )
     }
 }
 
 export default connect(
     ({ earlyWarningSetUp, app, loading }) => ({ earlyWarningSetUp, productId: app.productId, loading })
-)(Index);
+)(Index)
