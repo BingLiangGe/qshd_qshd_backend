@@ -73,17 +73,23 @@ export const columns = [
         key: 'msgForm',
         dataIndex: 'msgForm',
         render: t => {
-            let str = "---"
-            if (typeof t === "string") {
-                if (t.indexOf(1) !== -1 && t.indexOf(2) !== -1 && t.indexOf(3) !== -1) {
-                    str = "短信, 钉钉群, 电话"
-                } else if (t.indexOf(1) !== -1) {
-                    str = "短信"
-                } else if (t.indexOf(2) !== -1) {
-                    str = "钉钉群"
-                } else if (t.indexOf(3) !== -1) {
-                    str = "电话"
-                }
+            let str = ""
+            if (typeof t === "string" && t) {
+                const arr = t.split(",")
+                arr.forEach(i => {
+                    if (str) {
+                        str += "，"
+                    }
+                    if (+i === 1) {
+                        str += "短信"
+                    } else if (+i === 2) {
+                        str += "钉钉群"
+                    } else if (+i === 3) {
+                        str += "电话"
+                    }
+                })
+            } else {
+                str = "---"
             }
             return str
         }
