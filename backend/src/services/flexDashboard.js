@@ -3,8 +3,11 @@ import makeApi from './index'
 const mockStr = "/mock"
 
 export const api = {
-    indexPanels: "/indexPanels", // 首页面板数据
-    getBoxData: "/getBoxData", // 下拉框数据
+    indexPanels: "/indexPanels", // 面板数据
+    getBoxData: "/getBoxData", // 下拉框数据(全部城市和...)
+    userOrderCard: "/userOrderCard",
+
+
     batteryStateData: "/batteryStateData", // 电池状态分布扇形图
     batteryStateList: "/batteryStateList", // 电池状态分布列表
     batteryProvinceData: "/batteryProvinceData", // 电池地理分布图(省)
@@ -29,7 +32,8 @@ const {
     cabinetCityData,
     cabinetCityList,
     depreciation,
-    faultBatteryData
+    faultBatteryData,
+    userOrderCard
 } = services
 
 export {
@@ -43,6 +47,7 @@ export {
     cabinetCityData,
     cabinetCityList,
     depreciation,
-    faultBatteryData
+    faultBatteryData,
+    userOrderCard
 }
 export default services

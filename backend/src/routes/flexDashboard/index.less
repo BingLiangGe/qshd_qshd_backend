@@ -1,0 +1,90 @@
+@user_order_card_box: 150px;
+@color_up: #0F9D58;
+@color_down: #CC3352;
+
+.user_order_card_count_icon {
+    font-size: 13px;
+}
+
+.box_click_shadow {
+    box-shadow: 2px 2px 8px #ccc;
+    border-radius: 2px;
+}
+
+
+.root {
+
+    .user_order_card_container {
+
+        :global {
+            .ant-card-head {
+                height: @user_order_card_box;
+            }
+        }
+
+        .user_order_card_root {
+            padding: 5px;
+            box-sizing: border-box;
+            height: @user_order_card_box;
+
+            .user_order_card_box_line {
+                .box_click_shadow();
+
+                &:before {
+                    content: "";
+                    width: 100%;
+                    height: 3px;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    background-color: #4285F4;
+                    border-radius: 5px;
+                }
+            }
+
+            .user_order_card_box {
+                width: @user_order_card_box;
+                height: 100%;
+                box-sizing: border-box;
+                padding: 20px;
+                position: relative;
+
+                &:hover {
+                    cursor: pointer;
+                    .box_click_shadow();
+                }
+
+                & > div {
+                    line-height: normal;
+                }
+
+                .user_order_card_count_icon_up {
+                    .user_order_card_count_icon();
+                    color: @color_up;
+                }
+
+                .user_order_card_count_icon_down {
+                    .user_order_card_count_icon();
+                    color: @color_down;
+                }
+
+                .user_order_card_count_percentage {
+
+                }
+
+                .user_order_card_name {
+                    font-weight: normal;
+                }
+
+                .user_order_card_count {
+                    font-size: 22px;
+                }
+
+                .user_order_card_count_desc {
+                    font-size: 12px;
+                    color: #999;
+                }
+            }
+        }
+    }
+}

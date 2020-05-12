@@ -273,6 +273,24 @@ const getBoxData = Mock.mock({
     }, "display": null
 })
 
+const userOrderCard = Mock.mock({
+    "code": "200",
+    "message": "本次请求成功!",
+    "display": null,
+    'data|3': [
+        {
+            'id|+1': 1,
+            name: '@name',
+            'status|0-2': 1,
+            date() {
+                return `${Mock.Random.integer(2015, 2016)}-${Mock.Random.date('MM-dd')} ${Mock.Random.time('HH:mm:ss')}`
+            },
+            'count|1000-1000000': 1,
+            'percentage|1-100.1-2': 1
+        }
+    ]
+})
+
 const batteryStateData = Mock.mock({
     "code": "200",
     "message": "本次请求成功!",
@@ -289,106 +307,24 @@ const batteryStateData = Mock.mock({
 })
 
 const batteryStateList = Mock.mock({
-    "code": "200", "message": "本次请求成功!", "data": [{
-        "titleName": "激活电池",
-        "list": [{ "count": 14, "time": "2020-05-08" }, { "count": 14, "time": "2020-05-07" }, {
-            "count": 14,
-            "time": "2020-05-06"
-        }, { "count": 10, "time": "2020-05-05" }, { "count": 10, "time": "2020-05-04" }, {
-            "count": 10,
-            "time": "2020-05-03"
-        }, { "count": 10, "time": "2020-05-02" }, { "count": 10, "time": "2020-05-01" }, {
-            "count": 10,
-            "time": "2020-04-30"
-        }, { "count": 10, "time": "2020-04-29" }, { "count": 10, "time": "2020-04-28" }, {
-            "count": 10,
-            "time": "2020-04-27"
-        }, { "count": 10, "time": "2020-04-26" }, { "count": 1, "time": "2020-04-25" }, {
-            "count": 1,
-            "time": "2020-04-24"
-        }, { "count": 0, "time": "2020-04-23" }, { "count": 0, "time": "2020-04-22" }, {
-            "count": 0,
-            "time": "2020-04-21"
-        }, { "count": 0, "time": "2020-04-20" }, { "count": 0, "time": "2020-04-19" }, {
-            "count": 0,
-            "time": "2020-04-18"
-        }, { "count": 0, "time": "2020-04-17" }, { "count": 0, "time": "2020-04-16" }, {
-            "count": 0,
-            "time": "2020-04-15"
-        }, { "count": 0, "time": "2020-04-14" }, { "count": 0, "time": "2020-04-13" }, {
-            "count": 0,
-            "time": "2020-04-12"
-        }, { "count": 0, "time": "2020-04-11" }, { "count": 0, "time": "2020-04-10" }, {
-            "count": 0,
-            "time": "2020-04-09"
-        }, { "count": 0, "time": "2020-04-08" }]
-    }, {
-        "titleName": "故障电池",
-        "list": [{ "count": 1, "time": "2020-05-08" }, { "count": 1, "time": "2020-05-07" }, {
-            "count": 1,
-            "time": "2020-05-06"
-        }, { "count": 1, "time": "2020-05-05" }, { "count": 1, "time": "2020-05-04" }, {
-            "count": 1,
-            "time": "2020-05-03"
-        }, { "count": 1, "time": "2020-05-02" }, { "count": 1, "time": "2020-05-01" }, {
-            "count": 1,
-            "time": "2020-04-30"
-        }, { "count": 1, "time": "2020-04-29" }, { "count": 1, "time": "2020-04-28" }, {
-            "count": 1,
-            "time": "2020-04-27"
-        }, { "count": 1, "time": "2020-04-26" }, { "count": 0, "time": "2020-04-25" }, {
-            "count": 0,
-            "time": "2020-04-24"
-        }, { "count": 0, "time": "2020-04-23" }, { "count": 0, "time": "2020-04-22" }, {
-            "count": 0,
-            "time": "2020-04-21"
-        }, { "count": 0, "time": "2020-04-20" }, { "count": 0, "time": "2020-04-19" }, {
-            "count": 0,
-            "time": "2020-04-18"
-        }, { "count": 0, "time": "2020-04-17" }, { "count": 0, "time": "2020-04-16" }, {
-            "count": 0,
-            "time": "2020-04-15"
-        }, { "count": 0, "time": "2020-04-14" }, { "count": 0, "time": "2020-04-13" }, {
-            "count": 0,
-            "time": "2020-04-12"
-        }, { "count": 0, "time": "2020-04-11" }, { "count": 0, "time": "2020-04-10" }, {
-            "count": 0,
-            "time": "2020-04-09"
-        }, { "count": 0, "time": "2020-04-08" }]
-    }, {
-        "titleName": "回收电池",
-        "list": [{ "count": 0, "time": "2020-05-08" }, { "count": 0, "time": "2020-05-07" }, {
-            "count": 0,
-            "time": "2020-05-06"
-        }, { "count": 0, "time": "2020-05-05" }, { "count": 0, "time": "2020-05-04" }, {
-            "count": 0,
-            "time": "2020-05-03"
-        }, { "count": 0, "time": "2020-05-02" }, { "count": 0, "time": "2020-05-01" }, {
-            "count": 0,
-            "time": "2020-04-30"
-        }, { "count": 0, "time": "2020-04-29" }, { "count": 0, "time": "2020-04-28" }, {
-            "count": 0,
-            "time": "2020-04-27"
-        }, { "count": 0, "time": "2020-04-26" }, { "count": 0, "time": "2020-04-25" }, {
-            "count": 0,
-            "time": "2020-04-24"
-        }, { "count": 0, "time": "2020-04-23" }, { "count": 0, "time": "2020-04-22" }, {
-            "count": 0,
-            "time": "2020-04-21"
-        }, { "count": 0, "time": "2020-04-20" }, { "count": 0, "time": "2020-04-19" }, {
-            "count": 0,
-            "time": "2020-04-18"
-        }, { "count": 0, "time": "2020-04-17" }, { "count": 0, "time": "2020-04-16" }, {
-            "count": 0,
-            "time": "2020-04-15"
-        }, { "count": 0, "time": "2020-04-14" }, { "count": 0, "time": "2020-04-13" }, {
-            "count": 0,
-            "time": "2020-04-12"
-        }, { "count": 0, "time": "2020-04-11" }, { "count": 0, "time": "2020-04-10" }, {
-            "count": 0,
-            "time": "2020-04-09"
-        }, { "count": 0, "time": "2020-04-08" }]
-    }], "display": null
+    "code": "200",
+    "message": "本次请求成功!",
+    "data|3": [{
+        "titleName": "@name",
+        "list|20": [
+            {
+                'count|1-100': 1,
+                time() {
+                    return `${Mock.Random.integer(2019, 2019)}-${Mock.Random.date('MM-dd')}`
+                },
+                preTime() {
+                    return `${Mock.Random.integer(2018, 2018)}-${Mock.Random.date('MM-dd')}`
+                },
+                'preCount|1-100': 1
+            }
+        ]
+    }],
+    "display": null
 })
 
 const batteryProvinceData = Mock.mock({
@@ -594,14 +530,21 @@ module.exports = {
     },
     [`POST /mock/faultBatteryData`](req, res) {
         res.json(faultBatteryData)
+    },
+    [`POST /mock/userOrderCard`](req, res) {
+        res.json(userOrderCard)
     }
 }
 
 /**
- indexPanels: "/dms/stat/StatBatteryData/index/data", // 首页面板数据
- getBoxData: "/dms/stat/StatBatteryData/boxData", // 下拉框数据
- batteryStateData: "/dms/stat/StatBatteryData/batteryState/data", // 电池状态分布扇形图
+ indexPanels: "/dms/stat/StatBatteryData/index/data", // 面板数据
+ getBoxData: "/dms/stat/StatBatteryData/boxData", // 下拉框数据(全部城市和...)
+ userOrderCard: "/dms/userOrderCard", // 用户, 订单, 月卡总数据
  batteryStateList: "/dms/stat/StatBatteryData/batteryState/list", // 电池状态分布列表
+
+ ********************************************************************
+ batteryStateData: "/dms/stat/StatBatteryData/batteryState/data", // 电池状态分布扇形图
+
  batteryProvinceData: "/dms/stat/StatBatteryData/battery/province/list", // 电池地理分布图(省)
  batteryCityData: "/dms/stat/StatBatteryData/battery/list", // 电池地理分布图(视)
  batteryCityList: "/dms/stat/StatBatteryData/battery/list", // 电池地理分布列表

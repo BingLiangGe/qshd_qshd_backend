@@ -1,12 +1,12 @@
 /**
- * @Description: 首页柱状图看板
+ * @Description: 首页柱状图和格子看板
  * @author pdl
  * @date 2020/5/9
  */
 
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
-import { Card, Col, Icon, Radio, Row, Spin, Tooltip } from "antd"
+import { Card, Col, Icon, message, Row, Spin, Tooltip } from "antd"
 import Echart from "@/components/charts/echart"
 import NoData from "@/components/charts/noData"
 import shouldComponentUpdate from '@/components/decorator/shouldComponentUpdate'
@@ -14,11 +14,21 @@ import classNames from "classnames"
 import classes from "./index.less"
 
 
+const boardItems = [
+    { mainTitle: "16,880", desc: "总在租用户" },
+    { mainTitle: "880", desc: "新增租金用户" },
+    { mainTitle: "-10.00%", desc: "在租同比%" },
+    { mainTitle: "26,880", desc: "总在押用户" },
+    { mainTitle: "16,880", desc: "新增押金用户" }
+]
+
 @shouldComponentUpdate
 class Index extends Component {
     constructor(props) {
         super(props)
-        this.state = {}
+        this.state = {
+            maskVisible: false
+        }
     }
 
     option = (args) => {
@@ -73,13 +83,20 @@ class Index extends Component {
         }
     }
 
+    toggleMask = () => {
+        const { maskVisible } = this.state
+        this.setState({
+            maskVisible: !maskVisible
+        })
+    }
+
     render() {
         const { boardData, loading } = this.props
+        const { maskVisible } = this.state
         const style = { height: "80px" }
         let option = null
         if (boardData && boardData.legendData && boardData.seriesData && boardData.selected) {
             option = this.option(boardData)
-            console.log(option)
         }
         const countShake = {
             count: Math.floor(Math.random() * 10) + "%",
@@ -90,7 +107,34 @@ class Index extends Component {
             <Col className="gutter-row" xs={12} sm={12} md={12} lg={6} className={classes.root}>
                 <Spin spinning={loading}>
                     <Card>
-                        <Icon type="appstore" className={classes.btnIcon}/>
+                        <Icon type="appstore" className={classes.btnIcon} onClick={this.toggleMask}/>
+                        {
+                            maskVisible ?
+                                <div className={classes.mask_box}>
+                                    <i className={classNames("iconfont icon-shanchu2", classes.mask_close_btn)}
+                                       onClick={this.toggleMask}></i>
+                                    <Row className={classes.mask_items_box}>
+                                        {
+                                            boardItems.map(i =>
+                                                <Col span={8} className={classes.mask_items}>
+                                                    <div
+                                                        className={classNames("flex flex_direction_column flex_justify_center", classes.mask_content)}>
+                                                        <div className={classes.mask_content_main}>{i.mainTitle}</div>
+                                                        <div className={classes.mask_content_desc}>{i.desc}</div>
+                                                    </div>
+                                                </Col>
+                                            )
+                                        }
+                                        <Col span={8} className={classes.mask_items}>
+                                            <div
+                                                className={classNames("flex flex_direction_column flex_justify_center", classes.mask_content)}>
+                                                <a onClick={() => message.warning("暂无更多")}>更多>>></a>
+                                            </div>
+                                        </Col>
+                                    </Row>
+                                </div>
+                                : null
+                        }
                         <div className={classNames("flex flex_direction_column", classes.cardBody)}>
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>

@@ -4,50 +4,111 @@
  * @date 2020/5/9
 */
 
-.root {
-  position: relative;
-  user-select: none;
-  padding: 0 8px 8px;
-  box-sizing: border-box;
-
-  .btnIcon {
+.icon_btn_base {
     position: absolute;
     right: 5px;
     top: 5px;
     color: #ccc;
     cursor: pointer;
-    font-size: 20px;
-  }
+    font-size: 18px;
+}
 
-  .cardBody {
-    width: 100%;
-    height: 160px;
+.root {
+    position: relative;
+    user-select: none;
+    padding: 0 8px 8px;
+    box-sizing: border-box;
 
-    .boardDesc {
-      color: #999;
-      font-size: 15px;
+    .mask_box {
+        background-color: #fff;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        animation: mask_box_animate ease .3s;
 
-      .boardDescTips {
-        margin-left: 5px;
-        font-size: 13px;
-        vertical-align: top;
-        color: #66CCFF;
-        cursor: help;
-      }
+        @keyframes mask_box_animate {
+            from {
+                opacity: 0
+            }
+            to {
+                opacity: 1
+            }
+        }
+
+        .mask_close_btn {
+            .icon_btn_base();
+            color: #9e882d;
+            top: 2px;
+            z-index: 3;
+        }
+
+        .mask_items_box {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+
+            .mask_items {
+                height: 50%;
+                padding: 2px 0 0 2px;
+                box-sizing: border-box;
+
+                .mask_content {
+                    width: 100%;
+                    height: 100%;
+                    background-color: #F2F2F2;
+                    text-align: center;
+
+                    .mask_content_main {
+                        font-size: 18px;
+                        font-weight: bold;
+                    }
+
+                    .mask_content_desc {
+                        font-size: 12px;
+                        color: #999;
+                    }
+                }
+            }
+        }
     }
 
-    .boardCount {
-      font-size: 32px;
+    .btnIcon {
+        .icon_btn_base();
+        color: #0aafe6;
     }
 
-    .boardCountShakeIcon {
-      margin-left: 10px;
+    .cardBody {
+        width: 100%;
+        height: 160px;
 
-      .boardCountShakeText {
-        padding-left: 5px;
-      }
+        .boardDesc {
+            color: #999;
+            font-size: 15px;
+
+            .boardDescTips {
+                margin-left: 5px;
+                font-size: 13px;
+                vertical-align: top;
+                color: #66CCFF;
+                cursor: help;
+            }
+        }
+
+        .boardCount {
+            font-size: 32px;
+        }
+
+        .boardCountShakeIcon {
+            margin-left: 10px;
+
+            .boardCountShakeText {
+                padding-left: 5px;
+            }
+        }
     }
-  }
 }
 
 

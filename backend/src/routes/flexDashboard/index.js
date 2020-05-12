@@ -25,6 +25,9 @@ import MapPointChart from "./mapPointChart"
 import GeographyTable from "./geographyTable"
 import _ from "lodash"
 import BoardItems from "./BoardItems"
+import ContrastBrokenLineChart from "./ContrastBrokenLineChart"
+import classes from "./index.less"
+import classNames from "classnames"
 
 
 const styles = {
@@ -114,8 +117,8 @@ class FlexDashboard extends React.Component {
         })
     }
 
-    changeStatePieChartVal = (e) => {
-        this.changeQueryData({ statePieChartVal: e.target.value })
+    changeStatePieChartVal = (v) => {
+        this.changeQueryData({ statePieChartVal: v })
     }
 
     changeBatteryCityType = (e) => {
@@ -196,13 +199,14 @@ class FlexDashboard extends React.Component {
         const { flexDashboard, dispatch, loading, queryData, terminal, isAdmin } = this.props
         const { dateRange, city, merchantId, statePieChartVal, batteryCityType, batteryPointType } = queryData
         const {
-            cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
+            cityArr, depotArr, indexPanels, userOrderCardData, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
             batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData
         } = flexDashboard
 
         const queryAllFlag =
             !loading.effects["flexDashboard/indexPanels"] &&
             !loading.effects["flexDashboard/getBoxData"] &&
+            !loading.effects["flexDashboard/userOrderCard"] &&
             !loading.effects["flexDashboard/batteryStateData"] &&
             !loading.effects["flexDashboard/batteryStateList"] &&
             !loading.effects["flexDashboard/batteryProvinceData"] &&
@@ -214,7 +218,7 @@ class FlexDashboard extends React.Component {
             !loading.effects["flexDashboard/faultBatteryData"]
 
         return (
-            <div className="content-inner flexDashboard">
+            <div className={classNames("content-inner flexDashboard", classes.root)}>
                 <div className="flex flex_justify_end" style={{ marginBottom: "20px" }}>
                     <div>
                         <DateRange
@@ -292,26 +296,49 @@ class FlexDashboard extends React.Component {
 
                 <div className="marginB2em">
                     <Row gutter={16}>
-                        <Col span={12} style={styles.colItems}>
+                        <Col span={12} style={styles.colItems} className={classes.user_order_card_container}>
                             <Card title={
-                                <div className="flex">
-                                    <div style={{ marginRight: "10px" }}>电池状态分布</div>
-                                    <div>
-                                        <Radio.Group value={statePieChartVal} onChange={this.changeStatePieChartVal}
-                                                     style={{ marginBottom: "20px" }}>
-                                            <Radio.Button value={1}>饼图</Radio.Button>
-                                            <Radio.Button value={2}>趋势</Radio.Button>
-                                        </Radio.Group>
-                                    </div>
+                                <div className={classNames("flex", classes.user_order_card_root)}>
+                                    {
+                                        (userOrderCardData || []).map(i => <div
+                                            className={classNames(
+                                                "flex flex_direction_column flex_justify_around",
+                                                classes.user_order_card_box,
+                                                i.id === statePieChartVal ? classes.user_order_card_box_line : null
+                                            )}
+                                            key={i.id}
+                                            onClick={() => this.changeStatePieChartVal(i.id)}
+                                        >
+                                            <div className={classes.user_order_card_name}>{i.name}</div>
+                                            <div className={classes.user_order_card_count}>{i.count}</div>
+                                            <div>
+                                                {
+                                                    i.status === 1 ?
+                                                        <i className={classNames("iconfont icon-shangshengjiantou1", classes.user_order_card_count_icon_up)}>
+                                                            <span
+                                                                className={classes.user_order_card_count_percentage}>{i.percentage}&#37;</span>
+                                                        </i>
+                                                        :
+                                                        <i className={classNames("iconfont icon-xiajiangjiantou1", classes.user_order_card_count_icon_down)}>
+                                                            <span
+                                                                className={classes.user_order_card_count_percentage}>{i.percentage}&#37;</span>
+                                                        </i>
+                                                }
+                                            </div>
+                                            <div className={classes.user_order_card_count_desc}>与过去7天相比</div>
+                                        </div>)
+                                    }
                                 </div>
                             }>
                                 <div style={styles.cardBody}>
                                     {
                                         statePieChartVal === 1 ?
-                                            <PieChart
-                                                queryData={[]}
-                                                loading={loading.effects["flexDashboard/batteryStateData"]}
-                                                data={batteryStateData}
+                                            <ContrastBrokenLineChart
+                                                queryData={queryData}
+                                                loading={loading.effects["flexDashboard/batteryStateList"]}
+                                                data={batteryStateList}
+                                                dispatch={dispatch}
+                                                queryApiName="flexDashboard/batteryStateList"
                                             />
                                             : statePieChartVal === 2 ?
                                             <BrokenLineChart

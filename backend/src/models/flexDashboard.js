@@ -7,6 +7,7 @@
 import {
     indexPanels,
     getBoxData,
+    userOrderCard,
     batteryStateData,
     batteryStateList,
     batteryProvinceData,
@@ -41,7 +42,8 @@ export default {
         cabinetCityData: null,
         cabinetCityList: null,
         depreciation: null,
-        faultBatteryData: null
+        faultBatteryData: null,
+        userOrderCardData: null
     },
     subscriptions: {
         setup({ dispatch, history }) {
@@ -59,6 +61,7 @@ export default {
             }
             yield put({ type: 'indexPanels' })
             yield put({ type: 'getBoxData' })
+            yield put({ type: 'userOrderCard' })
             yield put({ type: 'batteryStateData' })
             yield put({ type: 'batteryStateList' })
             yield put({ type: 'batteryProvinceData' })
@@ -184,6 +187,17 @@ export default {
                 })
             }
         },
+        * userOrderCard({ payload }, { call, put }) {
+            const res = yield call(userOrderCard, payload)
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'set',
+                    payload: {
+                        userOrderCardData: res.data
+                    }
+                })
+            }
+        },
         * batteryStateData({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.queryData)
             if (queryData.statePieChartVal === 2) return
@@ -218,7 +232,7 @@ export default {
         },
         * batteryStateList({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.queryData)
-            if (queryData.statePieChartVal === 1) return
+            if (queryData.statePieChartVal !== 1) return
             const res = yield call(batteryStateList, { ...queryData, ...payload })
             const oldBatteryStateList = yield select(_ => _.flexDashboard.batteryStateList)
             if (isSuccess(res)) {
@@ -391,22 +405,35 @@ export default {
 function brokenLineBack(payload) {
     let legendData = []
     let xAxisData = []
+    let xAxisDataPre = []
     let seriesData = []
+    let seriesDataPre = []
     const oldData = payload.oldData
     payload.res.data.forEach(RItem => {
         let seriesCount = []
+        let seriesCountPre = []
         legendData.push(RItem.titleName)
         RItem.list instanceof Array && RItem.list.forEach(Iitem => {
             if (xAxisData.length < RItem.list.length) {
                 xAxisData.push(Iitem.time)
+                xAxisDataPre.push(Iitem.preTime)
             }
             seriesCount.push(Iitem.count || "0")
+            seriesCountPre.push(Iitem.preCount || "0")
         })
         if (oldData && oldData.seriesData) {
             seriesData = __.cloneDeep(oldData.seriesData)
+            seriesDataPre = __.cloneDeep(oldData.seriesDataPre)
             seriesData.forEach((item, index) => {
                 if (RItem.titleName === item.name) {
                     seriesData[index].data = [...seriesData[index].data, ...seriesCount]
+                    seriesData[index] = { ...seriesData[index], xAxisIndex: 0, yAxisIndex: 0 }
+                }
+            })
+            seriesDataPre.forEach((item, index) => {
+                if (RItem.titleName === item.name) {
+                    seriesDataPre[index].data = [...seriesDataPre[index].data, ...seriesCountPre]
+                    seriesDataPre[index] = { ...seriesDataPre[index], xAxisIndex: 1, yAxisIndex: 1 }
                 }
             })
         } else {
@@ -414,7 +441,17 @@ function brokenLineBack(payload) {
                 name: RItem.titleName,
                 type: 'line',
                 // stack: '电池',
-                data: seriesCount
+                data: seriesCount,
+                xAxisIndex: 0,
+                yAxisIndex: 0
+            })
+            seriesDataPre.push({
+                name: RItem.titleName,
+                type: 'line',
+                // stack: '电池',
+                data: seriesCountPre,
+                xAxisIndex: 1,
+                yAxisIndex: 1
             })
         }
 
@@ -425,13 +462,17 @@ function brokenLineBack(payload) {
         data = {
             legendData,
             xAxisData: [...oldData.xAxisData, ...xAxisData],
-            seriesData: seriesData
+            xAxisDataPre: [...oldData.xAxisDataPre, ...xAxisDataPre],
+            seriesData: seriesData,
+            seriesDataPre: seriesDataPre
         }
     } else {
         data = {
             legendData,
             xAxisData,
-            seriesData
+            xAxisDataPre,
+            seriesData,
+            seriesDataPre
         }
     }
     return data

@@ -310,3 +310,17 @@ export function customDebounce(fn, delay) {
         }, delay)
     }
 }
+
+//每隔三位小数加逗号
+export function addCommaToThousands(n) {
+    let num = (n || 0).toString()
+    let result = ""
+    while (num.length > 3) {
+        result = "," + num.slice(-3) + result
+        num = num.slice(0, num.length - 3)
+    }
+    if (num) {
+        result = num + result
+    }
+    return result
+}
