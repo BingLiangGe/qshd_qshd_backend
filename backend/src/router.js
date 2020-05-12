@@ -1749,13 +1749,25 @@ const Routers = ({ history, app }) => {
                     }
                 },
                 {
-                    path: 'firmwareUpdate/:record',//OTA固件升级详情
+                    path: 'firmwareUpdate/detail/:record',//OTA固件升级详情
                     getComponent(nextState, cb) {
                         pathChange = false
                         require.ensure([], require => {
                             registerModel(app, require('./models/firmwareUpdate'))
                             if (!pathChange) {
                                 cb(null, require('./routes/firmwareUpdate/detail'))
+                            }
+                        }, 'firmwareUpdate')
+                    }
+                },
+                {
+                    path: 'firmwareUpdate/ruleRecord/:sno',//OTA固件规则升级记录
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/firmwareUpdate'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/firmwareUpdate/ruleRecord'))
                             }
                         }, 'firmwareUpdate')
                     }
@@ -2020,18 +2032,18 @@ const Routers = ({ history, app }) => {
                     }
                 },
                 {
-            		path: 'FAQList',
-            		getComponent(nextState, cb) {
-            			pathChange = false;
-            			require.ensure([], require => {
-            				registerModel(app, require('./models/FAQList'));
-            				if (!pathChange) {
-            					cb(null, require('./routes/FAQList'));
-            				}
-            			}, 'FAQList');
-            		},
-            	},
-            	{/***/}, // 作为脚本替换路由识别的字符，不可删
+                    path: 'FAQList',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/FAQList'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/FAQList'))
+                            }
+                        }, 'FAQList')
+                    }
+                },
+                {/***/ }, // 作为脚本替换路由识别的字符，不可删
                 {
                     path: '*',
                     getComponent(nextState, cb) {

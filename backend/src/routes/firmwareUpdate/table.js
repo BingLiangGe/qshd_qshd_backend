@@ -130,7 +130,7 @@ class IndexTable extends Component {
             <PermissionControl url="/device/cabinet/ota/package/verify">
                 <a onClick={() => this.showVerificationModal(record.id)} style={{ marginRight: "10px" }}>验证</a>
             </PermissionControl>
-            <Link to={`/firmwareUpdate/${record.id}`}>详情</Link>
+            <Link to={`/firmwareUpdate/detail/${record.id}`}>详情</Link>
         </div>
     )
 
