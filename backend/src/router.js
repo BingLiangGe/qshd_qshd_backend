@@ -1164,6 +1164,7 @@ const Routers = ({ history, app }) => {
                     path: 'batteryStation/:id',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
+                            registerModel(app, require('./models/app'))
                             registerModel(app, require('./models/batteryStation'))
                             cb(null, require('./routes/batteryStation/detail'))
                         }, 'batteryStation')

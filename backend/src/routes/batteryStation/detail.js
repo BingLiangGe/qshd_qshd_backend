@@ -13,6 +13,9 @@ import WaitTimeList from './waitTimeList'
 import HistoryUpgradeLogs from './historyUpgradeLogs'
 import SiteImgs from './siteImgs'
 import DeviceTable from "../device/table"
+import Pc, { checkPermissions } from '../../components/permissionControl';
+import { api } from '@/services/batteryStation'
+
 
 require('./detailGrid.less')
 const TabPane = Tabs.TabPane
@@ -80,7 +83,8 @@ class Detail extends Component {
 
 
     render() {
-        const { loading, batteryStation, dispatch } = this.props
+        const { loading, batteryStation, dispatch, permissionsMap } = this.props
+        console.log(permissionsMap, permissionsMap.get(api.doorList))
         const { TabsKey } = batteryStation
         const rightButton = (
             <div style={styles.bv}>
@@ -95,44 +99,43 @@ class Detail extends Component {
                 <div className="content-inner">
                     <Card title={'充电站详情'} noHovering={false} bodyStyle={styles.container} extra={rightButton}>
                         <Tabs defaultActiveKey={TabsKey} type="line" style={styles.tabs}
-                              onChange={k => dispatch({ type: "batteryStation/set", payload: { TabsKey: k } })}>
+                            onChange={k => dispatch({ type: "batteryStation/set", payload: { TabsKey: k } })}>
                             <TabPane tab="基本信息" key="1" style={styles.tabsPanel}>
                                 <DetailInfo batteryStation={batteryStation} ref={d => this.detail = d} loading={loading}
-                                            dispatch={dispatch}/>
+                                    dispatch={dispatch} />
                             </TabPane>
-
-                            <TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
+                            {checkPermissions(permissionsMap, api.doorList) && <TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
                                 <StationTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }}
-                                              dispatch={dispatch} loading={loading}/>
-                            </TabPane>
+                                    dispatch={dispatch} loading={loading} />
+                            </TabPane>}
                             <TabPane tab="用电记录" key="3" style={styles.tabsPanel}>
                                 <RecordTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }}
-                                             dispatch={dispatch} loading={loading}/>
+                                    dispatch={dispatch} loading={loading} />
                             </TabPane>
                             <TabPane tab="设备下发设置密码记录" key="4" style={styles.tabsPanel}>
                                 <DevicePasswordRecording batteryStation={batteryStation}
-                                                         queryData={{ cabinetSno: this.props.params.id }}
-                                                         dispatch={dispatch} loading={loading}/>
+                                    queryData={{ cabinetSno: this.props.params.id }}
+                                    dispatch={dispatch} loading={loading} />
                             </TabPane>
                             <TabPane tab="下发重启设备记录" key="5" style={styles.tabsPanel}>
                                 <CabinetRebootList batteryStation={batteryStation}
-                                                   queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
-                                                   loading={loading}/>
+                                    queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
+                                    loading={loading} />
                             </TabPane>
                             <TabPane tab="用户等待时长统计列表" key="6" style={styles.tabsPanel}>
                                 <WaitTimeList batteryStation={batteryStation}
-                                              queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
-                                              loading={loading}/>
+                                    queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
+                                    loading={loading} />
                             </TabPane>
                             <TabPane tab="历史升级记录" key="7" style={styles.tabsPanel}>
                                 <HistoryUpgradeLogs batteryStation={batteryStation}
-                                                    queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
-                                                    loading={loading}/>
+                                    queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
+                                    loading={loading} />
                             </TabPane>
                             <TabPane tab="站点图片" key="8" style={styles.tabsPanel}>
                                 <SiteImgs batteryStation={batteryStation}
-                                          queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
-                                          loading={loading}/>
+                                    queryData={{ cabinetSno: this.props.params.id }} dispatch={dispatch}
+                                    loading={loading} />
                             </TabPane>
 
 
@@ -146,4 +149,4 @@ class Detail extends Component {
 
 Detail.propTypes = {}
 
-export default connect(({ batteryStation, loading }) => ({ batteryStation, loading }))(Detail)
+export default connect(({ batteryStation, loading, app: { user: { permissionsMap } } }) => ({ batteryStation, loading, permissionsMap }))(Detail)
