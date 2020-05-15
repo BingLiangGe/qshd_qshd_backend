@@ -70,18 +70,18 @@ class FaultTypeBarChart extends Component {
     render() {
         const { data, loading } = this.props
         const { mapInited } = this.state
-        const style = { height: '400px' }
+        const style = { height: '100%' }
         let option = null
         if (data) {
             option = this.option(data)
         }
         return (
-            <div style={style}>
+            <div style={style} ref={echartsBox => this.echartsBox = echartsBox}>
                 <Spin spinning={loading} style={style}>
                     <div id={this.key}>
                         {
                             mapInited && option ?
-                                <Echart option={option} style={style}/> :
+                                <Echart option={option} style={{height: this.echartsBox.offsetHeight}}/> :
                                 null
                         }
                     </div>

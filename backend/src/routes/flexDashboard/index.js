@@ -28,6 +28,9 @@ import BoardItems from "./BoardItems"
 import ContrastBrokenLineChart from "./ContrastBrokenLineChart"
 import classes from "./index.less"
 import classNames from "classnames"
+import UserFeatureChart from './UserFeatureChart'
+import WorkOrderChart from './WorkOrderChart'
+import AssertChart from './AssertChart'
 
 
 const styles = {
@@ -68,11 +71,8 @@ const styles = {
         'text-overflow': 'ellipsis',
         'white-space': 'nowrap'
     },
-    colItems: {
-        marginBottom: "40px"
-    },
     cardBody: {
-        height: "400px"
+        height: '100%'
     }
 }
 
@@ -232,7 +232,7 @@ class FlexDashboard extends React.Component {
                         {
                             cityArr instanceof Array ?
                                 <Select style={styles.selectSmall} value={city || ""}
-                                        onChange={v => this.changeQueryData({ city: v })}>
+                                    onChange={v => this.changeQueryData({ city: v })}>
                                     {cityArr.map(o => <Option value={o.value}>{o.name}</Option>)}
                                 </Select>
                                 : null
@@ -240,17 +240,17 @@ class FlexDashboard extends React.Component {
                         {
                             (isAdmin === 1 || terminal === 10) && depotArr instanceof Array ?
                                 <Select style={styles.select} value={merchantId || ""}
-                                        onChange={v => {
-                                            let args = { merchantId: v }
-                                            depotArr.forEach(item => {
-                                                if (item.value === v) {
-                                                    args["type"] = item.type
-                                                }
-                                            })
-                                            this.changeQueryData(args)
-                                        }}>
+                                    onChange={v => {
+                                        let args = { merchantId: v }
+                                        depotArr.forEach(item => {
+                                            if (item.value === v) {
+                                                args["type"] = item.type
+                                            }
+                                        })
+                                        this.changeQueryData(args)
+                                    }}>
                                     {depotArr.map(o => <Option value={o.value}
-                                                               className="overflow_1" title={o.name}>{o.name}</Option>)}
+                                        className="overflow_1" title={o.name}>{o.name}</Option>)}
                                 </Select>
                                 : null
                         }
@@ -296,8 +296,8 @@ class FlexDashboard extends React.Component {
 
                 <div className="marginB2em">
                     <Row gutter={16}>
-                        <Col span={12} style={styles.colItems} className={classes.user_order_card_container}>
-                            <Card title={
+                        <Col span={12} className={classes.user_order_card_container}>
+                            <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div className={classNames("flex", classes.user_order_card_root)}>
                                     {
                                         (userOrderCardData || []).map(i => <div
@@ -341,26 +341,39 @@ class FlexDashboard extends React.Component {
                                                 queryApiName="flexDashboard/batteryStateList"
                                             />
                                             : statePieChartVal === 2 ?
-                                            <BrokenLineChart
-                                                queryData={queryData}
-                                                loading={loading.effects["flexDashboard/batteryStateList"]}
-                                                data={batteryStateList}
-                                                dispatch={dispatch}
-                                                queryApiName="flexDashboard/batteryStateList"
-                                            />
-                                            : null
+                                                <BrokenLineChart
+                                                    queryData={queryData}
+                                                    loading={loading.effects["flexDashboard/batteryStateList"]}
+                                                    data={batteryStateList}
+                                                    dispatch={dispatch}
+                                                    queryApiName="flexDashboard/batteryStateList"
+                                                />
+                                                : null
                                     }
                                 </div>
                             </Card>
                         </Col>
-
-                        <Col span={12} style={styles.colItems}>
-                            <Card title={
+                        <Col span={12} className={classes.user_order_card_container}>
+                            <Row gutter={16}>
+                                <Col span={12} className={classes.user_order_card_container}>
+                                    <Card className={classes.cardItem} bodyStyle={{ flex: 1 }}>
+                                        <UserFeatureChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                    </Card>
+                                </Col>
+                                <Col span={12} className={classes.user_order_card_container}>
+                                    <Card className={classes.cardItem} bodyStyle={{ flex: 1 }}>
+                                        <WorkOrderChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                    </Card>
+                                </Col>
+                            </Row>
+                        </Col>
+                        <Col span={12}>
+                            <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div className="flex">
                                     <div style={{ marginRight: "10px" }}>电池地理分布</div>
                                     <div>
                                         <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
-                                                     style={{ marginBottom: "20px" }}>
+                                            style={{ marginBottom: "20px" }}>
                                             <Radio.Button value={1}>地图</Radio.Button>
                                             <Radio.Button value={2}>列表</Radio.Button>
                                         </Radio.Group>
@@ -378,20 +391,20 @@ class FlexDashboard extends React.Component {
                                                 dispatch={dispatch}
                                             />
                                             : batteryCityType === 2 ?
-                                            <GeographyTable
-                                                queryData={[]}
-                                                loading={loading.effects["flexDashboard/batteryCityList"]}
-                                                data={batteryCityList}
-                                                dispatch={dispatch}
-                                            />
-                                            : null
+                                                <GeographyTable
+                                                    queryData={[]}
+                                                    loading={loading.effects["flexDashboard/batteryCityList"]}
+                                                    data={batteryCityList}
+                                                    dispatch={dispatch}
+                                                />
+                                                : null
                                     }
                                 </div>
                             </Card>
                         </Col>
 
-                        <Col span={12} style={styles.colItems}>
-                            <Card title={
+                        {/* <Col span={12}>
+                            <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div className="flex">
                                     <div style={{ marginRight: "10px" }}>机柜地理分布</div>
                                     <div>
@@ -412,20 +425,20 @@ class FlexDashboard extends React.Component {
                                                 dispatch={dispatch}
                                             />
                                             : batteryPointType === 2 ?
-                                            <GeographyTable
-                                                queryData={[]}
-                                                loading={loading.effects["flexDashboard/cabinetCityList"]}
-                                                data={cabinetCityList}
-                                                dispatch={dispatch}
-                                            />
-                                            : null
+                                                <GeographyTable
+                                                    queryData={[]}
+                                                    loading={loading.effects["flexDashboard/cabinetCityList"]}
+                                                    data={cabinetCityList}
+                                                    dispatch={dispatch}
+                                                />
+                                                : null
                                     }
                                 </div>
                             </Card>
-                        </Col>
+                        </Col> */}
 
-                        <Col span={12} style={styles.colItems}>
-                            <Card title={
+                        <Col span={12}>
+                            <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div>
                                     <div style={{ marginRight: "10px" }}>电池折旧分布</div>
                                 </div>
@@ -434,15 +447,15 @@ class FlexDashboard extends React.Component {
                                     {
                                         depreciation ?
                                             <PieChart queryData={[]}
-                                                      loading={loading.effects["flexDashboard/depreciation"]}
-                                                      data={depreciation}/>
+                                                loading={loading.effects["flexDashboard/depreciation"]}
+                                                data={depreciation} />
                                             : null
                                     }
                                 </div>
                             </Card>
                         </Col>
-                        <Col span={24} style={styles.colItems}>
-                            <Card title={
+                        {/* <Col span={24}>
+                            <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div>
                                     <div style={{ marginRight: "10px" }}>故障电池趋势</div>
                                 </div>
@@ -455,12 +468,12 @@ class FlexDashboard extends React.Component {
                                                 loading={loading.effects["flexDashboard/faultBatteryData"]}
                                                 data={faultBatteryData}
                                                 queryApiName="flexDashboard/faultBatteryData"
-                                                dispatch={dispatch}/>
+                                                dispatch={dispatch} />
                                             : null
                                     }
                                 </div>
                             </Card>
-                        </Col>
+                        </Col> */}
                     </Row>
                 </div>
 
