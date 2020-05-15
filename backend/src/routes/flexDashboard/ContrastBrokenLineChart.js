@@ -16,33 +16,8 @@ class FaultTypeBarChart extends Component {
 
     option = (args) => {
         return {
-            tooltip: {
-                trigger: 'axis',
-                position: function (pt) {
-                    return [pt[0], '10%']
-                },
-                confine: true,
-                axisPointer: {
-                    type: 'line',
-                    label: {
-                        backgroundColor: '#6a7985'
-                    }
-                },
-                textStyle: {
-                    fontSize: 11
-                },
-                formatter: (params, ticket, callback) => {
-                    console.log(params, ticket)
-                    let nodeItem = params[0].name
-                    let total = 0
-                    params.forEach((item) => {
-                        const val = addCommaToThousands(parseInt(item.value))
-                        nodeItem += `<br />${item.marker}${item.seriesName}: ${val}`
-                        total += parseInt(item.value)
-                    })
-                    nodeItem += `<br/>合计: ${addCommaToThousands(total)}`
-                    return nodeItem
-                }
+            legend: {
+                data: args.legendData
             },
             toolbox: {
                 feature: {
@@ -53,50 +28,96 @@ class FaultTypeBarChart extends Component {
                     saveAsImage: {}
                 }
             },
-            legend: {
-                data: args.legendData
-            },
-            grid: [
-                { x: '7%', y: '7%' },
-                { x: '7%', y: '7%' }
-            ],
-            xAxis: [
-                {
-                    type: 'category',
-                    boundaryGap: false,
-                    data: args.xAxisData,
-                    gridIndex: 0
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'line',
+                    label: {
+                        backgroundColor: '#6a7985'
+                    }
                 },
+                position: function (pt) {
+                    return [pt[0], '10%']
+                },
+                confine: true,
+                textStyle: {
+                    fontSize: 11
+                },
+                formatter: function (params, ticket, callback) {
+                    const nodeName = new Set()
+                    let nodeItem = ""
+
+                    params.forEach((item) => {
+                        nodeName.add(item.name)
+                        if (!item.axisIndex) {
+                            const preVal = params.find(_ => item.axisIndex !== _.axisIndex && item.seriesName === _.seriesName)
+                            const val = (item.value / preVal.value).toFixed(2) + "%"
+                            nodeItem += `<br />${item.marker}${item.seriesName}: ${val}`
+                        }
+                    })
+                    return Array.from(nodeName).join(" vs ") + nodeItem
+                }
+            },
+            xAxis: [{
+                type: 'category',
+                axisLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#6173A3'
+                    }
+                },
+                axisLabel: {
+                    interval: 0,
+                    textStyle: {
+                        color: '#9ea7c4',
+                        fontSize: 14
+                    }
+                },
+                axisTick: {
+                    show: false
+                },
+                data: args.xAxisData,
+                boundaryGap: false
+            },
                 {
                     type: 'category',
-                    boundaryGap: false,
                     show: false,
                     data: args.xAxisDataPre,
-                    axisPointer: {
-                        show: false
-                    },
-                    gridIndex: 1
+                    boundaryGap: false
                 }
             ],
-            //     {
-            //     type: 'category',
-            //     boundaryGap: false,
-            //     data: args.xAxisData
-            // },
-            yAxis: [
-                { gridIndex: 0 },
-                { gridIndex: 1 }
-            ],
+            yAxis: [{
+                axisTick: {
+                    show: false
+                },
+                splitLine: {
+                    show: false
+                },
+                axisLabel: {
+                    textStyle: {
+                        color: '#9ea7c4',
+                        fontSize: 14
+                    }
+                },
+                axisLine: {
+                    show: true,
+                    lineStyle: {
+                        color: '#6173A3'
+                    }
+                }
+            }],
             dataZoom: [
                 {
                     type: 'inside',
                     start: 0,
-                    end: 10
-                }, {
+                    end: 25
+                },
+                {
                     start: 0,
-                    end: 10,
+                    end: 25,
                     handleIcon: 'M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4v1.3h1.3v-1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
                     handleSize: '80%',
+                    xAxisIndex: [0, 1],
                     handleStyle: {
                         color: '#fff',
                         shadowBlur: 3,
@@ -129,10 +150,6 @@ class FaultTypeBarChart extends Component {
         }
     }
 
-    componentDidMount() {
-        console.log(this.props.data)
-    }
-
     render() {
         const { data, loading } = this.props
         const style = { height: '400px' }
@@ -140,7 +157,6 @@ class FaultTypeBarChart extends Component {
         if (data && data.legendData && data.seriesData) {
             option = this.option(data)
         }
-        console.log(option)
         return (
             <div style={style}>
                 <Spin spinning={loading} style={style}>

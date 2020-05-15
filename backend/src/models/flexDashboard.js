@@ -22,6 +22,19 @@ import { isSuccess } from '../configs/error'
 import __ from "lodash"
 import { dayToMoment } from "../components/dateRange"
 
+const seriesObj = {
+    type: 'line',
+    xAxisIndex: 1,
+    smooth: false,
+    itemStyle: {
+        normal: {
+            lineStyle: {
+                type: 'dotted'
+            }
+        }
+    }
+}
+
 export default {
     namespace: 'flexDashboard',
     state: {
@@ -427,13 +440,13 @@ function brokenLineBack(payload) {
             seriesData.forEach((item, index) => {
                 if (RItem.titleName === item.name) {
                     seriesData[index].data = [...seriesData[index].data, ...seriesCount]
-                    seriesData[index] = { ...seriesData[index], xAxisIndex: 0, yAxisIndex: 0 }
+                    seriesData[index] = { ...seriesData[index], xAxisIndex: 0 }
                 }
             })
             seriesDataPre.forEach((item, index) => {
                 if (RItem.titleName === item.name) {
                     seriesDataPre[index].data = [...seriesDataPre[index].data, ...seriesCountPre]
-                    seriesDataPre[index] = { ...seriesDataPre[index], xAxisIndex: 1, yAxisIndex: 1 }
+                    seriesDataPre[index] = { ...seriesObj, ...seriesDataPre[index] }
                 }
             })
         } else {
@@ -442,16 +455,13 @@ function brokenLineBack(payload) {
                 type: 'line',
                 // stack: '电池',
                 data: seriesCount,
-                xAxisIndex: 0,
-                yAxisIndex: 0
+                xAxisIndex: 0
             })
             seriesDataPre.push({
+                ...seriesObj,
                 name: RItem.titleName,
-                type: 'line',
                 // stack: '电池',
-                data: seriesCountPre,
-                xAxisIndex: 1,
-                yAxisIndex: 1
+                data: seriesCountPre
             })
         }
 
