@@ -35,6 +35,7 @@ export const typeOptions = [
     { name: "逾期每日押金扣除", value: 17 },
     { name: "找回扣除月卡撤销", value: 18 },
     { name: "找回逾期扣款", value: 19 },
+    { name: "开城活动", value: 23 },
 ]
 
 export const feeTypeOptions = [
