@@ -1,3 +1,5 @@
+@import '../../themes/default.less';
+
 @user_order_card_box: 150px;
 @color_up: #0F9D58;
 @color_down: #CC3352;
@@ -12,10 +14,27 @@
 }
 
 .cardItem {
-    height: 600px;
+    height: 700px;
     display: flex;
     flex-direction: column;
     margin-bottom: 40px;
+}
+
+.fill_report {
+    line-height: 28px;
+    color: @default-color;
+    cursor: pointer;
+}
+
+.cardbody {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter {
+    display: flex;
+    justify-content: space-between;
 }
 
 .root {

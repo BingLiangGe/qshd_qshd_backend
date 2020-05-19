@@ -399,17 +399,17 @@ const cabinetCityList = Mock.mock({
 const depreciation = Mock.mock({
     "code": "200",
     "message": "本次请求成功!",
-    "data": [{ "titleName": "0个月", "batteryNumber": 0, "proportion": "0.00%" }, {
+    "data": [{ "titleName": "0个月", "batteryNumber": 20, "proportion": "0.00%" }, {
         "titleName": "3-6个月",
-        "batteryNumber": 0,
+        "batteryNumber": 20,
         "proportion": "0.00%"
-    }, { "titleName": "6-12个月", "batteryNumber": 31, "proportion": "110.71%" }, {
+    }, { "titleName": "6-12个月", "batteryNumber": 20, "proportion": "110.71%" }, {
         "titleName": "12-18个月",
-        "batteryNumber": 0,
+        "batteryNumber": 20,
         "proportion": "0.00%"
-    }, { "titleName": "18-24个月", "batteryNumber": 0, "proportion": "0.00%" }, {
+    }, { "titleName": "18-24个月", "batteryNumber": 20, "proportion": "0.00%" }, {
         "titleName": "大于24个月",
-        "batteryNumber": 0,
+        "batteryNumber": 20,
         "proportion": "0.00%"
     }],
     "display": null

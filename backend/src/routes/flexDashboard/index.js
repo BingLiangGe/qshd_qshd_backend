@@ -8,7 +8,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { connect } from 'dva'
 import { Link } from 'dva/router'
-import { Row, Col, Icon, Tooltip, Button, Select, Card, Spin, Radio } from 'antd'
+import { Row, Col, Icon, Tooltip, Button, Select, Card, Spin, Radio, DatePicker  } from 'antd'
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
 import DigitalBoard from '../../components/digitalBoard'
 import boardTypes from '../../components/digitalBoard/types'
@@ -31,7 +31,7 @@ import classNames from "classnames"
 import UserFeatureChart from './UserFeatureChart'
 import WorkOrderChart from './WorkOrderChart'
 import AssertChart from './AssertChart'
-
+import CitySelect from '@c/citySelect'
 
 const styles = {
     selectView: {
@@ -330,26 +330,40 @@ class FlexDashboard extends React.Component {
                                     }
                                 </div>
                             }>
-                                <div style={styles.cardBody}>
-                                    {
-                                        statePieChartVal === 1 ?
-                                            <ContrastBrokenLineChart
-                                                queryData={queryData}
-                                                loading={loading.effects["flexDashboard/batteryStateList"]}
-                                                data={batteryStateList}
-                                                dispatch={dispatch}
-                                                queryApiName="flexDashboard/batteryStateList"
-                                            />
-                                            : statePieChartVal === 2 ?
-                                                <BrokenLineChart
+                                <div className={classes.cardbody}>
+                                    <div style={{flex: 1}}>
+                                        {
+                                            statePieChartVal === 1 ?
+                                                <ContrastBrokenLineChart
                                                     queryData={queryData}
                                                     loading={loading.effects["flexDashboard/batteryStateList"]}
                                                     data={batteryStateList}
                                                     dispatch={dispatch}
                                                     queryApiName="flexDashboard/batteryStateList"
                                                 />
-                                                : null
-                                    }
+                                                : statePieChartVal === 2 ?
+                                                    <BrokenLineChart
+                                                        queryData={queryData}
+                                                        loading={loading.effects["flexDashboard/batteryStateList"]}
+                                                        data={batteryStateList}
+                                                        dispatch={dispatch}
+                                                        queryApiName="flexDashboard/batteryStateList"
+                                                    />
+                                                    : null
+                                        }
+                                    </div>
+                                    <div className={classes.filter}>
+                                        <div>
+                                            <CitySelect style={{width: 100, marginRight: 20}}  placeholder={'选择城市'}/>
+                                            <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType} style={{marginRight: 20}}>
+                                                <Radio.Button value={1}>7天</Radio.Button>
+                                                <Radio.Button value={2}>30天</Radio.Button>
+                                                <Radio.Button value={3}>全部</Radio.Button>
+                                            </Radio.Group>
+                                            <DatePicker.RangePicker />
+                                        </div>
+                                        <span className={classes.fill_report}>完整报告 ></span>
+                                    </div>
                                 </div>
                             </Card>
                         </Col>
@@ -357,7 +371,20 @@ class FlexDashboard extends React.Component {
                             <Row gutter={16}>
                                 <Col span={12} className={classes.user_order_card_container}>
                                     <Card className={classes.cardItem} bodyStyle={{ flex: 1 }}>
-                                        <UserFeatureChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                        <div className={classes.cardbody}>
+                                            <div style={{flex: 1}}>
+                                                <UserFeatureChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                            </div>
+                                            <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                                                <CitySelect style={{width: 100}} placeholder={'选择城市'}/>
+                                                <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}>
+                                                    <Radio.Button value={1}>7天</Radio.Button>
+                                                    <Radio.Button value={2}>30天</Radio.Button>
+                                                    <Radio.Button value={3}>90天</Radio.Button>
+                                                    <Radio.Button value={4}>1年</Radio.Button>
+                                                </Radio.Group>
+                                            </div>
+                                        </div>
                                     </Card>
                                 </Col>
                                 <Col span={12} className={classes.user_order_card_container}>
@@ -369,13 +396,13 @@ class FlexDashboard extends React.Component {
                         </Col>
                         <Col span={12}>
                             <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
-                                <div className="flex">
+                                <div className={classes.filter}>
                                     <div style={{ marginRight: "10px" }}>电池地理分布</div>
                                     <div>
                                         <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
                                             style={{ marginBottom: "20px" }}>
-                                            <Radio.Button value={1}>地图</Radio.Button>
-                                            <Radio.Button value={2}>列表</Radio.Button>
+                                            <Radio.Button value={1}>站点</Radio.Button>
+                                            <Radio.Button value={2}>电池</Radio.Button>
                                         </Radio.Group>
                                     </div>
                                 </div>
@@ -439,9 +466,16 @@ class FlexDashboard extends React.Component {
 
                         <Col span={12}>
                             <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
+                                <div className={classes.filter}>
+                                <div style={{ marginRight: "10px" }}>电池折旧分布</div>
                                 <div>
-                                    <div style={{ marginRight: "10px" }}>电池折旧分布</div>
+                                    <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
+                                        style={{ marginBottom: "20px" }}>
+                                        <Radio.Button value={1}>电池</Radio.Button>
+                                        <Radio.Button value={2}>换电柜</Radio.Button>
+                                    </Radio.Group>
                                 </div>
+                            </div>
                             }>
                                 <div style={styles.cardBody}>
                                     {
