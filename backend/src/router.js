@@ -1152,6 +1152,15 @@ const Routers = ({ history, app }) => {
                     }
                 },
                 {
+                    path: 'banBatteryList',
+                    getComponent(nextState, cb) {
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/banBatteryList'))
+                            cb(null, require('./routes/banBatteryList'))
+                        }, 'banBatteryList')
+                    }
+                },
+                {
                     path: 'batteryStation',
                     getComponent(nextState, cb) {
                         require.ensure([], require => {
