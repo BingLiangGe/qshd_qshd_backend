@@ -84,7 +84,7 @@ class DeviceGroup extends React.Component {
 
 	render() {
         const { ids, queryData } = this.state;
-        const { resultData } = this.props
+        const { resultData, pagination } = this.props
 		return (
 			<div className="content-inner">
 				<Filter
@@ -95,7 +95,8 @@ class DeviceGroup extends React.Component {
                     deleteItem={this.deleteItem}
 					query={queryData}
                     select={this.select}
-                    data={resultData}
+					data={resultData}
+					pagination={pagination}
 				/>
                 <Modal
 					visible={this.state.visible}
@@ -108,5 +109,5 @@ class DeviceGroup extends React.Component {
 }
 
 export default connect(
-	({ deviceGroup, loading, banBatteryList: {resultData} }) => ({ deviceGroup, loading, resultData })
+	({ deviceGroup, loading, banBatteryList: {resultData, pagination} }) => ({ deviceGroup, loading, resultData })
 )(DeviceGroup);

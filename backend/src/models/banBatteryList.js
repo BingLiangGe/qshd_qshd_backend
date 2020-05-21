@@ -32,7 +32,7 @@ export default modelExtend(pageModel, {
 
         *query({ payload = {} }, { call, put }) {
             if (JSON.stringify(payload) === '{}') {
-                payload = { size: 20, current: 1, total: 0 };
+                payload = { size: 20, current: 1 };
             }
             const data = yield call(list, payload);
             if (data.code === '200') {

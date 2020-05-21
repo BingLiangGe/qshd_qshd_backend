@@ -115,8 +115,7 @@ class DeviceGroupTable extends Component {
     }
 
     render() {
-        // const { deviceGroup, detailData, selectedRowKeys } = this.state;
-        const { data } = this.props
+        const { data, pagination = {} } = this.props
         const list = data && data.records ? data.records : []
         return (
             <div>
@@ -124,12 +123,12 @@ class DeviceGroupTable extends Component {
                     // scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}
                     columns={this.columns}
-                    // pagination={getPagination({
-                    //     current: deviceGroup.pagination.current ? deviceGroup.pagination.current : 1,
-                    //     onChange: this.pageChange,
-                    //     onShowSizeChange: this.pageSizeChange,
-                    //     total: deviceGroup.pagination.total ? deviceGroup.pagination.total : 0
-                    // })}
+                    pagination={getPagination({
+                        current: pagination.current ? pagination.current : 1,
+                        onChange: this.pageChange,
+                        onShowSizeChange: this.pageSizeChange,
+                        total: pagination.total ? pagination.total : 0
+                    })}
                     rowKey="id"
                 />
             </div>
