@@ -77,10 +77,17 @@ class DeviceGroup extends React.Component {
         }).then(res => {
             message.success(`添加电池条码成功`)
             dispatch({
-                type: "banBatteryList/query"
+				type: "banBatteryList/query",
+				payload: this.props.pagination
             })
         })
-    }
+	}
+	paginationChange = data => {
+		this.props.dispatch({
+			type: "banBatteryList/query",
+			payload: data
+		})
+	}
 
 	render() {
         const { ids, queryData } = this.state;
@@ -97,6 +104,7 @@ class DeviceGroup extends React.Component {
                     select={this.select}
 					data={resultData}
 					pagination={pagination}
+					paginationChange={this.paginationChange}
 				/>
                 <Modal
 					visible={this.state.visible}
@@ -109,5 +117,5 @@ class DeviceGroup extends React.Component {
 }
 
 export default connect(
-	({ deviceGroup, loading, banBatteryList: {resultData, pagination} }) => ({ deviceGroup, loading, resultData })
+	({ deviceGroup, loading, banBatteryList: {resultData, pagination} }) => ({ deviceGroup, loading, resultData, pagination })
 )(DeviceGroup);

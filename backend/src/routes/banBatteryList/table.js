@@ -94,16 +94,10 @@ class DeviceGroupTable extends Component {
         });
     }
     pageChange = current => {
-        const { queryData } = this.state;
-        this.setState({
-            queryData: { ...queryData, current }
-        });
+        this.props.paginationChange({current, size: this.props.pagination.pageSize})
     }
     pageSizeChange = (current, size) => {
-        const { queryData } = this.state;
-        this.setState({
-            queryData: { ...queryData, current: 1, size }
-        });
+        this.props.paginationChange({current, size})
     }
     renderOpt = (text, {id}) => {
         return <PopconfirmCustom
@@ -115,7 +109,7 @@ class DeviceGroupTable extends Component {
     }
 
     render() {
-        const { data, pagination = {} } = this.props
+        const { data, pagination } = this.props
         const list = data && data.records ? data.records : []
         return (
             <div>

@@ -11,7 +11,7 @@ export default modelExtend(pageModel, {
     namespace: 'banBatteryList',
 
     state: {
-        queryData: {
+        pagination: {
             current: 1,
             size: 20,
             total: 0
@@ -67,7 +67,7 @@ export default modelExtend(pageModel, {
             if (isSuccess(res)) {
                 resolve && resolve()
             }
-        }
+        },
     },
 
     reducers: {
