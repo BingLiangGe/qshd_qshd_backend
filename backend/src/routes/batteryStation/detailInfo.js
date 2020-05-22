@@ -12,6 +12,8 @@ import { tableDecorator } from "../../components/tableDecorator"
 import InputEnterTags from "../../components/InputEnterTags"
 import { mobileExp } from "../../utils/regExp"
 import _ from "lodash"
+import Pc from '@/components/permissionControl'
+import { api } from '../../services/batteryStation'
 
 
 const styles = {
@@ -439,10 +441,12 @@ class DetailInfo extends Component {
                                     {this.renderCustomItem('专属配置')}
                                 </Row>
                                 <Row>
-                                    {this.renderComponentItem('热点开关', <Switch checkedChildren="打开"
-                                                                              unCheckedChildren="关闭"
-                                                                              checked={!!wifiStatus}
-                                                                              onChange={this.updateWifi}/>)}
+                                    <Pc url={api.updateWifi}>
+                                        {this.renderComponentItem('热点开关', <Switch checkedChildren="打开"
+                                                                                  unCheckedChildren="关闭"
+                                                                                  checked={!!wifiStatus}
+                                                                                  onChange={this.updateWifi}/>)}
+                                    </Pc>
                                 </Row>
                                 <Row>
                                     {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`}
