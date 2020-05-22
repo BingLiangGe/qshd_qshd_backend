@@ -3,12 +3,13 @@ import { message } from 'antd'
 import batteryStation, { defaultData } from '../services/batteryStation'
 import { pageModel } from './common'
 import { isSuccess } from '../configs/error'
+import { delay } from "./base"
 
 const {
     query, detail, update, doorList, deleteDevice, setCabinet, openDoor, queryReason, monthList,
     devicePassworldNotes, cabinetRebootList, dayList, settlement, waitTimeList, lastDoorInfo,
     setAllcabinetBorrowValue, cabinetBorrowValue, setCabinetDoorAndChargeEnableStatus, historyUpgradeLogsList,
-    siteImgsList, addAndEditSiteImgs, deleteSiteImgs
+    siteImgsList, addAndEditSiteImgs, deleteSiteImgs, updateWifi
 } = batteryStation
 
 export default modelExtend(pageModel, {
@@ -105,6 +106,21 @@ export default modelExtend(pageModel, {
                         lastDoorInfoList: data.data || []
                     }
                 })
+            }
+        },
+        * updateWifi({ payload }, { call, put, select }) {
+            const data = yield call(updateWifi, payload)
+            if (isSuccess(data)) {
+                const detailData = yield select(_ => _.batteryStation.detailData)
+                if (!!detailData.wifiStatus !== !!data.data) {
+                    detailData.wifiStatus = data.data
+                    yield put({
+                        type: 'set',
+                        payload: {
+                            detailData
+                        }
+                    })
+                }
             }
         },
         * waitTimeList({ payload }, { call, put, select }) {

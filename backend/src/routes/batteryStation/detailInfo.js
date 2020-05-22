@@ -2,7 +2,7 @@
  * 设备基本信息
  */
 import React, { Component } from 'react'
-import { Input, Card, Row, Col, Form, Switch, Table, Modal, Button, Tooltip, Icon } from 'antd'
+import { Input, Card, Row, Col, Form, Switch, Table, Modal, Button, Tooltip, Icon, Spin } from 'antd'
 import { getDeviceStatus, getOnlineStatus } from '../../utils/util'
 import MapLocation from './mapLocation'
 import { Link } from 'dva/router'
@@ -135,6 +135,7 @@ class DetailInfo extends Component {
     }
 
     modalTableQeury = "batteryStation/lastDoorInfo"
+    wifiQuery = "batteryStation/updateWifi"
 
     queryChange = newQueryData => {
         const { queryData } = this.state
@@ -211,9 +212,21 @@ class DetailInfo extends Component {
         this.setState({ detailData: { ...detailData, [name]: value } })
     }
 
-    switchChange = (v) => {
+    switchChange = (key, v) => {
         const { detailData } = this.state
-        this.setState({ detailData: { ...detailData, showInClient: v } })
+        this.setState({ detailData: { ...detailData, [key]: v } })
+    }
+
+    updateWifi = (v) => {
+        const { dispatch } = this.props
+        const { detailData } = this.state
+        dispatch({
+            type: this.wifiQuery,
+            payload: {
+                mac: detailData.mac,
+                type: !!v
+            }
+        })
     }
 
     renderItem(label, key, render) {
@@ -382,54 +395,65 @@ class DetailInfo extends Component {
 
     render() {
         const { detailData, modalVisible } = this.state
-        const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus, exclusive } = detailData
+        const { name, address, remarks, sno, showInClient, settlementDay, onlineStatus, exclusive, wifiStatus } = detailData
         const { batteryStation: { lastDoorInfoList }, loading, dispatch, ...props } = this.props
+        const wifiStatusFlag = loading.effects[this.wifiQuery]
 
         return (
             <div>
-                <Card title="基本信息" style={styles.detail}>
-                    <div style={styles.rowContainer}>
-                        <Form layout="vertical">
-                            <Row gutter={16} style={styles.rowStyle}>
-                                {this.renderInput('站点名称', name, 'name')}
-                                {this.renderItem('柜门数量', 'doors')}
-                                {this.renderItem('剩余电池数量', 'batterys')}
+                <Spin spinning={!!wifiStatusFlag} tip="请求中...">
+                    <Card title="基本信息" style={styles.detail}>
+                        <div style={styles.rowContainer}>
+                            <Form layout="vertical">
+                                <Row gutter={16} style={styles.rowStyle}>
+                                    {this.renderInput('站点名称', name, 'name')}
+                                    {this.renderItem('柜门数量', 'doors')}
+                                    {this.renderItem('剩余电池数量', 'batterys')}
 
-                                {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d}/>)}
-                                {this.renderComponentItem('所属行政区', <StreetSelect
-                                    ref={d => this.area = d}
-                                    placeholder="请选择所属行政区"
-                                />)}
-                                {this.renderInput('详细地址', address, 'address')}
+                                    {this.renderComponentItem('站点经纬度', <MapLocation ref={d => this.map = d}/>)}
+                                    {this.renderComponentItem('所属行政区', <StreetSelect
+                                        ref={d => this.area = d}
+                                        placeholder="请选择所属行政区"
+                                    />)}
+                                    {this.renderInput('详细地址', address, 'address')}
 
-                                {this.renderInput('备注', remarks, 'remarks')}
+                                    {this.renderInput('备注', remarks, 'remarks')}
 
-                                {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
-                                {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
-                                {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是" unCheckedChildren="否"
-                                                                              checked={showInClient}
-                                                                              onChange={this.switchChange}/>)}
-                                {this.renderItem('iccid', "iccid")}
-                                {this.renderItem('消防固件版本', "fireDeviceVer")}
-                                {this.renderItem('水泵固件版本', "pumpDeviceVersion")}
-                                {this.renderClickItem('离线时间', "offlineTime")}
-                                {this.renderItem('柜子负责人的用户名', "userName")}
-                                {this.renderItem('柜子负责人电话', "mobile")}
-                                {this.renderItem('下发电池电量阈值', "borrowBarValue")}
-                                {this.renderItem('设备日志', "mac", (mac) => <Link
-                                    to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
-                                {this.renderItem('柜子网络地址', "cabinet2HostAddress")}
-                                {this.renderItem('信号强度', "rssi")}
-                                {this.renderCustomItem('专属配置')}
-                            </Row>
-                            <Row>
-                                {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`} style={styles.img}/>)}
-                                {this.renderFeeStandard()}
-                                {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
-                            </Row>
-                        </Form>
-                    </div>
-                </Card>
+                                    {this.renderItem('机柜状态', 'workStatus', getDeviceStatus)}
+                                    {this.renderItem('在线状态', 'onlineStatus', getOnlineStatus)}
+                                    {this.renderComponentItem('是否展示在用户端', <Switch checkedChildren="是"
+                                                                                  unCheckedChildren="否"
+                                                                                  checked={showInClient}
+                                                                                  onChange={(v) => this.switchChange("showInClient", v)}/>)}
+                                    {this.renderItem('iccid', "iccid")}
+                                    {this.renderItem('消防固件版本', "fireDeviceVer")}
+                                    {this.renderItem('水泵固件版本', "pumpDeviceVersion")}
+                                    {this.renderClickItem('离线时间', "offlineTime")}
+                                    {this.renderItem('柜子负责人的用户名', "userName")}
+                                    {this.renderItem('柜子负责人电话', "mobile")}
+                                    {this.renderItem('下发电池电量阈值', "borrowBarValue")}
+                                    {this.renderItem('设备日志', "mac", (mac) => <Link
+                                        to={`/otaDeviceList/${mac}`}>查看日志</Link>)}
+                                    {this.renderItem('柜子网络地址', "cabinet2HostAddress")}
+                                    {this.renderItem('信号强度', "rssi")}
+                                    {this.renderCustomItem('专属配置')}
+                                </Row>
+                                <Row>
+                                    {this.renderComponentItem('热点开关', <Switch checkedChildren="打开"
+                                                                              unCheckedChildren="关闭"
+                                                                              checked={!!wifiStatus}
+                                                                              onChange={this.updateWifi}/>)}
+                                </Row>
+                                <Row>
+                                    {this.renderComponentItem('二维码', <img src={`/qrcode/${sno}.jpg`}
+                                                                          style={styles.img}/>)}
+                                    {this.renderFeeStandard()}
+                                    {/*{this.renderInput('电费结算日', settlementDay, 'settlementDay')}*/}
+                                </Row>
+                            </Form>
+                        </div>
+                    </Card>
+                </Spin>
                 {
                     modalVisible &&
                     <Modal
