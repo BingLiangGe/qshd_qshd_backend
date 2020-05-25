@@ -84,7 +84,6 @@ class Detail extends Component {
 
     render() {
         const { loading, batteryStation, dispatch, permissionsMap } = this.props
-        console.log(permissionsMap, permissionsMap.get(api.doorList))
         const { TabsKey } = batteryStation
         const rightButton = (
             <div style={styles.bv}>
