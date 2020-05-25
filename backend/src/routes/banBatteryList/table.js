@@ -38,6 +38,17 @@ const columns = [
         key: 'sysUserName'
     },
     {
+        title: '禁仓原因',
+        dataIndex: 'reason',
+        key: 'reason'
+    },
+    {
+        title: '添加时间',
+        dataIndex: 'ctime',
+        key: 'ctime',
+        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+    },
+    {
         title: '是否已禁用',
         dataIndex: 'isDisable',
         key: 'isDisable',
