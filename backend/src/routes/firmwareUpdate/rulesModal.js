@@ -1,10 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input, Modal, DatePicker, Button, Tabs, message, Select } from 'antd';
+import { Form, Input, Modal, DatePicker, Button, Tabs, message, Select, Radio } from 'antd';
 import { connect } from 'dva';
 import CitySelect from '../../components/citySelect';
 const TabPane = Tabs.TabPane;
 const { RangePicker } = DatePicker;
+const RadioGroup = Radio.Group
 
 
 
@@ -60,7 +61,8 @@ class RulesModal extends React.Component {
             const endTime = values ? values[`time${tabsKey}`][1].format('YYYY-MM-DD HH:mm:ss') : undefined
             const city = values.cityList
             const mac = values.macList
-            const obj = { otaPackageId: record, otaRuleType: tabsKey, beginTime, endTime }
+            const forceType = values[`forceType[tabsKey]`]
+            const obj = { otaPackageId: record, otaRuleType: tabsKey, beginTime, endTime, forceType }
             if (parseInt(tabsKey) === 1) {
                 if (city.length) {
                     Object.assign(obj, { cityList: city })
@@ -106,6 +108,13 @@ class RulesModal extends React.Component {
         setFieldsValue({ [`time${tabsKey}`]: value })
     }
 
+    changeIsUpgrade = (value) => {
+        const { form: { setFieldsValue } } = this.props
+        const { tabsKey } = this.state
+        this.setState({ dateRange: value })
+        setFieldsValue({ [`forceType${tabsKey}`]: value })
+    }
+
     renderTime = (key) => {
         const { form: { getFieldDecorator }, loading, } = this.props
         const loadingShow = loading.effects["firmwareUpdate/addRule"]
@@ -116,7 +125,7 @@ class RulesModal extends React.Component {
                 label={(
                     <span>
                         开始结束时间&nbsp;
-                            </span>
+                    </span>
                 )}
             >
                 {getFieldDecorator(`time${key}`, {
@@ -135,12 +144,38 @@ class RulesModal extends React.Component {
         )
     }
 
+    renderIsUpgrade = (key) => {
+        const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props
+
+        return (
+            <Form.Item
+                labelCol={{ span: 5 }}
+                wrapperCol={{ span: 19 }}
+                label={(
+                    <span>
+                        是否强制升级&nbsp;
+                    </span>
+                )}
+            >
+                {getFieldDecorator(`forceType${key}`, {
+                    rules: [{ required: true, message: '请选择是否强制升级' }],
+                })(
+                    <RadioGroup>
+                        <Radio value={0}>不强制(低升高)</Radio>
+                        <Radio value={1}>强制（升级所有）</Radio>
+                    </RadioGroup>
+                )}
+            </Form.Item>
+        )
+    }
+
     renderAll = () => {
         const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props
         const loadingShow = loading.effects["firmwareUpdate/addRule"]
         return (
             <Form {...formItemLayout} layout="horizontal">
                 {this.renderTime(0)}
+                {this.renderIsUpgrade(0)}
             </Form>
         )
     }
@@ -158,7 +193,7 @@ class RulesModal extends React.Component {
                     label={(
                         <span>
                             规则的城市&nbsp;
-                            </span>
+                        </span>
                     )}
                 >
                     {getFieldDecorator('cityList', {
@@ -181,6 +216,7 @@ class RulesModal extends React.Component {
                         </div>
                     )}
                 </Form.Item>
+                {this.renderIsUpgrade(1)}
             </Form>
         )
     }
@@ -199,7 +235,7 @@ class RulesModal extends React.Component {
                     label={(
                         <span>
                             规则的mac&nbsp;
-                            </span>
+                        </span>
                     )}
                 >
                     {getFieldDecorator('macList', {
@@ -222,6 +258,7 @@ class RulesModal extends React.Component {
                         </div>
                     )}
                 </Form.Item>
+                {this.renderIsUpgrade(2)}
             </Form>
         )
     }
