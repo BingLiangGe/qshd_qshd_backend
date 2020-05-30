@@ -36,6 +36,7 @@ class MyModal extends React.Component {
         if (data && data.id) {
             const propsData = data.id
             const sv = !propsData.province && !propsData.city ? [] : [propsData.province, propsData.city]
+            console.log(propsData.isShowTotalPrice)
             let obj = {
                 channel: /[0-9]/g.test(propsData.channel) ? propsData.channel : "",
                 name: propsData.name,
@@ -57,6 +58,7 @@ class MyModal extends React.Component {
 
             // this.area && sv.length ? this.area.setValue(sv) : null
             setFieldsValue(obj)
+            console.log(this.props.form.getFieldValue('isShowTotalPrice'))
         }
     }
 
@@ -215,7 +217,6 @@ class MyModal extends React.Component {
         const { getFieldDecorator, getFieldValue } = form
         const flag = data.id
         const loadingFlag = loading.effects[`feeStandard/${flag ? "editItem" : "add"}`]
-
         return (
             <Modal
                 width="50%"
@@ -402,7 +403,7 @@ class MyModal extends React.Component {
                                 label=" "
                             >
                                 {
-                                    getFieldDecorator('isShowTotalPrice')(
+                                    getFieldDecorator('isShowTotalPrice', {valuePropName: 'checked', initialValue: data && data.id && data.id.isShowTotalPrice})(
                                         <Checkbox onChange={this.showTotalProceChange}>
                                             显示原价。勾选后，客户端以删除线的形式显示原价
                                         </Checkbox>
