@@ -36,7 +36,6 @@ class MyModal extends React.Component {
         if (data && data.id) {
             const propsData = data.id
             const sv = !propsData.province && !propsData.city ? [] : [propsData.province, propsData.city]
-            console.log(propsData.isShowTotalPrice)
             let obj = {
                 channel: /[0-9]/g.test(propsData.channel) ? propsData.channel : "",
                 name: propsData.name,
@@ -58,7 +57,6 @@ class MyModal extends React.Component {
 
             // this.area && sv.length ? this.area.setValue(sv) : null
             setFieldsValue(obj)
-            console.log(this.props.form.getFieldValue('isShowTotalPrice'))
         }
     }
 
