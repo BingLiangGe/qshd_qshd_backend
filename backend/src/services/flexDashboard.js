@@ -16,10 +16,12 @@ export const api = {
     cabinetCityData: "/cabinetCityData", // 电柜地理分布图
     cabinetCityList: "/cabinetCityList", // 电柜地理分布列表
     depreciation: "/depreciation", // 电池折旧分布
-    faultBatteryData: "/faultBatteryData" // 故障电池趋势图
+    faultBatteryData: "/faultBatteryData", // 故障电池趋势图
+
+    getUserData: '/stat/statUserWidget/getDashBordSecond'
 }
 
-const services = makeApi(api, mockStr)
+const services = makeApi(api)
 
 const {
     indexPanels,
@@ -33,7 +35,9 @@ const {
     cabinetCityList,
     depreciation,
     faultBatteryData,
-    userOrderCard
+    userOrderCard,
+
+    getUserData
 } = services
 
 export {
@@ -48,6 +52,8 @@ export {
     cabinetCityList,
     depreciation,
     faultBatteryData,
-    userOrderCard
+    userOrderCard,
+
+    getUserData
 }
 export default services

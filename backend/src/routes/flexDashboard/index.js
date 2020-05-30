@@ -32,6 +32,7 @@ import UserFeatureChart from './UserFeatureChart'
 import WorkOrderChart from './WorkOrderChart'
 import AssertChart from './AssertChart'
 import CitySelect from '@c/citySelect'
+import moment from 'moment'
 
 const styles = {
     selectView: {
@@ -128,8 +129,6 @@ class FlexDashboard extends React.Component {
     changeBatteryPointType = (e) => {
         this.changeQueryData({ batteryPointType: e.target.value })
     }
-
-
     componentWillUnmount() {
         const { dispatch } = this.props
         dispatch({
@@ -194,13 +193,29 @@ class FlexDashboard extends React.Component {
             }
         })
     }
+    userDataTimeChange = ([beginTime, endTime]) => {
+        this.getUserData({beginTime: beginTime.format('YYYY-MM-DD'), endTime: endTime.format('YYYY-MM-DD')})
+    }
+    getUserData = (queryData) => {
+        const userQueryData = {
+            ...this.props.flexDashboard.userQueryData, ...queryData
+        }
+        this.props.dispatch({
+            type: 'flexDashboard/set',
+            payload: { userQueryData }
+        })
+        this.props.dispatch({
+            type: 'flexDashboard/getUserData'
+        })
+    }
 
     render() {
         const { flexDashboard, dispatch, loading, queryData, terminal, isAdmin } = this.props
         const { dateRange, city, merchantId, statePieChartVal, batteryCityType, batteryPointType } = queryData
         const {
-            cityArr, depotArr, indexPanels, userOrderCardData, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
-            batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData
+            cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
+            batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData,
+            userOrderCardData, currentCardIndex, userQueryData
         } = flexDashboard
 
         const queryAllFlag =
@@ -300,32 +315,32 @@ class FlexDashboard extends React.Component {
                             <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div className={classNames("flex", classes.user_order_card_root)}>
                                     {
-                                        (userOrderCardData || []).map(i => <div
+                                        userOrderCardData.map((i, index) => <div
                                             className={classNames(
                                                 "flex flex_direction_column flex_justify_around",
                                                 classes.user_order_card_box,
-                                                i.id === statePieChartVal ? classes.user_order_card_box_line : null
+                                                currentCardIndex === index ? classes.user_order_card_box_line : null
                                             )}
                                             key={i.id}
                                             onClick={() => this.changeStatePieChartVal(i.id)}
                                         >
-                                            <div className={classes.user_order_card_name}>{i.name}</div>
+                                            <div className={classes.user_order_card_name}>{i.title}</div>
                                             <div className={classes.user_order_card_count}>{i.count}</div>
                                             <div>
                                                 {
-                                                    i.status === 1 ?
+                                                    i.ratioType === 1 ?
                                                         <i className={classNames("iconfont icon-shangshengjiantou1", classes.user_order_card_count_icon_up)}>
                                                             <span
-                                                                className={classes.user_order_card_count_percentage}>{i.percentage}&#37;</span>
+                                                                className={classes.user_order_card_count_percentage}>{i.ratio}&#37;</span>
                                                         </i>
                                                         :
                                                         <i className={classNames("iconfont icon-xiajiangjiantou1", classes.user_order_card_count_icon_down)}>
                                                             <span
-                                                                className={classes.user_order_card_count_percentage}>{i.percentage}&#37;</span>
+                                                                className={classes.user_order_card_count_percentage}>{i.ratio}&#37;</span>
                                                         </i>
                                                 }
                                             </div>
-                                            <div className={classes.user_order_card_count_desc}>与过去7天相比</div>
+                                            <div className={classes.user_order_card_count_desc}>与过去{i.dayCount}天相比</div>
                                         </div>)
                                     }
                                 </div>
@@ -333,15 +348,15 @@ class FlexDashboard extends React.Component {
                                 <div className={classes.cardbody}>
                                     <div style={{flex: 1}}>
                                         {
-                                            statePieChartVal === 1 ?
+                                            currentCardIndex === 0 ?
                                                 <ContrastBrokenLineChart
-                                                    queryData={queryData}
-                                                    loading={loading.effects["flexDashboard/batteryStateList"]}
-                                                    data={batteryStateList}
+                                                    queryData={userQueryData}
+                                                    loading={loading.effects["flexDashboard/getUserData"]}
+                                                    data={userOrderCardData[0]}
                                                     dispatch={dispatch}
-                                                    queryApiName="flexDashboard/batteryStateList"
+                                                    queryApiName="flexDashboard/getUserData"
                                                 />
-                                                : statePieChartVal === 2 ?
+                                                : statePieChartVal === 1 ?
                                                     <BrokenLineChart
                                                         queryData={queryData}
                                                         loading={loading.effects["flexDashboard/batteryStateList"]}
@@ -360,7 +375,7 @@ class FlexDashboard extends React.Component {
                                                 <Radio.Button value={2}>30天</Radio.Button>
                                                 <Radio.Button value={3}>全部</Radio.Button>
                                             </Radio.Group>
-                                            <DatePicker.RangePicker />
+                                            <DatePicker.RangePicker onChange={this.userDataTimeChange} value={[userQueryData.beginTime ? moment(userQueryData.beginTime) : '', userQueryData.endTime ? moment(userQueryData.endTime) : '']}/>
                                         </div>
                                         <span className={classes.fill_report}>完整报告 ></span>
                                     </div>

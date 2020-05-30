@@ -16,7 +16,9 @@ import {
     cabinetCityData,
     cabinetCityList,
     depreciation,
-    faultBatteryData
+    faultBatteryData,
+
+    getUserData
 } from '../services/flexDashboard'
 import { isSuccess } from '../configs/error'
 import __ from "lodash"
@@ -56,7 +58,14 @@ export default {
         cabinetCityList: null,
         depreciation: null,
         faultBatteryData: null,
-        userOrderCardData: null
+
+        userQueryData: {
+            city: '',
+            beginTime: '',
+            endTime: ''
+        },
+        userOrderCardData: [],
+        currentCardIndex: 0
     },
     subscriptions: {
         setup({ dispatch, history }) {
@@ -72,6 +81,8 @@ export default {
             if (payload && payload.reset) {
                 put({ type: 'clearAllData' })
             }
+            yield put({ type: 'getUserData' })
+
             yield put({ type: 'indexPanels' })
             yield put({ type: 'getBoxData' })
             yield put({ type: 'userOrderCard' })
@@ -82,7 +93,6 @@ export default {
             yield put({ type: 'batteryCityList' })
             yield put({ type: 'cabinetCityData' })
             yield put({ type: 'cabinetCityList' })
-
             yield put({ type: 'depreciation' })
             yield put({ type: 'faultBatteryData' })
         },
@@ -107,10 +117,28 @@ export default {
                     cabinetCityData: null,
                     cabinetCityList: null,
                     depreciation: null,
-                    faultBatteryData: null
+                    faultBatteryData: null,
                 }
             })
         },
+        * getUserData({payload}, {call, put, select}) {
+            const queryData = yield select(_ => _.flexDashboard.userQueryData)
+            const res = yield call(getUserData, queryData)
+            if (isSuccess(res)) {
+                const { userData, orderData } = res.data
+                const {userDataCount, userDataCountRatioType, userDataCountRatio, userDataList, ...userEntries} = userData
+                const {orderDataCount, orderDataCountRatioType, orderDataCountRatio, orderDataList, ...orderEntries} = orderData
+                yield put({
+                    type: 'set',
+                    payload: { userOrderCardData: [{
+                        count: userDataCount, ratioType: userDataCountRatioType, ratio: userDataCountRatio, list: userDataList, ...userEntries
+                    }, {
+                        count: orderDataCount, ratioType: orderDataCountRatioType, ratio: orderDataCountRatio, list: orderDataList, ...orderEntries
+                    }] }
+                })
+            }
+        },
+
         * indexPanels({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.queryData)
             const res = yield call(indexPanels, queryData)
@@ -147,7 +175,6 @@ export default {
                                 seriesData[cityIndex].data[idx] = cityMap[val]
                             }
                         })
-
                     })
                     if (cityItem === "深圳市" || cityItem === "广州市" || cityItem === "东莞市" || cityItem === "佛山市") {
                         selected[cityItem] = true

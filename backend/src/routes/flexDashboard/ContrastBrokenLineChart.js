@@ -17,46 +17,10 @@ class FaultTypeBarChart extends Component {
     option = (args) => {
         return {
             legend: {
-                data: args.legendData
-            },
-            toolbox: {
-                feature: {
-                    dataZoom: {
-                        yAxisIndex: 'none'
-                    },
-                    restore: {},
-                    saveAsImage: {}
-                }
+                data: ['月卡', '季卡', '年卡']
             },
             tooltip: {
-                trigger: 'axis',
-                axisPointer: {
-                    type: 'line',
-                    label: {
-                        backgroundColor: '#6a7985'
-                    }
-                },
-                position: function (pt) {
-                    return [pt[0], '10%']
-                },
-                confine: true,
-                textStyle: {
-                    fontSize: 11
-                },
-                formatter: function (params, ticket, callback) {
-                    const nodeName = new Set()
-                    let nodeItem = ""
-
-                    params.forEach((item) => {
-                        nodeName.add(item.name)
-                        if (!item.axisIndex) {
-                            const preVal = params.find(_ => item.axisIndex !== _.axisIndex && item.seriesName === _.seriesName)
-                            const val = (item.value / preVal.value).toFixed(2) + "%"
-                            nodeItem += `<br />${item.marker}${item.seriesName}: ${val}`
-                        }
-                    })
-                    return Array.from(nodeName).join(" vs ") + nodeItem
-                }
+                trigger: 'axis'
             },
             xAxis: [{
                 type: 'category',
@@ -76,7 +40,7 @@ class FaultTypeBarChart extends Component {
                 axisTick: {
                     show: false
                 },
-                data: args.xAxisData,
+                data: args.list.map(({time}) => new Date(time).getDate()),
                 boundaryGap: false
             },
                 {
@@ -106,28 +70,26 @@ class FaultTypeBarChart extends Component {
                     }
                 }
             }],
-            dataZoom: [
+            series: [
                 {
-                    type: 'inside',
-                    start: 0,
-                    end: 25
+                    name: '在押用户',
+                    type: 'line',
+                    symbol: 'arrow',
+                    data: args.list.map(item => item.userDepositCount)
                 },
                 {
-                    start: 0,
-                    end: 25,
-                    handleIcon: 'M10.7,11.9v-1.3H9.3v1.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4v1.3h1.3v-1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
-                    handleSize: '80%',
-                    xAxisIndex: [0, 1],
-                    handleStyle: {
-                        color: '#fff',
-                        shadowBlur: 3,
-                        shadowColor: 'rgba(0, 0, 0, 0.6)',
-                        shadowOffsetX: 2,
-                        shadowOffsetY: 2
-                    }
-                }
-            ],
-            series: [...args.seriesData, ...args.seriesDataPre]
+                    name: '在租用户',
+                    type: 'line',
+                    symbol: 'arrow',
+                    data: args.list.map(item => item.userTimepackCount)
+                },
+                {
+                    name: '流失用户',
+                    type: 'line',
+                    symbol: 'arrow',
+                    data: args.list.map(item => item.userLossCount)
+                },
+            ]
         }
     }
 
@@ -154,7 +116,7 @@ class FaultTypeBarChart extends Component {
         const { data, loading } = this.props
         const style = { height: '400px' }
         let option = null
-        if (data && data.legendData && data.seriesData) {
+        if (data) {
             option = this.option(data)
         }
         return (
