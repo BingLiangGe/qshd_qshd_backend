@@ -61,7 +61,7 @@ class RulesModal extends React.Component {
             const endTime = values ? values[`time${tabsKey}`][1].format('YYYY-MM-DD HH:mm:ss') : undefined
             const city = values.cityList
             const mac = values.macList
-            const forceType = values[`forceType[tabsKey]`]
+            const forceType = values[`forceType${tabsKey}`]
             const obj = { otaPackageId: record, otaRuleType: tabsKey, beginTime, endTime, forceType }
             if (parseInt(tabsKey) === 1) {
                 if (city.length) {
