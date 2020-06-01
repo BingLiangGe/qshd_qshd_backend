@@ -45,8 +45,9 @@ class BaseInfo extends Component {
 										message: '请输入代理商名称',
 									},
 									{
-										pattern: /^[\u4e00-\u9fa5a-zA-Z0-9]{1,40}$/,
-										message: '最多输入40个字符，只能输入中文、数字或英文字母'
+										// pattern: /^[\u4e00-\u9fa5a-zA-Z0-9]{1,40}$/,
+										pattern: /^.{1,40}$/,
+										message: '最多输入40个字符'
 									}
 								],
 							})(<Input placeholder="请输入代理商名称" />)}
