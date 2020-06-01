@@ -91,7 +91,7 @@ class Index extends Component {
     }
 
     render() {
-        const { boardData, loading } = this.props
+        const { boardData, loading, title } = this.props
         const { maskVisible } = this.state
         const style = { height: "80px" }
         let option = null
@@ -138,7 +138,7 @@ class Index extends Component {
                         <div className={classNames("flex flex_direction_column", classes.cardBody)}>
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>
-                                    <span>在租用户数</span>
+                                    <span>{title}</span>
                                     <Tooltip
                                         title={
                                             <div>

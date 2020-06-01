@@ -18,7 +18,8 @@ import {
     depreciation,
     faultBatteryData,
 
-    getUserData
+    getUserData,
+    getBriefData
 } from '../services/flexDashboard'
 import { isSuccess } from '../configs/error'
 import __ from "lodash"
@@ -59,6 +60,8 @@ export default {
         depreciation: null,
         faultBatteryData: null,
 
+        briefQueryData: {},
+        briefData: {},
         userQueryData: {
             city: '',
             beginTime: '',
@@ -82,6 +85,7 @@ export default {
                 put({ type: 'clearAllData' })
             }
             yield put({ type: 'getUserData' })
+            yield put({ type: 'getBriefData' })
 
             yield put({ type: 'indexPanels' })
             yield put({ type: 'getBoxData' })
@@ -135,6 +139,16 @@ export default {
                     }, {
                         count: orderDataCount, ratioType: orderDataCountRatioType, ratio: orderDataCountRatio, list: orderDataList, ...orderEntries
                     }] }
+                })
+            }
+        },
+        * getBriefData({payload}, {call, put, select}) {
+            const queryData = yield select(_ => _.flexDashboard.briefQueryData)
+            const res = yield call(getBriefData, queryData)
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'set',
+                    payload: { briefData: res.data}
                 })
             }
         },

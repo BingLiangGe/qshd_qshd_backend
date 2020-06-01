@@ -24,7 +24,10 @@ import MapChart from './mapChart'
 import MapPointChart from "./mapPointChart"
 import GeographyTable from "./geographyTable"
 import _ from "lodash"
-import BoardItems from "./BoardItems"
+import UserChart from "./BoardItems/UserChart"
+import OrderChart from "./BoardItems/UserChart"
+import BatteryChart from "./BoardItems/UserChart"
+import CabinetChart from "./BoardItems/UserChart"
 import ContrastBrokenLineChart from "./ContrastBrokenLineChart"
 import classes from "./index.less"
 import classNames from "classnames"
@@ -215,7 +218,7 @@ class FlexDashboard extends React.Component {
         const {
             cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
             batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData,
-            userOrderCardData, currentCardIndex, userQueryData
+            userOrderCardData, currentCardIndex, userQueryData, briefData
         } = flexDashboard
 
         const queryAllFlag =
@@ -290,21 +293,21 @@ class FlexDashboard extends React.Component {
                 </div>
                 <div className="marginB2em">
                     <Row gutter={16}>
-                        <BoardItems
-                            boardData={indexPanels}
-                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        <UserChart
+                            data={briefData.dataUser}
+                            loading={loading.effects["flexDashboard/getBriefData"]}
                         />
-                        <BoardItems
-                            boardData={indexPanels}
-                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        <OrderChart
+                            boardData={briefData.dataOrder}
+                            loading={loading.effects["flexDashboard/getBriefData"]}
                         />
-                        <BoardItems
-                            boardData={indexPanels}
-                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        <BatteryChart
+                            boardData={briefData.dataBattery}
+                            loading={loading.effects["flexDashboard/getBriefData"]}
                         />
-                        <BoardItems
-                            boardData={indexPanels}
-                            loading={loading.effects["flexDashboard/indexPanels"]}
+                        <CabinetChart
+                            boardData={briefData.dataCabinet}
+                            loading={loading.effects["flexDashboard/getBriefData"]}
                         />
                     </Row>
                 </div>
