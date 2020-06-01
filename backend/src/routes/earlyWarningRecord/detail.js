@@ -1,149 +1,153 @@
-import React, { Component } from 'react';
-import PropTypes from 'prop-types';
+import React, { Component } from 'react'
+import PropTypes from 'prop-types'
 import { Modal, Row, Col, Button, Popconfirm, Form, Input } from 'antd'
 import moment from 'moment'
-import { defaultData, api } from '../../services/earlyWarningRecord';
-import Pc from "../../components/permissionControl";
-const { TextArea } = Input;
+import { defaultData, api } from '../../services/earlyWarningRecord'
+import Pc from "../../components/permissionControl"
+
+const { TextArea } = Input
 
 const styles = {
     detailBox: {
         textAlign: 'center',
-        color: "#999",
+        color: "#999"
     },
     rowContent: {
-        marginBottom: '10px',
+        marginBottom: '10px'
     },
     colContent: {
         textAlign: 'left',
-        color: "#333",
+        color: "#333"
     },
     titleContent: {
-        textAlign: 'right',
+        textAlign: 'right'
     },
     countsSpan: {
         position: "absolute",
         bottom: "0",
         transform: "translateX(20%)",
-        color: "#999",
-    },
+        color: "#999"
+    }
 }
 
 const formItemLayout = {
     labelCol: {
         xs: { span: 24 },
-        sm: { span: 8 },
+        sm: { span: 8 }
     },
     wrapperCol: {
         xs: { span: 26 },
-        sm: { span: 12 },
-    },
-};
+        sm: { span: 12 }
+    }
+}
 
 const detailRender = (record) =>
     [
         {
             name: "预警名称",
-            value: record.warningName !== null ? record.warningName : "---",
+            value: record.warningName !== null ? record.warningName : "---"
         },
         {
             name: "预警类型",
-            value: record.warningType === 1 ? "硬件故障" : record.warningType === 2 ? "软件故障" : t || "---",
+            value: record.warningType === 1 ? "硬件故障" : record.warningType === 2 ? "软件故障" : t || "---"
         },
         {
             name: "级别",
-            value: record.level === 1 ? "常规" : record.level === 2 ? "低风险" : record.level === 3 ? "高风险" : record.level === 4 ? "事故" : t || "---",
+            value: record.level === 1 ? "常规" : record.level === 2 ? "低风险" : record.level === 3 ? "高风险" : record.level === 4 ? "事故" : t || "---"
         },
         {
             name: "处理人",
-            value: record.cabinetResponsible !== null ? record.cabinetResponsible : "---",
+            value: record.cabinetResponsible !== null ? record.cabinetResponsible : "---"
         },
         {
             name: "第二处理人",
-            value: record.informUser !== null ? record.informUser : "---",
+            value: record.informUser !== null ? record.informUser : "---"
         },
         {
             name: "预警状态",
-            value: record.msgStatus === 0 ? "未处理" : record.msgStatus === 1 ? "处理中" : record.msgStatus === 2 ? "已处理" : t || "---",
+            value: record.msgStatus === 0 ? "未处理" : record.msgStatus === 1 ? "处理中" : record.msgStatus === 2 ? "已处理" : t || "---"
         },
         {
             name: "预警时间",
-            value: record.ctime ? moment(record.ctime).format("YYYY-MM-DD HH:mm:ss") : "---",
+            value: record.ctime ? moment(record.ctime).format("YYYY-MM-DD HH:mm:ss") : "---"
         },
         {
             name: "设备编号",
-            value: record.sn !== null ? record.sn : "---",
+            value: record.sn !== null ? record.sn : "---"
         },
         {
             name: "位置信息",
             value: record.address !== null || record.cabinetName || record.cabinetIdx ?
-                <div>{record.address ? <span>{record.address} <br /></span> : null} {(record.cabinetName || record.cabinetIdx ? record.cabinetName + " - " + (record.cabinetIdx ? record.cabinetIdx + "号仓" : " 无") : "")}</div>
-                : "---",
+                <div>{record.address ? <span>{record.address}
+                    <br/></span> : null} {(record.cabinetName || record.cabinetIdx ? record.cabinetName + " - " + (record.cabinetIdx ? record.cabinetIdx + "号仓" : " 无") : "")}</div>
+                : "---"
         },
         {
             name: "上报数据",
-            value: record.reportNumber !== null ? record.reportNumber : "---",
+            value: record.reportNumber !== null ? record.reportNumber : "---"
         },
         {
             name: "预警值",
-            value: record.warningNumber !== null ? record.warningNumber : "---",
+            value: record.warningNumber !== null ? record.warningNumber : "---"
         },
         {
             name: "接受时间",
-            value: record.confirmCtime !== null ? moment(record.confirmCtime).format("YYYY-MM-DD HH:mm:ss") : "---",
+            value: record.confirmCtime !== null ? moment(record.confirmCtime).format("YYYY-MM-DD HH:mm:ss") : "---"
         },
         {
             name: "预警解除时间",
-            value: record.confirmEndtime !== null ? moment(record.confirmEndtime).format("YYYY-MM-DD HH:mm:ss") : "---",
+            value: record.confirmEndtime !== null ? moment(record.confirmEndtime).format("YYYY-MM-DD HH:mm:ss") : "---"
         },
         {
             name: "处理时长",
-            value: record.msgDuration !== null ? record.msgDuration + "小时" : "---",
+            value: record.msgDuration !== null ? record.msgDuration + "小时" : "---"
         },
         {
             name: "原因",
-            value: record.causes !== null ? record.causes : "---",
+            value: record.causes !== null ? record.causes : "---"
         },
         {
             name: "处理结果",
-            value: record.result !== null ? record.result : "---",
+            value: record.result !== null ? record.result : "---"
         },
         {
             name: "改善意见",
-            value: record.proposal !== null ? record.proposal : "---",
-        },
+            value: record.proposal !== null ? record.proposal : "---"
+        }
     ]
 
 class Detail extends Component {
     constructor(props) {
-        super(props);
+        super(props)
         this.state = {
             inputCounts: {//使用说明内容输入个数
                 causes: 0,
                 result: 0,
-                proposal: 0,
-            },
+                proposal: 0
+            }
         }
     }
 
     handleConfirmremarks = (rule, value, callback) => {
         const { inputCounts } = this.state
+        const field = rule.field
         if (!value) {
+            this.setState({ inputCounts: { ...inputCounts, [field]: val ? val.length : "0" } })
             callback()
             return
         }
-        let val = value.replace(/(^\s*)|(\s*$)/g, "");
+        let val = value.replace(/(^\s*)|(\s*$)/g, "")
         if (val.length > 300) {
             val = val.substr(0, 300)
         }
-        const field = rule.field
+
         this.props.form.setFieldsValue({ [field]: val })
-        this.setState({ inputCounts: { ...inputCounts, [field]: val.length } })
+        this.setState({ inputCounts: { ...inputCounts, [field]: val ? val.length : "0" } })
         callback()
     }
 
     submitFinish = (e) => {
-        e.preventDefault();
+        e.preventDefault()
         const { submitWarning, detailMsg, form: { setFields } } = this.props
         this.props.form.validateFields((err, values) => {
             if (err) {
@@ -153,16 +157,32 @@ class Detail extends Component {
                 id: detailMsg.id,
                 causes: values.causes,
                 result: values.result,
-                proposal: values.proposal,
+                proposal: values.proposal
             }
             submitWarning(data, 2)
-        });
+        })
+    }
+
+    componentDidMount() {
+        const { detailMsg } = this.props
+        if (detailMsg) {
+            this.setState({
+                inputCounts: {
+                    causes: detailMsg.causes ? detailMsg.causes.length : "0",
+                    result: detailMsg.result ? detailMsg.result.length : "0",
+                    proposal: detailMsg.proposal ? detailMsg.proposal.length : "0"
+                }
+            })
+        }
     }
 
     render() {
-        const { detailMsg, toggleModal, form: { getFieldDecorator }, loading, finishWarnVisible } = this.props;
+        const { detailMsg, toggleModal, form: { getFieldDecorator, getFieldValue }, loading, finishWarnVisible } = this.props
         const { inputCounts } = this.state
         const disabledFlag = loading.effects['earlyWarningRecord/completeWarninghandle']
+        const causesVal = getFieldValue("causes") || detailMsg.causes
+        const resultVal = getFieldValue("result") || detailMsg.result
+        const proposalVal = getFieldValue("proposal") || detailMsg.proposal
         return (
             <div>
                 <Modal
@@ -224,9 +244,10 @@ class Detail extends Component {
                                     rules: [
                                         { required: true, message: '请输入原因!', whitespace: true },
                                         { validator: this.handleConfirmremarks }
-                                    ],
+                                    ]
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }}
+                                              style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容"/>
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["causes"]}/300</span>
                             </Form.Item>
@@ -240,9 +261,10 @@ class Detail extends Component {
                                     rules: [
                                         { required: true, message: '请输入处理结果!', whitespace: true },
                                         { validator: this.handleConfirmremarks }
-                                    ],
+                                    ]
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }}
+                                              style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容"/>
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["result"]}/300</span>
                             </Form.Item>
@@ -256,9 +278,10 @@ class Detail extends Component {
                                     rules: [
                                         { required: true, message: '请输入改善意见!', whitespace: true },
                                         { validator: this.handleConfirmremarks }
-                                    ],
+                                    ]
                                 })(
-                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容" />
+                                    <TextArea disabled={disabledFlag} autosize={{ minRows: 4 }}
+                                              style={{ paddingBottom: "25px" }} placeholder="请输入红包使用说明内容"/>
                                 )}
                                 <span style={styles.countsSpan}>{inputCounts["proposal"]}/300</span>
                             </Form.Item>
@@ -266,12 +289,10 @@ class Detail extends Component {
                     </Modal>
                 }
             </div>
-        );
+        )
     }
 }
 
-Detail.propTypes = {
+Detail.propTypes = {}
 
-};
-
-export default Form.create()(Detail);
+export default Form.create()(Detail)

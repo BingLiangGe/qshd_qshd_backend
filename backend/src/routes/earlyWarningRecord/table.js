@@ -2,15 +2,16 @@
  * Created by C:\Users\admin on 2019/05/31.
  */
 
-import React, { Component } from 'react';
-import { Table } from 'antd';
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/earlyWarningRecord';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
+import React, { Component } from 'react'
+import { Table } from 'antd'
+import { Link } from 'dva/router'
+import { defaultData } from '../../services/earlyWarningRecord'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
 import moment from 'moment'
 import { tableScrollWidth } from "@/configs/config"
+import { getParameter } from "../earlyWarningSetUp/table"
 
 export const columns = [
     {
@@ -24,17 +25,7 @@ export const columns = [
         title: '参数',
         key: 'parameter',
         dataIndex: 'parameter',
-        render: t =>
-            t === "check_error_CELL_TEMP" ? "电池温度" :
-                t === "check_error_CELL_VOLTAGE_DIFF" ? "压差" :
-                    t === "check_error_BATTERY_DISCHARGE_ABNORMAL" ? "放电过度" :
-                        t === "backup_bat_voltage_fire_pump" ? "消防泵备用电池电压" :
-                            t === "backup_bat_voltage_industrial_control_panel" ? "工控板备用电池电压" :
-                                t === "water_tanks" ? "消防水箱" :
-                                    t === "smoke_enable" ? "烟感触发" :
-                                        t === "check_error_BMS_Fang" ? "放电MOS错误" :
-                                            t === "check_error_BMS_Chong" ? "充电MOS错误" :
-                                                (t || "---")
+        render: t => t || "---"
     },
     {
         title: '预警设备',
@@ -44,15 +35,15 @@ export const columns = [
     },
     {
         title: '上报数据',
-        key: 'reportNumber',
-        dataIndex: 'reportNumber',
+        key: 'reportValue',
+        dataIndex: 'reportValue',
         sorter: true,
         render: t => t !== null ? t : "---"
     },
     {
         title: '预警值',
-        key: 'warningNumber',
-        dataIndex: 'warningNumber',
+        key: 'warningValue',
+        dataIndex: 'warningValue',
         render: t => t !== null ? t : "---"
     },
     // {
@@ -65,7 +56,7 @@ export const columns = [
         title: '级别',
         key: 'levelName',
         dataIndex: 'levelName',
-        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : t || "---",
+        render: t => t === 1 ? "常规" : t === 2 ? "低风险" : t === 3 ? "高风险" : t === 4 ? "事故" : t || "---"
     },
     {
         title: '城市',
@@ -79,7 +70,8 @@ export const columns = [
         width: '10%',
         dataIndex: 'address',
         render: (t, r) => t !== null || r.cabinetName || r.cabinetIdx ?
-            <div>{t ? <span>{t} <br /></span> : null} {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
+            <div>{t ? <span>{t}
+                <br/></span> : null} {(r.cabinetName || r.cabinetIdx ? r.cabinetName + " - " + (r.cabinetIdx ? r.cabinetIdx + "号仓" : " 无") : "")}</div>
             : "---"
     },
     {
@@ -132,7 +124,7 @@ export const columns = [
         title: '预警时间',
         key: 'ctime',
         dataIndex: 'ctime',
-        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---",
+        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
     },
     // {
     //     title: '接受时间',
@@ -148,32 +140,35 @@ export const columns = [
     // },
     {
         title: '操作',
-        key: 'opt',
+        key: 'opt'
     }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class IndexTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
-            current: 1, size: 20,
-        };
-        this.queryApi = 'earlyWarningRecord/query';
+            current: 1, size: 20
+        }
+        this.queryApi = 'earlyWarningRecord/query'
         let newColumns = []
         columns.forEach(item => {
             if (item.dataIndex !== "cabinetResponsible" && item.dataIndex !== "cabinetResponsibleMobile" && item.dataIndex !== "informUserMobile") {
                 newColumns.push(item)
             }
         })
-        this.columns = newColumns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+        this.columns = newColumns.map(c =>
+            c.key === 'opt' ? { ...c, render: this.renderOpt }
+                : c
+        )
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     renderOpt = (text, record) => (
         <div>
@@ -187,25 +182,25 @@ class IndexTable extends Component {
             queryChange({
                 orderByField: sorter.field,
                 isAsc: sorter.order === "descend" ? 0 : 1,
-                random: Math.random(),
+                random: Math.random()
             })
         }
         if (pagination.current !== this.state.current) {
-            console.log(pagination.current);
+            console.log(pagination.current)
             this.setState({ current: pagination.current }, () => {
                 console.log(this.state.current)
-            });
+            })
         }
 
     }
 
     render() {
-        const { select, selectedRowKeys, earlyWarningRecord: { list, pagination }, notShow = [], loading, ...props } = this.props;
-        const { current } = this.state;
+        const { select, selectedRowKeys, earlyWarningRecord: { list, pagination }, notShow = [], loading, ...props } = this.props
+        const { current } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
@@ -226,9 +221,9 @@ class IndexTable extends Component {
                     rowKey="id"
                 />
             </div>
-        );
+        )
     }
 }
 
-export default IndexTable;
+export default IndexTable
 

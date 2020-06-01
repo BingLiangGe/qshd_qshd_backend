@@ -13,7 +13,7 @@ export default {
     "proxy": {
         "/api/v1": {
             //"target":"http://192.168.0.135:8080",//超辉哥
-            //  "target":"http://192.168.0.141:8090",//泽哥
+            //  "target":"http://192.168.1.84:8090",//泽哥
             // "target":"http://192.168.1.115:8090",//双哥
             // "target":"http://192.168.1.56:8090",//刚哥
             "target": "http://test.qishilidian.com/",//测试环境

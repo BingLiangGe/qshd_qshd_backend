@@ -40,7 +40,7 @@ class FaultTypeBarChart extends Component {
                 axisTick: {
                     show: false
                 },
-                data: args.list.map(({time}) => new Date(time).getDate()),
+                data: args.list.map(({time}) => new Date(time).getDate()).reverse(),
                 boundaryGap: false
             },
                 {
@@ -75,19 +75,19 @@ class FaultTypeBarChart extends Component {
                     name: '在押用户',
                     type: 'line',
                     symbol: 'arrow',
-                    data: args.list.map(item => item.userDepositCount)
+                    data: args.list.map(item => item.userDepositCount).reverse()
                 },
                 {
                     name: '在租用户',
                     type: 'line',
                     symbol: 'arrow',
-                    data: args.list.map(item => item.userTimepackCount)
+                    data: args.list.map(item => item.userTimepackCount).reverse()
                 },
                 {
                     name: '流失用户',
                     type: 'line',
                     symbol: 'arrow',
-                    data: args.list.map(item => item.userLossCount)
+                    data: args.list.map(item => item.userLossCount).reverse()
                 },
             ]
         }

@@ -9,6 +9,17 @@ import { isSuccess } from '../configs/error';
 
 const { prefix } = config;
 
+function createPermissionsMap (permissions) {
+	const map = new Map()
+	for(const item of permissions) {
+		if (item.uri) {
+			map.set(item.uri, item)
+		} else {
+			return map
+		}
+	}
+}
+
 export default {
 	namespace: 'app',
 	state: {
@@ -64,9 +75,10 @@ export default {
 		*query({ payload }, { call, put }) {
 			const data = yield call(query, parse(payload));
 			if (isSuccess(data)) {
+				const permissionsMap = createPermissionsMap(data.data.permissions)
 				yield put({
 					type: 'querySuccess',
-					payload: data.data,
+					payload: {...data.data, permissionsMap},
 				});
 			} else {
 				yield put({ type: 'login/hideLoginLoading' });

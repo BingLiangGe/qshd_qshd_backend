@@ -70,6 +70,12 @@ export const columns = [
         render: t => t !== null ? t : "---"
     },
     {
+        title: '地区',
+        key: 'city',
+        dataIndex: 'city',
+        render: t => t || "---"
+    },
+    {
         title: '操作',
         key: 'opt',
     }

@@ -2,15 +2,15 @@
  * Created by C:\Users\admin on 2019/03/22.
  */
 
-import React, { Component } from 'react';
-import { Table, Popconfirm } from 'antd';
-import { Link } from 'dva/router';
-import { defaultData } from '../../services/firmwareUpdate';
-import getPagination from '../../components/pagination';
-import { onSetItemDecorator } from '../../components/export';
-import { tableDecorator } from '../../components/tableDecorator';
-import moment from "moment";
-import PermissionControl from '@/components/permissionControl';
+import React, { Component } from 'react'
+import { Table, Popconfirm } from 'antd'
+import { Link } from 'dva/router'
+import { api, defaultData } from '../../services/firmwareUpdate'
+import getPagination from '../../components/pagination'
+import { onSetItemDecorator } from '../../components/export'
+import { tableDecorator } from '../../components/tableDecorator'
+import moment from "moment"
+import PermissionControl from '@/components/permissionControl'
 import PopconfirmCustom from "@/components/PopconfirmCustom"
 import { tableScrollWidth } from "@/configs/config"
 
@@ -44,14 +44,14 @@ const columns = [
         key: 'cabinetMacList',
         dataIndex: 'cabinetMacList',
         width: "15%",
-        render: renderArr,
+        render: renderArr
     },
     {
         title: '城市列表',
         key: 'cityList',
         width: "15%",
         dataIndex: 'cityList',
-        render: renderArr,
+        render: renderArr
     },
     {
         title: '开始时间',
@@ -67,26 +67,26 @@ const columns = [
     },
     {
         title: '操作',
-        key: 'opt',
+        key: 'opt'
     }
-];
+]
 
 @tableDecorator
 @onSetItemDecorator
 class RulesTable extends Component {
     constructor(props, context) {
-        super(props, context);
+        super(props, context)
         this.state = {
             defaultQuery: { ...defaultData.query },
-            current: 1, size: 20,
-        };
-        this.queryApi = 'firmwareUpdate/ruleList';
-        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c);
+            current: 1, size: 20
+        }
+        this.queryApi = 'firmwareUpdate/ruleList'
+        this.columns = columns.map(c => c.key === 'opt' ? { ...c, render: this.renderOpt } : c)
     }
 
     onChange = selectedRowKeys => {
-        this.props.select(selectedRowKeys);
-    };
+        this.props.select(selectedRowKeys)
+    }
 
     startRule = (otaRuleSno) => {
         const { dispatch } = this.props
@@ -108,16 +108,19 @@ class RulesTable extends Component {
                     <a>执行</a>
                 </PopconfirmCustom>
             </PermissionControl>
+            <PermissionControl url={api.otaRuleUpgradeRecord}>
+                <Link to={`/firmwareUpdate/ruleRecord/${record.otaRuleSno}`} style={{ marginLeft: "1em" }}>详情</Link>
+            </PermissionControl>
         </div>
     )
 
     render() {
-        const { select, selectedRowKeys, firmwareUpdate: { ruleList, rulePagination }, notShow = [], loading, ...props } = this.props;
-        const { current } = this.state;
+        const { select, selectedRowKeys, firmwareUpdate: { ruleList, rulePagination }, notShow = [], loading, ...props } = this.props
+        const { current } = this.state
         const rowSelection = select ? {
             onChange: this.onChange,
             selectedRowKeys
-        } : null;
+        } : null
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
             <div>
@@ -137,9 +140,9 @@ class RulesTable extends Component {
                     rowKey="otaRuleSno"
                 />
             </div>
-        );
+        )
     }
 }
 
-export default RulesTable;
+export default RulesTable
 

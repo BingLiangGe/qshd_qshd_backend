@@ -1,0 +1,151 @@
+/**
+ * 订单表格
+ */
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Table } from 'antd';
+import { Link } from 'dva/router';
+import { connect } from 'dva';
+import moment from 'moment';
+import { defaultData } from '../../services/deviceGroup';
+import getPagination from '../../components/pagination';
+import { tableScrollWidth } from "@/configs/config"
+import PopconfirmCustom from "@/components/PopconfirmCustom"
+
+
+const styles = {
+    icon: {
+        fontSize: '16px',
+        marginRight: '1em'
+    }
+};
+
+const columns = [
+    {
+        title: '序号',
+        dataIndex: 'index',
+        fixed: 'left',
+        width: 70,
+    },
+    {
+        title: '电池条码',
+        dataIndex: 'barCode',
+        key: 'barCode',
+    },
+    {
+        title: '添加人名称',
+        dataIndex: 'sysUserName',
+        key: 'sysUserName'
+    },
+    {
+        title: '禁仓原因',
+        dataIndex: 'reason',
+        key: 'reason'
+    },
+    {
+        title: '添加时间',
+        dataIndex: 'ctime',
+        key: 'ctime',
+        render: t => t !== null ? moment(t).format("YYYY-MM-DD HH:mm:ss") : "---"
+    },
+    {
+        title: '是否已禁用',
+        dataIndex: 'isDisable',
+        key: 'isDisable',
+        render: val => val === 0 ? '未禁用' : '已禁用'
+    },
+    {
+        title: '操作',
+        key: 'opt'
+    }
+];
+
+class DeviceGroupTable extends Component {
+    constructor(props, context) {
+        super(props, context);
+        this.state = {
+            queryData: { ...defaultData.query },
+            detailData: null,
+            selectedRowKeys: [],
+            deviceGroup: {
+                pagination: {
+                    current: 1,
+                    total: 0
+                }
+            }
+        };
+        this.columns = columns.map(c => c.key !== 'opt' ? c : { ...c, render: this.renderOpt });
+    }
+
+    componentDidMount() {
+        this.query();
+    }
+    componentWillReceiveProps(nextProps) {
+        const { queryData } = this.state;
+        const state = {};
+        if (nextProps.deviceGroup) {
+            state.deviceGroup = nextProps.deviceGroup;
+        }
+        if (nextProps.query !== this.props.query) {
+            state.queryData = { ...queryData, ...nextProps.query };
+        }
+        this.setState(state);
+    }
+    componentDidUpdate(prevProps, prevState) {
+        if (prevState.queryData !== this.state.queryData) {
+            this.query();
+        }
+    }
+    query() {
+        // 请求数据
+        const { dispatch } = this.props;
+        dispatch({
+            type: 'deviceGroup/query',
+            payload: this.state.queryData
+        });
+    }
+    pageChange = current => {
+        this.props.paginationChange({current, size: this.props.pagination.pageSize})
+    }
+    pageSizeChange = (current, size) => {
+        this.props.paginationChange({current, size})
+    }
+    renderOpt = (text, {id}) => {
+        return <PopconfirmCustom
+            title="你确定要删除该电池条码?"
+            onPopOk={() => this.props.deleteItem({id})}
+        >
+            <a style={{ marginLeft: "10px" }}>删除</a>
+        </PopconfirmCustom>
+    }
+
+    render() {
+        const { data, pagination } = this.props
+        const list = data && data.records ? data.records : []
+        return (
+            <div>
+                <Table
+                    // scroll={tableScrollWidth(newColumns.length)}
+                    dataSource={list}
+                    columns={this.columns}
+                    pagination={getPagination({
+                        current: pagination.current ? pagination.current : 1,
+                        onChange: this.pageChange,
+                        onShowSizeChange: this.pageSizeChange,
+                        total: pagination.total ? pagination.total : 0
+                    })}
+                    rowKey="id"
+                />
+            </div>
+        );
+    }
+}
+
+DeviceGroupTable.propTypes = {
+
+};
+
+export default connect(
+    ({ deviceGroup, loading }) => ({ deviceGroup, loading })
+)(DeviceGroupTable);
+

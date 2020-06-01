@@ -1,10 +1,9 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, Button, Radio, Select, Tooltip, Icon, message } from 'antd'
+import { Form, Input, Modal, Button, Radio, Select, Tooltip, Icon, message, Checkbox } from 'antd'
 import ProvinceSelect from "../../components/provinceSelect"
 import RemarksValidator from "../../components/remarksValidator"
 import AddItem from "./addItem"
-
 
 const FormItem = Form.Item
 const RadioGroup = Radio.Group
@@ -50,9 +49,10 @@ class MyModal extends React.Component {
                 beOverdueFee: propsData.beOverdueFee !== null ? String(propsData.beOverdueFee) : undefined,
                 beOverdueNub: propsData.beOverdueNub !== null ? String(propsData.beOverdueNub) : undefined,
                 costRule: propsData.costRule,
-                province: sv
+                province: sv,
                 // promotionList: propsData.promotionList,
                 // giveList: propsData.giveList
+                isShowTotalPrice: propsData.isShowTotalPrice === 1
             }
 
             // this.area && sv.length ? this.area.setValue(sv) : null
@@ -113,7 +113,6 @@ class MyModal extends React.Component {
                 }
             })
         }
-
     }
 
     giveChange = (e) => {
@@ -134,6 +133,11 @@ class MyModal extends React.Component {
             })
         }
 
+    }
+
+    showTotalProceChange = e => {
+        const { form: { setFields } } = this.props
+        setFields({ isShowTotalPrice: { value: e.target.value ? 1 : 0, erros: null } })
     }
 
     okHandler = () => {
@@ -198,7 +202,8 @@ class MyModal extends React.Component {
             values = {
                 ...values,
                 province: values.province[0],
-                city: values.province[1]
+                city: values.province[1],
+                isShowTotalPrice: values.isShowTotalPrice ? 1 : 0
             }
             propsData ? values.id = propsData.id : null
             onOk(values)
@@ -210,7 +215,6 @@ class MyModal extends React.Component {
         const { getFieldDecorator, getFieldValue } = form
         const flag = data.id
         const loadingFlag = loading.effects[`feeStandard/${flag ? "editItem" : "add"}`]
-
         return (
             <Modal
                 width="50%"
@@ -261,7 +265,7 @@ class MyModal extends React.Component {
                                     { validator: this.nameValidator }
                                 ]
                             })(
-                                <Input placeholder="请输入收费名称, 长度最大100位" disabled={loadingFlag}/>
+                                <Input placeholder="请输入收费名称, 长度最大100位" disabled={loadingFlag} />
                             )
                         }
                     </FormItem>
@@ -312,7 +316,7 @@ class MyModal extends React.Component {
                                     { validator: this.priceValidator }
                                 ]
                             })(
-                                <Input placeholder="请填写基础单价" addonAfter="元/天"/>
+                                <Input placeholder="请填写基础单价" addonAfter="元/天" />
                             )
                         }
                     </FormItem>
@@ -327,7 +331,7 @@ class MyModal extends React.Component {
                                     { validator: this.priceValidator }
                                 ]
                             })(
-                                <Input placeholder="请填写缴纳押金" addonAfter="元"/>
+                                <Input placeholder="请填写缴纳押金" addonAfter="元" />
                             )
                         }
                     </FormItem>
@@ -389,7 +393,23 @@ class MyModal extends React.Component {
                             </FormItem>
                             : null
                     }
-
+                    {
+                        getFieldValue("discountType") === 1 ?
+                            <FormItem
+                                {...formItemLayout}
+                                colon={false}
+                                label=" "
+                            >
+                                {
+                                    getFieldDecorator('isShowTotalPrice', {valuePropName: 'checked', initialValue: data && data.id && data.id.isShowTotalPrice})(
+                                        <Checkbox onChange={this.showTotalProceChange}>
+                                            显示原价。勾选后，客户端以删除线的形式显示原价
+                                        </Checkbox>
+                                    )
+                                }
+                            </FormItem>
+                            : null
+                    }
                     {
                         getFieldValue("discountType") === 2 ?
                             <FormItem
@@ -425,9 +445,9 @@ class MyModal extends React.Component {
                                             </div>
                                         </div>
                                     }>
-                                                    <Icon type="question-circle-o"/>
-                                                </Tooltip>
-                                            </span>
+                                    <Icon type="question-circle-o" />
+                                </Tooltip>
+                            </span>
                         )}
                     >
                         {
@@ -437,7 +457,7 @@ class MyModal extends React.Component {
                                     { validator: this.purchaseLimitValidator }
                                 ]
                             })(
-                                <Input placeholder="请填写每人限购" addonAfter="张/人"/>
+                                <Input placeholder="请填写每人限购" addonAfter="张/人" />
                             )
                         }
                     </FormItem>
@@ -452,7 +472,7 @@ class MyModal extends React.Component {
                                     { validator: this.priceValidator }
                                 ]
                             })(
-                                <Input placeholder="请填写逾期占用价格" addonAfter="元"/>
+                                <Input placeholder="请填写逾期占用价格" addonAfter="元" />
                             )
                         }
                     </FormItem>
@@ -467,7 +487,7 @@ class MyModal extends React.Component {
                                     { validator: this.beOverdueNubValidator }
                                 ]
                             })(
-                                <Input placeholder="请填写逾期宽限天数" addonAfter="天"/>
+                                <Input placeholder="请填写逾期宽限天数" addonAfter="天" />
                             )
                         }
                     </FormItem>

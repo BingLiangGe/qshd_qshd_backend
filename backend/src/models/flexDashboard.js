@@ -60,15 +60,18 @@ export default {
         depreciation: null,
         faultBatteryData: null,
 
-        briefQueryData: {},
+        briefQueryData: {
+            city: '',
+            beginTime: '',
+            endTime: ''
+        },
         briefData: {},
         userQueryData: {
             city: '',
             beginTime: '',
             endTime: ''
         },
-        userOrderCardData: [],
-        currentCardIndex: 0
+        userOrderCardData: []
     },
     subscriptions: {
         setup({ dispatch, history }) {

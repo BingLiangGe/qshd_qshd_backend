@@ -96,4 +96,8 @@ export function isBoliweiVersion(permissionList = [], url) {
 	else return false;
 }
 
+export function checkPermissions(permissionsMap, url) {
+	return permissionsMap.has(url.replace(config.apiPrefix, ''))
+}
+
 export default connect(({ app }) => ({ permissionList: app.user.permissions }))(PermissionControl);

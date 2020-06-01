@@ -8,7 +8,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { connect } from 'dva'
 import { Link } from 'dva/router'
-import { Row, Col, Icon, Tooltip, Button, Select, Card, Spin, Radio, DatePicker  } from 'antd'
+import { Row, Col, Icon, Tooltip, Button, Select, Card, Spin, Radio, DatePicker } from 'antd'
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
 import DigitalBoard from '../../components/digitalBoard'
 import boardTypes from '../../components/digitalBoard/types'
@@ -25,9 +25,9 @@ import MapPointChart from "./mapPointChart"
 import GeographyTable from "./geographyTable"
 import _ from "lodash"
 import UserChart from "./BoardItems/UserChart"
-import OrderChart from "./BoardItems/UserChart"
-import BatteryChart from "./BoardItems/UserChart"
-import CabinetChart from "./BoardItems/UserChart"
+import OrderChart from "./BoardItems/OrderChart"
+import BatteryChart from "./BoardItems/BatteryChart"
+import CabinetChart from "./BoardItems/CabinetChart"
 import ContrastBrokenLineChart from "./ContrastBrokenLineChart"
 import classes from "./index.less"
 import classNames from "classnames"
@@ -100,7 +100,9 @@ const defaultDate = dayToMoment(7)
 class FlexDashboard extends React.Component {
     constructor(props, context) {
         super(props, context)
-        this.state = {}
+        this.state = {
+            curCardIndex: 0
+        }
     }
 
     changeQueryData = args => {
@@ -113,16 +115,24 @@ class FlexDashboard extends React.Component {
         })
     }
 
-    dateChange = dateRange => {
-        this.changeQueryData({
-            dateRange,
-            beginTime: dateRange[0] ? dateRange[0].format('YYYY-MM-DD HH:mm:ss') : '',
-            endTime: dateRange[1] ? dateRange[1].format('YYYY-MM-DD HH:mm:ss') : ''
+    briefDateChange = ([beginTime, endTime]) => {
+        this.getBriefData({ beginTime: beginTime.format('YYYY-MM-DD HH:mm:ss'), endTime: endTime.format('YYYY-MM-DD HH:mm:ss') })
+    }
+    getBriefData = (queryData) => {
+        const briefQueryData = {
+            ...this.props.flexDashboard.briefQueryData, ...queryData
+        }
+        this.props.dispatch({
+            type: 'flexDashboard/set',
+            payload: { briefQueryData }
+        })
+        this.props.dispatch({
+            type: 'flexDashboard/getBriefData'
         })
     }
 
-    changeStatePieChartVal = (v) => {
-        this.changeQueryData({ statePieChartVal: v })
+    changeCurCardIndex = (index) => {
+        this.setState({ curCardIndex: index })
     }
 
     changeBatteryCityType = (e) => {
@@ -197,7 +207,7 @@ class FlexDashboard extends React.Component {
         })
     }
     userDataTimeChange = ([beginTime, endTime]) => {
-        this.getUserData({beginTime: beginTime.format('YYYY-MM-DD'), endTime: endTime.format('YYYY-MM-DD')})
+        this.getUserData({ beginTime: beginTime.format('YYYY-MM-DD HH:mm:ss'), endTime: endTime.format('YYYY-MM-DD HH:mm:ss') })
     }
     getUserData = (queryData) => {
         const userQueryData = {
@@ -213,12 +223,13 @@ class FlexDashboard extends React.Component {
     }
 
     render() {
+        const { curCardIndex } = this.state
         const { flexDashboard, dispatch, loading, queryData, terminal, isAdmin } = this.props
         const { dateRange, city, merchantId, statePieChartVal, batteryCityType, batteryPointType } = queryData
         const {
             cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
             batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData,
-            userOrderCardData, currentCardIndex, userQueryData, briefData
+            userOrderCardData, userQueryData, briefData, briefQueryData
         } = flexDashboard
 
         const queryAllFlag =
@@ -240,10 +251,10 @@ class FlexDashboard extends React.Component {
                 <div className="flex flex_justify_end" style={{ marginBottom: "20px" }}>
                     <div>
                         <DateRange
-                            defaultRange={[1, 7, 30, 0]}
-                            value={dateRange}
+                            defaultRange={[1, 7]}
+                            value={briefQueryData.beginTime && briefQueryData.endTime ? [moment(briefQueryData.beginTime), moment(briefQueryData.endTime)] : []}
                             style={styles.dr}
-                            onChange={this.dateChange}
+                            onChange={this.briefDateChange}
                         />
                     </div>
                     <div style={{ ...styles.dr, paddingLeft: 0 }}>
@@ -280,15 +291,15 @@ class FlexDashboard extends React.Component {
                             onClick={this.search}
                             icon="search"
                             className="search"
-                            loading={!queryAllFlag}
+                            loading={loading.effects["flexDashboard/getBriefData"]}
                         >搜索</Button>
-                        <Button
+                        {/* <Button
                             style={styles.but}
                             onClick={this.reset}
                             icon="sync"
                             className="search"
                             loading={!queryAllFlag}
-                        >重置</Button>
+                        >重置</Button> */}
                     </div>
                 </div>
                 <div className="marginB2em">
@@ -298,15 +309,15 @@ class FlexDashboard extends React.Component {
                             loading={loading.effects["flexDashboard/getBriefData"]}
                         />
                         <OrderChart
-                            boardData={briefData.dataOrder}
+                            data={briefData.dataOrder}
                             loading={loading.effects["flexDashboard/getBriefData"]}
                         />
                         <BatteryChart
-                            boardData={briefData.dataBattery}
+                            data={briefData.dataBattery}
                             loading={loading.effects["flexDashboard/getBriefData"]}
                         />
                         <CabinetChart
-                            boardData={briefData.dataCabinet}
+                            data={briefData.dataCabinet}
                             loading={loading.effects["flexDashboard/getBriefData"]}
                         />
                     </Row>
@@ -322,10 +333,10 @@ class FlexDashboard extends React.Component {
                                             className={classNames(
                                                 "flex flex_direction_column flex_justify_around",
                                                 classes.user_order_card_box,
-                                                currentCardIndex === index ? classes.user_order_card_box_line : null
+                                                curCardIndex === index ? classes.user_order_card_box_line : null
                                             )}
-                                            key={i.id}
-                                            onClick={() => this.changeStatePieChartVal(i.id)}
+                                            key={index}
+                                            onClick={() => this.changeCurCardIndex(index)}
                                         >
                                             <div className={classes.user_order_card_name}>{i.title}</div>
                                             <div className={classes.user_order_card_count}>{i.count}</div>
@@ -349,9 +360,9 @@ class FlexDashboard extends React.Component {
                                 </div>
                             }>
                                 <div className={classes.cardbody}>
-                                    <div style={{flex: 1}}>
+                                    <div style={{ flex: 1 }}>
                                         {
-                                            currentCardIndex === 0 ?
+                                            curCardIndex === 0 ?
                                                 <ContrastBrokenLineChart
                                                     queryData={userQueryData}
                                                     loading={loading.effects["flexDashboard/getUserData"]}
@@ -359,26 +370,32 @@ class FlexDashboard extends React.Component {
                                                     dispatch={dispatch}
                                                     queryApiName="flexDashboard/getUserData"
                                                 />
-                                                : statePieChartVal === 1 ?
+                                                : curCardIndex === 1 ?
                                                     <BrokenLineChart
-                                                        queryData={queryData}
-                                                        loading={loading.effects["flexDashboard/batteryStateList"]}
-                                                        data={batteryStateList}
+                                                        queryData={userQueryData}
+                                                        loading={loading.effects["flexDashboard/getUserData"]}
+                                                        data={userOrderCardData[1]}
                                                         dispatch={dispatch}
-                                                        queryApiName="flexDashboard/batteryStateList"
+                                                        queryApiName="flexDashboard/getUserData"
                                                     />
                                                     : null
                                         }
                                     </div>
                                     <div className={classes.filter}>
                                         <div>
-                                            <CitySelect style={{width: 100, marginRight: 20}}  placeholder={'选择城市'}/>
-                                            <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType} style={{marginRight: 20}}>
+                                            <CitySelect style={{ width: 100, marginRight: 20 }} placeholder={'选择城市'} />
+                                            {/* <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType} style={{ marginRight: 20 }}>
                                                 <Radio.Button value={1}>7天</Radio.Button>
                                                 <Radio.Button value={2}>30天</Radio.Button>
                                                 <Radio.Button value={3}>全部</Radio.Button>
                                             </Radio.Group>
-                                            <DatePicker.RangePicker onChange={this.userDataTimeChange} value={[userQueryData.beginTime ? moment(userQueryData.beginTime) : '', userQueryData.endTime ? moment(userQueryData.endTime) : '']}/>
+                                            <DatePicker.RangePicker onChange={this.userDataTimeChange} value={[userQueryData.beginTime ? moment(userQueryData.beginTime) : '', userQueryData.endTime ? moment(userQueryData.endTime) : '']} /> */}
+                                            <DateRange
+                                                defaultRange={[7, 30, 0]}
+                                                value={userQueryData.beginTime && userQueryData.endTime ? [moment(userQueryData.beginTime), moment(userQueryData.endTime)] : []}
+                                                style={{display: 'inline-block'}}
+                                                onChange={this.userDataTimeChange}
+                                            />
                                         </div>
                                         <span className={classes.fill_report}>完整报告 ></span>
                                     </div>
@@ -390,11 +407,11 @@ class FlexDashboard extends React.Component {
                                 <Col span={12} className={classes.user_order_card_container}>
                                     <Card className={classes.cardItem} bodyStyle={{ flex: 1 }}>
                                         <div className={classes.cardbody}>
-                                            <div style={{flex: 1}}>
-                                                <UserFeatureChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                            <div style={{ flex: 1 }}>
+                                                <UserFeatureChart loading={loading.effects["flexDashboard/batteryStateList"]} />
                                             </div>
-                                            <div style={{display: 'flex', justifyContent: 'space-between'}}>
-                                                <CitySelect style={{width: 100}} placeholder={'选择城市'}/>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                                <CitySelect style={{ width: 100 }} placeholder={'选择城市'} />
                                                 <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}>
                                                     <Radio.Button value={1}>7天</Radio.Button>
                                                     <Radio.Button value={2}>30天</Radio.Button>
@@ -407,7 +424,7 @@ class FlexDashboard extends React.Component {
                                 </Col>
                                 <Col span={12} className={classes.user_order_card_container}>
                                     <Card className={classes.cardItem} bodyStyle={{ flex: 1 }}>
-                                        <WorkOrderChart loading={loading.effects["flexDashboard/batteryStateList"]}/>
+                                        <WorkOrderChart loading={loading.effects["flexDashboard/batteryStateList"]} />
                                     </Card>
                                 </Col>
                             </Row>
@@ -485,15 +502,15 @@ class FlexDashboard extends React.Component {
                         <Col span={12}>
                             <Card className={classes.cardItem} bodyStyle={{ flex: 1 }} title={
                                 <div className={classes.filter}>
-                                <div style={{ marginRight: "10px" }}>电池折旧分布</div>
-                                <div>
-                                    <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
-                                        style={{ marginBottom: "20px" }}>
-                                        <Radio.Button value={1}>电池</Radio.Button>
-                                        <Radio.Button value={2}>换电柜</Radio.Button>
-                                    </Radio.Group>
+                                    <div style={{ marginRight: "10px" }}>电池折旧分布</div>
+                                    <div>
+                                        <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType}
+                                            style={{ marginBottom: "20px" }}>
+                                            <Radio.Button value={1}>电池</Radio.Button>
+                                            <Radio.Button value={2}>换电柜</Radio.Button>
+                                        </Radio.Group>
+                                    </div>
                                 </div>
-                            </div>
                             }>
                                 <div style={styles.cardBody}>
                                     {

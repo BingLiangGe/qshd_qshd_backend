@@ -8,7 +8,6 @@ const { RangePicker } = DatePicker;
 const RadioGroup = Radio.Group
 
 
-
 const FormItem = Form.Item;
 
 const styles = {
@@ -143,6 +142,31 @@ class RulesModal extends React.Component {
             </Form.Item>
         )
     }
+    renderIsUpgrade = (key) => {
+        const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props
+
+        return (
+            <Form.Item
+                labelCol={{ span: 5 }}
+                wrapperCol={{ span: 19 }}
+                label={(
+                    <span>
+                        是否强制升级&nbsp;
+                    </span>
+                )}
+            >
+                {getFieldDecorator(`forceType${key}`, {
+                    rules: [{ required: true, message: '请选择是否强制升级' }],
+                })(
+                    <RadioGroup>
+                        <Radio value={0}>不强制(低升高)</Radio>
+                        <Radio value={1}>强制（升级所有）</Radio>
+                    </RadioGroup>
+                )}
+            </Form.Item>
+        )
+    }
+
 
     renderIsUpgrade = (key) => {
         const { form: { getFieldDecorator, setFieldsValue }, loading, } = this.props

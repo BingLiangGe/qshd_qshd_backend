@@ -32,7 +32,8 @@ export const api = {
     historyUpgradeLogsList: "/device/cabinet/updateHistoryList",
     siteImgsList: "/device/deviceImage/list",
     addAndEditSiteImgs: "/device/deviceImage/add",
-    deleteSiteImgs: "/device/deviceImage/deleted"
+    deleteSiteImgs: "/device/deviceImage/deleted",
+    updateWifi: "/device/cabinet/updatewifi"
 }
 
 export const defaultData = {

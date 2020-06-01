@@ -1,17 +1,17 @@
-
 /**
  * Created by C:\Users\admin on 2019/03/22.
  */
 
-import modelExtend from 'dva-model-extend';
-import { message, notification, Icon } from 'antd';
-import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate';
-import { pageModel } from './common';
-import { isSuccess } from '../configs/error';
-const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart, macList, precheck } = firmwareUpdate;
-import { getVersion } from '../utils/request';
+import modelExtend from 'dva-model-extend'
+import { message, notification, Icon } from 'antd'
+import firmwareUpdate, { defaultData, create } from '../services/firmwareUpdate'
+import { pageModel } from './common'
+import { isSuccess } from '../configs/error'
+
+const { query, remove, ruleList, addRule, deleteRule, startRule, verificationStart, macList, precheck, otaRuleUpgradeRecord } = firmwareUpdate
+import { getVersion } from '../utils/request'
 import axios from 'axios'
-import { Set } from 'immutable';
+import { Set } from 'immutable'
 
 export default modelExtend(pageModel, {
     namespace: 'firmwareUpdate',
@@ -36,28 +36,31 @@ export default modelExtend(pageModel, {
             total: 0
         },
         ruleTableDisplay: {},//规则权限
-        verificationVisible: false,//验证弹窗显示/隐藏
+        verificationVisible: false//验证弹窗显示/隐藏
     },
 
     subscriptions: {
         setup({ dispatch, history }) {
-            history.listen(location => { });
-        },
+            history.listen(location => {
+            })
+        }
     },
 
     effects: {
 
-        *query({ payload }, { call, put }) {
+        * query({ payload }, { call, put }) {
             yield put({ type: "set", payload: { detailData: {} } })
-            if (JSON.stringify(payload) === '{}') { payload = { ...defaultData }; }
-            const data = yield call(query, payload);
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(query, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'querySuccess',
                     payload: {
@@ -65,33 +68,60 @@ export default modelExtend(pageModel, {
                         pagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         tableDisplay: display
-                    },
-                });
+                    }
+                })
             }
         },
-        *detail({ payload }, { call, put }) {
-            const res = yield call(query, { ...defaultData.query, query: { id: payload, isDetail: true } });
+        * detail({ payload }, { call, put }) {
+            const res = yield call(query, { ...defaultData.query, query: { id: payload, isDetail: true } })
             if (isSuccess(res)) {
-                const resultData = res.data.records[0];
+                const resultData = res.data.records[0]
                 yield put({
                     type: 'set',
                     payload: {
-                        detailData: resultData,
+                        detailData: resultData
                     }
-                });
+                })
             }
         },
-        *macList({ payload }, { call, put }) {
-            const res = yield call(macList, { ...defaultData.query, query: {}, size: 99999999 }); //接口有分页, 这里未做
+        * otaRuleUpgradeRecord({ payload }, { call, put }) {
+            yield put({ type: "set", payload: { detailData: {} } })
+            if (JSON.stringify(payload) === '{}') {
+                payload = { ...defaultData }
+            }
+            const data = yield call(otaRuleUpgradeRecord, payload)
+            if (isSuccess(data)) {
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
+                records.forEach((item, index) => {
+                    item.index = startIndex + index + 1
+                })
+                yield put({
+                    type: 'set',
+                    payload: {
+                        ruleRecordList: records,
+                        ruleRecordPagination: {
+                            current: Number(resultData.current) || 1,
+                            pageSize: Number(resultData.size) || 20,
+                            total: resultData.total
+                        },
+                        ruleRecordTableDisplay: display
+                    }
+                })
+            }
+        },
+        * macList({ payload }, { call, put }) {
+            const res = yield call(macList, { ...defaultData.query, query: {}, size: 99999999 }) //接口有分页, 这里未做
             if (isSuccess(res)) {
-                const resultData = res.data.records;
+                const resultData = res.data.records
                 const macList = []
                 let cityList = []
                 resultData.forEach(item => {
-                    macList.push({mac: item.mac, name: item.name})
+                    macList.push({ mac: item.mac, name: item.name })
                     cityList.push(item.city)
                 })
                 cityList = Array.from(new Set(cityList))
@@ -99,18 +129,18 @@ export default modelExtend(pageModel, {
                     type: 'set',
                     payload: {
                         macList,
-                        cityList,
+                        cityList
                     }
-                });
+                })
             }
         },
-        *create({ payload }, { put, call }) {
-            let formData = new FormData();
+        * create({ payload }, { put, call }) {
+            let formData = new FormData()
             for (let i in payload) {
-                formData.append([i], payload[i]);
+                formData.append([i], payload[i])
             }
 
-            const Authorization = localStorage.getItem('access_token');
+            const Authorization = localStorage.getItem('access_token')
             const res = yield axios({
                 method: 'post',
                 url: create,
@@ -128,75 +158,75 @@ export default modelExtend(pageModel, {
                 if (res.data.data) {
                     yield put({
                         type: 'edit',
-                        payload: null,
-                    });
+                        payload: null
+                    })
                     yield put({
                         type: 'query',
                         payload: {}
-                    });
+                    })
                 } else {
                     err = res.data.message
                 }
                 notification.open({
                     duration: 0,
                     message: !err ? "添加固件成功" : ("添加固件失败: " + err),
-                    icon: <Icon type={!err ? "smile" : "frown"} style={{ color: !err ? "#108ee9" : "#ff0000" }} />,
-                });
+                    icon: <Icon type={!err ? "smile" : "frown"} style={{ color: !err ? "#108ee9" : "#ff0000" }}/>
+                })
             }
         },
-        *precheck({ payload }, { put, call }) {
+        * precheck({ payload }, { put, call }) {
             const res = yield call(precheck, payload)
             if (res.code === "200") {
                 yield put({
                     type: 'create',
-                    payload,
-                });
+                    payload
+                })
             } else {
                 notification.open({
                     duration: 0,
                     message: "添加固件失败: " + res.message,
-                    icon: <Icon type={"frown"} style={{ color: "#ff0000" }} />,
-                });
+                    icon: <Icon type={"frown"} style={{ color: "#ff0000" }}/>
+                })
             }
         },
-        *addRule({ payload }, { put, call }) {
+        * addRule({ payload }, { put, call }) {
             const res = yield call(addRule, payload)
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('添加成功!');
+                    message.success('添加成功!')
                     yield put({
                         type: 'editRule',
-                        payload: null,
-                    });
+                        payload: null
+                    })
                     yield put({
                         type: 'ruleList',
                         payload: {}
-                    });
+                    })
                 } else {
-                    message.error('添加失败: ' + res.message);
+                    message.error('添加失败: ' + res.message)
                 }
             }
         },
-        *remove({ payload, callback }, { put, call }) {
+        * remove({ payload, callback }, { put, call }) {
             const res = yield call(remove, { packageIdList: payload })
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('删除成功!');
+                    message.success('删除成功!')
                     callback && callback()
                     yield put({
                         type: 'query',
                         payload: {}
-                    });
+                    })
                 } else {
-                    message.error('删除失败: ' + res.message);
+                    message.error('删除失败: ' + res.message)
                 }
             }
         },
-        *verificationStart({ payload, callback }, { put, call }) {
+        * verificationStart({ payload, callback }, { put, call }) {
             const res = yield call(verificationStart, payload)
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('提交验证中...');
+                    message.success('提交验证中...')
                     callback && callback()
                     yield put({
                         type: "set",
@@ -207,54 +237,56 @@ export default modelExtend(pageModel, {
                     yield put({
                         type: 'query',
                         payload: {}
-                    });
+                    })
                 } else {
-                    message.error('提交验证失败: ' + res.message);
+                    message.error('提交验证失败: ' + res.message)
                 }
             }
         },
-        *startRule({ payload, callback }, { put, call }) {
+        * startRule({ payload, callback }, { put, call }) {
             const res = yield call(startRule, payload)
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('开始执行升级规则中...');
+                    message.success('开始执行升级规则中...')
                     callback && callback()
                     yield put({
                         type: 'ruleList',
                         payload: {}
-                    });
+                    })
                 } else {
-                    message.error('执行升级规则失败: ' + res.message);
+                    message.error('执行升级规则失败: ' + res.message)
                 }
             }
         },
-        *deleteRule({ payload, callback }, { put, call }) {
+        * deleteRule({ payload, callback }, { put, call }) {
             const res = yield call(deleteRule, payload)
             if (isSuccess(res)) {
                 if (res.data) {
-                    message.success('删除成功!');
+                    message.success('删除成功!')
                     callback && callback()
                     yield put({
                         type: 'ruleList',
                         payload: {}
-                    });
+                    })
                 } else {
-                    message.error('删除失败: ' + res.message);
+                    message.error('删除失败: ' + res.message)
                 }
             }
         },
-        *ruleList({ payload }, { call, put, select }) {
-            const paramsId = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[2])
-            if (JSON.stringify(payload) === '{}') { payload = { query: {}, ...defaultData.query }; }
+        * ruleList({ payload }, { call, put, select }) {
+            const paramsId = yield select(_ => _.routing.locationBeforeTransitions.pathname.split("/")[3])
+            if (JSON.stringify(payload) === '{}') {
+                payload = { query: {}, ...defaultData.query }
+            }
             payload.query.packageId = paramsId
-            const data = yield call(ruleList, payload);
+            const data = yield call(ruleList, payload)
             if (isSuccess(data)) {
-                const { data: resultData, display } = data;
-                const records = resultData.records || [];
-                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size);
+                const { data: resultData, display } = data
+                const records = resultData.records || []
+                const startIndex = (Number(resultData.current) - 1) * Number(resultData.size)
                 records.forEach((item, index) => {
-                    item.index = startIndex + index + 1;
-                });
+                    item.index = startIndex + index + 1
+                })
                 yield put({
                     type: 'set',
                     payload: {
@@ -262,26 +294,26 @@ export default modelExtend(pageModel, {
                         rulePagination: {
                             current: Number(resultData.current) || 1,
                             pageSize: Number(resultData.size) || 20,
-                            total: resultData.total,
+                            total: resultData.total
                         },
                         ruleTableDisplay: display
-                    },
-                });
+                    }
+                })
             }
-        },
+        }
 
 
     },
 
     reducers: {
         set(state, { payload }) {
-            return { ...state, ...payload };
+            return { ...state, ...payload }
         },
         edit(state, { payload }) {
-            return { ...state, currentItem: payload };
+            return { ...state, currentItem: payload }
         },
         editRule(state, { payload }) {
-            return { ...state, ruleCurrentItem: payload };
-        },
-    },
-});
+            return { ...state, ruleCurrentItem: payload }
+        }
+    }
+})

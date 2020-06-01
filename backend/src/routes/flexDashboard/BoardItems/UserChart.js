@@ -15,11 +15,11 @@ import classes from "./index.less"
 
 
 const boardItems = [
-    { mainTitle: "16,880", desc: "总在租用户" },
-    { mainTitle: "880", desc: "新增租金用户" },
-    { mainTitle: "-10.00%", desc: "在租同比%" },
-    { mainTitle: "26,880", desc: "总在押用户" },
-    { mainTitle: "16,880", desc: "新增押金用户" }
+    { key: "userTimepack", desc: "总在租用户" },
+    { key: "userTimepackAdd", desc: "新增租金用户" },
+    { key: "userTimepackRatio", desc: "在租同比%" },
+    { key: "userDeposit", desc: "总在押用户" },
+    { key: "userDepositAdd", desc: "新增押金用户" },
 ]
 
 @shouldComponentUpdate
@@ -58,17 +58,17 @@ class Index extends Component {
             //     data: args.legendData,
             //     selected: args.selected
             // },
-            grid: {
-                top: "10%",
-                left: "0%",
-                right: "0%",
-                bottom: "0%",
-                containLabel: true
-            },
+            // grid: {
+            //     top: "10%",
+            //     left: "0%",
+            //     right: "0%",
+            //     bottom: "0%",
+            //     containLabel: true
+            // },
             xAxis: [
                 {
                     type: 'category',
-                    data: args.xAxisData,
+                    data: args.userTimepackList.map(({time}) => time).reverse(),
                     show: false,
                     splitLine: false
                 }
@@ -79,7 +79,12 @@ class Index extends Component {
                     show: false
                 }
             ],
-            series: args.seriesData
+            series: [
+                {
+                    type: 'bar',
+                    data: args.userTimepackList.map(({count}) => count).reverse()
+                }
+            ]
         }
     }
 
@@ -91,18 +96,20 @@ class Index extends Component {
     }
 
     render() {
-        const { boardData, loading, title } = this.props
+        const { data, loading } = this.props
         const { maskVisible } = this.state
         const style = { height: "80px" }
         let option = null
-        if (boardData && boardData.legendData && boardData.seriesData && boardData.selected) {
-            option = this.option(boardData)
+        if (data) {
+            option = this.option(data)
         }
         const countShake = {
             count: Math.floor(Math.random() * 10) + "%",
             shake: Math.random() * 10 < 5
         }
-
+        if (!data) {
+            return null
+        }
         return (
             <Col className="gutter-row" xs={12} sm={12} md={12} lg={6} className={classes.root}>
                 <Spin spinning={loading}>
@@ -119,18 +126,18 @@ class Index extends Component {
                                                 <Col span={8} className={classes.mask_items}>
                                                     <div
                                                         className={classNames("flex flex_direction_column flex_justify_center", classes.mask_content)}>
-                                                        <div className={classes.mask_content_main}>{i.mainTitle}</div>
+                                                        <div className={classes.mask_content_main}>{data[i.key]}</div>
                                                         <div className={classes.mask_content_desc}>{i.desc}</div>
                                                     </div>
                                                 </Col>
                                             )
                                         }
-                                        <Col span={8} className={classes.mask_items}>
+                                        {/* <Col span={8} className={classes.mask_items}>
                                             <div
                                                 className={classNames("flex flex_direction_column flex_justify_center", classes.mask_content)}>
                                                 <a onClick={() => message.warning("暂无更多")}>更多>>></a>
                                             </div>
-                                        </Col>
+                                        </Col> */}
                                     </Row>
                                 </div>
                                 : null
@@ -138,7 +145,7 @@ class Index extends Component {
                         <div className={classNames("flex flex_direction_column", classes.cardBody)}>
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>
-                                    <span>{title}</span>
+                                    <span>在租用户数</span>
                                     <Tooltip
                                         title={
                                             <div>
@@ -151,13 +158,13 @@ class Index extends Component {
                                     </Tooltip>
                                 </div>
                                 <div className={classes.boardCount}>
-                                    <span>192,008</span>
+                                    <span>{data.userTimepack}</span>
                                     <i
-                                        className={classNames("iconfont", classes.boardCountShakeIcon, countShake.shake ? "icon-xiajiangjiantou" : "icon-shangshengjiantou")}
+                                        className={classNames("iconfont", classes.boardCountShakeIcon, data.userTimepackRatioType ? "icon-xiajiangjiantou" : "icon-shangshengjiantou")}
                                         style={{
                                             color: countShake.shake ? "#F44336" : "#55B359"
                                         }}>
-                                        <span className={classes.boardCountShakeText}>{countShake.count}</span>
+                                        <span className={classes.boardCountShakeText}>{data.userTimepackRatio}</span>
                                     </i>
                                 </div>
                             </div>
