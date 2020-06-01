@@ -37,6 +37,18 @@ const Routers = ({ history, app }) => {
                     getComponent(nextState, cb) {
                         pathChange = false
                         require.ensure([], require => {
+                            registerModel(app, require('./models/dashboard'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/dashboard'))
+                            }
+                        }, 'dashboard')
+                    }
+                },
+                {
+                    path: 'flexDashboard',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
                             registerModel(app, require('./models/flexDashboard'))
                             if (!pathChange) {
                                 cb(null, require('./routes/flexDashboard'))

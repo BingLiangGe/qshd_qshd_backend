@@ -76,7 +76,7 @@ export default {
     subscriptions: {
         setup({ dispatch, history }) {
             history.listen(location => {
-                if (location.pathname === '/dashboard') { // 每次刷新一下，获取最新
+                if (location.pathname === '/flexDashboard') { // 每次刷新一下，获取最新
                     dispatch({ type: "queryAll" })
                 }
             })
