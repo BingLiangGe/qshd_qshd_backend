@@ -96,18 +96,18 @@ export default {
             yield put({ type: 'getBriefData' })
             yield put({ type: 'getSelectData' })
 
-            yield put({ type: 'indexPanels' })
-            yield put({ type: 'getBoxData' })
-            yield put({ type: 'userOrderCard' })
-            yield put({ type: 'batteryStateData' })
-            yield put({ type: 'batteryStateList' })
-            yield put({ type: 'batteryProvinceData' })
-            yield put({ type: 'batteryCityData' })//市
-            yield put({ type: 'batteryCityList' })
-            yield put({ type: 'cabinetCityData' })
-            yield put({ type: 'cabinetCityList' })
-            yield put({ type: 'depreciation' })
-            yield put({ type: 'faultBatteryData' })
+            // yield put({ type: 'indexPanels' })
+            // yield put({ type: 'getBoxData' })
+            // yield put({ type: 'userOrderCard' })
+            // yield put({ type: 'batteryStateData' })
+            // yield put({ type: 'batteryStateList' })
+            // yield put({ type: 'batteryProvinceData' })
+            // yield put({ type: 'batteryCityData' })//市
+            // yield put({ type: 'batteryCityList' })
+            // yield put({ type: 'cabinetCityData' })
+            // yield put({ type: 'cabinetCityList' })
+            // yield put({ type: 'depreciation' })
+            // yield put({ type: 'faultBatteryData' })
         },
         * clearAllData({ payload }, { put }) {
             yield put({

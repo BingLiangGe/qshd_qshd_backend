@@ -36,6 +36,7 @@ import WorkOrderChart from './WorkOrderChart'
 import AssertChart from './AssertChart'
 import CitySelect from '@c/citySelect'
 import moment from 'moment'
+import { routerRedux } from 'dva/router'
 
 const { Option } = Select
 
@@ -257,6 +258,7 @@ class FlexDashboard extends React.Component {
 
         return (
             <div className={classNames("content-inner flexDashboard", classes.root)}>
+                <Button style={{float: 'left'}} onClick={() => this.props.dispatch(routerRedux.push({pathname: '/dashboard'}))}>切换旧版首页</Button>
                 <div className="flex flex_justify_end" style={{ marginBottom: "20px" }}>
                     <div className="flex">
                         <Select placeholder='选择城市' style={{ width: 120, marginRight: 16 }} onChange={this.briefCityChange}>

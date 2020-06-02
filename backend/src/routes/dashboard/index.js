@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { connect } from 'dva'
 import { Link } from 'dva/router'
-import { Row, Col, Icon } from 'antd'
+import { Row, Col, Icon, Button } from 'antd'
 import shouldComponentUpdate from '../../components/decorator/shouldComponentUpdate'
 import DigitalBoard from '../../components/digitalBoard'
 import boardTypes from '../../components/digitalBoard/types'
@@ -15,6 +15,7 @@ import { api } from '../../services/dashboard'
 import cass from "classnames"
 import css from "../../components/digitalBoard/style.less"
 import Export from '../../components/export'
+import { routerRedux } from 'dva/router'
 
 
 const styles = {
@@ -290,6 +291,7 @@ class Dashboard extends React.Component {
                         columns={columns}
                         title={"dashboardExport"}
                     />
+                    <Button onClick={() => this.props.dispatch(routerRedux.push({pathname: '/flexDashboard'}))}>切换新版首页</Button>
                 </div>
 
                 <div>
