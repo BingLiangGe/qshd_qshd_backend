@@ -19,7 +19,8 @@ import {
     faultBatteryData,
 
     getUserData,
-    getBriefData
+    getBriefData,
+    getSelectData
 } from '../services/flexDashboard'
 import { isSuccess } from '../configs/error'
 import __ from "lodash"
@@ -61,6 +62,8 @@ export default {
         faultBatteryData: null,
 
         briefQueryData: {
+            merchantId: "",
+            type: "",
             city: '',
             beginTime: '',
             endTime: ''
@@ -71,7 +74,9 @@ export default {
             beginTime: '',
             endTime: ''
         },
-        userOrderCardData: []
+        userOrderCardData: [],
+        citys: [],
+        agents: []
     },
     subscriptions: {
         setup({ dispatch, history }) {
@@ -89,6 +94,7 @@ export default {
             }
             yield put({ type: 'getUserData' })
             yield put({ type: 'getBriefData' })
+            yield put({ type: 'getSelectData' })
 
             yield put({ type: 'indexPanels' })
             yield put({ type: 'getBoxData' })
@@ -152,6 +158,15 @@ export default {
                 yield put({
                     type: 'set',
                     payload: { briefData: res.data}
+                })
+            }
+        },
+        * getSelectData({payload}, {call, put, select}) {
+            const res = yield call(getSelectData)
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'set',
+                    payload: { citys: res.data.city, agents: res.data.dto}
                 })
             }
         },

@@ -37,6 +37,8 @@ import AssertChart from './AssertChart'
 import CitySelect from '@c/citySelect'
 import moment from 'moment'
 
+const { Option } = Select
+
 const styles = {
     selectView: {
         marginBottom: '20px'
@@ -114,27 +116,6 @@ class FlexDashboard extends React.Component {
             }
         })
     }
-
-    briefDateChange = ([beginTime, endTime]) => {
-        this.getBriefData({ beginTime: beginTime.format('YYYY-MM-DD HH:mm:ss'), endTime: endTime.format('YYYY-MM-DD HH:mm:ss') })
-    }
-    getBriefData = (queryData) => {
-        const briefQueryData = {
-            ...this.props.flexDashboard.briefQueryData, ...queryData
-        }
-        this.props.dispatch({
-            type: 'flexDashboard/set',
-            payload: { briefQueryData }
-        })
-        this.props.dispatch({
-            type: 'flexDashboard/getBriefData'
-        })
-    }
-
-    changeCurCardIndex = (index) => {
-        this.setState({ curCardIndex: index })
-    }
-
     changeBatteryCityType = (e) => {
         this.changeQueryData({ batteryCityType: e.target.value })
     }
@@ -206,6 +187,35 @@ class FlexDashboard extends React.Component {
             }
         })
     }
+
+    briefDateChange = ([beginTime, endTime]) => {
+        this.getBriefData({ beginTime: beginTime.format('YYYY-MM-DD HH:mm:ss'), endTime: endTime.format('YYYY-MM-DD HH:mm:ss') })
+    }
+    getBriefData = (queryData) => {
+        const briefQueryData = {
+            ...this.props.flexDashboard.briefQueryData, ...queryData
+        }
+        this.props.dispatch({
+            type: 'flexDashboard/set',
+            payload: { briefQueryData }
+        })
+        this.props.dispatch({
+            type: 'flexDashboard/getBriefData'
+        })
+    }
+    userCityChange = city => {
+        this.getUserData({city})
+    }
+    briefCityChange = city => {
+        this.getBriefData({city})
+    }
+    agentChange = agent => {
+        const {type, merchantId} = this.props.flexDashboard.agents.find(({merchantId}) => merchantId === agent)
+        this.getBriefData({ type, merchantId })
+    }
+    changeCurCardIndex = (index) => {
+        this.setState({ curCardIndex: index })
+    }
     userDataTimeChange = ([beginTime, endTime]) => {
         this.getUserData({ beginTime: beginTime.format('YYYY-MM-DD HH:mm:ss'), endTime: endTime.format('YYYY-MM-DD HH:mm:ss') })
     }
@@ -229,9 +239,8 @@ class FlexDashboard extends React.Component {
         const {
             cityArr, depotArr, indexPanels, batteryStateData, batteryStateList, batteryCityData, batteryProvinceData,
             batteryCityList, cabinetCityData, cabinetCityList, depreciation, faultBatteryData,
-            userOrderCardData, userQueryData, briefData, briefQueryData
+            userOrderCardData, userQueryData, briefData, briefQueryData, citys, agents
         } = flexDashboard
-
         const queryAllFlag =
             !loading.effects["flexDashboard/indexPanels"] &&
             !loading.effects["flexDashboard/getBoxData"] &&
@@ -249,7 +258,13 @@ class FlexDashboard extends React.Component {
         return (
             <div className={classNames("content-inner flexDashboard", classes.root)}>
                 <div className="flex flex_justify_end" style={{ marginBottom: "20px" }}>
-                    <div>
+                    <div className="flex">
+                        <Select placeholder='选择城市' style={{ width: 120, marginRight: 16 }} onChange={this.briefCityChange}>
+                            {citys.map(city => <Option value={city}>{city}</Option>)}
+                        </Select>
+                        <Select placeholder='选择代理商' style={{ width: 120, marginRight: 16 }} onChange={this.agentChange}>
+                            {agents.map(agent => <Option value={agent.merchantId} key={agent.merchantId}>{agent.merchantName}</Option>)}
+                        </Select>
                         <DateRange
                             defaultRange={[1, 7]}
                             value={briefQueryData.beginTime && briefQueryData.endTime ? [moment(briefQueryData.beginTime), moment(briefQueryData.endTime)] : []}
@@ -383,7 +398,10 @@ class FlexDashboard extends React.Component {
                                     </div>
                                     <div className={classes.filter}>
                                         <div>
-                                            <CitySelect style={{ width: 100, marginRight: 20 }} placeholder={'选择城市'} />
+                                            <Select placeholder='选择城市' style={{ width: 120, marginRight: 16 }} onChange={this.userCityChange}>
+                                                {citys.map(city => <Option value={city}>{city}</Option>)}
+                                            </Select>
+                                            {/* <CitySelect style={{ width: 100, marginRight: 20 }} placeholder={'选择城市'} /> */}
                                             {/* <Radio.Group value={batteryCityType} onChange={this.changeBatteryCityType} style={{ marginRight: 20 }}>
                                                 <Radio.Button value={1}>7天</Radio.Button>
                                                 <Radio.Button value={2}>30天</Radio.Button>
@@ -393,11 +411,11 @@ class FlexDashboard extends React.Component {
                                             <DateRange
                                                 defaultRange={[7, 30, 0]}
                                                 value={userQueryData.beginTime && userQueryData.endTime ? [moment(userQueryData.beginTime), moment(userQueryData.endTime)] : []}
-                                                style={{display: 'inline-block'}}
+                                                style={{ display: 'inline-block' }}
                                                 onChange={this.userDataTimeChange}
                                             />
                                         </div>
-                                        <span className={classes.fill_report}>完整报告 ></span>
+                                        {/* <span className={classes.fill_report}>完整报告 ></span> */}
                                     </div>
                                 </div>
                             </Card>

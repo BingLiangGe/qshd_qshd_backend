@@ -19,7 +19,8 @@ export const api = {
     faultBatteryData: "/faultBatteryData", // 故障电池趋势图
 
     getUserData: '/stat/statUserWidget/getDashBordSecond',
-    getBriefData: '/stat/statUserWidget/getDashBordFirst'
+    getBriefData: '/stat/statUserWidget/getDashBordFirst',
+    getSelectData: '/stat/statUserWidget/boxData'
 }
 
 const services = makeApi(api)
@@ -39,7 +40,8 @@ const {
     userOrderCard,
 
     getUserData,
-    getBriefData
+    getBriefData,
+    getSelectData
 } = services
 
 export {
@@ -57,6 +59,7 @@ export {
     userOrderCard,
 
     getUserData,
-    getBriefData
+    getBriefData,
+    getSelectData
 }
 export default services
