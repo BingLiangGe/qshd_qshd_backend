@@ -147,7 +147,7 @@ class Index extends Component {
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>
                                     <span>换电订单数</span>
-                                    <Tooltip
+                                    {/* <Tooltip
                                         title={
                                             <div>
                                                 彭昱畅玩“抽二条”
@@ -156,7 +156,7 @@ class Index extends Component {
                                         }
                                     >
                                         <Icon type="question-circle-o" className={classes.boardDescTips}/>
-                                    </Tooltip>
+                                    </Tooltip> */}
                                 </div>
                                 <div className={classes.boardCount}>
                                     <span>{data.allOrder}</span>
@@ -165,7 +165,7 @@ class Index extends Component {
                                         style={{
                                             color: countShake.shake ? "#F44336" : "#55B359"
                                         }}>
-                                        <span className={classes.boardCountShakeText}>{data.allOrderRatio}</span>
+                                        <span className={classes.boardCountShakeText}>{data.allOrderRatio}%</span>
                                     </i>
                                 </div>
                             </div>

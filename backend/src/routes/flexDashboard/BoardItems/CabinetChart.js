@@ -147,7 +147,7 @@ class Index extends Component {
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>
                                     <span>换电柜数</span>
-                                    <Tooltip
+                                    {/* <Tooltip
                                         title={
                                             <div>
                                                 彭昱畅玩“抽二条”
@@ -156,7 +156,7 @@ class Index extends Component {
                                         }
                                     >
                                         <Icon type="question-circle-o" className={classes.boardDescTips}/>
-                                    </Tooltip>
+                                    </Tooltip> */}
                                 </div>
                                 <div className={classes.boardCount}>
                                     <span>{data.validCabinet}</span>
@@ -165,16 +165,16 @@ class Index extends Component {
                                         style={{
                                             color: countShake.shake ? "#F44336" : "#55B359"
                                         }}>
-                                        <span className={classes.boardCountShakeText}>{data.userTimepackRatio}</span>
+                                        <span className={classes.boardCountShakeText}>{data.userTimepackRatio}%</span>
                                     </i> */}
                                 </div>
                             </div>
-                            {
+                            {/* {
                                 option ?
                                     <Echart option={option} style={style}/> :
                                     loading ? null :
                                         <NoData styles={{ padding: 0 }}/>
-                            }
+                            } */}
                         </div>
                     </Card>
                 </Spin>

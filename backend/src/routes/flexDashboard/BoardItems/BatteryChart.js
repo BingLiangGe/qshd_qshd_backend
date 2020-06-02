@@ -148,7 +148,7 @@ class Index extends Component {
                             <div className="flex_1 flex flex_direction_column">
                                 <div className={classes.boardDesc}>
                                     <span>流通电池数</span>
-                                    <Tooltip
+                                    {/* <Tooltip
                                         title={
                                             <div>
                                                 彭昱畅玩“抽二条”
@@ -157,25 +157,25 @@ class Index extends Component {
                                         }
                                     >
                                         <Icon type="question-circle-o" className={classes.boardDescTips}/>
-                                    </Tooltip>
+                                    </Tooltip> */}
                                 </div>
                                 <div className={classes.boardCount}>
                                     <span>{data.validBattery}</span>
-                                    <i
+                                    {/* <i
                                         className={classNames("iconfont", classes.boardCountShakeIcon, data.validBatteryRatioType ? "icon-xiajiangjiantou" : "icon-shangshengjiantou")}
                                         style={{
                                             color: countShake.shake ? "#F44336" : "#55B359"
                                         }}>
-                                        <span className={classes.boardCountShakeText}>{data.validBatteryRatio}</span>
-                                    </i>
+                                        <span className={classes.boardCountShakeText}>{data.validBatteryRatio}%</span>
+                                    </i> */}
                                 </div>
                             </div>
-                            {
+                            {/* {
                                 option ?
                                     <Echart option={option} style={style}/> :
                                     loading ? null :
                                         <NoData styles={{ padding: 0 }}/>
-                            }
+                            } */}
                         </div>
                     </Card>
                 </Spin>
