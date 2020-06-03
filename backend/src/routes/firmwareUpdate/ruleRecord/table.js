@@ -106,7 +106,7 @@ class IndexTable extends Component {
     }
 
     render() {
-        const { select, selectedRowKeys, firmwareUpdate: { ruleRecordList, pagination }, notShow = [], loading, dispatch, ...props } = this.props
+        const { select, selectedRowKeys, firmwareUpdate: { ruleRecordList, ruleRecordPagination }, notShow = [], loading, dispatch, ...props } = this.props
         const { current } = this.state
         const newColumns = this.getColumns(this.columns.filter(c => !notShow.includes(c.key)))
         return (
@@ -118,7 +118,7 @@ class IndexTable extends Component {
                     pagination={getPagination({
                         current,
                         onChange: this.pageChange,
-                        total: pagination.total,
+                        total: ruleRecordPagination.total,
                         onShowSizeChange: this.pagesizgeChange
                     })}
                     loading={loading.effects[this.queryApi]}

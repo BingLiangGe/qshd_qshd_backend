@@ -36,7 +36,12 @@ export default modelExtend(pageModel, {
             total: 0
         },
         ruleTableDisplay: {},//规则权限
-        verificationVisible: false//验证弹窗显示/隐藏
+        verificationVisible: false,//验证弹窗显示/隐藏
+        ruleRecordPagination: {
+            current: 1,
+            size: 20,
+            total: 0
+        }
     },
 
     subscriptions: {
