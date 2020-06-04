@@ -59,8 +59,8 @@ let workStatus = [
 ]
 
 export const userTypeWorks = [
-    { name: '全部用户', value: 0 }
-    // { name: '新用户', value: 1 },
+    { name: '全部用户', value: 0 },
+    { name: '新用户', value: 1 },
     // { name: '非活跃用户', value: 3 },
     // { name: '回流用户', value: 4 }
 ]
