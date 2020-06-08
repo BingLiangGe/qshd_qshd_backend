@@ -150,13 +150,13 @@ class StationTable extends Component {
             type: 'batteryStation/updateState',
             payload:
                 type === 1 ? {
-                        refundVisible: true,
+                    refundVisible: true,
+                    refundItem: record
+                } :
+                    type === 2 ? {
+                        lockPositionVisible: true,
                         refundItem: record
                     } :
-                    type === 2 ? {
-                            lockPositionVisible: true,
-                            refundItem: record
-                        } :
                         {}
         })
     }
@@ -167,12 +167,12 @@ class StationTable extends Component {
             type: 'batteryStation/updateState',
             payload:
                 idx === 1 ? {
-                        refundVisible: false
-                    }
+                    refundVisible: false
+                }
                     :
                     idx === 2 ? {
-                            lockPositionVisible: false
-                        }
+                        lockPositionVisible: false
+                    }
                         : {}
         })
     }
@@ -195,9 +195,11 @@ class StationTable extends Component {
             <Button type="primary" onClick={val => this.onChanges(record, 1)}>
                 {record.ctrlType == 0 ? '禁用舱门' : '启用舱门'}
             </Button>
-            <Button type="primary" onClick={val => this.onChanges(record, 2)} style={{ marginLeft: "10px" }}>
-                {record.chargeEnable == 0 ? '开启且充电' : '禁用且断充'}
-            </Button>
+            {
+                this.props.version === 'v2' ? null : <Button type="primary" onClick={val => this.onChanges(record, 2)} style={{ marginLeft: "10px" }}>
+                    {record.chargeEnable == 0 ? '开启且充电' : '禁用且断充'}
+                </Button>
+            }
             {
                 !record.isBatteryInside && record.ctrlType == 0 ?
                     <Pc url={api.openDoor}>
@@ -299,15 +301,15 @@ class StationTable extends Component {
                 />
                 {
                     refundVisible ? <ReasonModal
-                            refundVisible={refundVisible} //是否显示隐藏modal
-                            reasonMsg={reasonMsg} //原因列表
-                            modalTitle={modalTitle} //弹窗title
-                            inputErrorMessage={inputErrorMessage} //输入框错误提示信息
-                            loadingModal={loadingModal} //加载loading
-                            dispatch={dispatch}
-                            modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
-                            cancel={() => this.cancel(1)} //取消回调函数
-                        />
+                        refundVisible={refundVisible} //是否显示隐藏modal
+                        reasonMsg={reasonMsg} //原因列表
+                        modalTitle={modalTitle} //弹窗title
+                        inputErrorMessage={inputErrorMessage} //输入框错误提示信息
+                        loadingModal={loadingModal} //加载loading
+                        dispatch={dispatch}
+                        modalHandleOk={(arg) => this.modalHandleOk(arg, 1)} //确定回调函数
+                        cancel={() => this.cancel(1)} //取消回调函数
+                    />
                         : null
                 }
                 {

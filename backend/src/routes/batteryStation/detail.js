@@ -105,7 +105,7 @@ class Detail extends Component {
                             </TabPane>
                             {checkPermissions(permissionsMap, api.doorList) && <TabPane tab="柜门管理" key="2" style={styles.tabsPanel}>
                                 <StationTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }}
-                                    dispatch={dispatch} loading={loading} />
+                                    dispatch={dispatch} loading={loading} version={this.props.location.query.version}/>
                             </TabPane>}
                             <TabPane tab="用电记录" key="3" style={styles.tabsPanel}>
                                 <RecordTable batteryStation={batteryStation} queryData={{ sno: this.props.params.id }}

@@ -151,7 +151,7 @@ class DeviceTable extends Component {
 
     renderOpt = (text, record) => (
         <div>
-            <Link to={`/batteryStation/${record.sno}`}>详情</Link>
+            <Link to={`/batteryStation/${record.sno}?version=${record.hwVer}`}>详情</Link>
         </div>
     )
 
