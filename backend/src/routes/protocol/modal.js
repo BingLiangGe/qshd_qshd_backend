@@ -201,7 +201,7 @@ class ProtocolModal extends React.Component {
                                     <Option value="1">普通协议</Option>
                                     <Option value="2">主用户协议</Option>
                                     <Option value="3">月卡协议</Option>
-                                    <Option value="4">押金协议</Option>
+                                    <Option value="4">租金协议</Option>
                                 </Select>
                             )}
                         </Form.Item>
