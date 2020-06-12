@@ -17,7 +17,7 @@ class FaultTypeBarChart extends Component {
     option = (args) => {
         return {
             legend: {
-                data: ['月卡', '季卡', '年卡']
+                data: ['在押用户', '在租用户', '流失用户']
             },
             tooltip: {
                 trigger: 'axis'
@@ -40,15 +40,24 @@ class FaultTypeBarChart extends Component {
                 axisTick: {
                     show: false
                 },
-                data: args.list.map(({time}) => new Date(time).getDate()).reverse(),
-                boundaryGap: false
-            },
-                {
-                    type: 'category',
-                    show: false,
-                    data: args.xAxisDataPre,
-                    boundaryGap: false
+                data: args.list.map(({ time }) => new Date(time).getDate()).reverse(),
+                boundaryGap: false,
+                axisPointer: {
+                    label: {
+                        formatter: params => {
+                            const index = params.seriesData[0].dataIndex
+                            const { time, timeCompare } = args.list[index]
+                            return `${time} vs ${timeCompare}`
+                        }
+                    }
                 }
+            },
+            {
+                type: 'category',
+                show: false,
+                data: args.xAxisDataPre,
+                boundaryGap: false
+            }
             ],
             yAxis: [{
                 axisTick: {
@@ -126,9 +135,9 @@ class FaultTypeBarChart extends Component {
                         option ?
                             <Echart option={option} style={style} onEvents={{
                                 datazoom: this.datazoom
-                            }}/> :
+                            }} /> :
                             loading ? null :
-                                <NoData/>
+                                <NoData />
                     }
                 </Spin>
             </div>

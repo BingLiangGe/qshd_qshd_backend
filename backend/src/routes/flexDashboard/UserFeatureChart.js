@@ -1,65 +1,70 @@
 import React from 'react'
-import { Spin } from 'antd'
+import { Tabs, Spin } from 'antd'
 import { Echart } from '@c/charts'
+import classes from './index.less'
+import classNames from 'classnames'
+
+const TabPane = Tabs.TabPane;
 
 class UserFeatureChart extends React.Component {
-    option = {
-        legend: {
-            icon: 'react',
-            orient: 'vertical',
-            width: '100%',
-            top: '30%',
-        },
-        tooltip: {
-            trigger: 'axis',
-            showContent: false
-        },
-        dataset: {
-            source: [
-                ['product', '2012', '2013', '2014', '2015', '2016', '2017'],
-                ['Matcha Latte', 41.1, 30.4, 65.1, 53.3, 83.8, 98.7],
-                ['Milk Tea', 86.5, 92.1, 85.7, 83.1, 73.4, 55.1],
-                ['Cheese Cocoa', 24.1, 67.2, 79.5, 86.4, 65.2, 82.5],
-                ['Walnut Brownie', 55.2, 67.1, 69.2, 72.4, 53.9, 39.1]
-            ]
-        },
-        xAxis: {type: 'category'},
-        yAxis: {gridIndex: 0},
-        grid: {top: '55%'},
-        series: [
-            {type: 'line', smooth: true, seriesLayoutBy: 'row'},
-            {type: 'line', smooth: true, seriesLayoutBy: 'row'},
-            {type: 'line', smooth: true, seriesLayoutBy: 'row'},
-            {type: 'line', smooth: true, seriesLayoutBy: 'row'},
-            {
-                type: 'pie',
-                id: 'pie',
-                radius: '30%',
-                center: ['50%', '12%'],
-                encode: {
-                    itemName: 'product',
-                    value: '2012',
-                    tooltip: '2012'
+    createOption(data) {
+        return {
+            title: {
+                text: '用户特征'
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: '{a} <br/>{b} : {c} ({d}%)'
+            },
+            legend: {
+                orient: 'vertical',
+                top: '70%',
+                data: data.map(({title}) => title)
+            },
+            series: [
+                {
+                    name: '访问来源',
+                    type: 'pie',
+                    radius: '55%',
+                    center: ['50%', '40%'],
+                    data: data.map(({data, title}) => ({name: title, value: data})),
+                    emphasis: {
+                        itemStyle: {
+                            shadowBlur: 10,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        }
+                    }
                 }
-            }
-        ]
-    };
-    state = {
-        loading: true
+            ]
+        }
     }
-    componentDidMount() {
-        this.setState({loading: false})
+    state = {
+        index: '1'
+    }
+    setIndex (index) {
+        this.setState({ index })
     }
     render() {
-        const style = { height: '100%'}
-        const { loading } = this.state
-        // console.log(loading)
+        const { loading, data } = this.props
+        const { index } = this.state
         return (
-            <div style={style} ref={echartsBox => this.echartsBox = echartsBox}>
-                {!loading && <Spin spinning={loading} style={style}>
-                    <Echart option={this.option} style={{height: this.echartsBox.offsetHeight}}/>
-                </Spin>}
-                {/* <div ref={this.refReady} {...props} style={sty}/> */}
+            <div style={{ height: '100%' }} ref={echartsBox => this.echartsBox = echartsBox} className={classes.user_feature}>
+                <Spin spinning={loading} style={{ height: '100%' }}>
+                    {
+                        data.length && <Tabs tabPosition='bottom' tabBarStyle={{border: 'none'}} type='line' onChange={index => this.setState({ index })}>
+                            <TabPane tab={<div className={classNames(classes.tag, index === '1' ? classes.active : '')}></div>} key='1'>
+                                <Echart option={this.createOption(data[0])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                            </TabPane>
+                            <TabPane tab={<div className={classNames(classes.tag, index === '2' ? classes.active : '')}></div>} key='2' onChange={index => this.setState({ index })}>
+                                <Echart option={this.createOption(data[1])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                            </TabPane>
+                            <TabPane tab={<div className={classNames(classes.tag, index === '3' ? classes.active : '')}></div>} key='3' onChange={index => this.setState({ index })}>
+                                <Echart option={this.createOption(data[2])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                            </TabPane>
+                        </Tabs>
+                    }
+                </Spin>
             </div>
 
         )

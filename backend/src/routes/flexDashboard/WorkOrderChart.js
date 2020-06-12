@@ -1,104 +1,70 @@
 import React from 'react'
 import { Spin } from 'antd'
 import { Echart } from '@c/charts'
+import moment from 'moment'
+
+const week = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
 class WorkOrderChart extends React.Component {
-    option = {
-        tooltip: {
-            trigger: 'axis',
-            axisPointer: {
-                type: 'cross',
-                label: {
-                    backgroundColor: '#6a7985'
-                }
-            }
-        },
-        legend: {
-            data: ['邮件营销', '联盟广告', '视频广告', '直接访问', '搜索引擎']
-        },
-        toolbox: {
-            feature: {
-                saveAsImage: {}
-            }
-        },
-        grid: {
-            left: '3%',
-            right: '4%',
-            bottom: '3%',
-            containLabel: true
-        },
-        xAxis: [
-            {
-                type: 'category',
-                boundaryGap: false,
-                data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-            }
-        ],
-        yAxis: [
-            {
-                type: 'value'
-            }
-        ],
-        series: [
-            {
-                name: '邮件营销',
-                type: 'line',
-                stack: '总量',
-                areaStyle: {},
-                data: [120, 132, 101, 134, 90, 230, 210]
-            },
-            {
-                name: '联盟广告',
-                type: 'line',
-                stack: '总量',
-                areaStyle: {},
-                data: [220, 182, 191, 234, 290, 330, 310]
-            },
-            {
-                name: '视频广告',
-                type: 'line',
-                stack: '总量',
-                areaStyle: {},
-                data: [150, 232, 201, 154, 190, 330, 410]
-            },
-            {
-                name: '直接访问',
-                type: 'line',
-                stack: '总量',
-                areaStyle: {},
-                data: [320, 332, 301, 334, 390, 330, 320]
-            },
-            {
-                name: '搜索引擎',
-                type: 'line',
-                stack: '总量',
-                label: {
-                    normal: {
-                        show: true,
-                        position: 'top'
+    createOption = (data) => {
+        return {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'cross',
+                    label: {
+                        backgroundColor: '#6a7985'
                     }
-                },
+                }
+            },
+            legend: {
+                data: data[0].dateList.map(({ dateName }) => dateName)
+            },
+            // toolbox: {
+            //     feature: {
+            //         saveAsImage: {}
+            //     }
+            // },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '3%',
+                containLabel: true
+            },
+            xAxis: [
+                {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: data.map(({time}) => week[+moment(time).format('d')]).reverse()
+                }
+            ],
+            yAxis: [
+                {
+                    type: 'value'
+                }
+            ],
+            series: data[0].dateList.map((item, index) => ({
+                name: item.dateName,
+                type: 'line',
+                stack: '总量',
                 areaStyle: {},
-                data: [820, 932, 901, 934, 1290, 1330, 1320]
-            }
-        ]
-    };
-    state = {
-        loading: true
-    }
-    componentDidMount() {
-        this.setState({loading: false})
+                data: data.map(({ dateList }) => dateList[index].dateCount)
+            })).reverse()
+        }
     }
     render() {
-        const style = { height: '100%'}
-        const { loading } = this.state
-        // console.log(loading)
+        const { loading, data } = this.props
+        let option
+        if (data) {
+            option = this.createOption(data)
+        }
         return (
-            <div style={style} ref={echartsBox => this.echartsBox = echartsBox}>
-                {!loading && <Spin spinning={loading} style={style}>
-                    <Echart option={this.option} style={{height: this.echartsBox.offsetHeight}}/>
-                </Spin>}
-                {/* <div ref={this.refReady} {...props} style={sty}/> */}
+            <div style={{ height: '100%' }} ref={echartsBox => this.echartsBox = echartsBox}>
+                <Spin spinning={loading} style={{ height: '100%' }}>
+                    {
+                        !loading && <Echart option={option} style={{ height: this.echartsBox ? this.echartsBox.offsetHeight : 0 }}/>
+                    }
+                </Spin>
             </div>
         )
     }

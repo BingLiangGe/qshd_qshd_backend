@@ -53,7 +53,7 @@ class DateRange extends Component {
 
     render() {
         const { value } = this.state;
-        const { defaultRange, style, pickerStyle, styleType, ...props } = this.props;
+        const { defaultRange, style, pickerStyle, styleType, isShowPicker = true, ...props } = this.props;
         if (styleType === 1) { // styleType === 1 ? 适配手机端的样式
             return (
                 <Row style={{ display: "flex", alignItems: "center", ...style }} gutter={8}>
@@ -66,14 +66,16 @@ class DateRange extends Component {
                                     size={window.innerWidth >= 450 ? "default" : "small"}
                                     onClick={() => this.onButtonClick(r)}
                                 >
-                                    {r === 1 ? '今天' : r === 0 ? '全部' : `${r}天`}
+                                    {r === 1 ? '今天' : r === 0 ? '全部' : r === 365 ? '1年' : `${r}天`}
                                 </Button>
                             ))}
                         </ButtonGroup>
                     </Col>
-                    <Col xs={9} sm={11} md={11} lg={12}>
-                        <RangePicker style={{ ...styles.rp, ...pickerStyle }} {...props} value={value} onChange={this.onChange} />
-                    </Col>
+                    {
+                        isShowPicker && <Col xs={9} sm={11} md={11} lg={12}>
+                            <RangePicker style={{ ...styles.rp, ...pickerStyle }} {...props} value={value} onChange={this.onChange} />
+                        </Col>
+                    }
                 </Row>
             );
         } else {
@@ -90,7 +92,7 @@ class DateRange extends Component {
                             </Button>
                         ))}
                     </ButtonGroup>
-                    <RangePicker style={styles.rp} {...props} value={value} onChange={this.onChange} />
+                    {isShowPicker && <RangePicker style={styles.rp} {...props} value={value} onChange={this.onChange} />}
                 </div>
             );
         }

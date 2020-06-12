@@ -11,16 +11,19 @@ import {
     batteryStateData,
     batteryStateList,
     batteryProvinceData,
-    batteryCityData,
     batteryCityList,
-    cabinetCityData,
     cabinetCityList,
     depreciation,
     faultBatteryData,
 
     getUserData,
     getBriefData,
-    getSelectData
+    getSelectData,
+    getDepreciation,
+    cabinetCityData,
+    batteryCityData,
+    getDashBordThird,
+    getDashBordFourth
 } from '../services/flexDashboard'
 import { isSuccess } from '../configs/error'
 import __ from "lodash"
@@ -46,7 +49,9 @@ export default {
             statePieChartVal: 1,
             batteryCityType: 1,
             batteryPointType: 1,
-            dateRange: dayToMoment(0)
+            dateRange: dayToMoment(0),
+            warningDoc: 1,
+            batteryDepreciation: 1
         },
         boxData: null,
         indexPanels: null,
@@ -74,7 +79,16 @@ export default {
             beginTime: '',
             endTime: ''
         },
+        thirdQueryData: {
+            city: '',
+            beginTime: '',
+            endTime: ''
+        },
+        thirdData: [],
+        fourthQueryData: {},
+        fourthData: {},
         userOrderCardData: [],
+        depreciationData: null,
         citys: [],
         agents: []
     },
@@ -95,6 +109,12 @@ export default {
             yield put({ type: 'getUserData' })
             yield put({ type: 'getBriefData' })
             yield put({ type: 'getSelectData' })
+            yield put({ type: 'getDepreciation' })
+            yield put({ type: 'cabinetCityData' })
+            yield put({ type: 'batteryCityData' })
+            yield put({ type: 'batteryProvinceData' })
+            yield put({ type: 'getDashBordThird' })
+            yield put({ type: 'getDashBordFourth' })
 
             // yield put({ type: 'indexPanels' })
             // yield put({ type: 'getBoxData' })
@@ -134,39 +154,181 @@ export default {
                 }
             })
         },
-        * getUserData({payload}, {call, put, select}) {
+        * getUserData({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.userQueryData)
             const res = yield call(getUserData, queryData)
             if (isSuccess(res)) {
                 const { userData, orderData } = res.data
-                const {userDataCount, userDataCountRatioType, userDataCountRatio, userDataList, ...userEntries} = userData
-                const {orderDataCount, orderDataCountRatioType, orderDataCountRatio, orderDataList, ...orderEntries} = orderData
+                const { userDataCount, userDataCountRatioType, userDataCountRatio, userDataList, ...userEntries } = userData
+                const { orderDataCount, orderDataCountRatioType, orderDataCountRatio, orderDataList, ...orderEntries } = orderData
                 yield put({
                     type: 'set',
-                    payload: { userOrderCardData: [{
-                        count: userDataCount, ratioType: userDataCountRatioType, ratio: userDataCountRatio, list: userDataList, ...userEntries
-                    }, {
-                        count: orderDataCount, ratioType: orderDataCountRatioType, ratio: orderDataCountRatio, list: orderDataList, ...orderEntries
-                    }] }
+                    payload: {
+                        userOrderCardData: [{
+                            count: userDataCount, ratioType: userDataCountRatioType, ratio: userDataCountRatio, list: userDataList, ...userEntries
+                        }, {
+                            count: orderDataCount, ratioType: orderDataCountRatioType, ratio: orderDataCountRatio, list: orderDataList, ...orderEntries
+                        }]
+                    }
                 })
             }
         },
-        * getBriefData({payload}, {call, put, select}) {
+        * getBriefData({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.briefQueryData)
             const res = yield call(getBriefData, queryData)
             if (isSuccess(res)) {
                 yield put({
                     type: 'set',
-                    payload: { briefData: res.data}
+                    payload: { briefData: res.data }
                 })
             }
         },
-        * getSelectData({payload}, {call, put, select}) {
+        * getDashBordThird({ payload }, { call, put, select }) {
+            const queryData = yield select(_ => _.flexDashboard.thirdQueryData)
+            const res = yield call(getDashBordThird, queryData)
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'set',
+                    payload: { thirdData: res.data }
+                })
+            }
+        },
+        * getDashBordFourth({ payload }, { call, put, select }) {
+            const queryData = yield select(_ => _.flexDashboard.fourthQueryData)
+            const res = yield call(getDashBordFourth, queryData)
+            if (isSuccess(res)) {
+                yield put({
+                    type: 'set',
+                    payload: { fourthData: res.data }
+                })
+            }
+        },
+        * getSelectData({ payload }, { call, put, select }) {
             const res = yield call(getSelectData)
             if (isSuccess(res)) {
                 yield put({
                     type: 'set',
-                    payload: { citys: res.data.city, agents: res.data.dto}
+                    payload: { citys: res.data.city, agents: res.data.dto }
+                })
+            }
+        },
+        * getDepreciation({ payload }, { call, put, select }) {
+            const { city, beginTime, endTime } = yield select(_ => _.flexDashboard.briefQueryData)
+            const dateRange = beginTime || endTime ? [beginTime, endTime] : []
+            const res = yield call(getDepreciation, {
+                batteryPointType: 1,
+                city,
+                dateRange,
+                statePieChartVal: 1,
+                batteryCityType: 1
+            })
+            if (isSuccess(res)) {
+                const depreciation = res.data
+                let legendData = []
+                let seriesData = []
+                let selected = {}
+                depreciation.forEach(item => {
+                    // const name = item.titleName + (item.batteryNumber ? " " + item.batteryNumber : " 0" + (item.proportion ? " " + item.proportion : ""))
+                    const name = item.titleName + (item.batteryNumber ? " " + item.batteryNumber : " 0")
+                    legendData.push(name)
+                    seriesData.push({
+                        name,
+                        value: item.batteryNumber
+                    })
+                    selected[item.titleName] = true
+
+                })
+                yield put({
+                    type: 'set',
+                    payload: {
+                        depreciationData: {
+                            legendData,
+                            seriesData,
+                            selected
+                        }
+                    }
+                })
+            }
+        },
+        * cabinetCityData({ payload }, { call, put, select }) {
+            const { city, beginTime, endTime } = yield select(_ => _.flexDashboard.briefQueryData)
+            const dateRange = beginTime || endTime ? [beginTime, endTime] : []
+            const res = yield call(cabinetCityData, {
+                batteryPointType: 1,
+                city,
+                dateRange,
+                statePieChartVal: 1,
+                batteryCityType: 1
+            })
+            if (isSuccess(res)) {
+                let newArr = []
+                const cabinetCityData = res.data
+                cabinetCityData.forEach(item => {
+                    if (item.name && item.center) {
+                        item["value"] = item.center.split(",").map(a => Number(a)).concat(item.batterys || 0)
+                        newArr.push(item)
+                    }
+                })
+                yield put({
+                    type: 'set',
+                    payload: {
+                        cabinetCityData: newArr
+                    }
+                })
+            }
+        },
+        * batteryCityData({ payload, resolve }, { call, put, select }) {
+            const { city, beginTime, endTime } = yield select(_ => _.flexDashboard.briefQueryData)
+            const dateRange = beginTime || endTime ? [beginTime, endTime] : []
+            const res = yield call(batteryCityData, {
+                batteryPointType: 1,
+                city,
+                dateRange,
+                statePieChartVal: 1,
+                batteryCityType: 1
+            })
+            if (isSuccess(res)) {
+                let newArr = []
+                const batteryCityData = res.data
+                batteryCityData.forEach(item => {
+                    if (item.city) {
+                        newArr.push({ name: item.city, value: item.batteryCount })
+                    }
+                })
+                if (newArr.length) {
+                    yield put({
+                        type: 'set',
+                        payload: {
+                            batteryCityData: newArr
+                        }
+                    })
+                }
+                resolve && resolve(newArr)
+            }
+        },
+        * batteryProvinceData({ payload }, { call, put, select }) {
+            const { city, beginTime, endTime } = yield select(_ => _.flexDashboard.briefQueryData)
+            const dateRange = beginTime || endTime ? [beginTime, endTime] : []
+            const res = yield call(batteryProvinceData, {
+                batteryPointType: 1,
+                city,
+                dateRange,
+                statePieChartVal: 1,
+                batteryCityType: 1
+            })
+            if (isSuccess(res)) {
+                let newArr = []
+                const batteryProvinceData = res.data
+                batteryProvinceData.forEach(item => {
+                    if (item.city) {
+                        newArr.push({ name: item.city, value: item.batteryCount })
+                    }
+                })
+                yield put({
+                    type: 'set',
+                    payload: {
+                        batteryProvinceData: newArr
+                    }
                 })
             }
         },
@@ -317,49 +479,6 @@ export default {
                 })
             }
         },
-        * batteryProvinceData({ payload }, { call, put, select }) {
-            const queryData = yield select(_ => _.flexDashboard.queryData)
-            if (queryData.batteryCityType === 2) return
-            const res = yield call(batteryProvinceData, queryData)
-            if (isSuccess(res)) {
-                let newArr = []
-                const batteryProvinceData = res.data
-                batteryProvinceData.forEach(item => {
-                    if (item.city) {
-                        newArr.push({ name: item.city, value: item.batteryCount })
-                    }
-                })
-                yield put({
-                    type: 'set',
-                    payload: {
-                        batteryProvinceData: newArr
-                    }
-                })
-            }
-        },
-        * batteryCityData({ payload, resolve }, { call, put, select }) {
-            const queryData = yield select(_ => _.flexDashboard.queryData)
-            if (queryData.batteryCityType === 2) return
-            const res = yield call(batteryCityData, queryData)
-            if (isSuccess(res)) {
-                let newArr = []
-                const batteryCityData = res.data
-                batteryCityData.forEach(item => {
-                    if (item.city) {
-                        newArr.push({ name: item.city, value: item.batteryCount })
-                    }
-                })
-                if (newArr.length) {
-                    yield put({
-                        type: 'set',
-                        payload: {
-                            batteryCityData: newArr
-                        }
-                    })
-                }
-                resolve && resolve(newArr)
-            }
-        },
         * batteryCityList({ payload }, { call, put, select }) {
             const queryData = yield select(_ => _.flexDashboard.queryData)
             if (queryData.batteryCityType === 1) return
@@ -376,27 +495,6 @@ export default {
                     type: 'set',
                     payload: {
                         batteryCityList: newArr
-                    }
-                })
-            }
-        },
-        * cabinetCityData({ payload }, { call, put, select }) {
-            const queryData = yield select(_ => _.flexDashboard.queryData)
-            if (queryData.batteryPointType === 2) return
-            const res = yield call(cabinetCityData, queryData)
-            if (isSuccess(res)) {
-                let newArr = []
-                const cabinetCityData = res.data
-                cabinetCityData.forEach(item => {
-                    if (item.name && item.center) {
-                        item["value"] = item.center.split(",").map(a => Number(a)).concat(item.batterys || 0)
-                        newArr.push(item)
-                    }
-                })
-                yield put({
-                    type: 'set',
-                    payload: {
-                        cabinetCityData: newArr
                     }
                 })
             }

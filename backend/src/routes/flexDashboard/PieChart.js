@@ -13,7 +13,6 @@ class FaultTypeBarChart extends Component {
     }
 
     option = (args) => {
-        console.log(args)
         return {
             tooltip: {
                 trigger: 'item',

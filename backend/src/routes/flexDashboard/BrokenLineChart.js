@@ -34,6 +34,15 @@ class FaultTypeBarChart extends Component {
                 type: 'category',
                 boundaryGap: false,
                 data: args.list.map(({time}) => new Date(time).getDate()).reverse(),
+                axisPointer: {
+                    label: {
+                        formatter: params => {
+                            const index = params.seriesData[0].dataIndex
+                            const { time, timeCompare } = args.list[index]
+                            return `${time} vs ${timeCompare}`
+                        }
+                    }
+                }
             },
             yAxis: {
                 type: 'value',

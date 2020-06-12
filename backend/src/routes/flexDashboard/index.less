@@ -20,6 +20,14 @@
     margin-bottom: 40px;
 }
 
+.user_feature_head {
+    :global {
+        .ant-card-head {
+            height: 48px !important;
+        }
+    }
+}
+
 .fill_report {
     line-height: 28px;
     color: @default-color;
@@ -35,6 +43,37 @@
 .filter {
     display: flex;
     justify-content: space-between;
+}
+
+.tag {
+    height: 16px;
+    width: 30px;
+    background: rgb(238, 238, 238);
+}
+
+.active {
+    background: #ccc;
+}
+
+.user_feature {
+    :global {
+        .ant-tabs-ink-bar {
+            display: none !important;
+        }
+
+        .ant-tabs-bar {
+            margin-top: 0;
+        }
+
+        .ant-tabs-nav-scroll {
+            text-align: center;
+        }
+
+        .ant-tabs-tab {
+            margin: 0;
+            padding: 8px;
+        }
+    }
 }
 
 .root {
@@ -79,7 +118,7 @@
                     .box_click_shadow();
                 }
 
-                & > div {
+                &>div {
                     line-height: normal;
                 }
 
@@ -93,9 +132,7 @@
                     color: @color_down;
                 }
 
-                .user_order_card_count_percentage {
-
-                }
+                .user_order_card_count_percentage {}
 
                 .user_order_card_name {
                     font-weight: normal;
