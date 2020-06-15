@@ -41,18 +41,18 @@ class Index extends Component {
                 axisPointer: {            // 坐标轴指示器，坐标轴触发有效
                     type: 'shadow'        // 默认为直线，可选为：'line' | 'shadow'
                 },
-                formatter: (params, ticket, callback) => {
-                    let itemStr = ""
-                    itemStr += `<div>
-                        <div>${params[0].name}</div>`
-                    params.forEach((item, index) => {
-                        itemStr += `<div>
-                        ${item.marker}${item.seriesName}: ${item.value}
-                    </div>`
-                    })
-                    itemStr += `</div>`
-                    return itemStr
-                }
+                // formatter: (params, ticket, callback) => {
+                //     let itemStr = ""
+                //     itemStr += `<div>
+                //         <div>${params[0].name}</div>`
+                //     params.forEach((item, index) => {
+                //         itemStr += `<div>
+                //         ${item.marker}${item.seriesName}: ${item.value}
+                //     </div>`
+                //     })
+                //     itemStr += `</div>`
+                //     return itemStr
+                // }
             },
             // legend: {
             //     data: args.legendData,
@@ -81,6 +81,7 @@ class Index extends Component {
             ],
             series: [
                 {
+                    name: '在租用户数',
                     type: 'bar',
                     data: args.userTimepackList.map(({count}) => count).reverse()
                 }

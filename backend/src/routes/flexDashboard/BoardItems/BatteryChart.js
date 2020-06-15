@@ -83,6 +83,7 @@ class Index extends Component {
             ],
             series: [
                 {
+                    name: '流通电池数',
                     type: 'bar',
                     data: args.validBatteryList.map(({count}) => count).reverse()
                 }

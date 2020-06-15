@@ -82,6 +82,7 @@ class Index extends Component {
             ],
             series: [
                 {
+                    name: '换电订单数',
                     type: 'bar',
                     data: args.allOrderList.map(({count}) => count).reverse()
                 }

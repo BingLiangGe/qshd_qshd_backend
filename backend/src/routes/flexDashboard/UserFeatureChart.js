@@ -48,19 +48,20 @@ class UserFeatureChart extends React.Component {
     render() {
         const { loading, data } = this.props
         const { index } = this.state
+        const height = this.echartsBox ? this.echartsBox.offsetHeight - 100 : 0
         return (
             <div style={{ height: '100%' }} ref={echartsBox => this.echartsBox = echartsBox} className={classes.user_feature}>
                 <Spin spinning={loading} style={{ height: '100%' }}>
                     {
                         data.length && <Tabs tabPosition='bottom' tabBarStyle={{border: 'none'}} type='line' onChange={index => this.setState({ index })}>
                             <TabPane tab={<div className={classNames(classes.tag, index === '1' ? classes.active : '')}></div>} key='1'>
-                                <Echart option={this.createOption(data[0])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                                <Echart option={this.createOption(data[0])} style={{ height }} />
                             </TabPane>
                             <TabPane tab={<div className={classNames(classes.tag, index === '2' ? classes.active : '')}></div>} key='2' onChange={index => this.setState({ index })}>
-                                <Echart option={this.createOption(data[1])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                                <Echart option={this.createOption(data[1])} style={{ height }} />
                             </TabPane>
                             <TabPane tab={<div className={classNames(classes.tag, index === '3' ? classes.active : '')}></div>} key='3' onChange={index => this.setState({ index })}>
-                                <Echart option={this.createOption(data[2])} style={{ height: this.echartsBox.offsetHeight - 100 }} />
+                                <Echart option={this.createOption(data[2])} style={{ height }} />
                             </TabPane>
                         </Tabs>
                     }

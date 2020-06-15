@@ -82,6 +82,7 @@ class Index extends Component {
             ],
             series: [
                 {
+                    name: '换电柜数',
                     type: 'bar',
                     data: args.validCabinetList.map(({count}) => count).reverse()
                 }
