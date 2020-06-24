@@ -19,45 +19,47 @@ const TabPane = Tabs.TabPane;
 @connect(({ app }) => ({ user: app.user }))
 class Detail extends React.Component {
 
-  constructor(){
-    super()
-    this.state = {
-      detailData: JSON.parse(window.sessionStorage.getItem('employeeList'))
-    }
-  }
+	constructor() {
+		super()
+		this.state = {
+			detailData: JSON.parse(window.sessionStorage.getItem('employeeList'))
+		}
+	}
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		// const { id } = this.props.params;
-		// dispatch({
-		// 	type: 'wxList/detail',
-		// 	payload: id
-		// });
+		const { id } = this.props.params;
+		dispatch({
+			type: 'employeeList/detail',
+			payload: id
+		});
 	}
 
 	render() {
-    let  detailData  = this.state.detailData;
-		const { user: { permissions = [] }, params: { id } } = this.props;
+		// let detailData = this.state.detailData;
+		const { user: { permissions = [] }, params: { id }, employeeList: { detailData } } = this.props;
 		const isRelease = isReleaseVersion(permissions, api.getUserPanel);
 		return (
 			<div className="content-inner">
-				<BaseForm detailData={detailData} />
-				{/*{*/}
-					{/*detailData.id ? (*/}
-						{/*<Tabs defaultActiveKey={isRelease ? 'order' : 'order123'}>*/}
-							{/*{!isRelease && <TabPane tab="已绑定设备列表" key="order123">*/}
-								{/*<BindDeviceTable query={{ query: { userId: id } }} />*/}
-							{/*</TabPane>}*/}
-							{/*{isRelease && [*/}
-								{/*<TabPane tab="订单管理" key="order">*/}
-									{/*<OederTable importKeyWord={{ userId: detailData.id }} />*/}
-								{/*</TabPane>,*/}
-								{/*<TabPane tab="充值记录" key="recharge">*/}
-									{/*<RechargeTable importKeyWord={{ userId: detailData.id }} />*/}
-								{/*</TabPane>]}*/}
-						{/*</Tabs>*/}
-					{/*) : null*/}
-				{/*}*/}
+				<BaseForm detailData={this.state.detailData} />
+				{detailData.id ? (
+					<Tabs defaultActiveKey={isRelease ? 'order' : 'order123'}>
+						{/* {!isRelease && <TabPane tab="已绑定设备列表" key="order123">
+							<BindDeviceTable query={{ query: { userId: id } }} />
+						</TabPane>} */}
+						{/* {isRelease && [
+							<TabPane tab="订单管理" key="order">
+								<OederTable importKeyWord={{ userId: detailData.id }} />
+							</TabPane>,
+							<TabPane tab="充值记录" key="recharge">
+								<RechargeTable importKeyWord={{ userId: detailData.id }} />
+							</TabPane>]
+						} */}
+						{isRelease && [<TabPane tab="订单管理" key="order">
+							<OederTable importKeyWord={{ userId: detailData.id }} />
+						</TabPane>]}
+					</Tabs>
+				) : null}
 			</div>
 		);
 	}

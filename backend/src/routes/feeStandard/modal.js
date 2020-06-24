@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { Form, Input, Modal, Button, Radio, Select, Tooltip, Icon, message, Checkbox } from 'antd'
+import { Row, Col, Form, Input, Modal, Button, Radio, Select, Tooltip, Icon, message, Checkbox } from 'antd'
 import ProvinceSelect from "../../components/provinceSelect"
 import RemarksValidator from "../../components/remarksValidator"
 import AddItem from "./addItem"
@@ -23,11 +23,32 @@ const formItemLayout = {
     style: styles.input
 }
 
+const inputStyle = {
+    width: 60,
+    margin: '0 4px'
+}
+
+const initDeposit = {
+    "depositFee": '',
+    "serviceFee": '',
+    "days": '',
+    "startScore": '',
+    "endScore": ''
+}
+
 @Form.create()
 class MyModal extends React.Component {
     constructor(props) {
         super(props)
-        this.state = {}
+        this.state = {
+            echelon: {
+                depositType: 0,
+                limitUserType: 0,
+                userLimitTimes: '',
+                limitTotalTimes: '',
+                depositList: [{ ...initDeposit }]
+            }
+        }
     }
 
     componentDidMount() {
@@ -54,7 +75,8 @@ class MyModal extends React.Component {
                 // giveList: propsData.giveList
                 isShowTotalPrice: propsData.isShowTotalPrice === 1
             }
-
+            const { depositType, limitUserType, userLimitTimes, limitTotalTimes, depositList } = propsData
+            this.setState({echelon: {depositType, limitUserType, userLimitTimes, limitTotalTimes, depositList: depositList && depositList.length ? depositList : [{ ...initDeposit }]}})
             // this.area && sv.length ? this.area.setValue(sv) : null
             setFieldsValue(obj)
         }
@@ -203,21 +225,51 @@ class MyModal extends React.Component {
                 ...values,
                 province: values.province[0],
                 city: values.province[1],
-                isShowTotalPrice: values.isShowTotalPrice ? 1 : 0
+                isShowTotalPrice: values.isShowTotalPrice ? 1 : 0,
+                ...this.state.echelon
             }
             propsData ? values.id = propsData.id : null
             onOk(values)
         })
     }
-
+    enableEchelon = (e) => {
+        this.setEchelon({
+            depositType: e.target.checked ? 1 : 0
+        })
+    }
+    setDepositItem(index, key, value) {
+        const {depositList} = this.state.echelon
+        depositList[index][key] = value
+        this.setEchelon({depositList: [...depositList]})
+    }
+    setEchelon(echelon) {
+        this.setState({
+            echelon: {
+                ...this.state.echelon,
+                ...echelon
+            }
+        })
+    }
+    addDeposit = () => {
+        this.setEchelon({
+            depositList: [...this.state.echelon.depositList, { ...initDeposit }]
+        })
+    }
+    deleteDeposit(index) {
+        const {depositList} = this.state.echelon
+        depositList.splice(index, 1)
+        this.setEchelon({ depositList: [...depositList] })
+    }
     render() {
         const { data, handleCancel, loading, feeStandard, form } = this.props
+        const { echelon } = this.state
+        const checked = echelon.depositType === 1
         const { getFieldDecorator, getFieldValue } = form
         const flag = data.id
         const loadingFlag = loading.effects[`feeStandard/${flag ? "editItem" : "add"}`]
         return (
             <Modal
-                width="50%"
+                width="60%"
                 title={`${flag ? "编辑" : "添加"}收费模式`}
                 visible={data}
                 onOk={this.okHandler}
@@ -322,7 +374,7 @@ class MyModal extends React.Component {
                     </FormItem>
                     <FormItem
                         {...formItemLayout}
-                        label="缴纳押金"
+                        label="押金定价"
                     >
                         {
                             getFieldDecorator('deposit', {
@@ -332,6 +384,53 @@ class MyModal extends React.Component {
                                 ]
                             })(
                                 <Input placeholder="请填写缴纳押金" addonAfter="元" />
+                            )
+                        }
+                    </FormItem>
+                    <FormItem
+                        colon={false}
+                        {...formItemLayout}
+                        label=" "
+                    >
+                        <div><Checkbox value={checked} onChange={this.enableEchelon}>启用梯次押金</Checkbox></div>
+                        {
+                            checked && (
+                                <div>
+                                    {echelon.depositList.map((item, index) => (
+                                        <div>
+                                            #{index + 1}<Input value={item.startScore} onChange={e => this.setDepositItem(index, 'startScore', e.target.value)} type="number" style={inputStyle} />
+                                            至<Input value={item.endScore} onChange={e => this.setDepositItem(index, 'endScore', e.target.value)} type="number" style={inputStyle} />
+                                            押金<Input value={item.depositFee} onChange={e => this.setDepositItem(index, 'depositFee', e.target.value)} type="number" style={inputStyle} />
+                                            免押服务费<Input value={item.serviceFee} onChange={e => this.setDepositItem(index, 'serviceFee', e.target.value)} type="number" style={inputStyle} />
+                                            元/<Input value={item.days} onChange={e => this.setDepositItem(index, 'days', e.target.value)} type="number" style={inputStyle} />天
+                                            {
+                                                echelon.depositList.length === index + 1 && <span>
+                                                    <Button type="primary" ghost style={{ marginLeft: 10 }} onClick={this.addDeposit}>增加</Button>
+                                                    {echelon.depositList.length > 1 && <Button onClick={() => this.deleteDeposit(index)} type="primary" ghost style={{ marginLeft: 10 }}>删除</Button>}
+                                                </span>
+                                            }
+                                        </div>
+                                    ))}
+                                    <p style={{ color: '#ccc', lineHeight: '24px' }}>
+                                        说明：启用梯次押金后，用户可以选择金额缴纳押金或选择梯次缴纳押金（用户芝麻信用分允许范围内最优惠押金金额）。配置为0至0，押金0.00元为免押模式。
+                                    </p>
+                                    <div>单个用户允许次数<Input value={echelon.userLimitTimes} onChange={e => this.setEchelon({userLimitTimes: e.target.value})} type="number" style={{ width: 100, margin: '0 4px' }} />次/人</div>
+                                    <p style={{ color: '#ccc', lineHeight: '24px' }}>
+                                        说明：允许单个用户购买延押服务的次数，"0"为不限定次数。
+                                    </p>
+                                    <div>限定用户总数<Input value={echelon.limitTotalTimes} onChange={e => this.setEchelon({limitTotalTimes: e.target.value})} type="number" style={{ width: 100, margin: '0 4px' }} />人</div>
+                                    <p style={{ color: '#ccc', lineHeight: '24px' }}>
+                                        说明：当前地区可参与购买总人数，"0"为不限制。
+                                    </p>
+                                    <div>限定用户类型<Select value={echelon.limitUserType} onChange={limitUserType => this.setEchelon({setDepositItem})} placeholder="请选择用户类型" style={{ display: 'inline-block', width: 100, margin: '0 4px' }}>
+                                        <Option value={0}>全部用户</Option>
+                                        <Option value={1}>新用户</Option>
+                                        <Option value={2}>老用户</Option>
+                                    </Select>人</div>
+                                    <p style={{ color: '#ccc', lineHeight: '24px' }}>
+                                        说明：限定该地区自费用户类型。如配置为新用户，则仅限新用户才可以购买延押服务。
+                                    </p>
+                                </div>
                             )
                         }
                     </FormItem>
@@ -401,7 +500,7 @@ class MyModal extends React.Component {
                                 label=" "
                             >
                                 {
-                                    getFieldDecorator('isShowTotalPrice', {valuePropName: 'checked', initialValue: data && data.id && data.id.isShowTotalPrice})(
+                                    getFieldDecorator('isShowTotalPrice', { valuePropName: 'checked', initialValue: data && data.id && data.id.isShowTotalPrice })(
                                         <Checkbox onChange={this.showTotalProceChange}>
                                             显示原价。勾选后，客户端以删除线的形式显示原价
                                         </Checkbox>

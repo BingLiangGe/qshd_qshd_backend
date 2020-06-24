@@ -71,7 +71,7 @@ class BaseForm extends Component {
 
 	render() {
 		const { display } = this.props;
-		console.dir(this.props.detailData)
+		// console.dir(this.props.detailData)
 		//const newColumns = getColumns(columns, display);
 		let newColumns = [
       {title: "员工昵称", dataIndex: "nickName", key: "nickName"},

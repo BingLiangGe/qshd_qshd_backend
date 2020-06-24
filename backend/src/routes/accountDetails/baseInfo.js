@@ -2,13 +2,14 @@
  *企业基本信息
  */
 import React, { Component } from 'react';
-import { Form, Input, Col, Row, Button } from 'antd';
+import { Form, Input, Col, Row, Button, Radio } from 'antd';
 import AreaSelect, { municipality } from '../../components/areaSelect';
 import { api } from '../../services/operator';
 import Pc, { isReleaseVersion } from '../../components/permissionControl';
 import { connect } from 'dva';
 
 const FormItem = Form.Item;
+const RadioGroup = Radio.Group;
 
 const styles = {
 	but: { marginLeft: '1em' }
@@ -30,8 +31,9 @@ class BaseInfo extends Component {
 	}
 
 	render() {
-		const { data = {}, form: { getFieldDecorator, setFieldsValue }, user: { permissions = [] } } = this.props;
+		const { data = {}, form: { getFieldDecorator, setFieldsValue, getFieldValue }, user: { permissions = [] } } = this.props;
 		const isRelease = isReleaseVersion(permissions, api.detail);
+		const delayDeposit = getFieldValue('delayDeposit');
 		return (
 			<Form>
 				<Row gutter={16}>
@@ -55,7 +57,7 @@ class BaseInfo extends Component {
 					<Col span={8}>
 						<FormItem label="所属行政区" hasFeedback >
 							{getFieldDecorator('areaArr', {
-								initialValue: data.areaArr,
+								initialValue: data.areaArr || [],
 								rules: [
 									{
 										required: true,
@@ -114,23 +116,9 @@ class BaseInfo extends Component {
 						</FormItem>
 					</Col>
 					<Col span={8}>
-						<FormItem label="企业员工单人押金总额" hasFeedback >
-							{getFieldDecorator('depositSingle', {
-								initialValue: JSON.stringify(data) !== "{}" ? data.depositSingle : "200",
-								rules: [
-									{
-										required: true,
-										pattern: /^(\d)*$/,
-										message: '请输入正确的企业员工单人押金总额!',
-									}
-								],
-							})(<Input placeholder="请输入企业员工单人押金总额" />)}
-						</FormItem>
-					</Col>
-					<Col span={8}>
 						<FormItem label="单次扣除保证金金额" hasFeedback >
 							{getFieldDecorator('loseDeduction', {
-								initialValue:  JSON.stringify(data) !== "{}" ? data.depositLose : "399",
+								initialValue: JSON.stringify(data) !== "{}" ? data.depositLose : "399",
 								rules: [
 									{
 										required: true,
@@ -169,6 +157,68 @@ class BaseInfo extends Component {
 							})(<Input placeholder="请输入最低保证金金额" />)}
 						</FormItem>
 					</Col>
+					<Col span={8}>
+						<FormItem label="是否延押" hasFeedback >
+							{getFieldDecorator('delayDeposit', {
+								initialValue: 0,
+								rules: [
+									{
+										required: true,
+										message: '请选择是否延押!',
+									}
+								],
+							})(<RadioGroup >
+								<Radio value={0}>否</Radio>
+								<Radio value={1}>是</Radio>
+							</RadioGroup>)}
+						</FormItem>
+					</Col>
+					<Col span={8}>
+						<FormItem label="企业员工单人押金总额" hasFeedback >
+							{getFieldDecorator('depositSingle', {
+								initialValue: JSON.stringify(data) !== "{}" ? data.depositSingle : "200",
+								rules: [
+									{
+										required: true,
+										pattern: /^(\d)*$/,
+										message: '请输入正确的企业员工单人押金总额!',
+									}
+								],
+							})(<Input placeholder="请输入企业员工单人押金总额" />)}
+						</FormItem>
+					</Col>
+					{
+						delayDeposit === 1 ? [
+							<Col span={8}>
+								<FormItem label="延押周期" hasFeedback >
+									{getFieldDecorator('delayCycle', {
+										rules: [
+											{
+												required: true,
+												pattern: /^(\d)*$/,
+												message: '请输入正确的延押周期!',
+											}
+										],
+									})(<Input placeholder="请输入延押周期" />)}
+								</FormItem>
+							</Col>,
+							<Col span={16} style={{height: 64, marginBottom: 24, lineHeight: '110px'}}>说明：可享受延押周期，延押期满后，骑手/企业需缴纳押金定价的补交押金。</Col>,
+							<Col span={8}>
+								<FormItem label="延押人数" hasFeedback >
+									{getFieldDecorator('delayPeopleNum', {
+										rules: [
+											{
+												required: true,
+												pattern: /^(\d)*$/,
+												message: '请输入正确的延押人数!',
+											}
+										],
+									})(<Input placeholder="请输入延押人数" />)}
+								</FormItem>
+							</Col>,
+							<Col span={16} style={{height: 64, marginBottom: 24, lineHeight: '110px'}}>说明：当前企业账号可享受延押服务的用户数。</Col>
+						] : null
+					}
 					{data.id ? [
 						<Col style={{ minHeight: '88.5px' }} span={8}>
 							<FormItem label="代理商状态" hasFeedback >

@@ -91,7 +91,8 @@ export const options2 = [
     { name: '所有员工', value: '' },
     { name: '无押金', value: 0 },
     { name: '自费', value: 1 },
-    { name: '押金代缴', value: 2 }
+    { name: '押金代缴', value: 2 },
+    { name: '延缴押金', value: 3 }
 ]
 
 export const options3 = [
@@ -119,7 +120,8 @@ class Filter extends Component {
             modal4Visible: false,
             modal5Visible: false,
             modal6Visible: false,
-            modalLoading: false
+            modalLoading: false,
+            delayModalVisible: false
         }
     }
 
@@ -173,6 +175,27 @@ class Filter extends Component {
         } else {
             message.warning('请选择要退租的员工')
         }
+    }
+    delayModal = () => {
+        this.setState({delayModalVisible: true})
+    }
+    setDelayDeposit = () => {
+        const { userID, province, city } = this.props.keys[0]
+        axios.post(APIV1 + '/company/companyUser/delayDeposit', {
+            appKey,
+            data: {
+                companyUserId: userID, province, city
+            },
+            version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
+        }).then(res => {
+            if (res.data.code === 200) {
+                message.success("设为延押成功")
+                this.setState({delayModalVisible: false})
+                this.search(1)
+            } else {
+                message.error(res.data.message)
+            }
+        })
     }
     rentModal = () => {
         const { keys } = this.props
@@ -389,7 +412,7 @@ class Filter extends Component {
     }
 
     render() {
-        const { key, key2, key3, modalLoading, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible } = this.state
+        const { key, key2, key3, modalLoading, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible, delayModalVisible } = this.state
         const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props
 
         return (
@@ -447,6 +470,10 @@ class Filter extends Component {
                     {
                         window.location.href.indexOf('/employeeList') != -1 ?
                             <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
+                    }
+                    {
+                        window.location.href.indexOf('/employeeList') != -1 ?
+                            <Button onClick={this.delayModal} icon="plus" className="opt-but">设为延押</Button> : null
                     }
 
 
@@ -571,7 +598,15 @@ class Filter extends Component {
                         </Form.Item>
                     </Form>
                 </Modal>
-
+                <Modal
+                    title="设为延押"
+                    visible={delayModalVisible} style={{ textAlign: 'center' }}
+                    onOk={this.setDelayDeposit}
+                    confirmLoading={modalLoading}
+                    onCancel={() => this.setState({ delayModalVisible: false })}
+                >
+                    <p>您确定要将{this.props.keys && this.props.keys.length ? this.props.keys[0].nickName : ''}设定为31天延押用户吗？</p>
+                </Modal>
             </div>
         )
     }

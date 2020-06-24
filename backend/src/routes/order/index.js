@@ -61,7 +61,7 @@ class Order extends React.Component {
         const { queryData, powerOptVisible } = this.state
         return (
             <div className={importKeyWord ? '' : 'content-inner'}>
-                <Filter
+                {/* <Filter
                     togglePowerOptVisible={this.togglePowerOptVisible}
                     order={order}
                     loading={loading}
@@ -71,7 +71,7 @@ class Order extends React.Component {
                     importKeyWord={importKeyWord}
                     exportTitle="orderBaseExport"
                     permissions={permissions}
-                />
+                /> */}
                 <Table
                     queryData={{ ...queryData, ...importKeyWord }}
                     loading={loading}
