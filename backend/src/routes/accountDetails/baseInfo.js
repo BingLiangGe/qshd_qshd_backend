@@ -174,7 +174,7 @@ class BaseInfo extends Component {
 					<Col span={8}>
 						<FormItem label="是否延押" hasFeedback >
 							{getFieldDecorator('delayDeposit', {
-								initialValue: 0,
+								initialValue: data.delayDeposit,
 								rules: [
 									{
 										required: true,
