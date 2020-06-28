@@ -211,8 +211,9 @@ class BaseForm extends Component {
 
     renderItem = (c) => {
         const { detailData, loading } = this.props;
+        console.log(detailData)
         const { visibleModal, modalVal, discountType } = this.state;
-        return (
+        return c.dataIndex === 'delayPeopleNum' && detailData.delayDeposit === 0 ? null : (
 
             <Col span={7} offset={1} key={c.key}>
                 <FormItem label={
