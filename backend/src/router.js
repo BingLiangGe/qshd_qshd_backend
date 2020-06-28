@@ -83,6 +83,20 @@ const Routers = ({ history, app }) => {
                     }
                 },
                 {
+                    path: '/accountDetails/add/:id',
+                    getComponent(nextState, cb) {
+                        pathChange = false
+                        require.ensure([], require => {
+                            registerModel(app, require('./models/sysRole'))
+                            registerModel(app, require('./models/accountDetails'))
+                            registerModel(app, require('./models/shareBenefitRule'))
+                            if (!pathChange) {
+                                cb(null, require('./routes/accountDetails/add'))
+                            }
+                        }, 'accountDetails')
+                    }
+                },
+                {
                     path: 'accountDetails/:id',
                     getComponent(nextState, cb) {
                         pathChange = false
@@ -130,6 +144,7 @@ const Routers = ({ history, app }) => {
                     getComponent(nextState, cb) {
                         pathChange = false
                         require.ensure([], require => {
+                            registerModel(app, require('./models/app'))
                             registerModel(app, require('./models/employeeList'))
                             if (!pathChange) {
                                 cb(null, require('./routes/employeeList'))

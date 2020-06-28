@@ -7,12 +7,15 @@ import shouldComponentUpdate from '../../components/decorator/shouldComponentUpd
 import Table from './table'
 import Filter from './filter'
 import { defaultData } from '../../services/employeeList'
+import { detail } from '../../services/accountDetails';
 
+@connect(({ app }) => ({ user: app.user }))
 @shouldComponentUpdate
 class EmployeeList extends React.Component {
     constructor(props, context) {
         super(props, context)
         this.state = {
+            companyInfo: {},
             queryData: {
                 status: ''
             }
@@ -24,7 +27,11 @@ class EmployeeList extends React.Component {
             this.query()
         }
     }
-
+    async componentDidMount() {
+        const res = await detail();
+        this.setState({companyInfo: res.data})
+        console.log(res, '------------------')
+    }
     query() {
         // 请求数据
         const { dispatch } = this.props
@@ -71,7 +78,7 @@ class EmployeeList extends React.Component {
 
     render() {
         let queryData = this.state.queryData
-        const { employeeList, loading } = this.props
+        const { employeeList, loading, app } = this.props
         let tableDisplay = []
         if (this.props.employeeList) {
             if (this.props.employeeList.tableDisplay) {
@@ -90,6 +97,8 @@ class EmployeeList extends React.Component {
                     delete={this.delete}
                     exportTitle="userExport"
                     tableDisplay={tableDisplay}
+                    showDelayDeposit={this.state.companyInfo.delayDeposit === 1}
+                    delayCycle={this.state.companyInfo.delayCycle}
                 />
                 <Table
                     queryChange={this.queryChange}

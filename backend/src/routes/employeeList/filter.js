@@ -413,7 +413,7 @@ class Filter extends Component {
 
     render() {
         const { key, key2, key3, modalLoading, keyWord1, keyWord2, dateRange, modalVisible, modal2Visible, modal3Visible, modal4Visible, modal5Visible, modal6Visible, delayModalVisible } = this.state
-        const { keys, exportTitle, tableDisplay, form: { getFieldDecorator } } = this.props
+        const { keys, exportTitle, tableDisplay, form: { getFieldDecorator }, showDelayDeposit } = this.props
 
         return (
             <div className="filterPageMain">
@@ -472,7 +472,7 @@ class Filter extends Component {
                             <Button onClick={this.rentModal} icon="plus" className="opt-but">代缴租金</Button> : null
                     }
                     {
-                        window.location.href.indexOf('/employeeList') != -1 ?
+                        window.location.href.indexOf('/employeeList') != -1 && showDelayDeposit?
                             <Button onClick={this.delayModal} icon="plus" className="opt-but">设为延押</Button> : null
                     }
 
@@ -605,7 +605,7 @@ class Filter extends Component {
                     confirmLoading={modalLoading}
                     onCancel={() => this.setState({ delayModalVisible: false })}
                 >
-                    <p>您确定要将{this.props.keys && this.props.keys.length ? this.props.keys[0].nickName : ''}设定为31天延押用户吗？</p>
+                    <p>您确定要将{this.props.keys && this.props.keys.length ? this.props.keys[0].nickName : ''}设定为{this.props.delayCycle}天延押用户吗？</p>
                 </Modal>
             </div>
         )

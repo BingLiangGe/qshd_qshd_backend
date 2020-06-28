@@ -57,7 +57,7 @@ class AccountDetails extends React.Component {
                     title: '操作',
                     key: 'opt',
                     dataIndex: 'opt',
-                    render: (text, record) => <Link to={`/accountDetails/${record.id}`}>详情</Link>
+                    render: (text, record) => <span><Link to={`/accountDetails/${record.id}`}>详情</Link><Link style={{marginLeft: 8}} to={`/accountDetails/add/${record.id}`}>编辑</Link></span>
                 }
             ],
             selectedRowKeys: []

@@ -4,7 +4,7 @@
 import React, { Component } from 'react';
 import { connect } from 'dva';
 import { Button, Form, Radio, Select, message } from 'antd';
-import { bindingAccountList,create } from '../../services/accountDetails';
+import { bindingAccountList, create, update, detail } from '../../services/accountDetails';
 import { isSuccess } from '../../configs/error';
 import { fetchHelper } from '../../utils/util';
 import UserForm from './form';
@@ -19,7 +19,8 @@ class AgentAdd extends Component {
 		hasAccount: true,
 		userId: null,
 		userList: [],
-		userError: ''
+		userError: '',
+		curCompany: {}
 	}
 
 	async componentWillMount() {
@@ -61,30 +62,54 @@ class AgentAdd extends Component {
 	}
 
 	async save(baseData) {
-		const res = await create(baseData);
+		let res
+		if (this.props.params.id) {
+			res = await update(baseData)
+		} else {
+			res = await create(baseData)
+		}
 		fetchHelper.unfetching('agentAdd');
 		if (isSuccess(res)) {
 			window.history.back();
 		}
 	}
+	componentDidMount(prevProps) {
+		if (this.props.params.id) {
+			this.getMsg()
+		}
+	}
+	async getMsg() {
+		const _this = this
+		const { params: { id } } = _this.props;
+		let paramsid = {
+			companyId: id
+		}
+		const res = await detail(paramsid);
+		if (isSuccess(res)) {
+			const curCompany = res.data
+			curCompany.areaArr = [curCompany.province, curCompany.city]
+			curCompany.id = id
+			this.setState({ curCompany, userId: curCompany.sysUserId })
+		}
+	}
 
 
 	render() {
-		const { hasAccount, userId, userList, userError } = this.state;
+		const { hasAccount, userId, userList, userError, curCompany } = this.state;
 		const { roles } = this.props;
-		console.dir(this.props)
+		const isEdit = !!this.props.params.id
 
 		return (
 			<div className="content-inner">
 				<div className={s.main}>
-					<h2>添加企业</h2>
+					<h2>{isEdit ? '编辑企业' : '添加企业'}</h2>
 					<div className={s.right}>
 						<Button type="primary" onClick={this.finish}>保存</Button>
 						<Button onClick={() => window.history.back()}>取消</Button>
 					</div>
 					<div>
 						<h3>基本信息</h3>
-						<BaseInfo ref={d => this.base = d} />
+						<BaseInfo ref={d => this.base = d} data={curCompany} isEdit={isEdit}/>
 					</div>
 					<div>
 						<h3>系统账号信息</h3>

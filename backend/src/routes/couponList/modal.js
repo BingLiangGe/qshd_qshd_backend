@@ -834,7 +834,6 @@ class Sample extends Component {
                                             </RadioGroup>
                                         )}
                                     </Form.Item>
-
                                     <Form.Item
                                         {...formItemLayout}
                                         label="发放时间"

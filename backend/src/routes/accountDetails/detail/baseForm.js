@@ -111,14 +111,17 @@ const columns = [
         title: '免押人数',
         key: 'userDepositcount',
         dataIndex: 'userDepositcount',
-        // render: (text, record, index ) => {
-        //     return record.userDepositcount + "/" + record.depositUserNum
-        // }
+        render: (text, record, index ) => {
+            return record.userDepositcount + "/" + record.depositUserNum
+        }
     },
     {
-        title: '可免押总人数',
-        key: 'depositUserNum',
-        dataIndex: 'depositUserNum'
+        title: '延押人数',
+        key: 'delayPeopleNum',
+        dataIndex: 'delayPeopleNum',
+        render: (text, record, index ) => {
+            return record.delayPeopleNum + "/" + record.usedDelayPeopleNum
+        }
     },
     {
         title: '单次扣除保证金金额',
@@ -275,7 +278,8 @@ class BaseForm extends Component {
                         : null}</div>
                 } {...itemCol}>
                     <span style={styles.span}>
-                        {detailData ? detailData[c.dataIndex] : null}
+                        {c.render ? c.render(detailData[c.dataIndex], detailData) : (detailData[c.dataIndex] || null)}
+                        {/* {detailData ? detailData[c.dataIndex] : null} */}
                         {/*{c.render ? c.render(detailData[c.dataIndex], detailData) :*/}
                         {/*c.dataIndex === 'bindMobile' ? (detailData.mobile ? '是' : '否') :*/}
                         {/*detailData[c.dataIndex === 'openid' ? 'openId' : c.dataIndex]*/}
