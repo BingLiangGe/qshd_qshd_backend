@@ -188,7 +188,7 @@ class Filter extends Component {
             },
             version: getVersion(APIV1 + '/device/cabinet/agentCabinetList')
         }).then(res => {
-            if (res.data.code === 200) {
+            if (res.data.code === '200') {
                 message.success("设为延押成功")
                 this.setState({delayModalVisible: false})
                 this.search(1)

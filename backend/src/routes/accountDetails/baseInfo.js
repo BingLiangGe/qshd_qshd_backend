@@ -34,7 +34,8 @@ class BaseInfo extends Component {
 	render() {
 		const { data = {}, form: { getFieldDecorator, setFieldsValue, getFieldValue }, user: { permissions = [] }, isEdit } = this.props;
 		const isRelease = isReleaseVersion(permissions, api.detail);
-		const delayDeposit = getFieldValue('delayDeposit');
+		// const delayDeposit = getFieldValue('delayDeposit');
+		const {delayDeposit} = data
 		return (
 			<Form>
 				<Row gutter={16}>

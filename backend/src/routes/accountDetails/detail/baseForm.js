@@ -120,7 +120,7 @@ const columns = [
         key: 'delayPeopleNum',
         dataIndex: 'delayPeopleNum',
         render: (text, record, index ) => {
-            return record.delayPeopleNum + "/" + record.usedDelayPeopleNum
+            return record.usedDelayPeopleNum + "/" + record.delayPeopleNum
         }
     },
     {
@@ -211,7 +211,6 @@ class BaseForm extends Component {
 
     renderItem = (c) => {
         const { detailData, loading } = this.props;
-        console.log(detailData)
         const { visibleModal, modalVal, discountType } = this.state;
         return c.dataIndex === 'delayPeopleNum' && detailData.delayDeposit === 0 ? null : (
 

@@ -8,8 +8,8 @@ import Table from './table'
 import Filter from './filter'
 import { defaultData } from '../../services/employeeList'
 import { detail } from '../../services/accountDetails';
+import { message } from 'antd'
 
-@connect(({ app }) => ({ user: app.user }))
 @shouldComponentUpdate
 class EmployeeList extends React.Component {
     constructor(props, context) {
@@ -29,8 +29,11 @@ class EmployeeList extends React.Component {
     }
     async componentDidMount() {
         const res = await detail();
-        this.setState({companyInfo: res.data})
-        console.log(res, '------------------')
+        if (res.code === '200') {
+            this.setState({companyInfo: res.data})
+        } else {
+            message.error(res.message)
+        }
     }
     query() {
         // 请求数据
@@ -57,7 +60,6 @@ class EmployeeList extends React.Component {
     }
     delete = keys => {
         const { dispatch } = this.props
-        console.dir(keys)
         dispatch({
             type: 'employeeList/moveIn',
             payload: {
@@ -78,7 +80,7 @@ class EmployeeList extends React.Component {
 
     render() {
         let queryData = this.state.queryData
-        const { employeeList, loading, app } = this.props
+        const { employeeList, loading } = this.props
         let tableDisplay = []
         if (this.props.employeeList) {
             if (this.props.employeeList.tableDisplay) {

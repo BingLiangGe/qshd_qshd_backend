@@ -392,7 +392,7 @@ class MyModal extends React.Component {
                         {...formItemLayout}
                         label=" "
                     >
-                        <div><Checkbox value={checked} onChange={this.enableEchelon}>启用梯次押金</Checkbox></div>
+                        <div><Checkbox checked={checked} onChange={this.enableEchelon}>启用梯次押金</Checkbox></div>
                         {
                             checked && (
                                 <div>
@@ -422,7 +422,7 @@ class MyModal extends React.Component {
                                     <p style={{ color: '#ccc', lineHeight: '24px' }}>
                                         说明：当前地区可参与购买总人数，"0"为不限制。
                                     </p>
-                                    <div>限定用户类型<Select value={echelon.limitUserType} onChange={limitUserType => this.setEchelon({setDepositItem})} placeholder="请选择用户类型" style={{ display: 'inline-block', width: 100, margin: '0 4px' }}>
+                                    <div>限定用户类型<Select value={echelon.limitUserType} onChange={limitUserType => this.setEchelon({limitUserType})} placeholder="请选择用户类型" style={{ display: 'inline-block', width: 100, margin: '0 4px' }}>
                                         <Option value={0}>全部用户</Option>
                                         <Option value={1}>新用户</Option>
                                         <Option value={2}>老用户</Option>
