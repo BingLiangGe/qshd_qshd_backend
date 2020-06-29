@@ -44,10 +44,10 @@ export const columns = [
         render: t => t !== null ? (t === 0 ? "不限制" : (t + "张/天")) : "---"
     },
     {
-        title: '是否免押金',
+        title: '押金类型',
         key: 'free',
         dataIndex: 'free',
-        render: t => t === 0 ? "不免押金" : t === 1 ? "免押金" : "---"
+        render: (v, i) => i.depositType === 1 ? '延押' : '正常押金'
     },
     {
         title: '费用规则',
