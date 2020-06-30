@@ -34,8 +34,6 @@ class BaseInfo extends Component {
 	render() {
 		const { data = {}, form: { getFieldDecorator, setFieldsValue, getFieldValue }, user: { permissions = [] }, isEdit } = this.props;
 		const isRelease = isReleaseVersion(permissions, api.detail);
-		// const delayDeposit = getFieldValue('delayDeposit');
-		const {delayDeposit} = data
 		return (
 			<Form>
 				<Row gutter={16}>
@@ -204,7 +202,7 @@ class BaseInfo extends Component {
 					</Col>
 					<Col span={24}></Col>
 					{
-						delayDeposit === 1 ? [
+						getFieldValue('delayDeposit') === 1 ? [
 							<Col span={8}>
 								<FormItem label="延押周期" hasFeedback >
 									{getFieldDecorator('delayCycle', {
