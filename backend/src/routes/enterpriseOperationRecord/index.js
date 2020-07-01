@@ -26,7 +26,7 @@ class EnterpriseOperationRecord extends React.Component {
         super(props, context)
         this.state = {
             queryData: { status: 1 },
-
+            delayPeopleNum: 0,
             moneytotal: 0,
             balance: 0,
             irreversibleBalance: 0,
@@ -56,6 +56,7 @@ class EnterpriseOperationRecord extends React.Component {
             if (res.data.code == 200) {
                 const irreversibleBalanceRes = res.data.data.irreversibleBalance
                 this.setState({
+                    delayPeopleNum: res.data.data.usedDelayPeopleNum + '/' + res.data.data.delayPeopleNum,
                     moneytotal: res.data.data.userDepositcount + "/" + res.data.data.depositUserNum,
                     balance: res.data.data.balance,
                     irreversibleBalance: irreversibleBalanceRes !== null ? irreversibleBalanceRes : 0,
@@ -121,18 +122,21 @@ class EnterpriseOperationRecord extends React.Component {
                                 <div style={{ float: 'right', paddingTop: '20px' }}></div>
                             </div>
                             <Row style={{ textAlign: 'center', margin: "30px 0 60px" }}>
-                                <Col xs={12} sm={8} md={8} lg={8} style={{ fontSize: '18px', display: 'inline-block' }}><span
+                                <Col xs={12} sm={6} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span
                                     style={{ color: "#aaa" }}>余额: </span><span
                                     style={{ fontSize: "28px" }}>{(this.state.balance || 0) + (this.state.irreversibleBalance || 0)}</span></Col>
                                 {/*<Col xs={12} sm={8} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span*/}
                                 {/*    style={{ color: "#aaa" }}>不可退余额: </span><span*/}
                                 {/*    style={{ fontSize: "28px" }}>{this.state.irreversibleBalance}</span></Col>*/}
-                                <Col xs={12} sm={8} md={8} lg={8} style={{ fontSize: '18px', display: 'inline-block' }}><span
+                                <Col xs={12} sm={6} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span
                                     style={{ color: "#aaa" }}>保证金: </span><span
                                     style={{ fontSize: "28px" }}>{this.state.moneyfrozen}</span></Col>
-                                <Col xs={12} sm={8} md={8} lg={8} style={{ fontSize: '18px', display: 'inline-block' }}><span
+                                <Col xs={12} sm={6} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span
                                     style={{ color: "#aaa" }}>免押人数: </span><span
                                     style={{ fontSize: "28px" }}>{this.state.moneytotal}</span></Col>
+                                <Col xs={12} sm={6} md={6} lg={6} style={{ fontSize: '18px', display: 'inline-block' }}><span
+                                    style={{ color: "#aaa" }}>延押人数: </span><span
+                                    style={{ fontSize: "28px" }}>{this.state.delayPeopleNum}</span></Col>
                             </Row>
                         </div>
                         : null

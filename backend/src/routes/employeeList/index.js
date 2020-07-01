@@ -99,8 +99,8 @@ class EmployeeList extends React.Component {
                     delete={this.delete}
                     exportTitle="userExport"
                     tableDisplay={tableDisplay}
-                    showDelayDeposit={this.state.companyInfo.delayDeposit === 1}
-                    delayCycle={this.state.companyInfo.delayCycle}
+                    showDelayDeposit={this.state.companyInfo && this.state.companyInfo.delayDeposit === 1}
+                    delayCycle={this.state.companyInfo ? this.state.companyInfo.delayCycle : ''}
                 />
                 <Table
                     queryChange={this.queryChange}
