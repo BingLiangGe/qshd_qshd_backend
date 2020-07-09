@@ -16,8 +16,7 @@ class FilterBottons extends Component {
     }
 
     render() {
-        const { search, reset } = this.props
-
+        const { search, reset, searchLoading = false, resetLoading = false, refreshLoading = false } = this.props
         return (
             <div>
                 {
@@ -28,14 +27,15 @@ class FilterBottons extends Component {
                             onClick={search}
                             icon="search"
                             className="search"
+                            loading={searchLoading}
                         >搜索</Button>
                         : null
                 }
                 {
-                    reset ? <Button onClick={reset} icon="sync" style={styles.but}>重置</Button> : null
+                    reset ? <Button onClick={reset} icon="sync" loading={resetLoading} style={styles.but}>重置</Button> : null
                 }
                 {
-                    search ? <Button onClick={() => search(1)} icon="reload">刷新</Button> : null
+                    search ? <Button onClick={() => search(1)} loading={refreshLoading} icon="reload">刷新</Button> : null
                 }
             </div>
         )

@@ -191,7 +191,6 @@ class Filter extends Component {
         const { key, status, dateRange, refundVisible, powerOptVisible } = this.state
         const { importKeyWord, exportTitle, tableDisplay, togglePowerOptVisible, keys, order, dispatch, order: { reasonList }, loading } = this.props
         const reasonMsg = reasonList ? reasonList[0] : []
-
         return (
             <div className="filterPageMain">
                 <FillterComponent
@@ -232,6 +231,9 @@ class Filter extends Component {
                         }
                     ]}
                     otherParams={{ status }}
+                    searchLoading={loading.effects['order/query']}
+                    resetLoading={loading.effects['order/query']}
+                    refreshLoading={loading.effects['order/query']}
                 />
                 {importKeyWord ? null : (
                     <Row type="flex" justify="space-between">

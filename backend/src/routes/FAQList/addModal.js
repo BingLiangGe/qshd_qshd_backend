@@ -12,6 +12,7 @@ const RadioGroup = Radio.Group
 import moment from 'moment'
 import RichText from "../../components/richText"
 import { typeList } from "./table"
+import api from '../../services/FAQList'
 
 const Option = Select.Option
 
@@ -56,10 +57,19 @@ class Sample extends Component {
         super(props)
         this.state = {
             visible: false,
-            inputCounts: 0//内容输入个数
+            inputCounts: 0,//内容输入个数
+            questionTypeList: []
         }
     }
-
+    componentDidMount() {
+        api.listType().then(res => {
+            if (res.code === '200') {
+                this.setState({
+                    questionTypeList: res.data
+                })
+            }
+        })
+    }
     showModal = () => {
         const { ctrlType, record } = this.props
         const { visible } = this.state
@@ -71,7 +81,8 @@ class Sample extends Component {
                     title: record.title,
                     content: record.content,
                     type: record.type,
-                    isTop: record.isTop
+                    isTop: record.isTop,
+                    questionType: record.questionType ? record.questionType.split(',').map(i => +i) : []
                 })
                 // this.setState({ inputCounts: record.noticeDetail.length })
             }
@@ -96,6 +107,7 @@ class Sample extends Component {
             const content = fieldsValue.content
             const type = fieldsValue.type
             const isTop = fieldsValue.isTop ? 1 : 0
+            const questionType = fieldsValue.questionType.join(',')
 
             new Promise((resolve, reject) => {
                 ctrlType === 1 ? dispatch({
@@ -104,7 +116,8 @@ class Sample extends Component {
                             title: title,
                             content,
                             type,
-                            isTop
+                            isTop,
+                            questionType
                         },
                         resolve
                     }) :
@@ -115,7 +128,8 @@ class Sample extends Component {
                             title: title,
                             content,
                             type,
-                            isTop
+                            isTop,
+                            questionType
                         },
                         resolve
                     })
@@ -159,7 +173,7 @@ class Sample extends Component {
     }
 
     render() {
-        let { inputCounts, visible } = this.state
+        let { inputCounts, visible, questionTypeList } = this.state
         const { ctrlType, loading, record } = this.props
         const { getFieldDecorator } = this.props.form
         const titleName = ctrlType === 2 ? "编辑" : "添加"
@@ -253,7 +267,22 @@ class Sample extends Component {
                                         {/*<TextArea disabled={loadingFlag} autosize={{ minRows: 4 }} style={{ paddingBottom: "25px" }} placeholder="请输入公告内容" />*/}
                                         {/*<span style={styles.countsSpan}>{inputCounts}/200</span>*/}
                                     </Form.Item>
-
+                                    <Form.Item
+                                        {...formItemLayout}
+                                        label="问题类型"
+                                    >
+                                        {getFieldDecorator('questionType', {
+                                            initialValue: [],
+                                            rules: [{ required: true, message: '请选择问题类型' }]
+                                        })(
+                                            <Select disabled={loadingFlag} mode="multiple" placeholder='请选择问题类型'>
+                                                {
+                                                    questionTypeList.map(item => <Option key={item.id}
+                                                        value={item.id}>{item.typeName}</Option>)
+                                                }
+                                            </Select>
+                                        )}
+                                    </Form.Item>
                                     <Form.Item
                                         {...formItemLayout}
                                         label="是否置顶"

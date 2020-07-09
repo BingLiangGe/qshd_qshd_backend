@@ -8,7 +8,8 @@ export const api = {
     query: '/course/courseRecord/list',
     updateFAQ: '/course/courseRecord/insertOrUpdate',
     updateIsTop: '/course/courseRecord/updateIsTop',
-    remove: '/course/courseRecord/delete'
+    remove: '/course/courseRecord/delete',
+	listType: '/question/questionRecord/listType',
 }
 
 export const defaultData = {

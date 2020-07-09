@@ -311,7 +311,7 @@ class FillterComponent extends Component {
     }
 
     render() {
-        const { searchInput, searchDateRange, searchButtons, headerContainer, children } = this.props
+        const { searchInput, searchDateRange, searchButtons, headerContainer, children, searchLoading = false, resetLoading = false, refreshLoading = false } = this.props
         const {
             key, options, keyWord, placeholder, defaultRange,
             dateRange, columns, exportTitle, tableDisplay, ids,
@@ -396,6 +396,7 @@ class FillterComponent extends Component {
                                 <FilterBottons
                                     search={ this.search }
                                     reset={ this.reset }
+                                    searchLoading={searchLoading} resetLoading={resetLoading} refreshLoading={refreshLoading}
                                 />
                                 : null
                         }
