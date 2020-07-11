@@ -6,7 +6,8 @@
 import makeApi from './index';
 
 export const api = {
-	query: '/question/questionRecord/list',
+	// query: '/question/questionRecord/list',
+	query: '/question/questionRecord/listDetail',
 	update: '/question/questionRecord/insertOrUpdate',
 	updateIsTop: '/question/questionRecord/updateIsTop',
 	delete: '/question/questionRecord/delete',
