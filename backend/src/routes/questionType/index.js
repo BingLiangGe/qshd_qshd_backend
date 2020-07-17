@@ -77,7 +77,7 @@ class Index extends React.Component {
                         />
                         <Select style={{width: 200, marginLeft: 20}} placeholder='是否置顶' value={queryData.isTop}
                         onChange={val => this.setState({queryData: {...this.state.queryData, isTop: val}})}>
-                            <Option value={3}>全部</Option>
+                            <Option value={''}>全部</Option>
                             <Option value={1}>置顶</Option>
                             <Option value={0}>未置顶</Option>
                         </Select>
