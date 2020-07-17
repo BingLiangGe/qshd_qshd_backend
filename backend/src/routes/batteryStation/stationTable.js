@@ -14,6 +14,8 @@ import ReasonModal from '../../components/reasonModal'
 import PopconfirmCustom from "@/components/PopconfirmCustom"
 import { tableScrollWidth } from "@/configs/config"
 
+const chargerStatusConfig = ['充电器关闭', '充电器开启', '充电错误', '充电单节已满', '充电总电压已满', '充电超时']
+
 export const columns = [
     {
         title: '柜门编号',
@@ -71,13 +73,19 @@ export const columns = [
         title: '充电状态',
         dataIndex: 'charge',
         key: 'charge',
-        render: t => t === 1 ? "充电中" : "无充电"
+        render: (t, i) => i.hwVer === 'v2' ? chargerStatusConfig[i.chargerStatus] : t === 1 ? "充电中" : "无充电"
     },
     {
         title: '使能状态',
         dataIndex: 'chargeEnable',
         key: 'chargeEnable',
         render: t => t === 1 ? "充电功能开启" : "充电功能关闭"
+    },
+    {
+        title: '舱门活跃状态',
+        dataIndex: 'ifActive',
+        key: 'ifActive',
+        render: t => t === 1 ? "正常" : "掉仓"
     },
     {
         title: '禁用原因',
