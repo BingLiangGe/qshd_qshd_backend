@@ -69,13 +69,13 @@ class IndexTable extends Component {
         : `您将取消置顶所选类型"${record.typeName}"，取消置顶后此类型将不再于APP类型列表中置顶显示，请确认是否要进行此操作！`
         return (
             <Row type="flex" justify="center" align="middle">
-                <Col>
+                {/* <Col>
                     <Pc url={api.update}>
                         <AddModal dispatch={dispatch} ctrlType={2} record={record} loading={loading}
                             reloadList={reloadList}
                         />
                     </Pc>
-                </Col>
+                </Col> */}
                 <Col offset={1}>
                     <Pc url={api.updateIsTop}>
                         <PopconfirmCustom
@@ -87,7 +87,7 @@ class IndexTable extends Component {
                         </PopconfirmCustom>
                     </Pc>
                 </Col>
-                <Col offset={1}>
+                {/* <Col offset={1}>
                     <Pc url={api.remove}>
                         <PopconfirmCustom
                             title={`确定要删除?`}
@@ -97,7 +97,7 @@ class IndexTable extends Component {
                             <a>删除</a>
                         </PopconfirmCustom>
                     </Pc>
-                </Col>
+                </Col> */}
             </Row>
         )
     }
@@ -168,7 +168,7 @@ class IndexTable extends Component {
 
         const newColumns = this.getColumns(_columns.filter(c => !notShow.includes(c.key)))
         return (
-            <div>
+            <div style={{marginTop: 20}}>
                 <Table
                     scroll={tableScrollWidth(newColumns.length)}
                     dataSource={list}

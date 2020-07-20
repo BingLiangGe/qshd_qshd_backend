@@ -94,7 +94,7 @@ class Index extends React.Component {
                         <Button icon="reload" onClick={this.reloadList}>刷新</Button>
                     </Col>
                 </Row>
-                <AddModal dispatch={dispatch} ctrlType={1} loading={loading} reloadList={this.reloadList}/>
+                {/* <AddModal dispatch={dispatch} ctrlType={1} loading={loading} reloadList={this.reloadList}/> */}
                 <Table
                     reloadList={this.reloadList}
                     select={this.select}

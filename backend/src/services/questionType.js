@@ -11,6 +11,7 @@ export const api = {
 	update: '/question/questionRecord/insertOrUpdate',
 	updateIsTop: '/question/questionRecord/updateIsTop',
 	delete: '/question/questionRecord/delete',
+	refreshQuestion: '/question/questionRecord/udesk/getCustomFields',
 };
 
 export const defaultData = {
